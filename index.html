@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeHe Chinese</title>
+<meta name="description" content="Things we are making to learn Mandarin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky:#E9F1F8;
+    --paper:#FFFFFF;
+    --ink:#16324F;
+    --ink-soft:#5A748C;
+    --line:#CFDEEA;
+    --glow:#FFD76B;
+
+    --live:#1E8E52;
+    --building:#E8871E;
+    --idea:#7A8794;
+
+    --ui:"Baloo 2","Avenir Next Rounded","Nunito",system-ui,sans-serif;
+    --cjk:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:var(--ui);
+    background:var(--sky);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    padding:40px 20px 64px;
+  }
+
+  .wrap{max-width:1080px;margin:0 auto}
+
+  header{margin-bottom:34px}
+  h1{font-size:2.6rem;font-weight:700;margin:0;line-height:1.02;letter-spacing:-.01em}
+  h1 .cjk{font-family:var(--cjk);font-size:.78em;margin-left:.35em;color:var(--ink-soft)}
+  .tagline{margin:10px 0 0;color:var(--ink-soft);font-size:1.1rem;max-width:44ch;line-height:1.45}
+
+  .cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+
+  .card{
+    border:2px solid var(--line);background:var(--paper);border-radius:20px;
+    padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;
+    text-decoration:none;color:inherit;
+  }
+  a.card:hover{border-color:#9EBBD2}
+  a.card:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+  .card.soon{opacity:.72;border-style:dashed}
+
+  .top{display:flex;align-items:flex-start;gap:12px}
+  .icon{font-size:2rem;line-height:1;
+    font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+  .titles{flex:1;min-width:0}
+  .t{font-size:1.22rem;font-weight:700;line-height:1.2}
+  .s{font-size:.87rem;color:var(--ink-soft);font-weight:600;margin-top:3px}
+
+  .d{font-size:.95rem;color:var(--ink-soft);line-height:1.5;margin:0}
+
+  .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:6px}
+  .badge{
+    font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    padding:4px 10px;border-radius:999px;color:#fff;
+  }
+  .badge.live{background:var(--live)}
+  .badge.building{background:var(--building)}
+  .badge.idea{background:var(--idea)}
+  .tag{font-size:.78rem;font-weight:600;color:var(--ink-soft);
+    border:2px solid var(--line);padding:3px 9px;border-radius:999px}
+
+  .open{margin-left:auto;font-size:.9rem;font-weight:700;color:var(--ink)}
+
+  footer{margin-top:40px;border-top:2px dashed var(--line);padding-top:16px;
+    font-size:.85rem;color:var(--ink-soft);line-height:1.5}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1 id="title">HeHe Chinese<span class="cjk">中文</span></h1>
+    <p class="tagline" id="tagline"></p>
+  </header>
+
+  <main class="cards" id="cards"></main>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+const CARDS = document.getElementById("cards");
+
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+
+function render(data){
+  if(data.tagline) document.getElementById("tagline").textContent = data.tagline;
+
+  const items = data.items || [];
+  let live = 0;
+
+  items.forEach(function(it){
+    const status = it.status || "idea";
+    const linked = !!it.href && status === "live";
+    if(status === "live") live++;
+
+    const el = document.createElement(linked ? "a" : "div");
+    el.className = "card" + (linked ? "" : " soon");
+    if(linked) el.setAttribute("href", it.href);
+
+    const tags = (it.tags || []).map(function(t){
+      return '<span class="tag">' + esc(t) + '</span>';
+    }).join("");
+
+    el.innerHTML =
+      '<div class="top">' +
+        '<span class="icon">' + esc(it.icon || "📄") + '</span>' +
+        '<span class="titles">' +
+          '<span class="t">' + esc(it.title) + '</span>' +
+          (it.subtitle ? '<span class="s">' + esc(it.subtitle) + '</span>' : '') +
+        '</span>' +
+      '</div>' +
+      (it.description ? '<p class="d">' + esc(it.description) + '</p>' : '') +
+      '<div class="foot">' +
+        '<span class="badge ' + esc(status) + '">' + esc(status) + '</span>' +
+        tags +
+        (linked ? '<span class="open">Open &rarr;</span>' : '') +
+      '</div>';
+
+    CARDS.appendChild(el);
+  });
+
+  document.getElementById("foot").textContent =
+    items.length + " things listed, " + live + " ready to use. " +
+    "Everything here is made for Helena and Henryk, and shared in case it is useful to someone else.";
+}
+
+function fallback(msg){
+  CARDS.innerHTML =
+    '<div class="card soon"><div class="top">' +
+    '<span class="icon">🌍</span><span class="titles">' +
+    '<span class="t">Countries in Chinese</span>' +
+    '<span class="s">59 countries with audio</span></span></div>' +
+    '<div class="foot"><a class="open" href="flagi/">Open &rarr;</a></div></div>';
+  document.getElementById("foot").textContent = msg;
+}
+
+// Cache-bust so an edited content.json shows up straight away.
+fetch("content.json?t=" + Date.now())
+  .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(render)
+  .catch(function(){
+    fallback("The index could not be loaded, so only the main page is listed above.");
+  });
+</script>
+</body>
+</html>

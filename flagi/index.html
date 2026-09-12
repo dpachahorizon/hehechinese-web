@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countries in Chinese</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky:#E9F1F8;
+    --paper:#FFFFFF;
+    --ink:#16324F;
+    --ink-soft:#5A748C;
+    --line:#CFDEEA;
+    --glow:#FFD76B;
+
+    /* Tone colours — 1 orange, 2 green, 3 blue, 4 red, neutral grey */
+    --t1:#E8871E;
+    --t2:#1E8E52;
+    --t3:#2C6FD1;
+    --t4:#D6452F;
+    --t0:#7A8794;
+
+    --ui:"Baloo 2","Avenir Next Rounded","Nunito",system-ui,sans-serif;
+    --cjk:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:var(--ui);
+    background:var(--sky);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    padding:28px 20px 64px;
+  }
+
+  header{max-width:1080px;margin:0 auto 18px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px 28px}
+  h1{font-size:2.1rem;font-weight:700;margin:0;line-height:1.05}
+  .lede{margin:6px 0 0;color:var(--ink-soft);font-size:1rem;max-width:46ch;line-height:1.45}
+  .controls{margin-left:auto;display:flex;gap:10px;align-items:center}
+
+  button{font-family:inherit}
+  .ctl{
+    border:2px solid var(--line);background:var(--paper);color:var(--ink);
+    font-size:.95rem;font-weight:600;padding:9px 16px;border-radius:999px;cursor:pointer;
+  }
+  .ctl[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .ctl:focus-visible,.tile:focus-visible,.filt:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+
+  .filters{
+    max-width:1080px;margin:0 auto 20px;display:flex;flex-wrap:wrap;gap:8px;
+    border-top:2px dashed var(--line);padding-top:16px;
+  }
+  .filt{
+    border:2px solid var(--line);background:var(--paper);color:var(--ink-soft);
+    font-size:.9rem;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer;
+  }
+  .filt:hover{border-color:#9EBBD2;color:var(--ink)}
+  .filt[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .filt .n{opacity:.6;font-weight:600;margin-left:.35em}
+
+  .grid{
+    max-width:1080px;margin:0 auto;
+    display:grid;gap:14px;
+    grid-template-columns:repeat(auto-fill,minmax(158px,1fr));
+  }
+
+  .tile{
+    appearance:none;border:2px solid var(--line);background:var(--paper);
+    border-radius:18px;padding:16px 12px 14px;cursor:pointer;text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:6px;min-height:200px;
+  }
+  .tile:hover{border-color:#9EBBD2}
+  .tile.on{border-color:var(--ink);background:#FFFDF6}
+  .tile[hidden]{display:none}
+
+  .flag{font-size:2.8rem;line-height:1.1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+
+  .hanzi{font-family:var(--cjk);font-size:1.9rem;font-weight:700;line-height:1.2;white-space:nowrap}
+  /* Long names would overflow a tile — step the size down. */
+  .hanzi[data-n="5"]{font-size:1.45rem}
+  .hanzi[data-n="6"]{font-size:1.25rem}
+
+  .en{font-size:.88rem;color:var(--ink-soft);font-weight:600;line-height:1.25;margin-top:auto}
+  .en.hidden{visibility:hidden}
+  .nl{display:block;font-size:.8rem;font-weight:600;color:#8CA3B6;margin-top:2px}
+
+  .pinyin{
+    font-size:1.12rem;font-weight:700;letter-spacing:.01em;min-height:1.4em;
+    display:flex;gap:.18em;justify-content:center;flex-wrap:wrap;
+    opacity:0;transform:translateY(4px);
+  }
+  .tile.on .pinyin{opacity:1;transform:none;transition:opacity .18s ease,transform .18s ease}
+  .t1{color:var(--t1)} .t2{color:var(--t2)} .t3{color:var(--t3)} .t4{color:var(--t4)} .t0{color:var(--t0)}
+
+  .legend{max-width:1080px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;
+    font-size:.9rem;color:var(--ink-soft);border-top:2px dashed var(--line);padding-top:16px}
+  .legend b{font-weight:700}
+  .note{max-width:1080px;margin:12px auto 0;font-size:.85rem;color:var(--ink-soft);line-height:1.5}
+
+  @media (prefers-reduced-motion:reduce){.tile.on .pinyin{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Countries in Chinese</h1>
+    <p class="lede">Look at the flag, say the country in Chinese, then tap to hear it.</p>
+  </div>
+  <div class="controls">
+    <button class="ctl" id="guess" aria-pressed="false">Hide names</button>
+    <button class="ctl" id="reset">Start over</button>
+  </div>
+</header>
+
+<nav class="filters" id="filters" aria-label="Filter by continent"></nav>
+
+<main class="grid" id="grid"></main>
+
+<div class="legend">
+  <span>Pinyin colours show the tone:</span>
+  <span class="t1"><b>mā</b> 1st</span>
+  <span class="t2"><b>má</b> 2nd</span>
+  <span class="t3"><b>mǎ</b> 3rd</span>
+  <span class="t4"><b>mà</b> 4th</span>
+  <span class="t0"><b>ma</b> neutral</span>
+</div>
+<p class="note" id="audionote"></p>
+
+<script>
+// [flag, English, Dutch, hanzi, [[syllable, tone], ...], continent]
+const DATA = [
+  ["🇨🇳","China","China","中国",[["Zhōng",1],["guó",2]],"Asia"],
+  ["🇺🇸","United States","Verenigde Staten","美国",[["Měi",3],["guó",2]],"Americas"],
+  ["🇯🇵","Japan","Japan","日本",[["Rì",4],["běn",3]],"Asia"],
+  ["🇬🇧","United Kingdom","Verenigd Koninkrijk","英国",[["Yīng",1],["guó",2]],"Europe"],
+  ["🇫🇷","France","Frankrijk","法国",[["Fǎ",3],["guó",2]],"Europe"],
+  ["🇩🇪","Germany","Duitsland","德国",[["Dé",2],["guó",2]],"Europe"],
+  ["🇮🇹","Italy","Italië","意大利",[["Yì",4],["dà",4],["lì",4]],"Europe"],
+  ["🇪🇸","Spain","Spanje","西班牙",[["Xī",1],["bān",1],["yá",2]],"Europe"],
+  ["🇷🇺","Russia","Rusland","俄罗斯",[["É",2],["luó",2],["sī",1]],"Europe"],
+  ["🇨🇦","Canada","Canada","加拿大",[["Jiā",1],["ná",2],["dà",4]],"Americas"],
+  ["🇧🇷","Brazil","Brazilië","巴西",[["Bā",1],["xī",1]],"Americas"],
+  ["🇮🇳","India","India","印度",[["Yìn",4],["dù",4]],"Asia"],
+  ["🇦🇺","Australia","Australië","澳大利亚",[["Ào",4],["dà",4],["lì",4],["yà",4]],"Oceania"],
+  ["🇲🇽","Mexico","Mexico","墨西哥",[["Mò",4],["xī",1],["gē",1]],"Americas"],
+  ["🇰🇷","South Korea","Zuid-Korea","韩国",[["Hán",2],["guó",2]],"Asia"],
+  ["🇪🇬","Egypt","Egypte","埃及",[["Āi",1],["jí",2]],"Africa"],
+  ["🇬🇷","Greece","Griekenland","希腊",[["Xī",1],["là",4]],"Europe"],
+  ["🇳🇱","Netherlands","Nederland","荷兰",[["Hé",2],["lán",2]],"Europe"],
+  ["🇨🇭","Switzerland","Zwitserland","瑞士",[["Ruì",4],["shì",4]],"Europe"],
+  ["🇸🇪","Sweden","Zweden","瑞典",[["Ruì",4],["diǎn",3]],"Europe"],
+  ["🇳🇴","Norway","Noorwegen","挪威",[["Nuó",2],["wēi",1]],"Europe"],
+  ["🇹🇷","Turkey","Turkije","土耳其",[["Tǔ",3],["ěr",3],["qí",2]],"Asia"],
+  ["🇦🇷","Argentina","Argentinië","阿根廷",[["Ā",1],["gēn",1],["tíng",2]],"Americas"],
+  ["🇿🇦","South Africa","Zuid-Afrika","南非",[["Nán",2],["fēi",1]],"Africa"],
+  ["🇹🇭","Thailand","Thailand","泰国",[["Tài",4],["guó",2]],"Asia"],
+  ["🇵🇹","Portugal","Portugal","葡萄牙",[["Pú",2],["táo",2],["yá",2]],"Europe"],
+  ["🇮🇪","Ireland","Ierland","爱尔兰",[["Ài",4],["ěr",3],["lán",2]],"Europe"],
+  ["🇧🇪","Belgium","België","比利时",[["Bǐ",3],["lì",4],["shí",2]],"Europe"],
+  ["🇦🇹","Austria","Oostenrijk","奥地利",[["Ào",4],["dì",4],["lì",4]],"Europe"],
+  ["🇩🇰","Denmark","Denemarken","丹麦",[["Dān",1],["mài",4]],"Europe"],
+  ["🇫🇮","Finland","Finland","芬兰",[["Fēn",1],["lán",2]],"Europe"],
+  ["🇳🇿","New Zealand","Nieuw-Zeeland","新西兰",[["Xīn",1],["xī",1],["lán",2]],"Oceania"],
+  ["🇸🇬","Singapore","Singapore","新加坡",[["Xīn",1],["jiā",1],["pō",1]],"Asia"],
+  ["🇻🇳","Vietnam","Vietnam","越南",[["Yuè",4],["nán",2]],"Asia"],
+  ["🇮🇩","Indonesia","Indonesië","印度尼西亚",[["Yìn",4],["dù",4],["ní",2],["xī",1],["yà",4]],"Asia"],
+  ["🇮🇱","Israel","Israël","以色列",[["Yǐ",3],["sè",4],["liè",4]],"Asia"],
+  ["🇺🇦","Ukraine","Oekraïne","乌克兰",[["Wū",1],["kè",4],["lán",2]],"Europe"],
+  ["🇨🇿","Czechia","Tsjechië","捷克",[["Jié",2],["kè",4]],"Europe"],
+  ["🇵🇱","Poland","Polen","波兰",[["Bō",1],["lán",2]],"Europe"],
+  ["🇸🇷","Suriname","Suriname","苏里南",[["Sū",1],["lǐ",3],["nán",2]],"Americas"],
+  ["🇱🇹","Lithuania","Litouwen","立陶宛",[["Lì",4],["táo",2],["wǎn",3]],"Europe"],
+  ["🇲🇦","Morocco","Marokko","摩洛哥",[["Mó",2],["luò",4],["gē",1]],"Africa"],
+  ["🇵🇭","Philippines","Filipijnen","菲律宾",[["Fēi",1],["lǜ",4],["bīn",1]],"Asia"],
+  ["🇵🇰","Pakistan","Pakistan","巴基斯坦",[["Bā",1],["jī",1],["sī",1],["tǎn",3]],"Asia"],
+  ["🇲🇾","Malaysia","Maleisië","马来西亚",[["Mǎ",3],["lái",2],["xī",1],["yà",4]],"Asia"],
+  ["🇲🇳","Mongolia","Mongolië","蒙古",[["Méng",2],["gǔ",3]],"Asia"],
+  ["🇳🇵","Nepal","Nepal","尼泊尔",[["Ní",2],["bó",2],["ěr",3]],"Asia"],
+  ["🇳🇬","Nigeria","Nigeria","尼日利亚",[["Ní",2],["rì",4],["lì",4],["yà",4]],"Africa"],
+  ["🇪🇹","Ethiopia","Ethiopië","埃塞俄比亚",[["Āi",1],["sài",4],["é",2],["bǐ",3],["yà",4]],"Africa"],
+  ["🇰🇪","Kenya","Kenia","肯尼亚",[["Kěn",3],["ní",2],["yà",4]],"Africa"],
+  ["🇨🇱","Chile","Chili","智利",[["Zhì",4],["lì",4]],"Americas"],
+  ["🇵🇪","Peru","Peru","秘鲁",[["Bì",4],["lǔ",3]],"Americas"],
+  ["🇨🇺","Cuba","Cuba","古巴",[["Gǔ",3],["bā",1]],"Americas"],
+  ["🇯🇲","Jamaica","Jamaica","牙买加",[["Yá",2],["mǎi",3],["jiā",1]],"Americas"],
+  ["🇭🇺","Hungary","Hongarije","匈牙利",[["Xiōng",1],["yá",2],["lì",4]],"Europe"],
+  ["🇷🇴","Romania","Roemenië","罗马尼亚",[["Luó",2],["mǎ",3],["ní",2],["yà",4]],"Europe"],
+  ["🇭🇷","Croatia","Kroatië","克罗地亚",[["Kè",4],["luó",2],["dì",4],["yà",4]],"Europe"],
+  ["🇱🇺","Luxembourg","Luxemburg","卢森堡",[["Lú",2],["sēn",1],["bǎo",3]],"Europe"],
+  ["🇮🇸","Iceland","IJsland","冰岛",[["Bīng",1],["dǎo",3]],"Europe"]
+];
+
+const ORDER = ["Europe","Asia","Africa","Americas","Oceania"];
+
+// Audio files are cached for a year (see _headers). Bump this after
+// re-recording any clip, or browsers will keep serving the old one.
+const AUDIO_V = "3";
+
+const grid = document.getElementById("grid");
+const filters = document.getElementById("filters");
+const clips = {};
+let usingFiles = false;
+let zhVoice = null;
+
+// Some in-app browsers (Messenger, Instagram, some WebViews) do not expose
+// speechSynthesis at all. Touching it unguarded kills the whole script and
+// the page renders empty, so everything below treats audio as optional.
+const TTS = (function(){ try { return window.speechSynthesis || null; } catch(e){ return null; } })();
+
+function note(msg){
+  const n = document.getElementById("audionote");
+  if(n) n.textContent = msg;
+}
+
+/* ---- Tiles: built first, so nothing about audio can stop them ---- */
+function keyFor(syls){
+  return syls.map(s => s[0]).join("")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+}
+
+DATA.forEach(function(row){
+  const flag = row[0], en = row[1], nl = row[2], hanzi = row[3], syls = row[4], cont = row[5];
+  const b = document.createElement("button");
+  b.className = "tile";
+  b.type = "button";
+  b.setAttribute("data-cont", cont);
+  b.setAttribute("aria-label", en + " \u2014 tap to hear it in Chinese");
+
+  const pinyin = syls.map(function(s){ return '<span class="t' + s[1] + '">' + s[0] + '</span>'; }).join("");
+  b.innerHTML =
+    '<span class="flag">' + flag + '</span>' +
+    '<span class="hanzi" data-n="' + hanzi.length + '">' + hanzi + '</span>' +
+    '<span class="pinyin">' + pinyin + '</span>' +
+    '<span class="en">' + en + '<span class="nl">' + nl + '</span></span>';
+
+  const key = keyFor(syls);
+  b.addEventListener("click", function(){
+    b.className = "tile on";
+    try { say(hanzi, key); } catch(e){}
+  });
+  grid.appendChild(b);
+});
+
+/* ---- Continent filter ---- */
+const counts = {};
+DATA.forEach(function(d){ counts[d[5]] = (counts[d[5]] || 0) + 1; });
+
+function makeFilter(label, value, count){
+  const b = document.createElement("button");
+  b.className = "filt";
+  b.type = "button";
+  b.setAttribute("data-value", value);
+  b.setAttribute("aria-pressed", value === "all" ? "true" : "false");
+  b.innerHTML = label + '<span class="n">' + count + '</span>';
+  b.addEventListener("click", function(){ applyFilter(value); });
+  filters.appendChild(b);
+}
+
+makeFilter("All", "all", DATA.length);
+ORDER.forEach(function(c){ if(counts[c]) makeFilter(c, c, counts[c]); });
+
+function applyFilter(value){
+  const fs = filters.querySelectorAll(".filt");
+  for(let i=0;i<fs.length;i++)
+    fs[i].setAttribute("aria-pressed", String(fs[i].getAttribute("data-value") === value));
+  const ts = grid.querySelectorAll(".tile");
+  for(let i=0;i<ts.length;i++)
+    ts[i].hidden = value !== "all" && ts[i].getAttribute("data-cont") !== value;
+  try { window.scrollTo({top:0, behavior:"smooth"}); } catch(e){ window.scrollTo(0,0); }
+}
+
+/* ---- Controls ---- */
+const guessBtn = document.getElementById("guess");
+guessBtn.addEventListener("click", function(){
+  const on = guessBtn.getAttribute("aria-pressed") === "true";
+  guessBtn.setAttribute("aria-pressed", String(!on));
+  guessBtn.textContent = on ? "Hide names" : "Show names";
+  const es = document.querySelectorAll(".en");
+  for(let i=0;i<es.length;i++) es[i].className = on ? "en" : "en hidden";
+});
+
+document.getElementById("reset").addEventListener("click", function(){
+  const ts = grid.querySelectorAll(".tile");
+  for(let i=0;i<ts.length;i++) ts[i].className = "tile";
+  try { if(TTS) TTS.cancel(); } catch(e){}
+  for(const k in clips){ try { clips[k].pause(); clips[k].currentTime = 0; } catch(e){} }
+  applyFilter("all");
+});
+
+/* ---- Audio: optional from here on ---- */
+function speak(text){
+  if(!TTS || !zhVoice) return;
+  try {
+    TTS.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = zhVoice; u.lang = zhVoice.lang; u.rate = 0.8;
+    TTS.speak(u);
+  } catch(e){}
+}
+
+function say(hanzi, key){
+  let a = clips[key];
+  if(!a){
+    try { a = new Audio("audio/" + key + ".m4a?v=" + AUDIO_V); }
+    catch(e){ speak(hanzi); return; }
+    a.preload = "auto";
+    a.addEventListener("error", function(){ a.broken = true; speak(hanzi); });
+    a.addEventListener("playing", function(){ usingFiles = true; note(""); });
+    clips[key] = a;
+  }
+  if(a.broken){ speak(hanzi); return; }
+  try { if(TTS) TTS.cancel(); } catch(e){}
+  try { a.currentTime = 0; } catch(e){}
+  const pr = a.play();
+  if(pr && pr.catch) pr.catch(function(){ a.broken = true; speak(hanzi); });
+}
+
+function pickVoice(){
+  if(!TTS) return;
+  let vs = [];
+  try { vs = TTS.getVoices() || []; } catch(e){ return; }
+  zhVoice = vs.filter(function(v){ return /^zh[-_]CN/i.test(v.lang); })[0] ||
+            vs.filter(function(v){ return /^zh/i.test(v.lang); })[0] || null;
+  if(usingFiles || !zhVoice) return;
+  note("Until the recordings load, the tiles use the system Chinese voice.");
+}
+
+if(TTS){
+  try { TTS.onvoiceschanged = pickVoice; } catch(e){}
+  pickVoice();
+}
+</script>
+</body>
+</html>

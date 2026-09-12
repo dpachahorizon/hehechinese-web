@@ -1,0 +1,31 @@
+{
+  "title": "HeHe Chinese",
+  "tagline": "Things we are making to learn Mandarin.",
+  "items": [
+    {
+      "title": "Countries in Chinese",
+      "subtitle": "59 countries · flag, hanzi, pinyin, audio",
+      "description": "Look at the flag, say the country in Chinese, then tap to hear it. Pinyin is coloured by tone. Filter by continent.",
+      "icon": "🌍",
+      "href": "flagi/",
+      "status": "live",
+      "tags": ["recognition", "audio"]
+    },
+    {
+      "title": "Guess-along videos",
+      "subtitle": "One character per beat",
+      "description": "A large hanzi fills the screen, you guess the meaning out loud, then the pinyin and English appear with the spoken word.",
+      "icon": "🎬",
+      "status": "building",
+      "tags": ["video", "recognition"]
+    },
+    {
+      "title": "Printable flashcards",
+      "subtitle": "Hanzi · pinyin · meaning",
+      "description": "Cut-out cards for the characters we are working on, in the same tone colours as the rest of the site.",
+      "icon": "🖨️",
+      "status": "idea",
+      "tags": ["print"]
+    }
+  ]
+}
