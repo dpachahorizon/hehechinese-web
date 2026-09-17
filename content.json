@@ -4,8 +4,8 @@
   "items": [
     {
       "title": "Countries in Chinese",
-      "subtitle": "59 countries · flag, hanzi, pinyin, audio",
-      "description": "Look at the flag, say the country in Chinese, then tap to hear it. Pinyin is coloured by tone. Filter by continent.",
+      "subtitle": "59 countries · flag, hanzi, pinyin · audio being re-recorded",
+      "description": "Look at the flag, say the country in Chinese, then tap to check the pinyin. Coloured by tone. Filter by continent. Sound returns once the native recordings are in.",
       "icon": "🌍",
       "href": "flagi/",
       "status": "live",

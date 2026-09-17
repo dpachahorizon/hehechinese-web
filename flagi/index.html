@@ -109,7 +109,7 @@
 <header>
   <div>
     <h1>Countries in Chinese</h1>
-    <p class="lede">Look at the flag, say the country in Chinese, then tap to hear it.</p>
+    <p class="lede">Look at the flag, say the country in Chinese, then tap to check the pinyin.</p>
   </div>
   <div class="controls">
     <button class="ctl" id="guess" aria-pressed="false">Hide names</button>
@@ -200,6 +200,11 @@ const ORDER = ["Europe","Asia","Africa","Americas","Oceania"];
 // Audio files are cached for a year (see _headers). Bump this after
 // re-recording any clip, or browsers will keep serving the old one.
 const AUDIO_V = "3";
+
+// 2026-09-17: the current clips have wrong tones in about half the words
+// (teacher review). Audio stays off until they are re-recorded — a child
+// with a good ear would learn the wrong tones. Pinyin and colours are correct.
+const AUDIO_ENABLED = false;
 
 const grid = document.getElementById("grid");
 const filters = document.getElementById("filters");
@@ -304,6 +309,7 @@ function speak(text){
 }
 
 function say(hanzi, key){
+  if(!AUDIO_ENABLED) return;
   let a = clips[key];
   if(!a){
     try { a = new Audio("audio/" + key + ".m4a?v=" + AUDIO_V); }
@@ -330,7 +336,9 @@ function pickVoice(){
   note("Until the recordings load, the tiles use the system Chinese voice.");
 }
 
-if(TTS){
+if(!AUDIO_ENABLED){
+  note("The sound is being re-recorded with a native speaker. Tap a tile to see the pinyin and tone colours; the audio comes back soon.");
+} else if(TTS){
   try { TTS.onvoiceschanged = pickVoice; } catch(e){}
   pickVoice();
 }
