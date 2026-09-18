@@ -109,7 +109,7 @@
 <header>
   <div>
     <h1>Countries in Chinese</h1>
-    <p class="lede">Look at the flag, say the country in Chinese, then tap to check the pinyin.</p>
+    <p class="lede">Look at the flag, say the country in Chinese, then tap to hear it.</p>
   </div>
   <div class="controls">
     <button class="ctl" id="guess" aria-pressed="false">Hide names</button>
@@ -199,12 +199,11 @@ const ORDER = ["Europe","Asia","Africa","Americas","Oceania"];
 
 // Audio files are cached for a year (see _headers). Bump this after
 // re-recording any clip, or browsers will keep serving the old one.
-const AUDIO_V = "3";
+const AUDIO_V = "4";   // v4 = Azure zh-CN clips with SSML-forced tones (2026-09-18)
 
-// 2026-09-17: the current clips have wrong tones in about half the words
-// (teacher review). Audio stays off until they are re-recorded — a child
-// with a good ear would learn the wrong tones. Pinyin and colours are correct.
-const AUDIO_ENABLED = false;
+// Kill switch. Set to false if a batch of clips turns out wrong — the tiles
+// then still show pinyin and tone colours, just without sound.
+const AUDIO_ENABLED = true;
 
 const grid = document.getElementById("grid");
 const filters = document.getElementById("filters");
