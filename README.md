@@ -61,3 +61,12 @@ To add a country: add a row to the TABLE in the script, run
 add the row to DATA in `countries/index.html`, and bump `AUDIO_V` there —
 otherwise browsers keep the old clip for a year. `AUDIO_ENABLED = false`
 in the same file switches all sound off without touching anything else.
+
+## book2 — words from the textbook
+
+Source of truth: `../HeHeChinese/03-materialy/youer-hanyu-2/skrypty/words_v2.py`
+(pinyin and English copied from the book's 词汇表). Audio:
+`make-audio-book2.py` next to it — words with SSML-forced tones, sentences as
+plain text. The page's DATA array is generated from the same table; if you
+edit one, regenerate the other. Keys carry tone numbers (喝 he1 vs 和 he2).
+Volume 1 (Henryk) will be the same page with its own table, at /book1/.
