@@ -1,5 +1,5 @@
 # Audio never changes once recorded — the page adds ?v=N when a clip is redone.
-/flagi/audio/*
+/countries/audio/*
   Cache-Control: public, max-age=31536000, immutable
 
 # Pages and the index must always be re-checked.
@@ -12,8 +12,8 @@
 /content.json
   Cache-Control: public, max-age=0, must-revalidate
 
-/flagi/
+/countries/
   Cache-Control: public, max-age=0, must-revalidate
 
-/flagi/index.html
+/countries/index.html
   Cache-Control: public, max-age=0, must-revalidate

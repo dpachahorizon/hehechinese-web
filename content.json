@@ -7,7 +7,7 @@
       "subtitle": "59 countries · flag, hanzi, pinyin, audio",
       "description": "Look at the flag, say the country in Chinese, then tap to hear it. Pinyin is coloured by tone. Filter by continent.",
       "icon": "🌍",
-      "href": "flagi/",
+      "href": "countries/",
       "status": "live",
       "tags": ["recognition", "audio"]
     },

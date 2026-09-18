@@ -9,8 +9,8 @@ anything about the children live in `../HeHeChinese/` and stay there.
 ```
 index.html      hub, renders whatever is in content.json
 content.json    the list of things shown on the hub
-flagi/          Countries in Chinese (59 countries, audio, tone colours)
-flagi/audio/    59 .m4a clips, filename = toneless pinyin
+countries/      Countries in Chinese (59 countries, audio, tone colours)
+countries/audio/59 .m4a clips, filename = toneless pinyin
 _headers        cache rules: audio for a year, pages never
 ```
 
@@ -57,7 +57,7 @@ intonation over the lexical tones and the teacher failed 29 of 59 clips
 (Sept 2026). Azure clips were checked by her and passed.
 
 To add a country: add a row to the TABLE in the script, run
-`python3 make-audio-azure.py <key>`, copy the .m4a into `flagi/audio/`,
-add the row to DATA in `flagi/index.html`, and bump `AUDIO_V` there —
+`python3 make-audio-azure.py <key>`, copy the .m4a into `countries/audio/`,
+add the row to DATA in `countries/index.html`, and bump `AUDIO_V` there —
 otherwise browsers keep the old clip for a year. `AUDIO_ENABLED = false`
 in the same file switches all sound off without touching anything else.

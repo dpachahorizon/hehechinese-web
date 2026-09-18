@@ -1,0 +1,2 @@
+# Old address of the countries page — keep working for anyone who saved it.
+/flagi/*   /countries/:splat   301
