@@ -62,6 +62,11 @@
   .hanzi[data-n="5"]{font-size:1.45rem}
   .en{font-size:.88rem;color:var(--ink-soft);font-weight:600;line-height:1.25;margin-top:auto}
   .en.hidden{visibility:hidden}
+  .nl{display:block;font-size:.8rem;font-weight:600;color:#8CA3B6;margin-top:2px}
+  .pic{width:2.9rem;height:2.9rem;object-fit:contain;display:block}
+  .en-s .nl-s{display:block;color:#8CA3B6}
+  .credit{max-width:1080px;margin:8px auto 0;font-size:.78rem;color:#8CA3B6}
+  .credit a{color:inherit}
   .pinyin{font-size:1.12rem;font-weight:700;letter-spacing:.01em;min-height:1.4em;display:flex;gap:.18em;justify-content:center;flex-wrap:wrap;opacity:0;transform:translateY(4px)}
   .tile.on .pinyin{opacity:1;transform:none;transition:opacity .18s ease,transform .18s ease}
   .t1{color:var(--t1)} .t2{color:var(--t2)} .t3{color:var(--t3)} .t4{color:var(--t4)} .t0{color:var(--t0)}
@@ -81,7 +86,7 @@
     <p class="lede">Pick a lesson. Look at the picture, say the word in Chinese, then tap to hear it.</p>
   </div>
   <div class="controls">
-    <button class="ctl" id="guess" aria-pressed="false">Hide English</button>
+    <button class="ctl" id="guess" aria-pressed="false">Hide names</button>
     <button class="ctl" id="reset">Start over</button>
   </div>
 </header>
@@ -101,102 +106,103 @@
   <span class="t0"><b>ma</b> neutral</span>
 </div>
 <p class="note" id="audionote"></p>
+<p class="credit" id="credit" hidden>Some pictures: <a href="https://www.flaticon.com/" rel="noopener" target="_blank">icons by Flaticon</a>.</p>
 
 <script>
-// [emoji, English, hanzi, [[syllable, tone], ...], lesson, audioKey]  — tone 5 = neutral
+// [emoji, English, Dutch, hanzi, [[syllable, tone], ...], lesson, audioKey, image]  — tone 5 = neutral; image "" = use emoji
 const DATA = [
-  ["👇", "this", "这", [["zhè", 4]], 1, "zhe4"],
-  ["💻", "computer", "电脑", [["diàn", 4], ["nǎo", 3]], 1, "dian4nao3"],
-  ["📺", "TV set", "电视", [["diàn", 4], ["shì", 4]], 1, "dian4shi4"],
-  ["☎️", "telephone", "电话", [["diàn", 4], ["huà", 4]], 1, "dian4hua4"],
-  ["🧊", "refrigerator", "冰箱", [["bīng", 1], ["xiāng", 1]], 1, "bing1xiang1"],
-  ["❄️", "air conditioner", "空调", [["kōng", 1], ["tiáo", 2]], 1, "kong1tiao2"],
-  ["☀️", "sun · day", "日", [["rì", 4]], 1, "ri4"],
-  ["👉", "that", "那", [["nà", 4]], 2, "na4"],
-  ["❓", "what", "什么", [["shén", 2], ["me", 5]], 2, "shen2me5"],
-  ["🐼", "panda", "熊猫", [["xióng", 2], ["māo", 1]], 2, "xiong2mao1"],
-  ["🐘", "elephant", "大象", [["dà", 4], ["xiàng", 4]], 2, "da4xiang4"],
-  ["🐒", "monkey", "猴子", [["hóu", 2], ["zi", 5]], 2, "hou2zi5"],
-  ["🐶", "little dog", "小狗", [["xiǎo", 3], ["gǒu", 3]], 2, "xiao3gou3"],
-  ["🐰", "rabbit", "兔子", [["tù", 4], ["zi", 5]], 2, "tu4zi5"],
-  ["⛰️", "mountain", "山", [["shān", 1]], 2, "shan1"],
-  ["🍽️", "to eat", "吃", [["chī", 1]], 3, "chi1"],
-  ["🍎", "apple", "苹果", [["píng", 2], ["guǒ", 3]], 3, "ping2guo3"],
-  ["🍌", "banana", "香蕉", [["xiāng", 1], ["jiāo", 1]], 3, "xiang1jiao1"],
-  ["🍉", "watermelon", "西瓜", [["xī", 1], ["guā", 1]], 3, "xi1gua1"],
-  ["🍰", "cake", "蛋糕", [["dàn", 4], ["gāo", 1]], 3, "dan4gao1"],
-  ["🍪", "biscuit", "饼干", [["bǐng", 3], ["gān", 1]], 3, "bing3gan1"],
-  ["🪵", "wood · tree", "木", [["mù", 4]], 3, "mu4"],
-  ["🥤", "to drink", "喝", [["hē", 1]], 4, "he1"],
-  ["🥛", "milk", "牛奶", [["niú", 2], ["nǎi", 3]], 4, "niu2nai3"],
-  ["🧋", "cola", "可乐", [["kě", 3], ["lè", 4]], 4, "ke3le4"],
-  ["🧃", "fruit juice", "果汁", [["guǒ", 3], ["zhī", 1]], 4, "guo3zhi1"],
-  ["🍵", "tea", "茶", [["chá", 2]], 4, "cha2"],
-  ["☕", "coffee", "咖啡", [["kā", 1], ["fēi", 1]], 4, "ka1fei1"],
-  ["💧", "water", "水", [["shuǐ", 3]], 4, "shui3"],
-  ["📍", "in · at", "在", [["zài", 4]], 5, "zai4"],
-  ["🧭", "where", "哪里", [["nǎ", 3], ["li", 5]], 5, "na3li5"],
-  ["🍳", "kitchen", "厨房", [["chú", 2], ["fáng", 2]], 5, "chu2fang2"],
-  ["🛏️", "bedroom", "卧室", [["wò", 4], ["shì", 4]], 5, "wo4shi4"],
-  ["🛋️", "sitting room", "客厅", [["kè", 4], ["tīng", 1]], 5, "ke4ting1"],
-  ["🌷", "garden", "花园", [["huā", 1], ["yuán", 2]], 5, "hua1yuan2"],
-  ["🚽", "toilet", "卫生间", [["wèi", 4], ["shēng", 1], ["jiān", 1]], 5, "wei4sheng1jian1"],
-  ["🌙", "moon · month", "月", [["yuè", 4]], 5, "yue4"],
-  ["🚶", "to go", "去", [["qù", 4]], 6, "qu4"],
-  ["🌳", "park", "公园", [["gōng", 1], ["yuán", 2]], 6, "gong1yuan2"],
-  ["🎡", "amusement park", "游乐园", [["yóu", 2], ["lè", 4], ["yuán", 2]], 6, "you2le4yuan2"],
-  ["🛒", "supermarket", "超市", [["chāo", 1], ["shì", 4]], 6, "chao1shi4"],
-  ["🎬", "cinema", "电影院", [["diàn", 4], ["yǐng", 3], ["yuàn", 4]], 6, "dian4ying3yuan4"],
-  ["🏫", "kindergarten", "幼儿园", [["yòu", 4], ["ér", 2], ["yuán", 2]], 6, "you4er2yuan2"],
-  ["🚪", "door", "门", [["mén", 2]], 6, "men2"],
-  ["🙌", "have · has", "有", [["yǒu", 3]], 7, "you3"],
-  ["🪁", "kite", "风筝", [["fēng", 1], ["zheng", 5]], 7, "feng1zheng5"],
-  ["⚽", "football", "足球", [["zú", 2], ["qiú", 2]], 7, "zu2qiu2"],
-  ["🧸", "toy bear", "玩具熊", [["wán", 2], ["jù", 4], ["xióng", 2]], 7, "wan2ju4xiong2"],
-  ["🪆", "doll", "布娃娃", [["bù", 4], ["wá", 2], ["wa", 5]], 7, "bu4wa2wa5"],
-  ["🎒", "school bag", "书包", [["shū", 1], ["bāo", 1]], 7, "shu1bao1"],
-  ["✋", "hand", "手", [["shǒu", 3]], 7, "shou3"],
-  ["🔢", "(measure word)", "个", [["gè", 4]], 8, "ge4"],
-  ["🎈", "balloon", "气球", [["qì", 4], ["qiú", 2]], 8, "qi4qiu2"],
-  ["🥣", "bowl", "碗", [["wǎn", 3]], 8, "wan3"],
-  ["🥃", "cup · glass", "杯子", [["bēi", 1], ["zi", 5]], 8, "bei1zi5"],
-  ["🔥", "fire", "火", [["huǒ", 3]], 8, "huo3"],
-  ["🤔", "how many", "几", [["jǐ", 3]], 9, "ji3"],
-  ["✌️", "two", "两", [["liǎng", 3]], 9, "liang3"],
-  ["🍊", "orange", "橘子", [["jú", 2], ["zi", 5]], 9, "ju2zi5"],
-  ["🍞", "bread", "面包", [["miàn", 4], ["bāo", 1]], 9, "mian4bao1"],
-  ["🍐", "pear", "梨", [["lí", 2]], 9, "li2"],
-  ["🥚", "egg", "鸡蛋", [["jī", 1], ["dàn", 4]], 9, "ji1dan4"],
-  ["🌾", "field", "田", [["tián", 2]], 9, "tian2"],
-  ["🧤", "glove", "手套", [["shǒu", 3], ["tào", 4]], 10, "shou3tao4"],
-  ["➕", "and", "和", [["hé", 2]], 10, "he2"],
-  ["🧢", "cap", "帽子", [["mào", 4], ["zi", 5]], 10, "mao4zi5"],
-  ["🧣", "scarf", "围巾", [["wéi", 2], ["jīn", 1]], 10, "wei2jin1"],
-  ["📖", "book", "书", [["shū", 1]], 10, "shu1"],
-  ["✏️", "pen", "笔", [["bǐ", 3]], 10, "bi3"],
-  ["🌧️", "rain", "雨", [["yǔ", 3]], 10, "yu3"]
+  ["👇", "this", "dit", "这", [["zhè", 4]], 1, "zhe4", ""],
+  ["💻", "computer", "computer", "电脑", [["diàn", 4], ["nǎo", 3]], 1, "dian4nao3", ""],
+  ["📺", "TV set", "televisie", "电视", [["diàn", 4], ["shì", 4]], 1, "dian4shi4", ""],
+  ["☎️", "telephone", "telefoon", "电话", [["diàn", 4], ["huà", 4]], 1, "dian4hua4", ""],
+  ["🧊", "refrigerator", "koelkast", "冰箱", [["bīng", 1], ["xiāng", 1]], 1, "bing1xiang1", ""],
+  ["❄️", "air conditioner", "airco", "空调", [["kōng", 1], ["tiáo", 2]], 1, "kong1tiao2", ""],
+  ["☀️", "sun · day", "zon · dag", "日", [["rì", 4]], 1, "ri4", ""],
+  ["👉", "that", "dat", "那", [["nà", 4]], 2, "na4", ""],
+  ["❓", "what", "wat", "什么", [["shén", 2], ["me", 5]], 2, "shen2me5", ""],
+  ["🐼", "panda", "panda", "熊猫", [["xióng", 2], ["māo", 1]], 2, "xiong2mao1", ""],
+  ["🐘", "elephant", "olifant", "大象", [["dà", 4], ["xiàng", 4]], 2, "da4xiang4", ""],
+  ["🐒", "monkey", "aap", "猴子", [["hóu", 2], ["zi", 5]], 2, "hou2zi5", ""],
+  ["🐶", "little dog", "hondje", "小狗", [["xiǎo", 3], ["gǒu", 3]], 2, "xiao3gou3", ""],
+  ["🐰", "rabbit", "konijn", "兔子", [["tù", 4], ["zi", 5]], 2, "tu4zi5", ""],
+  ["⛰️", "mountain", "berg", "山", [["shān", 1]], 2, "shan1", ""],
+  ["🍽️", "to eat", "eten", "吃", [["chī", 1]], 3, "chi1", ""],
+  ["🍎", "apple", "appel", "苹果", [["píng", 2], ["guǒ", 3]], 3, "ping2guo3", ""],
+  ["🍌", "banana", "banaan", "香蕉", [["xiāng", 1], ["jiāo", 1]], 3, "xiang1jiao1", ""],
+  ["🍉", "watermelon", "watermeloen", "西瓜", [["xī", 1], ["guā", 1]], 3, "xi1gua1", ""],
+  ["🍰", "cake", "taart", "蛋糕", [["dàn", 4], ["gāo", 1]], 3, "dan4gao1", ""],
+  ["🍪", "biscuit", "koekje", "饼干", [["bǐng", 3], ["gān", 1]], 3, "bing3gan1", ""],
+  ["🪵", "wood · tree", "hout · boom", "木", [["mù", 4]], 3, "mu4", ""],
+  ["🥤", "to drink", "drinken", "喝", [["hē", 1]], 4, "he1", ""],
+  ["🥛", "milk", "melk", "牛奶", [["niú", 2], ["nǎi", 3]], 4, "niu2nai3", ""],
+  ["🧋", "cola", "cola", "可乐", [["kě", 3], ["lè", 4]], 4, "ke3le4", ""],
+  ["🧃", "fruit juice", "vruchtensap", "果汁", [["guǒ", 3], ["zhī", 1]], 4, "guo3zhi1", ""],
+  ["🍵", "tea", "thee", "茶", [["chá", 2]], 4, "cha2", ""],
+  ["☕", "coffee", "koffie", "咖啡", [["kā", 1], ["fēi", 1]], 4, "ka1fei1", ""],
+  ["💧", "water", "water", "水", [["shuǐ", 3]], 4, "shui3", ""],
+  ["📍", "in · at", "in · op", "在", [["zài", 4]], 5, "zai4", ""],
+  ["🧭", "where", "waar", "哪里", [["nǎ", 3], ["li", 5]], 5, "na3li5", ""],
+  ["🍳", "kitchen", "keuken", "厨房", [["chú", 2], ["fáng", 2]], 5, "chu2fang2", ""],
+  ["🛏️", "bedroom", "slaapkamer", "卧室", [["wò", 4], ["shì", 4]], 5, "wo4shi4", ""],
+  ["🛋️", "sitting room", "woonkamer", "客厅", [["kè", 4], ["tīng", 1]], 5, "ke4ting1", ""],
+  ["🌷", "garden", "tuin", "花园", [["huā", 1], ["yuán", 2]], 5, "hua1yuan2", ""],
+  ["🚽", "toilet", "wc", "卫生间", [["wèi", 4], ["shēng", 1], ["jiān", 1]], 5, "wei4sheng1jian1", ""],
+  ["🌙", "moon · month", "maan · maand", "月", [["yuè", 4]], 5, "yue4", ""],
+  ["🚶", "to go", "gaan", "去", [["qù", 4]], 6, "qu4", ""],
+  ["🌳", "park", "park", "公园", [["gōng", 1], ["yuán", 2]], 6, "gong1yuan2", ""],
+  ["🎡", "amusement park", "pretpark", "游乐园", [["yóu", 2], ["lè", 4], ["yuán", 2]], 6, "you2le4yuan2", ""],
+  ["🛒", "supermarket", "supermarkt", "超市", [["chāo", 1], ["shì", 4]], 6, "chao1shi4", ""],
+  ["🎬", "cinema", "bioscoop", "电影院", [["diàn", 4], ["yǐng", 3], ["yuàn", 4]], 6, "dian4ying3yuan4", ""],
+  ["🏫", "kindergarten", "kleuterschool", "幼儿园", [["yòu", 4], ["ér", 2], ["yuán", 2]], 6, "you4er2yuan2", ""],
+  ["🚪", "door", "deur", "门", [["mén", 2]], 6, "men2", ""],
+  ["🙌", "have · has", "hebben", "有", [["yǒu", 3]], 7, "you3", ""],
+  ["🪁", "kite", "vlieger", "风筝", [["fēng", 1], ["zheng", 5]], 7, "feng1zheng5", ""],
+  ["⚽", "football", "voetbal", "足球", [["zú", 2], ["qiú", 2]], 7, "zu2qiu2", ""],
+  ["🧸", "toy bear", "teddybeer", "玩具熊", [["wán", 2], ["jù", 4], ["xióng", 2]], 7, "wan2ju4xiong2", ""],
+  ["🪆", "doll", "pop", "布娃娃", [["bù", 4], ["wá", 2], ["wa", 5]], 7, "bu4wa2wa5", ""],
+  ["🎒", "school bag", "schooltas", "书包", [["shū", 1], ["bāo", 1]], 7, "shu1bao1", ""],
+  ["✋", "hand", "hand", "手", [["shǒu", 3]], 7, "shou3", ""],
+  ["🔢", "(measure word)", "(maatwoord)", "个", [["gè", 4]], 8, "ge4", ""],
+  ["🎈", "balloon", "ballon", "气球", [["qì", 4], ["qiú", 2]], 8, "qi4qiu2", ""],
+  ["🥣", "bowl", "kom", "碗", [["wǎn", 3]], 8, "wan3", ""],
+  ["🥃", "cup · glass", "beker", "杯子", [["bēi", 1], ["zi", 5]], 8, "bei1zi5", ""],
+  ["🔥", "fire", "vuur", "火", [["huǒ", 3]], 8, "huo3", ""],
+  ["🤔", "how many", "hoeveel", "几", [["jǐ", 3]], 9, "ji3", ""],
+  ["✌️", "two", "twee", "两", [["liǎng", 3]], 9, "liang3", ""],
+  ["🍊", "orange", "mandarijn", "橘子", [["jú", 2], ["zi", 5]], 9, "ju2zi5", ""],
+  ["🍞", "bread", "brood", "面包", [["miàn", 4], ["bāo", 1]], 9, "mian4bao1", ""],
+  ["🍐", "pear", "peer", "梨", [["lí", 2]], 9, "li2", ""],
+  ["🥚", "egg", "ei", "鸡蛋", [["jī", 1], ["dàn", 4]], 9, "ji1dan4", ""],
+  ["🌾", "field", "veld · akker", "田", [["tián", 2]], 9, "tian2", ""],
+  ["🧤", "glove", "handschoen", "手套", [["shǒu", 3], ["tào", 4]], 10, "shou3tao4", ""],
+  ["➕", "and", "en", "和", [["hé", 2]], 10, "he2", ""],
+  ["🧢", "cap", "pet", "帽子", [["mào", 4], ["zi", 5]], 10, "mao4zi5", ""],
+  ["🧣", "scarf", "sjaal", "围巾", [["wéi", 2], ["jīn", 1]], 10, "wei2jin1", ""],
+  ["📖", "book", "boek", "书", [["shū", 1]], 10, "shu1", ""],
+  ["✏️", "pen", "pen", "笔", [["bǐ", 3]], 10, "bi3", ""],
+  ["🌧️", "rain", "regen", "雨", [["yǔ", 3]], 10, "yu3", ""]
 ];
 const SENTENCES = [
-  [1, "l1q", "这是电脑吗？", "Is this a computer?"],
-  [1, "l1a", "这是电脑。", "This is a computer."],
-  [2, "l2q", "那是什么？", "What is that?"],
-  [2, "l2a", "那是熊猫。", "That is a panda."],
-  [3, "l3q", "你吃什么？", "What do you eat?"],
-  [3, "l3a", "我吃苹果。", "I eat an apple."],
-  [4, "l4q", "你喝什么？", "What do you drink?"],
-  [4, "l4a", "我喝牛奶。", "I drink milk."],
-  [5, "l5q", "妈妈在哪里？", "Where is Mum?"],
-  [5, "l5a", "妈妈在厨房。", "Mum is in the kitchen."],
-  [6, "l6q", "你去哪里？", "Where are you going?"],
-  [6, "l6a", "我去公园。", "I am going to the park."],
-  [7, "l7q", "你有风筝吗？", "Do you have a kite?"],
-  [7, "l7a", "我有风筝。", "I have a kite."],
-  [8, "l8q", "你有气球吗？", "Do you have balloons?"],
-  [8, "l8a", "有，我有三个气球。", "Yes, I have three balloons."],
-  [9, "l9q", "你有几个苹果？", "How many apples do you have?"],
-  [9, "l9a", "我有三个苹果。", "I have three apples."],
-  [10, "l10q", "他有什么？", "What does he have?"],
-  [10, "l10a", "他有帽子和围巾。", "He has a cap and a scarf."]
+  [1, "l1q", "这是电脑吗？", "Is this a computer?", "Is dit een computer?"],
+  [1, "l1a", "这是电脑。", "This is a computer.", "Dit is een computer."],
+  [2, "l2q", "那是什么？", "What is that?", "Wat is dat?"],
+  [2, "l2a", "那是熊猫。", "That is a panda.", "Dat is een panda."],
+  [3, "l3q", "你吃什么？", "What do you eat?", "Wat eet je?"],
+  [3, "l3a", "我吃苹果。", "I eat an apple.", "Ik eet een appel."],
+  [4, "l4q", "你喝什么？", "What do you drink?", "Wat drink je?"],
+  [4, "l4a", "我喝牛奶。", "I drink milk.", "Ik drink melk."],
+  [5, "l5q", "妈妈在哪里？", "Where is Mum?", "Waar is mama?"],
+  [5, "l5a", "妈妈在厨房。", "Mum is in the kitchen.", "Mama is in de keuken."],
+  [6, "l6q", "你去哪里？", "Where are you going?", "Waar ga je heen?"],
+  [6, "l6a", "我去公园。", "I am going to the park.", "Ik ga naar het park."],
+  [7, "l7q", "你有风筝吗？", "Do you have a kite?", "Heb je een vlieger?"],
+  [7, "l7a", "我有风筝。", "I have a kite.", "Ik heb een vlieger."],
+  [8, "l8q", "你有气球吗？", "Do you have balloons?", "Heb je ballonnen?"],
+  [8, "l8a", "有，我有三个气球。", "Yes, I have three balloons.", "Ja, ik heb drie ballonnen."],
+  [9, "l9q", "你有几个苹果？", "How many apples do you have?", "Hoeveel appels heb je?"],
+  [9, "l9a", "我有三个苹果。", "I have three apples.", "Ik heb drie appels."],
+  [10, "l10q", "他有什么？", "What does he have?", "Wat heeft hij?"],
+  [10, "l10a", "他有帽子和围巾。", "He has a cap and a scarf.", "Hij heeft een pet en een sjaal."]
 ];
 const LESSON_TITLES = {"1": "这是电脑", "2": "那是什么", "3": "你吃什么", "4": "我喝牛奶", "5": "妈妈在哪里", "6": "你去哪里", "7": "你有风筝吗", "8": "我有三个气球", "9": "你有几个苹果", "10": "他有围巾和帽子"};
 
@@ -218,7 +224,7 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").rep
 
 /* ---- Tiles ---- */
 DATA.forEach(function(row){
-  const emoji = row[0], en = row[1], hanzi = row[2], syls = row[3], lesson = row[4], key = row[5];
+  const emoji = row[0], en = row[1], nl = row[2], hanzi = row[3], syls = row[4], lesson = row[5], key = row[6], img = row[7];
   const b = document.createElement("button");
   b.className = "tile";
   b.type = "button";
@@ -226,17 +232,19 @@ DATA.forEach(function(row){
   b.setAttribute("aria-label", en + " — tap to hear it in Chinese");
   const pinyin = syls.map(function(s){ return '<span class="t' + (s[1] === 5 ? 0 : s[1]) + '">' + esc(s[0]) + '</span>'; }).join("");
   b.innerHTML =
-    '<span class="flag">' + emoji + '</span>' +
+    '<span class="flag">' + (img ? '<img class="pic" src="img/' + esc(img) + '" alt="">' : emoji) + '</span>' +
     '<span class="hanzi" data-n="' + hanzi.length + '">' + esc(hanzi) + '</span>' +
     '<span class="pinyin">' + pinyin + '</span>' +
-    '<span class="en">' + esc(en) + '</span>';
+    '<span class="en">' + esc(en) + '<span class="nl">' + esc(nl) + '</span></span>';
   b.addEventListener("click", function(){ b.className = "tile on"; try { say(hanzi, key); } catch(e){} });
   grid.appendChild(b);
 });
 
+if(DATA.some(function(d){ return d[7]; })){ document.getElementById("credit").hidden = false; }
+
 /* ---- Lesson filter ---- */
 const counts = {};
-DATA.forEach(function(d){ counts[d[4]] = (counts[d[4]] || 0) + 1; });
+DATA.forEach(function(d){ counts[d[5]] = (counts[d[5]] || 0) + 1; });
 
 function makeFilter(label, value, count){
   const b = document.createElement("button");
@@ -259,7 +267,7 @@ function renderPattern(lesson){
     html += '<div class="line"><span class="who">' + who + '</span>' +
             '<span class="zh">' + esc(s[2]) + '</span>' +
             '<button class="say" type="button" data-key="' + esc(s[1]) + '" data-zh="' + esc(s[2]) + '">▶ Play</button>' +
-            '<span class="en-s">' + esc(s[3]) + '</span></div>';
+            '<span class="en-s">' + esc(s[3]) + '<span class="nl-s">' + esc(s[4]) + '</span></span></div>';
   });
   pattern.innerHTML = html;
   pattern.className = "pattern show" + (namesHidden ? " hidden-en" : "");
@@ -286,7 +294,7 @@ const guessBtn = document.getElementById("guess");
 guessBtn.addEventListener("click", function(){
   namesHidden = !namesHidden;
   guessBtn.setAttribute("aria-pressed", String(namesHidden));
-  guessBtn.textContent = namesHidden ? "Show English" : "Hide English";
+  guessBtn.textContent = namesHidden ? "Show names" : "Hide names";
   const es = document.querySelectorAll(".en");
   for(let i = 0; i < es.length; i++) es[i].className = namesHidden ? "en hidden" : "en";
   if(pattern.className.indexOf("show") >= 0) pattern.className = "pattern show" + (namesHidden ? " hidden-en" : "");

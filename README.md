@@ -70,3 +70,8 @@ Source of truth: `../HeHeChinese/03-materialy/youer-hanyu-2/skrypty/words_v2.py`
 plain text. The page's DATA array is generated from the same table; if you
 edit one, regenerate the other. Keys carry tone numbers (喝 he1 vs 和 he2).
 Volume 1 (Henryk) will be the same page with its own table, at /book1/.
+
+Pictures: emoji by default. When no emoji fits, put an SVG/PNG in
+`book2/img/` and map it in `IMAGES` in words_v2.py, then regenerate DATA.
+Flaticon's free licence requires the credit line; the page shows it
+automatically as soon as any image is in use.
