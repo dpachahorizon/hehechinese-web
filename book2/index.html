@@ -35,7 +35,6 @@
   .filt{border:2px solid var(--line);background:var(--paper);color:var(--ink-soft);font-size:.9rem;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer}
   .filt:hover{border-color:#9EBBD2;color:var(--ink)}
   .filt[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-  .filt .n{opacity:.6;margin-left:.35em}
 
   /* sentence pattern card, shown when one lesson is selected */
   .pattern{max-width:1080px;margin:0 auto 18px;border:2px solid var(--line);background:var(--paper);border-radius:20px;padding:18px 20px;display:none}
@@ -251,7 +250,7 @@ function makeFilter(label, value, count){
   b.className = "filt"; b.type = "button";
   b.setAttribute("data-value", value);
   b.setAttribute("aria-pressed", value === "all" ? "true" : "false");
-  b.innerHTML = esc(label) + '<span class="n">' + count + '</span>';
+  b.textContent = label;
   b.addEventListener("click", function(){ applyFilter(value); });
   filters.appendChild(b);
 }
