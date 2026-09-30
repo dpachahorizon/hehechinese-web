@@ -6,47 +6,51 @@
       "title": "Countries in Chinese",
       "subtitle": "59 countries · flag, hanzi, pinyin, audio",
       "description": "Look at the flag, say the country in Chinese, then tap to hear it. Pinyin is coloured by tone. Filter by continent.",
-      "icon": "🌍",
+      "icon": "img/countries.png",
       "href": "countries/",
       "status": "live",
       "tags": [
         "recognition",
         "audio"
-      ]
+      ],
+      "emoji": "🌍"
     },
     {
       "title": "Words from the book",
       "subtitle": "幼儿汉语 2 · 70 words, 10 sentence patterns, audio",
       "description": "Every word from Helena's textbook, lesson by lesson. Picture, hanzi, tone-coloured pinyin, and the A/B sentence pattern of each lesson — tap to hear.",
-      "icon": "📗",
+      "icon": "img/book2.png",
       "href": "book2/",
       "status": "live",
       "tags": [
         "textbook",
         "recognition",
         "audio"
-      ]
+      ],
+      "emoji": "📗"
     },
     {
       "title": "Guess-along videos",
       "subtitle": "One character per beat",
       "description": "A large hanzi fills the screen, you guess the meaning out loud, then the pinyin and English appear with the spoken word.",
-      "icon": "🎬",
+      "icon": "img/guess-along-videos.png",
       "status": "building",
       "tags": [
         "video",
         "recognition"
-      ]
+      ],
+      "emoji": "🎬"
     },
     {
       "title": "Printable flashcards",
       "subtitle": "Hanzi · pinyin · meaning",
       "description": "Cut-out cards for the characters we are working on, in the same tone colours as the rest of the site.",
-      "icon": "🖨️",
+      "icon": "img/printable-flashcards.png",
       "status": "idea",
       "tags": [
         "print"
-      ]
+      ],
+      "emoji": "🖨️"
     }
   ]
 }
