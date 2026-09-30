@@ -56,6 +56,8 @@
   .top{display:flex;align-items:flex-start;gap:12px}
   .icon{font-size:2rem;line-height:1;
     font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+  .icon img{display:block;width:2.8rem;height:2.8rem;object-fit:contain}
+  footer a{color:inherit}
   .titles{flex:1;min-width:0}
   .t{font-size:1.22rem;font-weight:700;line-height:1.2}
   .s{font-size:.87rem;color:var(--ink-soft);font-weight:600;margin-top:3px}
@@ -101,6 +103,15 @@ function esc(s){
     .replace(/"/g,"&quot;");
 }
 
+// "icon" is either an emoji or a path to a picture (e.g. "img/countries.svg");
+// "emoji" is the fallback if the picture fails to load.
+function iconHtml(it){
+  const v = it.icon || "📄";
+  if(v.indexOf("/") < 0) return esc(v);
+  return '<img src="' + esc(v) + '" alt="" width="45" height="45" decoding="async"' +
+         ' data-e="' + esc(it.emoji || "📄") + '" onerror="this.parentNode.textContent=this.getAttribute(\'data-e\')">';
+}
+
 function render(data){
   if(data.tagline) document.getElementById("tagline").textContent = data.tagline;
 
@@ -122,7 +133,7 @@ function render(data){
 
     el.innerHTML =
       '<div class="top">' +
-        '<span class="icon">' + esc(it.icon || "📄") + '</span>' +
+        '<span class="icon">' + iconHtml(it) + '</span>' +
         '<span class="titles">' +
           '<span class="t">' + esc(it.title) + '</span>' +
           (it.subtitle ? '<span class="s">' + esc(it.subtitle) + '</span>' : '') +
@@ -138,9 +149,13 @@ function render(data){
     CARDS.appendChild(el);
   });
 
-  document.getElementById("foot").textContent =
+  const foot = document.getElementById("foot");
+  foot.textContent =
     items.length + " things listed, " + live + " ready to use. " +
-    "Everything here is made for Helena and Henryk, and shared in case it is useful to someone else.";
+    "Everything here is made for Helena and Henryk, and shared in case it is useful to someone else. ";
+  const cr = document.createElement("a");
+  cr.href = "credits/"; cr.textContent = "Credits";
+  foot.appendChild(cr);
 }
 
 function fallback(msg){

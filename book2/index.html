@@ -62,7 +62,7 @@
   .en{font-size:.88rem;color:var(--ink-soft);font-weight:600;line-height:1.25;margin-top:auto}
   .en.hidden{visibility:hidden}
   .nl{display:block;font-size:.8rem;font-weight:600;color:#8CA3B6;margin-top:2px}
-  .pic{width:2.9rem;height:2.9rem;object-fit:contain;display:block}
+  .pic{width:3.4rem;height:3.4rem;object-fit:contain;display:block;margin:0 auto}
   .en-s .nl-s{display:block;color:#8CA3B6}
   .credit{max-width:1080px;margin:8px auto 0;font-size:.78rem;color:#8CA3B6}
   .credit a{color:inherit}
@@ -105,7 +105,7 @@
   <span class="t0"><b>ma</b> neutral</span>
 </div>
 <p class="note" id="audionote"></p>
-<p class="credit" id="credit" hidden>Some pictures: <a href="https://www.flaticon.com/" rel="noopener" target="_blank">icons by Flaticon</a>.</p>
+<p class="credit" id="credit" hidden>Icons made by <a href="https://www.magnific.com" title="Magnific" rel="noopener" target="_blank">Magnific</a> from <a href="https://www.flaticon.com/" title="Flaticon" rel="noopener" target="_blank">www.flaticon.com</a> · <a href="../credits/">all credits</a></p>
 
 <script>
 // [emoji, English, Dutch, hanzi, [[syllable, tone], ...], lesson, audioKey, image]  — tone 5 = neutral; image "" = use emoji
@@ -231,7 +231,7 @@ DATA.forEach(function(row){
   b.setAttribute("aria-label", en + " — tap to hear it in Chinese");
   const pinyin = syls.map(function(s){ return '<span class="t' + (s[1] === 5 ? 0 : s[1]) + '">' + esc(s[0]) + '</span>'; }).join("");
   b.innerHTML =
-    '<span class="flag">' + (img ? '<img class="pic" src="img/' + esc(img) + '" alt="">' : emoji) + '</span>' +
+    '<span class="flag">' + (img ? '<img class="pic" src="img/' + esc(img) + '" alt="" width="54" height="54" decoding="async" loading="lazy"' + ' data-e="' + esc(emoji) + '" onerror="this.parentNode.textContent=this.getAttribute(\'data-e\')">' : emoji) + '</span>' +
     '<span class="hanzi" data-n="' + hanzi.length + '">' + esc(hanzi) + '</span>' +
     '<span class="pinyin">' + pinyin + '</span>' +
     '<span class="en">' + esc(en) + '<span class="nl">' + esc(nl) + '</span></span>';
