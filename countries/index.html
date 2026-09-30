@@ -80,6 +80,8 @@
   .tile[hidden]{display:none}
 
   .flag{font-size:2.8rem;line-height:1.1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+  /* SVG flags (flag-icons, MIT) — emoji flags do not render on Windows */
+  .flag img{display:block;width:4.2rem;height:3.15rem;margin:.2rem auto .15rem;border-radius:6px;object-fit:cover;box-shadow:0 0 0 1px rgba(22,50,79,.14),0 1px 3px rgba(22,50,79,.10)}
 
   .hanzi{font-family:var(--cjk);font-size:1.9rem;font-weight:700;line-height:1.2;white-space:nowrap}
   /* Long names would overflow a tile — step the size down. */
@@ -239,13 +241,16 @@ DATA.forEach(function(row){
   b.setAttribute("aria-label", en + " \u2014 tap to hear it in Chinese");
 
   const pinyin = syls.map(function(s){ return '<span class="t' + s[1] + '">' + s[0] + '</span>'; }).join("");
+  const key = keyFor(syls);
+  // SVG flag; if the file ever fails to load, fall back to the emoji.
+  const flagHtml = '<img src="img/' + key + '.svg" alt="" width="67" height="50" decoding="async" loading="lazy"' +
+                   ' data-e="' + flag + '" onerror="this.parentNode.textContent=this.getAttribute(\'data-e\')">';
   b.innerHTML =
-    '<span class="flag">' + flag + '</span>' +
+    '<span class="flag">' + flagHtml + '</span>' +
     '<span class="hanzi" data-n="' + hanzi.length + '">' + hanzi + '</span>' +
     '<span class="pinyin">' + pinyin + '</span>' +
     '<span class="en">' + en + '<span class="nl">' + nl + '</span></span>';
 
-  const key = keyFor(syls);
   b.addEventListener("click", function(){
     b.className = "tile on";
     try { say(hanzi, key); } catch(e){}

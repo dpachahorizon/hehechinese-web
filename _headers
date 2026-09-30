@@ -26,3 +26,13 @@
 
 /book2/index.html
   Cache-Control: public, max-age=0, must-revalidate
+
+# Pictures. Never overwrite a file in place — give a changed picture a new name.
+/countries/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/book2/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/img/*
+  Cache-Control: public, max-age=31536000, immutable

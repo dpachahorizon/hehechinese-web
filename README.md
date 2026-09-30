@@ -75,3 +75,12 @@ Pictures: emoji by default. When no emoji fits, put an SVG/PNG in
 `book2/img/` and map it in `IMAGES` in words_v2.py, then regenerate DATA.
 Flaticon's free licence requires the credit line; the page shows it
 automatically as soon as any image is in use.
+
+## Pictures
+
+- `countries/img/` — 59 flags from **flag-icons** 7.5.0 (MIT, © Panayiotis Lipiridis),
+  4:3 SVG, renamed to the audio keys. Licence text: `countries/img/LICENSE-flag-icons.txt`.
+  Emoji stay in DATA as a fallback if an SVG fails to load (Windows Chrome has no emoji flags).
+- `book2/img/`, `img/` — Flaticon icons by Freepik (free licence, attribution required:
+  credit line on the page + `/credits/`). Downloaded by hand — Flaticon's terms forbid
+  automated downloading.
