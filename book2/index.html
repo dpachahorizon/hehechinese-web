@@ -288,6 +288,9 @@ function applyFilter(value){
   try { window.scrollTo({top:0, behavior:"smooth"}); } catch(e){ window.scrollTo(0,0); }
 }
 
+// Deep link: book2/#lesson-3 opens straight on that lesson.
+try { var m = (location.hash || "").match(/lesson-(\d+)/); if(m && counts[m[1]]) applyFilter(m[1]); } catch(e){}
+
 /* ---- Controls ---- */
 const guessBtn = document.getElementById("guess");
 guessBtn.addEventListener("click", function(){

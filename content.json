@@ -52,5 +52,49 @@
       ],
       "emoji": "🖨️"
     }
+  ],
+  "themes": [
+    {
+      "id": "eat-drink",
+      "current": true,
+      "label": "This week's theme",
+      "zh": "吃和喝",
+      "title": "Eating & drinking",
+      "nl": "Eten & drinken",
+      "links": [
+        {
+          "title": "Food",
+          "zh": "吃的",
+          "sub": "60 words · listen-and-find game",
+          "href": "food/",
+          "icon": "food/img/ping2guo3.png",
+          "emoji": "🍎"
+        },
+        {
+          "title": "Drinks",
+          "zh": "喝的",
+          "sub": "13 drinks · listen-and-find game",
+          "href": "drinks/",
+          "icon": "drinks/img/niu2nai3.png",
+          "emoji": "🥛"
+        },
+        {
+          "title": "Class posters",
+          "zh": "你吃了吗？",
+          "sub": "The posters, with sound",
+          "href": "dialogues/",
+          "icon": "",
+          "emoji": "💬"
+        },
+        {
+          "title": "Book lessons 3–4",
+          "zh": "你吃什么 · 我喝牛奶",
+          "sub": "幼儿汉语 2",
+          "href": "book2/#lesson-3",
+          "icon": "img/book2.png",
+          "emoji": "📗"
+        }
+      ]
+    }
   ]
 }

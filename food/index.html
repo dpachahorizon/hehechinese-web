@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food · HeHe Chinese</title>
+<meta name="description" content="Food in Chinese: vegetables, fruit and meals, with sound and a listening game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/theme.css?v=1">
+</head>
+<body>
+<header>
+  <div>
+    <a class="crumb" href="../">&larr; HeHe Chinese</a><a class="crumb" href="../#theme">吃和喝 · this week's theme</a>
+    <h1>Food<span class="cjk">吃的</span></h1>
+    <p class="lede">Look at the picture, say it in Chinese, then tap to hear it. In the game, listen and find the right one.</p>
+  </div>
+  <div class="controls">
+    <span class="seg" role="group" aria-label="Mode">
+      <button type="button" data-mode="learn" aria-pressed="true">学 Learn</button>
+      <button type="button" data-mode="game" aria-pressed="false">听 Game</button>
+    </span>
+    <button class="ctl" id="guess" type="button" aria-pressed="false">Hide names</button>
+  </div>
+</header>
+
+<nav class="filters" id="filters" aria-label="Filter"></nav>
+<section class="pattern" id="pattern" aria-label="Sentence patterns"></section>
+<main class="grid" id="grid"></main>
+<section class="game" id="game" hidden></section>
+
+<div class="legend">
+  <span>Pinyin colours show the tone:</span>
+  <span class="t1"><b>mā</b> 1st</span><span class="t2"><b>má</b> 2nd</span>
+  <span class="t3"><b>mǎ</b> 3rd</span><span class="t4"><b>mà</b> 4th</span><span class="t0"><b>ma</b> neutral</span>
+</div>
+<p class="lede" id="audionote" style="max-width:1080px;margin:10px auto 0"></p>
+<p class="credit">Icons made by <a href="https://www.magnific.com" title="Magnific" rel="noopener" target="_blank">Magnific</a> from <a href="https://www.flaticon.com/" title="Flaticon" rel="noopener" target="_blank">www.flaticon.com</a> · <a href="../credits/">all credits</a></p>
+
+<script>
+window.PAGE = {"audio":false,"audioV":"1","rounds":10,"options":6,"cats":[["v","蔬菜","shū cài","Vegetables","Groenten"],
+["f","水果","shuǐ guǒ","Fruit","Fruit"],
+["m","食品","shí pǐn","Food","Eten"]],"words":[
+["xi1lan2hua1","西蓝花",[["xī",1],
+["lán",2],
+["huā",1]],"broccoli","broccoli","🥦","v",""],
+["bo1cai4","菠菜",[["bō",1],
+["cài",4]],"spinach","spinazie","🥬","v",""],
+["xi1hong2shi4","西红柿",[["xī",1],
+["hóng",2],
+["shì",4]],"tomato","tomaat","🍅","v",""],
+["bai2cai4","白菜",[["bái",2],
+["cài",4]],"Chinese cabbage","Chinese kool","🥬","v",""],
+["qie2zi5","茄子",[["qié",2],
+["zi",5]],"aubergine","aubergine","🍆","v",""],
+["qin2cai4","芹菜",[["qín",2],
+["cài",4]],"celery","selderie","🥬","v",""],
+["yang2cong1","洋葱",[["yáng",2],
+["cōng",1]],"onion","ui","🧅","v",""],
+["sheng1cai4","生菜",[["shēng",1],
+["cài",4]],"lettuce","sla","🥬","v",""],
+["qing1jiao1","青椒",[["qīng",1],
+["jiāo",1]],"green pepper","paprika","🫑","v",""],
+["mo2gu5","蘑菇",[["mó",2],
+["gu",5]],"mushroom","paddenstoel","🍄","v",""],
+["luo2bo5","萝卜",[["luó",2],
+["bo",5]],"radish","raap","🥕","v",""],
+["huang2gua1","黄瓜",[["huáng",2],
+["guā",1]],"cucumber","komkommer","🥒","v",""],
+["dou4jiaor3","豆角儿",[["dòu",4],
+["jiǎor",3]],"green beans","groene bonen","🫛","v",""],
+["hu2luo2bo5","胡萝卜",[["hú",2],
+["luó",2],
+["bo",5]],"carrot","wortel","🥕","v",""],
+["hong2shu3","红薯",[["hóng",2],
+["shǔ",3]],"sweet potato","zoete aardappel","🍠","v",""],
+["cong1","葱",[["cōng",1]],"spring onion","prei","🌿","v",""],
+["suan4","蒜",[["suàn",4]],"garlic","knoflook","🧄","v",""],
+["tu3dou4","土豆",[["tǔ",3],
+["dòu",4]],"potato","aardappel","🥔","v",""],
+["qing1cai4","青菜",[["qīng",1],
+["cài",4]],"greens","groenten","🥬","v",""],
+["ping2guo3","苹果",[["píng",2],
+["guǒ",3]],"apple","appel","🍎","f","ping2guo3.png"],
+["xing4","杏",[["xìng",4]],"apricot","abrikoos","🍑","f",""],
+["pu2tao5","葡萄",[["pú",2],
+["tao",5]],"grapes","druif","🍇","f",""],
+["bo1luo2","菠萝",[["bō",1],
+["luó",2]],"pineapple","ananas","🍍","f",""],
+["li2","梨",[["lí",2]],"pear","peer","🍐","f","li2.png"],
+["cao3mei2","草莓",[["cǎo",3],
+["méi",2]],"strawberry","aardbei","🍓","f",""],
+["tao2","桃",[["táo",2]],"peach","perzik","🍑","f",""],
+["mang2guo3","芒果",[["máng",2],
+["guǒ",3]],"mango","mango","🥭","f",""],
+["xiang1jiao1","香蕉",[["xiāng",1],
+["jiāo",1]],"banana","banaan","🍌","f","xiang1jiao1.png"],
+["ju2zi5","橘子",[["jú",2],
+["zi",5]],"mandarin","mandarijn","🍊","f","ju2zi5.png"],
+["mi2hou2tao2","猕猴桃",[["mí",2],
+["hóu",2],
+["táo",2]],"kiwi","kiwi","🥝","f",""],
+["mu4gua1","木瓜",[["mù",4],
+["guā",1]],"papaya","papaja","🥭","f",""],
+["xi1gua1","西瓜",[["xī",1],
+["guā",1]],"watermelon","watermeloen","🍉","f","xi1gua1.png"],
+["you4zi5","柚子",[["yòu",4],
+["zi",5]],"pomelo","pompelmoes","🍊","f",""],
+["li3zi5","李子",[["lǐ",3],
+["zi",5]],"plum","pruim","🫐","f",""],
+["ning2meng2","柠檬",[["níng",2],
+["méng",2]],"lemon","citroen","🍋","f",""],
+["li4zhi1","荔枝",[["lì",4],
+["zhī",1]],"lychee","lychee","🍒","f",""],
+["ying1tao5","樱桃",[["yīng",1],
+["tao",5]],"cherries","kers","🍒","f",""],
+["ha1mi4gua1","哈密瓜",[["hā",1],
+["mì",4],
+["guā",1]],"honeydew melon","honingmeloen","🍈","f",""],
+["mian4bao1","面包",[["miàn",4],
+["bāo",1]],"bread","brood","🍞","m","mian4bao1.png"],
+["xiang1chang2","香肠",[["xiāng",1],
+["cháng",2]],"sausage","worst","🌭","m",""],
+["bing3gan1","饼干",[["bǐng",3],
+["gān",1]],"biscuit","koekje","🍪","m","bing3gan1.png"],
+["mi3fan4","米饭",[["mǐ",3],
+["fàn",4]],"rice","gekookte rijst","🍚","m","mi3fan4.png"],
+["mian4tiao2","面条",[["miàn",4],
+["tiáo",2]],"noodles","noedels","🍜","m",""],
+["tang1","汤",[["tāng",1]],"soup","soep","🥣","m",""],
+["dou4fu5","豆腐",[["dòu",4],
+["fu",5]],"tofu","tofoe","🧈","m",""],
+["jiao3zi5","饺子",[["jiǎo",3],
+["zi",5]],"dumplings","dumplings","🥟","m",""],
+["san1ming2zhi4","三明治",[["sān",1],
+["míng",2],
+["zhì",4]],"sandwich","sandwich","🥪","m",""],
+["han4bao3","汉堡",[["hàn",4],
+["bǎo",3]],"hamburger","hamburger","🍔","m",""],
+["shu3tiao2","薯条",[["shǔ",3],
+["tiáo",2]],"chips · fries","friet","🍟","m",""],
+["re4gou3","热狗",[["rè",4],
+["gǒu",3]],"hot dog","hotdog","🌭","m",""],
+["sha1la1","沙拉",[["shā",1],
+["lā",1]],"salad","salade","🥗","m",""],
+["guo3jiang4","果酱",[["guǒ",3],
+["jiàng",4]],"jam","jam","🍯","m",""],
+["mai4pian4","麦片",[["mài",4],
+["piàn",4]],"oats · cereal","havermout","🥣","m",""],
+["bi3sa4bing3","比萨饼",[["bǐ",3],
+["sà",4],
+["bǐng",3]],"pizza","pizza","🍕","m",""],
+["yi4da4li4mian4","意大利面",[["yì",4],
+["dà",4],
+["lì",4],
+["miàn",4]],"spaghetti","spaghetti","🍝","m",""],
+["ji1dan4","鸡蛋",[["jī",1],
+["dàn",4]],"egg","ei","🥚","m","ji1dan4.png"],
+["yu2","鱼",[["yú",2]],"fish","vis","🐟","m",""],
+["bao1zi5","包子",[["bāo",1],
+["zi",5]],"steamed bun","gestoomd broodje","🥟","m",""],
+["dan4gao1","蛋糕",[["dàn",4],
+["gāo",1]],"cake","taart","🍰","m","dan4gao1.png"],
+["bing1qi2lin2","冰淇淋",[["bīng",1],
+["qí",2],
+["lín",2]],"ice cream","ijsje","🍦","m",""]],"sentences":[["f1","你想吃什么？","What do you want to eat?","Wat wil je eten?"],
+["f2","我想吃面包。","I want to eat bread.","Ik wil brood eten."],
+["f3","你想吃面包还是米饭？","Do you want bread or rice?","Wil jij brood of rijst eten?"],
+["f4","我喜欢吃水果。","I like eating fruit.","Ik houd ervan om fruit te eten."],
+["f5","你喜欢吃什么蔬菜？","Which vegetables do you like?","Welke groenten eet je graag?"],
+["f6","我喜欢吃西红柿。","I like tomatoes.","Ik eet graag tomaten."]]};
+</script>
+<script src="../assets/theme.js?v=1"></script>
+</body>
+</html>

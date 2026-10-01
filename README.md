@@ -84,3 +84,20 @@ automatically as soon as any image is in use.
 - `book2/img/`, `img/` — Flaticon icons by Freepik (free licence, attribution required:
   credit line on the page + `/credits/`). Downloaded by hand — Flaticon's terms forbid
   automated downloading.
+
+## Themes (hub top block) — first one: 吃和喝 (October 2026)
+
+The hub shows the current theme from `content.json → themes[]` (`current: true`) above
+the permanent sections. Theme pages:
+
+```
+food/  drinks/     word pages: Learn (tap to hear) + Game (listen and find), category filter
+dialogues/         the teacher's posters unchanged, with tap areas on bubbles/speakers/words
+assets/theme.css   shared look;  assets/theme.js  word-page engine;  assets/posters.js  posters
+```
+
+Source of truth and generators: `../HeHeChinese/03-materialy/eten-drinken/skrypty/`
+(`data_themes.py`, `data_dialogues.py`, `build-theme-pages.py`, `make-audio-theme.py`).
+Pages are generated — edit the data, then run `build-theme-pages.py`. A page's audio
+switches on by itself once all its clips are in `<page>/audio/`.
+book2 supports deep links: `book2/#lesson-3`.
