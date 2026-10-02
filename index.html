@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>héhéChinese · HeHe Chinese</title>
@@ -111,9 +111,8 @@
 
 <div class="wrap">
   <header class="hero">
-    <h1 class="brand" id="title"><img src="img/logo-mark.svg" alt="" width="96" height="96"><span class="wm"><b>héhé</b>Chinese</span></h1>
-    <p class="says"><span class="cjk">和合</span> hé hé — harmony and togetherness. And two little learners: <b>He</b>lena and <b>He</b>nryk.</p>
-    <p class="tagline" id="tagline"></p>
+    <h1 class="brand" id="title"><img src="img/logo-mark.png" alt="" width="96" height="96"><span class="wm"><b>héhé</b>Chinese</span></h1>
+    <p class="says">We learn Chinese together, and in tune.</p>
   </header>
 
   <section class="theme" id="theme" hidden></section>
@@ -160,7 +159,6 @@ function renderTheme(themes){
 }
 
 function render(data){
-  if(data.tagline) document.getElementById("tagline").textContent = data.tagline;
   try { renderTheme(data.themes); } catch(e){}
 
   const items = (data.items || []).filter(function(it){ return !it.hidden; });
