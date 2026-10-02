@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -8,6 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>héhéChinese · HeHe Chinese</title>
 <meta name="description" content="Things we are making to learn Mandarin.">
+<script src="assets/lang.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
@@ -62,6 +63,7 @@
   .s{font-size:.82rem;color:var(--ink-soft);font-weight:600;margin-top:1px}
   .zh{font-family:var(--cjk);font-weight:700;color:var(--ink-soft);font-size:.9rem}
   footer a{color:inherit}
+  footer .cjk{font-family:var(--cjk)}
 
   /* current theme */
   .theme{background:var(--paper);border:3px solid var(--glow);border-radius:24px;padding:20px 22px 22px;margin-bottom:30px}
@@ -88,11 +90,11 @@
 <div class="wrap">
   <header class="hero">
     <h1 class="brand" id="title"><img src="img/logo-mark.png" alt="" width="96" height="96"><span class="wm"><b>héhé</b>Chinese</span></h1>
-    <p class="says"><span class="cjk" lang="zh-Hans">和合中文.</span> We learn Chinese together, and in tune.</p>
+    <p class="says"><span class="cjk" lang="zh-Hans">和合中文.</span> <span data-en="We learn Chinese together, and in tune." data-nl="We leren samen Chinees, in harmonie." data-pl="Uczymy się chińskiego razem i w harmonii.">We learn Chinese together, and in tune.</span></p>
   </header>
 
   <section class="theme" id="theme" hidden></section>
-  <h2 class="sec" id="always" hidden><span class="cjk" lang="zh-Hans">随时练</span>Practise any time</h2>
+  <h2 class="sec" id="always" hidden><span class="cjk" lang="zh-Hans">随时练</span><span data-en="Practise any time" data-nl="Oefen wanneer je wilt" data-pl="Ćwicz, kiedy chcesz">Practise any time</span></h2>
   <main class="cards" id="cards"></main>
 
   <footer id="foot"></footer>
@@ -120,21 +122,30 @@ function renderTheme(themes){
   const t = (themes || []).filter(function(x){ return x.current; })[0];
   if(!t) return;
   const box = document.getElementById("theme");
-  let h = '<div class="lab">' + esc(t.label || "This week's theme") + '</div>' +
-          '<h2><span class="cjk">' + esc(t.zh) + '</span>' + esc(t.title) + '</h2>' +
-          (t.nl ? '<div class="nl">' + esc(t.nl) + '</div>' : '') + '<div class="tlinks">';
+  let h = '<div class="lab">' + esc(T(t.label)) + '</div>' +
+          '<h2><span class="cjk">' + esc(t.zh) + '</span>' + esc(T(t.title)) + '</h2>' +
+          '<div class="tlinks">';
   (t.links || []).forEach(function(l){
     h += '<a class="tlink" href="' + esc(l.href) + '"><span class="icon">' + iconHtml(l) + '</span>' +
-         '<span class="titles"><span class="t">' + esc(l.title) + '</span>' +
+         '<span class="titles"><span class="t">' + esc(T(l.title)) + '</span>' +
          (l.zh ? '<span class="zh">' + esc(l.zh) + '</span>' : '') +
-         (l.sub ? '<span class="s">' + esc(l.sub) + '</span>' : '') + '</span></a>';
+         (l.sub ? '<span class="s">' + esc(T(l.sub)) + '</span>' : '') + '</span></a>';
   });
   box.innerHTML = h + '</div>';
   box.hidden = false;
   document.getElementById("always").hidden = false;
 }
 
+function T(v){ return window.HH ? HH.t(v) : (v && typeof v === "object" ? v.en : v); }
+const FOOT = {
+  en: 'Made by a dad with help from their teacher <span class="cjk" lang="zh-Hans">刘老师</span>, for Helena, Henryk and all the children learning Chinese with them. · <a href="credits/">Credits</a>',
+  nl: 'Gemaakt door een vader, met hulp van hun juf <span class="cjk" lang="zh-Hans">刘老师</span>, voor Helena, Henryk en alle kinderen die samen met hen Chinees leren. · <a href="credits/">Verantwoording</a>',
+  pl: 'Zrobione przez tatę z pomocą ich nauczycielki <span class="cjk" lang="zh-Hans">刘老师</span> dla Heleny, Henryka i wszystkich dzieci, które uczą się z nimi chińskiego. · <a href="credits/">Źródła</a>'
+};
+let DATA = null;
 function render(data){
+  DATA = data;
+  CARDS.innerHTML = "";
   try { renderTheme(data.themes); } catch(e){}
 
   const items = (data.items || []).filter(function(it){ return !it.hidden; });
@@ -150,23 +161,18 @@ function render(data){
     el.innerHTML =
       '<span class="icon">' + iconHtml(it) + '</span>' +
       '<span class="titles">' +
-        '<span class="t">' + esc(it.title) + '</span>' +
+        '<span class="t">' + esc(T(it.title)) + '</span>' +
         (it.zh ? '<span class="zh">' + esc(it.zh) + '</span>' : '') +
-        (it.subtitle ? '<span class="s">' + esc(it.subtitle) + '</span>' : '') +
-        (it.description ? '<span class="d">' + esc(it.description) + '</span>' : '') +
+        (it.subtitle ? '<span class="s">' + esc(T(it.subtitle)) + '</span>' : '') +
+        (it.description ? '<span class="d">' + esc(T(it.description)) + '</span>' : '') +
       '</span>';
 
     CARDS.appendChild(el);
   });
 
-  const foot = document.getElementById("foot");
-  foot.innerHTML =
-    'Made by a dad with help from their teacher <span lang="zh-Hans" style="font-family:var(--cjk)">刘老师</span>, ' +
-    'for Helena, Henryk and all the children learning Chinese with them. · ';
-  const cr = document.createElement("a");
-  cr.href = "credits/"; cr.textContent = "Credits";
-  foot.appendChild(cr);
+  document.getElementById("foot").innerHTML = T(FOOT);
 }
+if(window.HH) HH.on(function(){ if(DATA) render(DATA); });
 
 function fallback(msg){
   CARDS.innerHTML =

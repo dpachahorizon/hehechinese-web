@@ -101,3 +101,14 @@ Source of truth and generators: `../HeHeChinese/03-materialy/eten-drinken/skrypt
 Pages are generated — edit the data, then run `build-theme-pages.py`. A page's audio
 switches on by itself once all its clips are in `<page>/audio/`.
 book2 supports deep links: `book2/#lesson-3`.
+
+## Languages (EN · NL · PL)
+
+One page per thing, three languages, switched in the browser by `assets/lang.js`
+(loaded in the `<head>` of every page; it adds the EN · NL · PL switcher by itself).
+Order: `?lang=nl` in the link → the visitor's last choice → phone language → Dutch.
+
+- Static text: `<span data-en="…" data-nl="…" data-pl="…">English</span>` (`data-html` for markup).
+- Scripts: `HH.t({en, nl, pl})` and `HH.on(fn)` to redraw after a switch.
+- Word data carries all three meanings; Polish lives in `tlumaczenia_pl.py` next to each data table.
+- Share a link in one language: `https://hehechinese.com/food/?lang=nl`.

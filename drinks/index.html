@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,22 +8,23 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Drinks · HeHe Chinese</title>
 <meta name="description" content="Drinks in Chinese, with sound and a listening game.">
+<script src="../assets/lang.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/theme.css?v=1">
+<link rel="stylesheet" href="../assets/theme.css?v=2">
 </head>
 <body>
 <header>
   <div>
-    <a class="crumb" href="../">&larr; HeHe Chinese</a><a class="crumb" href="../#theme">吃和喝 · this week's theme</a>
-    <h1>Drinks<span class="cjk">喝的</span></h1>
-    <p class="lede">Look at the picture, say it in Chinese, then tap to hear it. In the game, listen and find the right one.</p>
+    <a class="crumb" href="../">&larr; HeHe Chinese</a><a class="crumb" href="../#theme">吃和喝 · <span data-en="this week&#x27;s theme" data-nl="thema van deze week" data-pl="temat tygodnia">this week&#x27;s theme</span></a>
+    <h1><span data-en="Drinks" data-nl="Drinken" data-pl="Napoje">Drinks</span><span class="cjk">喝的</span></h1>
+    <p class="lede" data-en="Look at the picture, say it in Chinese, then tap to hear it. In the game, listen and find the right one." data-nl="Kijk naar het plaatje, zeg het in het Chinees en tik om het te horen. In het spel luister je en zoek je het goede." data-pl="Popatrz na obrazek, powiedz to po chińsku i dotknij, żeby usłyszeć. W grze posłuchaj i znajdź właściwy.">Look at the picture, say it in Chinese, then tap to hear it. In the game, listen and find the right one.</p>
   </div>
   <div class="controls">
     <span class="seg" role="group" aria-label="Mode">
-      <button type="button" data-mode="learn" aria-pressed="true">学 Learn</button>
-      <button type="button" data-mode="game" aria-pressed="false">听 Game</button>
+      <button type="button" data-mode="learn" aria-pressed="true">学 <span data-en="Learn" data-nl="Leren" data-pl="Nauka">Learn</span></button>
+      <button type="button" data-mode="game" aria-pressed="false">听 <span data-en="Game" data-nl="Spel" data-pl="Gra">Game</span></button>
     </span>
     <button class="ctl" id="guess" type="button" aria-pressed="false">Hide names</button>
   </div>
@@ -35,46 +36,46 @@
 <section class="game" id="game" hidden></section>
 
 <div class="legend">
-  <span>Pinyin colours show the tone:</span>
-  <span class="t1"><b>mā</b> 1st</span><span class="t2"><b>má</b> 2nd</span>
-  <span class="t3"><b>mǎ</b> 3rd</span><span class="t4"><b>mà</b> 4th</span><span class="t0"><b>ma</b> neutral</span>
+  <span data-en="Pinyin colours show the tone:" data-nl="De kleur van de pinyin laat de toon zien:" data-pl="Kolor pinyinu pokazuje ton:">Pinyin colours show the tone:</span>
+  <span class="t1"><b>mā</b> <span data-en="1st" data-nl="1e" data-pl="1.">1st</span></span><span class="t2"><b>má</b> <span data-en="2nd" data-nl="2e" data-pl="2.">2nd</span></span>
+  <span class="t3"><b>mǎ</b> <span data-en="3rd" data-nl="3e" data-pl="3.">3rd</span></span><span class="t4"><b>mà</b> <span data-en="4th" data-nl="4e" data-pl="4.">4th</span></span><span class="t0"><b>ma</b> <span data-en="neutral" data-nl="neutraal" data-pl="neutralny">neutral</span></span>
 </div>
 <p class="lede" id="audionote" style="max-width:1080px;margin:10px auto 0"></p>
-<p class="credit">Icons made by <a href="https://www.magnific.com" title="Magnific" rel="noopener" target="_blank">Magnific</a> from <a href="https://www.flaticon.com/" title="Flaticon" rel="noopener" target="_blank">www.flaticon.com</a> · <a href="../credits/">all credits</a></p>
+<p class="credit">Icons made by <a href="https://www.magnific.com" title="Magnific" rel="noopener" target="_blank">Magnific</a> from <a href="https://www.flaticon.com/" title="Flaticon" rel="noopener" target="_blank">www.flaticon.com</a> · <a href="../credits/" data-en="all credits" data-nl="verantwoording" data-pl="źródła">all credits</a></p>
 
 <script>
 window.PAGE = {"audio":true,"audioV":"1","rounds":10,"options":6,"cats":[],"words":[
 ["niu2nai3","牛奶",[["niú",2],
-["nǎi",3]],"milk","melk","🥛","d","niu2nai3.png"],
+["nǎi",3]],"milk","melk","🥛","d","niu2nai3.png","mleko"],
 ["guo3zhi1","果汁",[["guǒ",3],
-["zhī",1]],"fruit juice","vruchtensap","🧃","d",""],
+["zhī",1]],"fruit juice","vruchtensap","🧃","d","","sok owocowy"],
 ["qi4shui3","汽水",[["qì",4],
-["shuǐ",3]],"soft drink","frisdrank","🥤","d",""],
-["shui3","水",[["shuǐ",3]],"water","water","💧","d","shui3.png"],
+["shuǐ",3]],"soft drink","frisdrank","🥤","d","","napój gazowany"],
+["shui3","水",[["shuǐ",3]],"water","water","💧","d","shui3.png","woda"],
 ["dou4jiang1","豆浆",[["dòu",4],
-["jiāng",1]],"soy milk","sojamelk","🥛","d",""],
-["cha2","茶",[["chá",2]],"tea","thee","🍵","d","cha2.png"],
+["jiāng",1]],"soy milk","sojamelk","🥛","d","","mleko sojowe"],
+["cha2","茶",[["chá",2]],"tea","thee","🍵","d","cha2.png","herbata"],
 ["ka1fei1","咖啡",[["kā",1],
-["fēi",1]],"coffee","koffie","☕","d","ka1fei1.png"],
+["fēi",1]],"coffee","koffie","☕","d","ka1fei1.png","kawa"],
 ["ke3le4","可乐",[["kě",3],
-["lè",4]],"cola","cola","🥤","d","ke3le4.png"],
+["lè",4]],"cola","cola","🥤","d","ke3le4.png","cola"],
 ["suan1nai3","酸奶",[["suān",1],
-["nǎi",3]],"yoghurt","yoghurt","🥛","d",""],
+["nǎi",3]],"yoghurt","yoghurt","🥛","d","","jogurt"],
 ["nai3cha2","奶茶",[["nǎi",3],
-["chá",2]],"milk tea","melkthee","🧋","d",""],
+["chá",2]],"milk tea","melkthee","🧋","d","","herbata z mlekiem"],
 ["cheng2zhi1","橙汁",[["chéng",2],
-["zhī",1]],"orange juice","sinaasappelsap","🧃","d","cheng2zhi1.png"],
+["zhī",1]],"orange juice","sinaasappelsap","🧃","d","cheng2zhi1.png","sok pomarańczowy"],
 ["ning2meng2shui3","柠檬水",[["níng",2],
 ["méng",2],
-["shuǐ",3]],"lemonade","limonade","🍋","d",""],
+["shuǐ",3]],"lemonade","limonade","🍋","d","","lemoniada"],
 ["re4qiao3ke4li4","热巧克力",[["rè",4],
 ["qiǎo",3],
 ["kè",4],
-["lì",4]],"hot chocolate","warme chocolademelk","☕","d",""]],"sentences":[["d1","你想喝什么？","What do you want to drink?","Wat wil je drinken?"],
-["d2","我想喝牛奶。","I want to drink milk.","Ik wil melk drinken."],
-["d3","你喝水还是喝果汁？","Do you drink water or juice?","Drink je water of sap?"],
-["d4","我喝水。","I drink water.","Ik drink water."]]};
+["lì",4]],"hot chocolate","warme chocolademelk","☕","d","","gorąca czekolada"]],"sentences":[["d1","你想喝什么？","What do you want to drink?","Wat wil je drinken?","Czego chcesz się napić?"],
+["d2","我想喝牛奶。","I want to drink milk.","Ik wil melk drinken.","Chcę się napić mleka."],
+["d3","你喝水还是喝果汁？","Do you drink water or juice?","Drink je water of sap?","Pijesz wodę czy sok?"],
+["d4","我喝水。","I drink water.","Ik drink water.","Piję wodę."]]};
 </script>
-<script src="../assets/theme.js?v=1"></script>
+<script src="../assets/theme.js?v=2"></script>
 </body>
 </html>

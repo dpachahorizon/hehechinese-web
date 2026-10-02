@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -7,6 +7,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Countries in Chinese</title>
+<script src="../assets/lang.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
@@ -116,12 +117,12 @@
 <header>
   <div>
     <a class="crumb" href="../">← HeHe Chinese</a>
-    <h1>Countries in Chinese</h1>
-    <p class="lede">Look at the flag, say the country in Chinese, then tap to hear it.</p>
+    <h1 data-en="Countries in Chinese" data-nl="Landen in het Chinees" data-pl="Kraje po chińsku">Countries in Chinese</h1>
+    <p class="lede" data-en="Look at the flag, say the country in Chinese, then tap to hear it." data-nl="Kijk naar de vlag, zeg het land in het Chinees en tik om het te horen." data-pl="Popatrz na flagę, powiedz nazwę kraju po chińsku i dotknij, żeby usłyszeć.">Look at the flag, say the country in Chinese, then tap to hear it.</p>
   </div>
   <div class="controls">
     <button class="ctl" id="guess" aria-pressed="false">Hide names</button>
-    <button class="ctl" id="reset">Start over</button>
+    <button class="ctl" id="reset" data-en="Start over" data-nl="Opnieuw" data-pl="Od nowa">Start over</button>
   </div>
 </header>
 
@@ -130,80 +131,97 @@
 <main class="grid" id="grid"></main>
 
 <div class="legend">
-  <span>Pinyin colours show the tone:</span>
-  <span class="t1"><b>mā</b> 1st</span>
-  <span class="t2"><b>má</b> 2nd</span>
-  <span class="t3"><b>mǎ</b> 3rd</span>
-  <span class="t4"><b>mà</b> 4th</span>
-  <span class="t0"><b>ma</b> neutral</span>
+  <span data-en="Pinyin colours show the tone:" data-nl="De kleur van de pinyin laat de toon zien:" data-pl="Kolor pinyinu pokazuje ton:">Pinyin colours show the tone:</span>
+  <span class="t1"><b>mā</b> <span data-en="1st" data-nl="1e" data-pl="1.">1st</span></span>
+  <span class="t2"><b>má</b> <span data-en="2nd" data-nl="2e" data-pl="2.">2nd</span></span>
+  <span class="t3"><b>mǎ</b> <span data-en="3rd" data-nl="3e" data-pl="3.">3rd</span></span>
+  <span class="t4"><b>mà</b> <span data-en="4th" data-nl="4e" data-pl="4.">4th</span></span>
+  <span class="t0"><b>ma</b> <span data-en="neutral" data-nl="neutraal" data-pl="neutralny">neutral</span></span>
 </div>
 <p class="note" id="audionote"></p>
 
 <script>
-// [flag, English, Dutch, hanzi, [[syllable, tone], ...], continent]
+// [flag, English, Dutch, hanzi, [[syllable, tone], ...], continent, Polish]
 const DATA = [
-  ["🇨🇳","China","China","中国",[["Zhōng",1],["guó",2]],"Asia"],
-  ["🇺🇸","United States","Verenigde Staten","美国",[["Měi",3],["guó",2]],"Americas"],
-  ["🇯🇵","Japan","Japan","日本",[["Rì",4],["běn",3]],"Asia"],
-  ["🇬🇧","United Kingdom","Verenigd Koninkrijk","英国",[["Yīng",1],["guó",2]],"Europe"],
-  ["🇫🇷","France","Frankrijk","法国",[["Fǎ",3],["guó",2]],"Europe"],
-  ["🇩🇪","Germany","Duitsland","德国",[["Dé",2],["guó",2]],"Europe"],
-  ["🇮🇹","Italy","Italië","意大利",[["Yì",4],["dà",4],["lì",4]],"Europe"],
-  ["🇪🇸","Spain","Spanje","西班牙",[["Xī",1],["bān",1],["yá",2]],"Europe"],
-  ["🇷🇺","Russia","Rusland","俄罗斯",[["É",2],["luó",2],["sī",1]],"Europe"],
-  ["🇨🇦","Canada","Canada","加拿大",[["Jiā",1],["ná",2],["dà",4]],"Americas"],
-  ["🇧🇷","Brazil","Brazilië","巴西",[["Bā",1],["xī",1]],"Americas"],
-  ["🇮🇳","India","India","印度",[["Yìn",4],["dù",4]],"Asia"],
-  ["🇦🇺","Australia","Australië","澳大利亚",[["Ào",4],["dà",4],["lì",4],["yà",4]],"Oceania"],
-  ["🇲🇽","Mexico","Mexico","墨西哥",[["Mò",4],["xī",1],["gē",1]],"Americas"],
-  ["🇰🇷","South Korea","Zuid-Korea","韩国",[["Hán",2],["guó",2]],"Asia"],
-  ["🇪🇬","Egypt","Egypte","埃及",[["Āi",1],["jí",2]],"Africa"],
-  ["🇬🇷","Greece","Griekenland","希腊",[["Xī",1],["là",4]],"Europe"],
-  ["🇳🇱","Netherlands","Nederland","荷兰",[["Hé",2],["lán",2]],"Europe"],
-  ["🇨🇭","Switzerland","Zwitserland","瑞士",[["Ruì",4],["shì",4]],"Europe"],
-  ["🇸🇪","Sweden","Zweden","瑞典",[["Ruì",4],["diǎn",3]],"Europe"],
-  ["🇳🇴","Norway","Noorwegen","挪威",[["Nuó",2],["wēi",1]],"Europe"],
-  ["🇹🇷","Turkey","Turkije","土耳其",[["Tǔ",3],["ěr",3],["qí",2]],"Asia"],
-  ["🇦🇷","Argentina","Argentinië","阿根廷",[["Ā",1],["gēn",1],["tíng",2]],"Americas"],
-  ["🇿🇦","South Africa","Zuid-Afrika","南非",[["Nán",2],["fēi",1]],"Africa"],
-  ["🇹🇭","Thailand","Thailand","泰国",[["Tài",4],["guó",2]],"Asia"],
-  ["🇵🇹","Portugal","Portugal","葡萄牙",[["Pú",2],["táo",2],["yá",2]],"Europe"],
-  ["🇮🇪","Ireland","Ierland","爱尔兰",[["Ài",4],["ěr",3],["lán",2]],"Europe"],
-  ["🇧🇪","Belgium","België","比利时",[["Bǐ",3],["lì",4],["shí",2]],"Europe"],
-  ["🇦🇹","Austria","Oostenrijk","奥地利",[["Ào",4],["dì",4],["lì",4]],"Europe"],
-  ["🇩🇰","Denmark","Denemarken","丹麦",[["Dān",1],["mài",4]],"Europe"],
-  ["🇫🇮","Finland","Finland","芬兰",[["Fēn",1],["lán",2]],"Europe"],
-  ["🇳🇿","New Zealand","Nieuw-Zeeland","新西兰",[["Xīn",1],["xī",1],["lán",2]],"Oceania"],
-  ["🇸🇬","Singapore","Singapore","新加坡",[["Xīn",1],["jiā",1],["pō",1]],"Asia"],
-  ["🇻🇳","Vietnam","Vietnam","越南",[["Yuè",4],["nán",2]],"Asia"],
-  ["🇮🇩","Indonesia","Indonesië","印度尼西亚",[["Yìn",4],["dù",4],["ní",2],["xī",1],["yà",4]],"Asia"],
-  ["🇮🇱","Israel","Israël","以色列",[["Yǐ",3],["sè",4],["liè",4]],"Asia"],
-  ["🇺🇦","Ukraine","Oekraïne","乌克兰",[["Wū",1],["kè",4],["lán",2]],"Europe"],
-  ["🇨🇿","Czechia","Tsjechië","捷克",[["Jié",2],["kè",4]],"Europe"],
-  ["🇵🇱","Poland","Polen","波兰",[["Bō",1],["lán",2]],"Europe"],
-  ["🇸🇷","Suriname","Suriname","苏里南",[["Sū",1],["lǐ",3],["nán",2]],"Americas"],
-  ["🇱🇹","Lithuania","Litouwen","立陶宛",[["Lì",4],["táo",2],["wǎn",3]],"Europe"],
-  ["🇲🇦","Morocco","Marokko","摩洛哥",[["Mó",2],["luò",4],["gē",1]],"Africa"],
-  ["🇵🇭","Philippines","Filipijnen","菲律宾",[["Fēi",1],["lǜ",4],["bīn",1]],"Asia"],
-  ["🇵🇰","Pakistan","Pakistan","巴基斯坦",[["Bā",1],["jī",1],["sī",1],["tǎn",3]],"Asia"],
-  ["🇲🇾","Malaysia","Maleisië","马来西亚",[["Mǎ",3],["lái",2],["xī",1],["yà",4]],"Asia"],
-  ["🇲🇳","Mongolia","Mongolië","蒙古",[["Méng",2],["gǔ",3]],"Asia"],
-  ["🇳🇵","Nepal","Nepal","尼泊尔",[["Ní",2],["bó",2],["ěr",3]],"Asia"],
-  ["🇳🇬","Nigeria","Nigeria","尼日利亚",[["Ní",2],["rì",4],["lì",4],["yà",4]],"Africa"],
-  ["🇪🇹","Ethiopia","Ethiopië","埃塞俄比亚",[["Āi",1],["sài",4],["é",2],["bǐ",3],["yà",4]],"Africa"],
-  ["🇰🇪","Kenya","Kenia","肯尼亚",[["Kěn",3],["ní",2],["yà",4]],"Africa"],
-  ["🇨🇱","Chile","Chili","智利",[["Zhì",4],["lì",4]],"Americas"],
-  ["🇵🇪","Peru","Peru","秘鲁",[["Bì",4],["lǔ",3]],"Americas"],
-  ["🇨🇺","Cuba","Cuba","古巴",[["Gǔ",3],["bā",1]],"Americas"],
-  ["🇯🇲","Jamaica","Jamaica","牙买加",[["Yá",2],["mǎi",3],["jiā",1]],"Americas"],
-  ["🇭🇺","Hungary","Hongarije","匈牙利",[["Xiōng",1],["yá",2],["lì",4]],"Europe"],
-  ["🇷🇴","Romania","Roemenië","罗马尼亚",[["Luó",2],["mǎ",3],["ní",2],["yà",4]],"Europe"],
-  ["🇭🇷","Croatia","Kroatië","克罗地亚",[["Kè",4],["luó",2],["dì",4],["yà",4]],"Europe"],
-  ["🇱🇺","Luxembourg","Luxemburg","卢森堡",[["Lú",2],["sēn",1],["bǎo",3]],"Europe"],
-  ["🇮🇸","Iceland","IJsland","冰岛",[["Bīng",1],["dǎo",3]],"Europe"]
+  ["🇨🇳","China","China","中国",[["Zhōng",1],["guó",2]],"Asia","Chiny"],
+  ["🇺🇸","United States","Verenigde Staten","美国",[["Měi",3],["guó",2]],"Americas","Stany Zjednoczone"],
+  ["🇯🇵","Japan","Japan","日本",[["Rì",4],["běn",3]],"Asia","Japonia"],
+  ["🇬🇧","United Kingdom","Verenigd Koninkrijk","英国",[["Yīng",1],["guó",2]],"Europe","Wielka Brytania"],
+  ["🇫🇷","France","Frankrijk","法国",[["Fǎ",3],["guó",2]],"Europe","Francja"],
+  ["🇩🇪","Germany","Duitsland","德国",[["Dé",2],["guó",2]],"Europe","Niemcy"],
+  ["🇮🇹","Italy","Italië","意大利",[["Yì",4],["dà",4],["lì",4]],"Europe","Włochy"],
+  ["🇪🇸","Spain","Spanje","西班牙",[["Xī",1],["bān",1],["yá",2]],"Europe","Hiszpania"],
+  ["🇷🇺","Russia","Rusland","俄罗斯",[["É",2],["luó",2],["sī",1]],"Europe","Rosja"],
+  ["🇨🇦","Canada","Canada","加拿大",[["Jiā",1],["ná",2],["dà",4]],"Americas","Kanada"],
+  ["🇧🇷","Brazil","Brazilië","巴西",[["Bā",1],["xī",1]],"Americas","Brazylia"],
+  ["🇮🇳","India","India","印度",[["Yìn",4],["dù",4]],"Asia","Indie"],
+  ["🇦🇺","Australia","Australië","澳大利亚",[["Ào",4],["dà",4],["lì",4],["yà",4]],"Oceania","Australia"],
+  ["🇲🇽","Mexico","Mexico","墨西哥",[["Mò",4],["xī",1],["gē",1]],"Americas","Meksyk"],
+  ["🇰🇷","South Korea","Zuid-Korea","韩国",[["Hán",2],["guó",2]],"Asia","Korea Południowa"],
+  ["🇪🇬","Egypt","Egypte","埃及",[["Āi",1],["jí",2]],"Africa","Egipt"],
+  ["🇬🇷","Greece","Griekenland","希腊",[["Xī",1],["là",4]],"Europe","Grecja"],
+  ["🇳🇱","Netherlands","Nederland","荷兰",[["Hé",2],["lán",2]],"Europe","Holandia"],
+  ["🇨🇭","Switzerland","Zwitserland","瑞士",[["Ruì",4],["shì",4]],"Europe","Szwajcaria"],
+  ["🇸🇪","Sweden","Zweden","瑞典",[["Ruì",4],["diǎn",3]],"Europe","Szwecja"],
+  ["🇳🇴","Norway","Noorwegen","挪威",[["Nuó",2],["wēi",1]],"Europe","Norwegia"],
+  ["🇹🇷","Turkey","Turkije","土耳其",[["Tǔ",3],["ěr",3],["qí",2]],"Asia","Turcja"],
+  ["🇦🇷","Argentina","Argentinië","阿根廷",[["Ā",1],["gēn",1],["tíng",2]],"Americas","Argentyna"],
+  ["🇿🇦","South Africa","Zuid-Afrika","南非",[["Nán",2],["fēi",1]],"Africa","Republika Południowej Afryki"],
+  ["🇹🇭","Thailand","Thailand","泰国",[["Tài",4],["guó",2]],"Asia","Tajlandia"],
+  ["🇵🇹","Portugal","Portugal","葡萄牙",[["Pú",2],["táo",2],["yá",2]],"Europe","Portugalia"],
+  ["🇮🇪","Ireland","Ierland","爱尔兰",[["Ài",4],["ěr",3],["lán",2]],"Europe","Irlandia"],
+  ["🇧🇪","Belgium","België","比利时",[["Bǐ",3],["lì",4],["shí",2]],"Europe","Belgia"],
+  ["🇦🇹","Austria","Oostenrijk","奥地利",[["Ào",4],["dì",4],["lì",4]],"Europe","Austria"],
+  ["🇩🇰","Denmark","Denemarken","丹麦",[["Dān",1],["mài",4]],"Europe","Dania"],
+  ["🇫🇮","Finland","Finland","芬兰",[["Fēn",1],["lán",2]],"Europe","Finlandia"],
+  ["🇳🇿","New Zealand","Nieuw-Zeeland","新西兰",[["Xīn",1],["xī",1],["lán",2]],"Oceania","Nowa Zelandia"],
+  ["🇸🇬","Singapore","Singapore","新加坡",[["Xīn",1],["jiā",1],["pō",1]],"Asia","Singapur"],
+  ["🇻🇳","Vietnam","Vietnam","越南",[["Yuè",4],["nán",2]],"Asia","Wietnam"],
+  ["🇮🇩","Indonesia","Indonesië","印度尼西亚",[["Yìn",4],["dù",4],["ní",2],["xī",1],["yà",4]],"Asia","Indonezja"],
+  ["🇮🇱","Israel","Israël","以色列",[["Yǐ",3],["sè",4],["liè",4]],"Asia","Izrael"],
+  ["🇺🇦","Ukraine","Oekraïne","乌克兰",[["Wū",1],["kè",4],["lán",2]],"Europe","Ukraina"],
+  ["🇨🇿","Czechia","Tsjechië","捷克",[["Jié",2],["kè",4]],"Europe","Czechy"],
+  ["🇵🇱","Poland","Polen","波兰",[["Bō",1],["lán",2]],"Europe","Polska"],
+  ["🇸🇷","Suriname","Suriname","苏里南",[["Sū",1],["lǐ",3],["nán",2]],"Americas","Surinam"],
+  ["🇱🇹","Lithuania","Litouwen","立陶宛",[["Lì",4],["táo",2],["wǎn",3]],"Europe","Litwa"],
+  ["🇲🇦","Morocco","Marokko","摩洛哥",[["Mó",2],["luò",4],["gē",1]],"Africa","Maroko"],
+  ["🇵🇭","Philippines","Filipijnen","菲律宾",[["Fēi",1],["lǜ",4],["bīn",1]],"Asia","Filipiny"],
+  ["🇵🇰","Pakistan","Pakistan","巴基斯坦",[["Bā",1],["jī",1],["sī",1],["tǎn",3]],"Asia","Pakistan"],
+  ["🇲🇾","Malaysia","Maleisië","马来西亚",[["Mǎ",3],["lái",2],["xī",1],["yà",4]],"Asia","Malezja"],
+  ["🇲🇳","Mongolia","Mongolië","蒙古",[["Méng",2],["gǔ",3]],"Asia","Mongolia"],
+  ["🇳🇵","Nepal","Nepal","尼泊尔",[["Ní",2],["bó",2],["ěr",3]],"Asia","Nepal"],
+  ["🇳🇬","Nigeria","Nigeria","尼日利亚",[["Ní",2],["rì",4],["lì",4],["yà",4]],"Africa","Nigeria"],
+  ["🇪🇹","Ethiopia","Ethiopië","埃塞俄比亚",[["Āi",1],["sài",4],["é",2],["bǐ",3],["yà",4]],"Africa","Etiopia"],
+  ["🇰🇪","Kenya","Kenia","肯尼亚",[["Kěn",3],["ní",2],["yà",4]],"Africa","Kenia"],
+  ["🇨🇱","Chile","Chili","智利",[["Zhì",4],["lì",4]],"Americas","Chile"],
+  ["🇵🇪","Peru","Peru","秘鲁",[["Bì",4],["lǔ",3]],"Americas","Peru"],
+  ["🇨🇺","Cuba","Cuba","古巴",[["Gǔ",3],["bā",1]],"Americas","Kuba"],
+  ["🇯🇲","Jamaica","Jamaica","牙买加",[["Yá",2],["mǎi",3],["jiā",1]],"Americas","Jamajka"],
+  ["🇭🇺","Hungary","Hongarije","匈牙利",[["Xiōng",1],["yá",2],["lì",4]],"Europe","Węgry"],
+  ["🇷🇴","Romania","Roemenië","罗马尼亚",[["Luó",2],["mǎ",3],["ní",2],["yà",4]],"Europe","Rumunia"],
+  ["🇭🇷","Croatia","Kroatië","克罗地亚",[["Kè",4],["luó",2],["dì",4],["yà",4]],"Europe","Chorwacja"],
+  ["🇱🇺","Luxembourg","Luxemburg","卢森堡",[["Lú",2],["sēn",1],["bǎo",3]],"Europe","Luksemburg"],
+  ["🇮🇸","Iceland","IJsland","冰岛",[["Bīng",1],["dǎo",3]],"Europe","Islandia"]
 ];
 
 const ORDER = ["Europe","Asia","Africa","Americas","Oceania"];
+const CONT = {
+  Europe:   {en:"Europe",   nl:"Europa",  pl:"Europa"},
+  Asia:     {en:"Asia",     nl:"Azië",    pl:"Azja"},
+  Africa:   {en:"Africa",   nl:"Afrika",  pl:"Afryka"},
+  Americas: {en:"Americas", nl:"Amerika", pl:"Ameryka"},
+  Oceania:  {en:"Oceania",  nl:"Oceanië", pl:"Oceania"}
+};
+const UI = {
+  all:   {en:"All", nl:"Alle", pl:"Wszystkie"},
+  hear:  {en:" — tap to hear it in Chinese", nl:" — tik om het in het Chinees te horen", pl:" — dotknij, żeby usłyszeć po chińsku"},
+  hide:  {en:"Hide names", nl:"Namen verbergen", pl:"Ukryj nazwy"},
+  show:  {en:"Show names", nl:"Namen tonen", pl:"Pokaż nazwy"},
+  sys:   {en:"Until the recordings load, the tiles use the system Chinese voice.", nl:"Tot de opnames geladen zijn, gebruiken de tegels de Chinese systeemstem.", pl:"Dopóki nagrania się nie wczytają, kafelki używają chińskiego głosu systemu."},
+  off:   {en:"The sound is being re-recorded with a native speaker. Tap a tile to see the pinyin and tone colours; the audio comes back soon.", nl:"Het geluid wordt opnieuw opgenomen. Tik op een tegel voor de pinyin en de toonkleuren; het geluid komt snel terug.", pl:"Dźwięk jest nagrywany od nowa. Dotknij kafelka, żeby zobaczyć pinyin i kolory tonów; dźwięk wkrótce wróci."}
+};
+function T(v){ return window.HH ? HH.t(v) : v.en; }
+function nameOf(row){ return T({en:row[1], nl:row[2], pl:row[6]}); }
 
 // Audio files are cached for a year (see _headers). Bump this after
 // re-recording any clip, or browsers will keep serving the old one.
@@ -224,8 +242,10 @@ let zhVoice = null;
 // the page renders empty, so everything below treats audio as optional.
 const TTS = (function(){ try { return window.speechSynthesis || null; } catch(e){ return null; } })();
 
+let lastNote = null;
 function note(msg){
   const n = document.getElementById("audionote");
+  if(typeof msg === "object"){ lastNote = msg; msg = T(msg); } else if(!msg) lastNote = null;
   if(n) n.textContent = msg;
 }
 
@@ -241,7 +261,7 @@ DATA.forEach(function(row){
   b.className = "tile";
   b.type = "button";
   b.setAttribute("data-cont", cont);
-  b.setAttribute("aria-label", en + " \u2014 tap to hear it in Chinese");
+  b.setAttribute("aria-label", nameOf(row) + T(UI.hear));
 
   const pinyin = syls.map(function(s){ return '<span class="t' + s[1] + '">' + s[0] + '</span>'; }).join("");
   const key = keyFor(syls);
@@ -252,7 +272,7 @@ DATA.forEach(function(row){
     '<span class="flag">' + flagHtml + '</span>' +
     '<span class="hanzi" data-n="' + hanzi.length + '">' + hanzi + '</span>' +
     '<span class="pinyin">' + pinyin + '</span>' +
-    '<span class="en">' + en + '<span class="nl">' + nl + '</span></span>';
+    '<span class="en">' + nameOf(row) + '</span>';
 
   b.addEventListener("click", function(){
     b.className = "tile on";
@@ -271,13 +291,14 @@ function makeFilter(label, value, count){
   b.type = "button";
   b.setAttribute("data-value", value);
   b.setAttribute("aria-pressed", value === "all" ? "true" : "false");
-  b.innerHTML = label + '<span class="n">' + count + '</span>';
+  b.innerHTML = '<span class="lab"></span><span class="n">' + count + '</span>';
+  b.firstChild.textContent = T(label);
   b.addEventListener("click", function(){ applyFilter(value); });
   filters.appendChild(b);
 }
 
-makeFilter("All", "all", DATA.length);
-ORDER.forEach(function(c){ if(counts[c]) makeFilter(c, c, counts[c]); });
+makeFilter(UI.all, "all", DATA.length);
+ORDER.forEach(function(c){ if(counts[c]) makeFilter(CONT[c], c, counts[c]); });
 
 function applyFilter(value){
   const fs = filters.querySelectorAll(".filt");
@@ -294,9 +315,26 @@ const guessBtn = document.getElementById("guess");
 guessBtn.addEventListener("click", function(){
   const on = guessBtn.getAttribute("aria-pressed") === "true";
   guessBtn.setAttribute("aria-pressed", String(!on));
-  guessBtn.textContent = on ? "Hide names" : "Show names";
+  guessBtn.textContent = T(on ? UI.hide : UI.show);
   const es = document.querySelectorAll(".en");
   for(let i=0;i<es.length;i++) es[i].className = on ? "en" : "en hidden";
+});
+guessBtn.textContent = T(UI.hide);
+
+/* ---- Language switch: rewrite names and labels in place ---- */
+if(window.HH) HH.on(function(){
+  const ts = grid.querySelectorAll(".tile");
+  for(let i=0;i<ts.length;i++){
+    ts[i].querySelector(".en").textContent = nameOf(DATA[i]);
+    ts[i].setAttribute("aria-label", nameOf(DATA[i]) + T(UI.hear));
+  }
+  const fs = filters.querySelectorAll(".filt");
+  for(let i=0;i<fs.length;i++){
+    const v = fs[i].getAttribute("data-value");
+    fs[i].firstChild.textContent = T(v === "all" ? UI.all : CONT[v]);
+  }
+  guessBtn.textContent = T(guessBtn.getAttribute("aria-pressed") === "true" ? UI.show : UI.hide);
+  if(lastNote) note(T(lastNote));
 });
 
 document.getElementById("reset").addEventListener("click", function(){
@@ -343,11 +381,11 @@ function pickVoice(){
   zhVoice = vs.filter(function(v){ return /^zh[-_]CN/i.test(v.lang); })[0] ||
             vs.filter(function(v){ return /^zh/i.test(v.lang); })[0] || null;
   if(usingFiles || !zhVoice) return;
-  note("Until the recordings load, the tiles use the system Chinese voice.");
+  note(UI.sys);
 }
 
 if(!AUDIO_ENABLED){
-  note("The sound is being re-recorded with a native speaker. Tap a tile to see the pinyin and tone colours; the audio comes back soon.");
+  note(UI.off);
 } else if(TTS){
   try { TTS.onvoiceschanged = pickVoice; } catch(e){}
   pickVoice();

@@ -1,33 +1,47 @@
 {
   "title": "HeHe Chinese",
-  "tagline": "Things we make to learn Mandarin together — with sound, pictures and games.",
   "items": [
     {
-      "title": "Countries in Chinese",
-      "subtitle": "59 countries, with flags",
-      "description": "Look at the flag, say the country in Chinese, then tap to hear it.",
+      "title": {
+        "en": "Countries in Chinese",
+        "nl": "Landen in het Chinees",
+        "pl": "Kraje po chińsku"
+      },
+      "subtitle": {
+        "en": "59 countries, with flags",
+        "nl": "59 landen, met vlaggen",
+        "pl": "59 krajów z flagami"
+      },
+      "description": {
+        "en": "Look at the flag, say the country in Chinese, then tap to hear it.",
+        "nl": "Kijk naar de vlag, zeg het land in het Chinees en tik om het te horen.",
+        "pl": "Popatrz na flagę, powiedz nazwę kraju po chińsku i dotknij, żeby usłyszeć."
+      },
       "icon": "img/countries.png",
       "href": "countries/",
       "status": "live",
-      "tags": [
-        "recognition",
-        "audio"
-      ],
       "emoji": "🌍",
       "zh": "国家"
     },
     {
-      "title": "Words from the book",
-      "subtitle": "70 words · 10 sentence patterns",
-      "description": "Every word from the textbook, lesson by lesson. Tap to hear it.",
+      "title": {
+        "en": "Words from the book",
+        "nl": "Woorden uit het boek",
+        "pl": "Słowa z podręcznika"
+      },
+      "subtitle": {
+        "en": "70 words · 10 sentence patterns",
+        "nl": "70 woorden · 10 zinspatronen",
+        "pl": "70 słów · 10 wzorów zdań"
+      },
+      "description": {
+        "en": "Every word from the textbook, lesson by lesson. Tap to hear it.",
+        "nl": "Alle woorden uit het lesboek, les voor les. Tik om ze te horen.",
+        "pl": "Wszystkie słowa z podręcznika, lekcja po lekcji. Dotknij, żeby usłyszeć."
+      },
       "icon": "img/book2.png",
       "href": "book2/",
       "status": "live",
-      "tags": [
-        "textbook",
-        "recognition",
-        "audio"
-      ],
       "emoji": "📗",
       "zh": "幼儿汉语 2"
     },
@@ -37,10 +51,6 @@
       "description": "A large hanzi fills the screen, you guess the meaning out loud, then the pinyin and English appear with the spoken word.",
       "icon": "img/guess-along-videos.png",
       "status": "building",
-      "tags": [
-        "video",
-        "recognition"
-      ],
       "emoji": "🎬",
       "hidden": true
     },
@@ -50,9 +60,6 @@
       "description": "Cut-out cards for the characters we are working on, in the same tone colours as the rest of the site.",
       "icon": "img/printable-flashcards.png",
       "status": "idea",
-      "tags": [
-        "print"
-      ],
       "emoji": "🖨️",
       "hidden": true
     }
@@ -61,37 +68,72 @@
     {
       "id": "eat-drink",
       "current": true,
-      "label": "This week's theme",
+      "label": {
+        "en": "This week's theme",
+        "nl": "Thema van deze week",
+        "pl": "Temat tygodnia"
+      },
       "zh": "吃和喝",
-      "title": "Eating & drinking",
-      "nl": "Eten & drinken",
+      "title": {
+        "en": "Eating & drinking",
+        "nl": "Eten & drinken",
+        "pl": "Jedzenie i picie"
+      },
       "links": [
         {
-          "title": "Food",
+          "title": {
+            "en": "Food",
+            "nl": "Eten",
+            "pl": "Jedzenie"
+          },
           "zh": "吃的",
-          "sub": "60 words · listening game",
+          "sub": {
+            "en": "60 words · listening game",
+            "nl": "60 woorden · luisterspel",
+            "pl": "60 słów · gra słuchowa"
+          },
           "href": "food/",
           "icon": "food/img/ping2guo3.png",
           "emoji": "🍎"
         },
         {
-          "title": "Drinks",
+          "title": {
+            "en": "Drinks",
+            "nl": "Drinken",
+            "pl": "Napoje"
+          },
           "zh": "喝的",
-          "sub": "13 drinks · listening game",
+          "sub": {
+            "en": "13 drinks · listening game",
+            "nl": "13 drankjes · luisterspel",
+            "pl": "13 napojów · gra słuchowa"
+          },
           "href": "drinks/",
           "icon": "drinks/img/niu2nai3.png",
           "emoji": "🥛"
         },
         {
-          "title": "Class posters",
+          "title": {
+            "en": "Class posters",
+            "nl": "Klassenposters",
+            "pl": "Plakaty z lekcji"
+          },
           "zh": "你吃了吗？",
-          "sub": "The posters, with sound",
+          "sub": {
+            "en": "The posters, with sound",
+            "nl": "De posters, met geluid",
+            "pl": "Plakaty z dźwiękiem"
+          },
           "href": "dialogues/",
           "icon": "",
           "emoji": "💬"
         },
         {
-          "title": "Book lessons 3–4",
+          "title": {
+            "en": "Book lessons 3–4",
+            "nl": "Boek: les 3–4",
+            "pl": "Podręcznik: lekcje 3–4"
+          },
           "zh": "你吃什么 · 我喝牛奶",
           "sub": "幼儿汉语 2",
           "href": "book2/#lesson-3",

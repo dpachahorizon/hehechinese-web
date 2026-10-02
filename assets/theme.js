@@ -1,9 +1,10 @@
 /* Shared engine for theme word pages (food, drinks, …).
    Each page defines window.PAGE before loading this file:
    { audio: bool, audioV: "1",
-     cats: [[id, zh, pinyinMarked, en, nl], …],            // filter buttons (optional)
-     words: [[key, hz, [[syl, tone]…], en, nl, emoji, cat, img], …],
-     sentences: [[key, zh, en, nl], …],
+     cats: [[id, zh, pinyinMarked, en, nl, pl], …],        // filter buttons (optional)
+     words: [[key, hz, [[syl, tone]…], en, nl, emoji, cat, img, pl], …],
+     sentences: [[key, zh, en, nl, pl], …],
+   Meanings and buttons follow the site language (assets/lang.js).
      rounds: 10, options: 6 }
    Two modes: Learn (tap a tile to hear it) and Game (hear a word, find it). */
 (function(){
@@ -14,6 +15,32 @@
 
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  var UI = {
+    all:     {en:"All", nl:"Alle", pl:"Wszystkie"},
+    tapHear: {en:" — tap to hear it in Chinese", nl:" — tik om het in het Chinees te horen", pl:" — dotknij, żeby usłyszeć po chińsku"},
+    sentence:{en:"Say it in a sentence", nl:"Zeg het in een zin", pl:"Powiedz to w zdaniu"},
+    play:    {en:"▶ Play", nl:"▶ Luister", pl:"▶ Posłuchaj"},
+    find:    {en:"Listen and find", nl:"Luister en zoek", pl:"Posłuchaj i znajdź"},
+    introP:  {en:"You will hear a word. Tap the right picture.", nl:"Je hoort een woord. Tik op het goede plaatje.", pl:"Usłyszysz słowo. Dotknij właściwego obrazka."},
+    introC:  {en:"You will hear a word. Tap the right character.", nl:"Je hoort een woord. Tik op het goede teken.", pl:"Usłyszysz słowo. Dotknij właściwego znaku."},
+    rounds:  {en:" rounds.", nl:" rondes.", pl:" rund."},
+    start:   {en:"▶ Start", nl:"▶ Start", pl:"▶ Start"},
+    kindP:   {en:"Find the picture", nl:"Zoek het plaatje", pl:"Znajdź obrazek"},
+    kindC:   {en:"Find the character", nl:"Zoek het teken", pl:"Znajdź znak"},
+    again:   {en:"🔊 Listen again", nl:"🔊 Nog een keer", pl:"🔊 Jeszcze raz"},
+    round:   {en:"Round ", nl:"Ronde ", pl:"Runda "},
+    option:  {en:"option ", nl:"keuze ", pl:"opcja "},
+    great:   {en:"Great!", nl:"Super!", pl:"Super!"},
+    good:    {en:"Well done!", nl:"Goed zo!", pl:"Brawo!"},
+    keep:    {en:"Keep going!", nl:"Ga zo door!", pl:"Tak trzymaj!"},
+    first:   {en:" right first time", nl:" in één keer goed", pl:" dobrze za pierwszym razem"},
+    replay:  {en:"▶ Play again", nl:"▶ Nog een keer spelen", pl:"▶ Zagraj jeszcze raz"},
+    hide:    {en:"Hide names", nl:"Namen verbergen", pl:"Ukryj nazwy"},
+    show:    {en:"Show names", nl:"Namen tonen", pl:"Pokaż nazwy"},
+    soon:    {en:"Sound is being recorded — coming very soon.", nl:"Het geluid wordt opgenomen — komt heel snel.", pl:"Dźwięk jest w trakcie nagrywania — już niedługo."}
+  };
+  function t(v){ return window.HH ? HH.t(v) : (typeof v === "object" ? v.en : v); }
+  function meaning(w){ return t({en:w[3], nl:w[4], pl:w[8]}); }
   function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 
   /* ---------- audio ---------- */
@@ -47,6 +74,7 @@
   function buildFilters(){
     var box = $("filters"); if(!box) return;
     if(C.length < 2){ box.hidden = true; return; }
+    box.innerHTML = "";
     function btn(label, value){
       var b = document.createElement("button");
       b.type = "button"; b.className = "filt"; b.setAttribute("data-v", value);
@@ -55,8 +83,8 @@
       b.addEventListener("click", function(){ current = value; syncFilters(); renderGrid(); if(mode === "game") showStart(); });
       box.appendChild(b);
     }
-    btn("All", "all");
-    C.forEach(function(c){ btn('<span class="cjk">' + esc(c[1]) + '</span>' + esc(c[3]), c[0]); });
+    btn(esc(t(UI.all)), "all");
+    C.forEach(function(c){ btn('<span class="cjk">' + esc(c[1]) + '</span>' + esc(t({en:c[3], nl:c[4], pl:c[5]})), c[0]); });
   }
   function syncFilters(){
     var fs = document.querySelectorAll(".filt");
@@ -69,22 +97,22 @@
     pool().forEach(function(w){
       var b = document.createElement("button");
       b.type = "button"; b.className = "tile";
-      b.setAttribute("aria-label", w[3] + " — tap to hear it in Chinese");
+      b.setAttribute("aria-label", meaning(w) + t(UI.tapHear));
       b.innerHTML = '<span class="pic">' + picHtml(w) + '</span>' +
         '<span class="hanzi" data-n="' + w[1].length + '">' + esc(w[1]) + '</span>' +
         '<span class="pinyin">' + pinyinHtml(w[2]) + '</span>' +
-        '<span class="en">' + esc(w[3]) + '<span class="nl">' + esc(w[4]) + '</span></span>';
+        '<span class="en">' + esc(meaning(w)) + '</span>';
       b.addEventListener("click", function(){ b.classList.add("on"); say(w[0]); });
       g.appendChild(b);
     });
   }
   function renderPattern(){
     var box = $("pattern"); if(!box || !S.length){ if(box) box.hidden = true; return; }
-    var h = '<h2>Say it in a sentence</h2>';
+    var h = '<h2>' + esc(t(UI.sentence)) + '</h2>';
     S.forEach(function(s){
       h += '<div class="line"><span class="zh">' + esc(s[1]) + '</span>' +
-           '<button class="say" type="button" data-k="' + esc(s[0]) + '">▶ Play</button>' +
-           '<span class="tr">' + esc(s[2]) + '<span class="nl">' + esc(s[3]) + '</span></span></div>';
+           '<button class="say" type="button" data-k="' + esc(s[0]) + '">' + esc(t(UI.play)) + '</button>' +
+           '<span class="tr">' + esc(t({en:s[2], nl:s[3], pl:s[4]})) + '</span></div>';
     });
     box.innerHTML = h;
     var bs = box.querySelectorAll(".say");
@@ -97,12 +125,12 @@
   function showStart(){
     var box = gameBox();
     box.innerHTML =
-      '<div class="start"><h2>听一听，找一找 · Listen and find</h2>' +
-      '<p>You will hear a word. Tap the right ' + (g.kind === "pics" ? "picture" : "character") + '. ' + ROUNDS + ' rounds.</p>' +
-      '<button class="big" type="button" id="go">▶ Start</button>' +
+      '<div class="start"><h2>听一听，找一找 · ' + esc(t(UI.find)) + '</h2>' +
+      '<p>' + esc(t(g.kind === "pics" ? UI.introP : UI.introC)) + ' ' + ROUNDS + esc(t(UI.rounds)) + '</p>' +
+      '<button class="big" type="button" id="go">' + esc(t(UI.start)) + '</button>' +
       '<div class="kind"><span class="seg" role="group" aria-label="Game type">' +
-      '<button type="button" data-kind="pics" aria-pressed="' + (g.kind === "pics") + '">Find the picture</button>' +
-      '<button type="button" data-kind="chars" aria-pressed="' + (g.kind === "chars") + '">Find the character</button></span></div></div>';
+      '<button type="button" data-kind="pics" aria-pressed="' + (g.kind === "pics") + '">' + esc(t(UI.kindP)) + '</button>' +
+      '<button type="button" data-kind="chars" aria-pressed="' + (g.kind === "chars") + '">' + esc(t(UI.kindC)) + '</button></span></div></div>';
     $("go").addEventListener("click", startGame);
     var ks = box.querySelectorAll("[data-kind]");
     for(var i=0;i<ks.length;i++) ks[i].addEventListener("click", function(){ g.kind = this.getAttribute("data-kind"); showStart(); });
@@ -119,11 +147,11 @@
     var others = shuffle(pl.filter(function(w){ return w[0] !== g.target[0]; })).slice(0, Math.min(OPTS, pl.length) - 1);
     var opts = shuffle(others.concat([g.target]));
     var box = gameBox();
-    var h = '<div class="gbar"><button class="again" type="button" id="again">🔊 Listen again</button>' +
-            '<span class="round">Round ' + g.round + ' / ' + ROUNDS + '</span>' +
+    var h = '<div class="gbar"><button class="again" type="button" id="again">' + esc(t(UI.again)) + '</button>' +
+            '<span class="round">' + esc(t(UI.round)) + g.round + ' / ' + ROUNDS + '</span>' +
             '<span class="score">⭐ ' + g.score + '</span></div><div class="opts">';
     opts.forEach(function(w, i){
-      h += '<button class="opt" type="button" data-i="' + i + '" aria-label="option ' + (i+1) + '">' +
+      h += '<button class="opt" type="button" data-i="' + i + '" aria-label="' + esc(t(UI.option)) + (i+1) + '">' +
            (g.kind === "pics" ? '<span class="pic">' + picHtml(w) + '</span>' : '<span class="hanzi">' + esc(w[1]) + '</span>') +
            '<span class="pinyin">' + pinyinHtml(w[2]) + '</span></button>';
     });
@@ -153,9 +181,9 @@
     var pct = g.score / ROUNDS;
     var stars = pct >= 0.9 ? "⭐⭐⭐" : pct >= 0.6 ? "⭐⭐" : "⭐";
     gameBox().innerHTML = '<div class="done"><div class="stars">' + stars + '</div>' +
-      '<h2>' + (pct >= 0.9 ? "太棒了！ Great!" : pct >= 0.6 ? "很好！ Well done!" : "加油！ Keep going!") + '</h2>' +
-      '<p>' + g.score + ' / ' + ROUNDS + ' right first time</p>' +
-      '<button class="big" type="button" id="again2">▶ Play again</button></div>';
+      '<h2>' + (pct >= 0.9 ? "太棒了！ " + esc(t(UI.great)) : pct >= 0.6 ? "很好！ " + esc(t(UI.good)) : "加油！ " + esc(t(UI.keep))) + '</h2>' +
+      '<p>' + g.score + ' / ' + ROUNDS + esc(t(UI.first)) + '</p>' +
+      '<button class="big" type="button" id="again2">' + esc(t(UI.replay)) + '</button></div>';
     $("again2").addEventListener("click", startGame);
   }
 
@@ -180,12 +208,22 @@
   var ms = document.querySelectorAll("[data-mode]");
   for(var i=0;i<ms.length;i++) ms[i].addEventListener("click", function(){ setMode(this.getAttribute("data-mode")); });
   var hidden = false;
+  function labelGuess(){ $("guess").textContent = t(hidden ? UI.show : UI.hide); }
   $("guess").addEventListener("click", function(){
     hidden = !hidden;
-    document.body.classList.toggle("names-hidden", hidden);
+    if(hidden) document.body.classList.add("names-hidden"); else document.body.classList.remove("names-hidden");
     this.setAttribute("aria-pressed", String(hidden));
-    this.textContent = hidden ? "Show names" : "Hide names";
+    labelGuess();
   });
-  if(!P.audio){ var n = $("audionote"); if(n) n.textContent = "Sound is being recorded — coming very soon."; }
+  labelGuess();
+  function labelNote(){ if(!P.audio){ var n = $("audionote"); if(n) n.textContent = t(UI.soon); } }
+  labelNote();
+  if(window.HH) HH.on(function(){
+    renderGrid();
+    try { buildFilters(); } catch(e){}
+    try { renderPattern(); } catch(e){}
+    labelGuess(); labelNote();
+    if(mode === "game") showStart();
+  });
   if(location.hash === "#game") setMode("game");
 })();
