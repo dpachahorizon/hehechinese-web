@@ -196,9 +196,9 @@ function render(data){
   });
 
   const foot = document.getElementById("foot");
-  foot.textContent =
-    items.length + " things listed, " + live + " ready to use. " +
-    "Everything here is made for Helena and Henryk, and shared in case it is useful to someone else. ";
+  foot.innerHTML =
+    'Made by a dad, with guidance from their teacher <span lang="zh-Hans" style="font-family:var(--cjk)">刘老师</span>, ' +
+    'for Helena, Henryk and all the children learning Chinese with them. · ';
   const cr = document.createElement("a");
   cr.href = "credits/"; cr.textContent = "Credits";
   foot.appendChild(cr);
