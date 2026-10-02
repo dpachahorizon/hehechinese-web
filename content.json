@@ -1,6 +1,6 @@
 {
   "title": "HeHe Chinese",
-  "tagline": "Things we are making to learn Mandarin.",
+  "tagline": "Things we make to learn Mandarin together — with sound, pictures and games.",
   "items": [
     {
       "title": "Countries in Chinese",
@@ -39,7 +39,8 @@
         "video",
         "recognition"
       ],
-      "emoji": "🎬"
+      "emoji": "🎬",
+      "hidden": true
     },
     {
       "title": "Printable flashcards",
@@ -50,7 +51,8 @@
       "tags": [
         "print"
       ],
-      "emoji": "🖨️"
+      "emoji": "🖨️",
+      "hidden": true
     }
   ],
   "themes": [
