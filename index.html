@@ -20,7 +20,6 @@
     --line:#CFDEEA;
     --glow:#FFD76B;
 
-    --live:#1E8E52;
     --building:#E8871E;
     --idea:#7A8794;
 
@@ -51,43 +50,18 @@
   @media (max-width:560px){.brand img{width:4rem;height:4rem}.brand .wm{font-size:2.3rem}}
   .tagline{margin:8px 0 0;color:var(--ink-soft);font-size:1.05rem;max-width:46ch;line-height:1.45}
 
-  .cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
-
-  .card{
-    border:2px solid var(--line);background:var(--paper);border-radius:20px;
-    padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;
-    text-decoration:none;color:inherit;
-  }
-  a.card:hover{border-color:#9EBBD2}
-  a.card:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
-  .card.soon{opacity:.72;border-style:dashed}
-
-  .top{display:flex;align-items:flex-start;gap:12px}
-  .icon{font-size:2rem;line-height:1;
+  .cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .card .d{font-size:.9rem;color:var(--ink-soft);line-height:1.45;margin:6px 0 0;font-weight:500}
+  .card.soon{opacity:.6;border-style:dashed}
+  .icon{font-size:2rem;line-height:1;flex:none;
     font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
-  .icon img{display:block;width:2.8rem;height:2.8rem;object-fit:contain}
-  footer a{color:inherit}
+  .icon img{display:block;width:2.6rem;height:2.6rem;object-fit:contain}
   .titles{flex:1;min-width:0}
   .titles > span{display:block}
-  .tlink .s{font-size:.82rem;margin-top:1px}
-  .t{font-size:1.22rem;font-weight:700;line-height:1.2}
-  .s{font-size:.87rem;color:var(--ink-soft);font-weight:600;margin-top:3px}
-
-  .d{font-size:.95rem;color:var(--ink-soft);line-height:1.5;margin:0}
-
-  .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:6px}
-  .badge{
-    font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
-    padding:4px 10px;border-radius:999px;color:#fff;
-  }
-  .badge.live{background:var(--live)}
-  .badge.building{background:var(--building)}
-  .badge.idea{background:var(--idea)}
-  .tag{font-size:.78rem;font-weight:600;color:var(--ink-soft);
-    border:2px solid var(--line);padding:3px 9px;border-radius:999px}
-
-  .open{margin-left:auto;font-size:.9rem;font-weight:700;color:var(--ink)}
-
+  .t{font-size:1.08rem;font-weight:700;line-height:1.2}
+  .s{font-size:.82rem;color:var(--ink-soft);font-weight:600;margin-top:1px}
+  .zh{font-family:var(--cjk);font-weight:700;color:var(--ink-soft);font-size:.9rem}
+  footer a{color:inherit}
 
   /* current theme */
   .theme{background:var(--paper);border:3px solid var(--glow);border-radius:24px;padding:20px 22px 22px;margin-bottom:30px}
@@ -96,13 +70,15 @@
   .theme h2 .cjk{font-family:var(--cjk);margin-right:.35em}
   .theme .nl{color:var(--ink-soft);font-weight:600}
   .tlinks{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:14px}
-  .tlink{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none;color:inherit;background:#FBFDFF}
-  .tlink:hover{border-color:#9EBBD2}
-  .tlink:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
-  .tlink .icon img{width:2.6rem;height:2.6rem}
-  .tlink .t{font-size:1.08rem}
-  .tlink .zh{font-family:var(--cjk);font-weight:700;color:var(--ink-soft);font-size:.9rem}
-  .sec{font-size:1rem;color:var(--ink-soft);margin:0 0 12px;font-weight:700}
+  .tlink,.card{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:16px;
+    padding:14px 16px;text-decoration:none;color:inherit;background:#FBFDFF;
+    transition:border-color .15s,transform .15s,box-shadow .15s}
+  a.tlink:hover,a.card:hover{border-color:#9EBBD2;transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,50,79,.08)}
+  a.tlink:focus-visible,a.card:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+  .card{background:var(--paper);align-items:flex-start}
+  .sec{margin:0 0 12px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  .sec .cjk{font-family:var(--cjk);letter-spacing:0;margin-right:.5em;font-size:.95rem}
+  @media (prefers-reduced-motion:reduce){.tlink,.card{transition:none}a.tlink:hover,a.card:hover{transform:none}}
   footer{margin-top:40px;border-top:2px dashed var(--line);padding-top:16px;
     font-size:.85rem;color:var(--ink-soft);line-height:1.5}
 </style>
@@ -116,7 +92,7 @@
   </header>
 
   <section class="theme" id="theme" hidden></section>
-  <h2 class="sec" id="always" hidden>Always here</h2>
+  <h2 class="sec" id="always" hidden><span class="cjk" lang="zh-Hans">随时练</span>Practise any time</h2>
   <main class="cards" id="cards"></main>
 
   <footer id="foot"></footer>
@@ -162,42 +138,30 @@ function render(data){
   try { renderTheme(data.themes); } catch(e){}
 
   const items = (data.items || []).filter(function(it){ return !it.hidden; });
-  let live = 0;
 
   items.forEach(function(it){
     const status = it.status || "idea";
     const linked = !!it.href && status === "live";
-    if(status === "live") live++;
 
     const el = document.createElement(linked ? "a" : "div");
     el.className = "card" + (linked ? "" : " soon");
     if(linked) el.setAttribute("href", it.href);
 
-    const tags = (it.tags || []).map(function(t){
-      return '<span class="tag">' + esc(t) + '</span>';
-    }).join("");
-
     el.innerHTML =
-      '<div class="top">' +
-        '<span class="icon">' + iconHtml(it) + '</span>' +
-        '<span class="titles">' +
-          '<span class="t">' + esc(it.title) + '</span>' +
-          (it.subtitle ? '<span class="s">' + esc(it.subtitle) + '</span>' : '') +
-        '</span>' +
-      '</div>' +
-      (it.description ? '<p class="d">' + esc(it.description) + '</p>' : '') +
-      '<div class="foot">' +
-        '<span class="badge ' + esc(status) + '">' + esc(status) + '</span>' +
-        tags +
-        (linked ? '<span class="open">Open &rarr;</span>' : '') +
-      '</div>';
+      '<span class="icon">' + iconHtml(it) + '</span>' +
+      '<span class="titles">' +
+        '<span class="t">' + esc(it.title) + '</span>' +
+        (it.zh ? '<span class="zh">' + esc(it.zh) + '</span>' : '') +
+        (it.subtitle ? '<span class="s">' + esc(it.subtitle) + '</span>' : '') +
+        (it.description ? '<span class="d">' + esc(it.description) + '</span>' : '') +
+      '</span>';
 
     CARDS.appendChild(el);
   });
 
   const foot = document.getElementById("foot");
   foot.innerHTML =
-    'Made by a dad, with guidance from their teacher <span lang="zh-Hans" style="font-family:var(--cjk)">刘荣芳</span> (Liú Róngfāng), ' +
+    'Made by a dad with help from their teacher <span lang="zh-Hans" style="font-family:var(--cjk)">刘老师</span>, ' +
     'for Helena, Henryk and all the children learning Chinese with them. · ';
   const cr = document.createElement("a");
   cr.href = "credits/"; cr.textContent = "Credits";
@@ -206,11 +170,8 @@ function render(data){
 
 function fallback(msg){
   CARDS.innerHTML =
-    '<div class="card soon"><div class="top">' +
-    '<span class="icon">🌍</span><span class="titles">' +
-    '<span class="t">Countries in Chinese</span>' +
-    '<span class="s">59 countries with audio</span></span></div>' +
-    '<div class="foot"><a class="open" href="countries/">Open &rarr;</a></div></div>';
+    '<a class="card" href="countries/"><span class="icon">🌍</span><span class="titles">' +
+    '<span class="t">Countries in Chinese</span><span class="s">59 countries with audio</span></span></a>';
   document.getElementById("foot").textContent = msg;
 }
 

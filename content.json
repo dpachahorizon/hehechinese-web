@@ -4,8 +4,8 @@
   "items": [
     {
       "title": "Countries in Chinese",
-      "subtitle": "59 countries · flag, hanzi, pinyin, audio",
-      "description": "Look at the flag, say the country in Chinese, then tap to hear it. Pinyin is coloured by tone. Filter by continent.",
+      "subtitle": "59 countries, with flags",
+      "description": "Look at the flag, say the country in Chinese, then tap to hear it.",
       "icon": "img/countries.png",
       "href": "countries/",
       "status": "live",
@@ -13,12 +13,13 @@
         "recognition",
         "audio"
       ],
-      "emoji": "🌍"
+      "emoji": "🌍",
+      "zh": "国家"
     },
     {
       "title": "Words from the book",
-      "subtitle": "幼儿汉语 2 · 70 words, 10 sentence patterns, audio",
-      "description": "Every word from Helena's textbook, lesson by lesson. Picture, hanzi, tone-coloured pinyin, and the A/B sentence pattern of each lesson — tap to hear.",
+      "subtitle": "70 words · 10 sentence patterns",
+      "description": "Every word from the textbook, lesson by lesson. Tap to hear it.",
       "icon": "img/book2.png",
       "href": "book2/",
       "status": "live",
@@ -27,7 +28,8 @@
         "recognition",
         "audio"
       ],
-      "emoji": "📗"
+      "emoji": "📗",
+      "zh": "幼儿汉语 2"
     },
     {
       "title": "Guess-along videos",
@@ -67,7 +69,7 @@
         {
           "title": "Food",
           "zh": "吃的",
-          "sub": "60 words · listen-and-find game",
+          "sub": "60 words · listening game",
           "href": "food/",
           "icon": "food/img/ping2guo3.png",
           "emoji": "🍎"
@@ -75,7 +77,7 @@
         {
           "title": "Drinks",
           "zh": "喝的",
-          "sub": "13 drinks · listen-and-find game",
+          "sub": "13 drinks · listening game",
           "href": "drinks/",
           "icon": "drinks/img/niu2nai3.png",
           "emoji": "🥛"
