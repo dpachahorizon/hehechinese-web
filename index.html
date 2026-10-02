@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HeHe Chinese</title>
+<title>héhéChinese · HeHe Chinese</title>
 <meta name="description" content="Things we are making to learn Mandarin.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,21 +41,15 @@
   .wrap{max-width:1080px;margin:0 auto}
 
   header{margin-bottom:34px}
-  .hero{display:flex;flex-wrap:wrap;align-items:center;gap:22px 36px}
-  .hehe{display:flex;gap:10px}
-  .zi{display:flex;flex-direction:column;align-items:center;background:var(--paper);border:2px solid var(--line);
-      border-radius:22px;padding:10px 16px 12px;min-width:6.4rem}
-  .zi .py{font-size:1.35rem;font-weight:700;color:#1E8E52;line-height:1}
-  .zi .hz{font-family:var(--cjk);font-size:4.2rem;font-weight:700;line-height:1.15}
-  .zi .gl{font-size:.92rem;font-weight:700;color:var(--ink-soft);line-height:1.1}
-  .zi .gl small{display:block;font-weight:600;color:#8CA3B6;font-size:.8rem}
-  .plus{align-self:center;font-size:1.6rem;font-weight:700;color:var(--ink-soft)}
-  h1{font-size:2.6rem;font-weight:700;margin:0;line-height:1.02;letter-spacing:-.01em}
-  h1 .t2{color:#1E8E52}
-  .says{margin:6px 0 0;font-size:1.05rem;font-weight:600;line-height:1.4}
-  .says .t2{color:#1E8E52;font-weight:700}
+  .hero{display:block}
+  .brand{display:flex;align-items:center;gap:14px;margin:0;font-weight:400}
+  .brand img{width:5.2rem;height:5.2rem;flex:none}
+  .brand .wm{font-size:3rem;line-height:1;letter-spacing:-.01em;color:#1C1A24;font-weight:500}
+  .brand .wm b{font-weight:800}
+  .says{margin:12px 0 0;font-size:1.05rem;font-weight:600;line-height:1.4;color:#1C1A24}
+  .says .cjk{font-family:var(--cjk);font-weight:700}
+  @media (max-width:560px){.brand img{width:4rem;height:4rem}.brand .wm{font-size:2.3rem}}
   .tagline{margin:8px 0 0;color:var(--ink-soft);font-size:1.05rem;max-width:46ch;line-height:1.45}
-  @media (max-width:560px){.zi .hz{font-size:3.4rem}.zi{min-width:5.4rem}}
 
   .cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
 
@@ -114,16 +111,9 @@
 
 <div class="wrap">
   <header class="hero">
-    <div class="hehe" aria-label="和合 hé hé — harmony and togetherness">
-      <div class="zi"><span class="py">hé</span><span class="hz">和</span><span class="gl">harmony<small>harmonie</small></span></div>
-      <span class="plus" aria-hidden="true">+</span>
-      <div class="zi"><span class="py">hé</span><span class="hz">合</span><span class="gl">together<small>samen</small></span></div>
-    </div>
-    <div>
-      <h1 id="title"><span class="t2">HeHe</span> Chinese</h1>
-      <p class="says"><span class="t2">和合 hé hé</span> — harmony and togetherness. And two little learners: <b>He</b>lena and <b>He</b>nryk.</p>
-      <p class="tagline" id="tagline"></p>
-    </div>
+    <h1 class="brand" id="title"><img src="img/logo-mark.svg" alt="" width="96" height="96"><span class="wm"><b>héhé</b>Chinese</span></h1>
+    <p class="says"><span class="cjk">和合</span> hé hé — harmony and togetherness. And two little learners: <b>He</b>lena and <b>He</b>nryk.</p>
+    <p class="tagline" id="tagline"></p>
   </header>
 
   <section class="theme" id="theme" hidden></section>
