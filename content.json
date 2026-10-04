@@ -140,7 +140,23 @@
           "icon": "img/book2.png",
           "emoji": "📗"
         }
-      ]
+      ],
+      "homework": {
+        "zh": "作业",
+        "emoji": "📝",
+        "href": "dialogues/#p2",
+        "label": {
+          "en": "Homework",
+          "nl": "Huiswerk",
+          "pl": "Zadanie domowe"
+        },
+        "title": "你吃了吗？",
+        "sub": {
+          "en": "Listen to the four dialogues on the poster and say them out loud.",
+          "nl": "Luister naar de vier gesprekken op de poster en zeg ze hardop na.",
+          "pl": "Posłuchaj czterech rozmów z plakatu i powtórz je na głos."
+        }
+      }
     }
   ]
 }

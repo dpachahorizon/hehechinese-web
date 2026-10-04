@@ -92,7 +92,9 @@ h1 .cjk{font-family:var(--cjk);font-size:.8em;margin-left:.3em;color:var(--ink-s
 
 /* posters (dialogues) */
 .posters{max-width:1080px;margin:0 auto}
-.poster-block{margin:0 0 42px}
+.poster-block{margin:0 0 42px;scroll-margin-top:72px}
+.poster-block.homework .poster{box-shadow:0 0 0 4px #F2B630,0 8px 24px rgba(22,50,79,.10)}
+.hw-badge{display:inline-block;margin:0 0 8px;background:#F2B630;color:#1C1A24;font-weight:700;font-size:.9rem;padding:5px 14px;border-radius:999px}
 .poster-block h2{font-family:var(--cjk);font-size:1.5rem;margin:0}
 .poster-block > .lede{margin:2px 0 14px}
 .poster{position:relative;width:100%;max-width:880px;border-radius:18px;overflow:hidden;box-shadow:0 2px 0 var(--line),0 8px 24px rgba(22,50,79,.10);background:var(--paper)}

@@ -11,6 +11,7 @@
   function $(id){ return document.getElementById(id); }
   var UI = {
     dialogue: {en:"▶ Play the dialogue", nl:"▶ Speel het gesprek af", pl:"▶ Odtwórz rozmowę"},
+    homework: {en:"Homework", nl:"Huiswerk", pl:"Zadanie domowe"},
     dlgLabel: {en:"Play the dialogue", nl:"Speel het gesprek af", pl:"Odtwórz rozmowę"},
     soon:     {en:"Sound is being recorded — coming very soon.", nl:"Het geluid wordt opgenomen — komt heel snel.", pl:"Dźwięk jest w trakcie nagrywania — już niedługo."}
   };
@@ -52,8 +53,10 @@
 
   function render(poster){
     var sec = document.createElement("section");
-    sec.className = "poster-block";
-    var h = '<h2>' + esc(poster.title) + '</h2><p class="lede">' + esc(t(poster.sub)) + '</p>' +
+    sec.className = "poster-block" + (poster.homework ? " homework" : "");
+    sec.id = poster.id;
+    var h = (poster.homework ? '<div class="hw-badge">📝 作业 · ' + esc(t(UI.homework)) + '</div>' : '') +
+            '<h2>' + esc(poster.title) + '</h2><p class="lede">' + esc(t(poster.sub)) + '</p>' +
             '<div class="poster" style="aspect-ratio:' + poster.w + '/' + poster.h + '">' +
             '<img src="' + esc(poster.src) + '" alt="' + esc(poster.title) + '" width="' + poster.w + '" height="' + poster.h + '" decoding="async">';
     poster.hotspots.forEach(function(s){
@@ -89,6 +92,13 @@
     (P.posters || []).forEach(function(p){ try { root.appendChild(render(p)); } catch(e){} });
   }
   renderAll();
+  // Deep link (dialogues/#p2): posters are drawn by script, so scroll once they exist.
+  function jump(){
+    var id = (location.hash || "").slice(1), el = id && document.getElementById(id);
+    if(el && el.scrollIntoView){ try { el.scrollIntoView({behavior:"smooth", block:"start"}); } catch(e){ el.scrollIntoView(); } }
+  }
+  setTimeout(jump, 80);
+  try { window.addEventListener("hashchange", jump); } catch(e){}
 
   var show = $("showtaps");
   if(show) show.addEventListener("click", function(){

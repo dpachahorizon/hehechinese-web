@@ -78,6 +78,15 @@
   a.tlink:hover,a.card:hover{border-color:#9EBBD2;transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,50,79,.08)}
   a.tlink:focus-visible,a.card:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
   .card{background:var(--paper);align-items:flex-start}
+  .hw{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 16px;border-radius:16px;
+    background:#FFF6DC;border:2px solid #F2B630;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+  a.hw:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,50,79,.08)}
+  a.hw:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+  .hw-ico{font-size:2rem;line-height:1;flex:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+  .hw-lab{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9A6A00}
+  .hw .cjk{font-family:var(--cjk)}
+  .hw .t .cjk{font-size:1.15rem}
+  .hw-go{margin-left:auto;font-size:1.4rem;font-weight:700;color:#9A6A00;flex:none}
   .sec{margin:0 0 12px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
   .sec .cjk{font-family:var(--cjk);letter-spacing:0;margin-right:.5em;font-size:.95rem}
   @media (prefers-reduced-motion:reduce){.tlink,.card{transition:none}a.tlink:hover,a.card:hover{transform:none}}
@@ -118,13 +127,21 @@ function iconHtml(it){
          ' data-e="' + esc(it.emoji || "📄") + '" onerror="this.parentNode.textContent=this.getAttribute(\'data-e\')">';
 }
 
+function homeworkHtml(hw){
+  if(!hw || !hw.href) return "";
+  return '<a class="hw" href="' + esc(hw.href) + '"><span class="hw-ico">' + esc(hw.emoji || "📝") + '</span>' +
+    '<span class="titles"><span class="hw-lab"><span class="cjk">' + esc(hw.zh || "作业") + '</span> · ' + esc(T(hw.label)) + '</span>' +
+    '<span class="t"><span class="cjk">' + esc(T(hw.title)) + '</span></span>' +
+    (hw.sub ? '<span class="s">' + esc(T(hw.sub)) + '</span>' : '') + '</span><span class="hw-go" aria-hidden="true">→</span></a>';
+}
+
 function renderTheme(themes){
   const t = (themes || []).filter(function(x){ return x.current; })[0];
   if(!t) return;
   const box = document.getElementById("theme");
   let h = '<div class="lab">' + esc(T(t.label)) + '</div>' +
           '<h2><span class="cjk">' + esc(t.zh) + '</span>' + esc(T(t.title)) + '</h2>' +
-          '<div class="tlinks">';
+          homeworkHtml(t.homework) + '<div class="tlinks">';
   (t.links || []).forEach(function(l){
     h += '<a class="tlink" href="' + esc(l.href) + '"><span class="icon">' + iconHtml(l) + '</span>' +
          '<span class="titles"><span class="t">' + esc(T(l.title)) + '</span>' +
