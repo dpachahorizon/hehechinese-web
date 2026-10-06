@@ -37,6 +37,7 @@
 
   function applyStatic(){
     try { document.documentElement.lang = HH.lang; } catch(e){}
+    try { tidyCrumbs(); } catch(e){}
     var els = document.querySelectorAll("[data-en]");
     for(var i = 0; i < els.length; i++){
       var el = els[i], v = el.getAttribute("data-" + HH.lang);
@@ -63,21 +64,54 @@
     for(var i = 0; i < listeners.length; i++){ try { listeners[i](l); } catch(e){} }
   };
 
+  /* One top bar on every page:  [logo héhéChinese] = home (not shown on the home page) · EN NL PL on the right.
+     The old small "← héhéChinese" link inside each page is removed, and the section link that stays
+     ("吃和喝 · This week's theme", "拼音 · Pinyin") becomes a clear "‹ back" button above the title. */
+  var HOME_TXT = { en: "Home", nl: "Start", pl: "Start" };
+  function isHome(){ return /^\/(index\.html)?$/.test(location.pathname); }
+  function tidyCrumbs(){
+    var cs = document.querySelectorAll("a.crumb");
+    for(var i = 0; i < cs.length; i++){
+      if(cs[i].querySelector('img[src*="logo-mark"]')) cs[i].parentNode.removeChild(cs[i]);
+      else cs[i].classList.add("back");
+    }
+    var h = document.querySelector(".sitebar .home-lab");
+    if(h) h.textContent = HOME_TXT[HH.lang] || HOME_TXT.en;
+  }
   function addSwitcher(){
-    if(document.querySelector(".langs")) return;
+    if(document.querySelector(".sitebar")) return;
     var css = document.createElement("style");
     css.textContent =
-      ".langs{position:fixed;top:12px;right:12px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:999px;" +
-      "background:rgba(255,255,255,.94);border:2px solid #CFDEEA;box-shadow:0 4px 14px rgba(22,50,79,.12);" +
-      "-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}" +
+      ".sitebar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:10px;padding:10px 12px;" +
+      "background:rgba(255,255,255,.92);border-bottom:2px solid #CFDEEA;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}" +
+      ".sitebar .home{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#16324F;" +
+      "font:600 1rem/1 \"Baloo 2\",system-ui,sans-serif;padding:6px 14px 6px 6px;border:2px solid #CFDEEA;border-radius:999px;background:#fff}" +
+      ".sitebar .home:hover{border-color:#9EBBD2}" +
+      ".sitebar .home img{width:28px;height:28px;display:block}" +
+      ".sitebar .home b{font-weight:700}" +
+      ".sitebar .home-lab{font-size:.78rem;color:#5A748C;font-weight:600;border-left:2px solid #CFDEEA;padding-left:8px}" +
+      ".langs{margin-left:auto;display:flex;gap:2px;padding:3px;border-radius:999px;background:#fff;border:2px solid #CFDEEA}" +
       ".langs button{font:700 .85rem/1 \"Baloo 2\",system-ui,sans-serif;letter-spacing:.04em;border:0;background:transparent;" +
       "color:#5A748C;padding:9px 11px;border-radius:999px;cursor:pointer;min-width:40px}" +
       ".langs button:hover{color:#16324F}" +
       ".langs button[aria-pressed=\"true\"]{background:#16324F;color:#fff}" +
-      ".langs button:focus-visible{outline:3px solid #FFD76B;outline-offset:2px}" +
-      "body{padding-top:64px!important}" +
-      "@media (min-width:900px){body{padding-top:40px!important}}";
+      ".langs button:focus-visible,.sitebar .home:focus-visible,a.crumb.back:focus-visible{outline:3px solid #FFD76B;outline-offset:2px}" +
+      "a.crumb.back{display:inline-flex!important;align-items:center;gap:.35em;margin:0 0 12px!important;padding:7px 16px 7px 12px;" +
+      "border:2px solid #CFDEEA;border-radius:999px;background:#fff;color:#16324F!important;font-size:.95rem!important;font-weight:700!important;text-decoration:none}" +
+      "a.crumb.back::before{content:\"\\2039\";font-size:1.3em;line-height:.8;margin-right:.1em}" +
+      "a.crumb.back:hover{border-color:#9EBBD2}" +
+      "body{padding-top:84px!important}" +
+      "@media (max-width:420px){.sitebar .home-lab{display:none}.sitebar .home{padding-right:12px}}";
     document.head.appendChild(css);
+    var bar = document.createElement("div");
+    bar.className = "sitebar";
+    if(!isHome()){
+      var a = document.createElement("a");
+      a.className = "home"; a.href = "/";
+      a.innerHTML = '<img src="/img/logo-mark.png" alt="" width="28" height="28"><span><b>héhé</b>Chinese</span><span class="home-lab"></span>';
+      a.setAttribute("aria-label", "héhéChinese — home");
+      bar.appendChild(a);
+    }
     var nav = document.createElement("nav");
     nav.className = "langs";
     nav.setAttribute("aria-label", "Language · Taal · Język");
@@ -90,7 +124,8 @@
       b.addEventListener("click", function(){ HH.set(l); });
       nav.appendChild(b);
     });
-    document.body.appendChild(nav);
+    bar.appendChild(nav);
+    document.body.insertBefore(bar, document.body.firstChild);
   }
 
   function boot(){ try { addSwitcher(); } catch(e){} applyStatic(); }
