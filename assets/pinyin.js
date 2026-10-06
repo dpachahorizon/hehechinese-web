@@ -31,6 +31,7 @@
     for(var j = 0; j < all.length; j++) all[j].classList.remove("playing");
     el.classList.add("playing");
     setTimeout(function(){ el.classList.remove("playing"); }, 900);
+    if(!k) return;                      // no clip for this sound (yet) — the button just lights up
     try { if(window.HHsay) window.HHsay(k); } catch(e){}
   }
   var hits = document.querySelectorAll(".letter,.tone");
