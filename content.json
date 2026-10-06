@@ -21,7 +21,8 @@
       "href": "pinyin/",
       "status": "live",
       "emoji": "🔤",
-      "zh": "拼音"
+      "zh": "拼音",
+      "hidden": true
     },
     {
       "title": {
