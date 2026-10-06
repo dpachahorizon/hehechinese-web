@@ -17,12 +17,11 @@
         "nl": "Eén kaart per klank, met dezelfde woorden als op de posters in de klas. Tik om te luisteren.",
         "pl": "Jedna karta na każdy dźwięk, z tymi samymi słowami co na plakatach w klasie. Dotknij, żeby posłuchać."
       },
-      "icon": "🔤",
+      "icon": "img/pinyin.png",
       "href": "pinyin/",
       "status": "live",
       "emoji": "🔤",
-      "zh": "拼音",
-      "hidden": true
+      "zh": "拼音"
     },
     {
       "title": {
