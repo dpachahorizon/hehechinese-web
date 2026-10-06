@@ -38,40 +38,6 @@
   var hits = document.querySelectorAll(".letter,.tone");
   for(var h = 0; h < hits.length; h++) hits[h].addEventListener("click", function(){ play(this); });
 
-  /* ---------- check mode (?check) — for the teacher: all pinyin visible, notes where the site differs
-     from the class poster, and the mode follows every link to another card ---------- */
-  var CHECK = /[?&]check\b/.test(location.search);
-  function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-  function applyCheck(){
-    var P = window.PAGE || {}, W = P.words || [];
-    var tiles = document.querySelectorAll("#grid .tile");
-    for(var i = 0; i < tiles.length; i++){
-      tiles[i].classList.add("on");
-      var n = W[i] && W[i][10];
-      if(n && !tiles[i].querySelector(".chk")) tiles[i].insertAdjacentHTML("beforeend", '<span class="chk">✎ ' + esc(n) + '</span>');
-    }
-  }
-  if(CHECK){
-    try {
-      document.body.classList.add("checking");
-      var P0 = window.PAGE, notes = (P0 && P0.cardNotes) || [];
-      var box = '<div class="checkbar"><b>Check mode</b> · pinyin is always shown. ' +
-        '<span class="chk">✎</span> = the site differs from the class poster. Use ‹ › to go through all cards.' +
-        (notes.length ? '<br>' + notes.map(function(x){ return '✎ ' + esc(x); }).join('<br>') : '') + '</div>';
-      var anchor = document.querySelector(".hero") || document.querySelector(".tabs");
-      if(anchor) anchor.insertAdjacentHTML("beforebegin", box);
-      var as = document.querySelectorAll("a[href]");
-      for(var a = 0; a < as.length; a++){
-        var href = as[a].getAttribute("href");
-        if(/^\.\.\/[a-z]+\/$|^[a-z]+\/$|^\.\.\/(#.*)?$/.test(href)) as[a].setAttribute("href", href.replace(/(\/)(#.*)?$/, "$1?check$2"));
-      }
-      applyCheck();
-      if(window.HH) HH.on(function(){ setTimeout(applyCheck, 0); });
-      var grid = document.getElementById("grid");
-      if(grid && window.MutationObserver) new MutationObserver(function(){ applyCheck(); }).observe(grid, {childList:true});
-    } catch(e){}
-  }
-
   /* ---------- moving between cards ----------
      ‹ › , the family chips and a swipe change the card IN PLACE (fetch + swap #card) instead of loading a new
      page. The click is still "live" when the new letter starts, so browsers (iPhone too) let it play by itself.
