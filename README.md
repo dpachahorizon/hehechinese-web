@@ -123,6 +123,6 @@ assets/pinyin.css|js     board tabs, card hero (letter, tones, swipe to next car
 ```
 
 Generated from `../HeHeChinese/03-materialy/声母韵母/skrypty/` (`pinyin_data.py` = source of truth,
-`build-pinyin-pages.py`, `make-audio-pinyin.py`). Words = the class posters' examples; the posters
-themselves (Twinkl) are not published. theme.js accepts `audioBase`, `imgBase` and a 10th word field
+`build-pinyin-pages.py`, `make-audio-pinyin.py`). Words = the class posters' examples. Prototype pictures are cut out of the class posters
+(Twinkl, credited on each card; whole posters and logo are not published) — `pinyin/img/<card>_<key>.webp`. theme.js accepts `audioBase`, `imgBase` and a 10th word field
 (practised syllable index) for these pages; other pages are unaffected.

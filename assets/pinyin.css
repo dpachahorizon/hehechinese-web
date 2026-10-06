@@ -62,3 +62,8 @@
   .tile{min-height:178px}
   .opts{grid-template-columns:repeat(2,1fr)}
 }
+
+/* poster pictures are illustrations, not icons — give them room */
+.tile .pic{min-height:5.6rem}
+.tile .pic img{width:5.6rem;height:5.6rem}
+.opt .pic img{width:5.8rem;height:5.8rem}
