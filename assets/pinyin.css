@@ -69,3 +69,6 @@
 .opt .pic img{width:5.8rem;height:5.8rem}
 
 .wip{max-width:1080px;margin:-6px auto 16px;font-size:.9rem;color:var(--ink-soft)}
+
+/* letters and tone marks in the pinyin font (see theme.css --py) */
+.letter,.tone,.lt,.chips a,.step small,.builder .blk{font-family:var(--py)}
