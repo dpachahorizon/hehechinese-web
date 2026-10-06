@@ -32,6 +32,8 @@
     return v[HH.lang] != null && v[HH.lang] !== "" ? v[HH.lang] : (v.en != null ? v.en : "");
   };
   HH.on = function(fn){ listeners.push(fn); };
+  HH.reset = function(){ listeners.length = 0; };   // a page that swaps its content in place (pinyin cards)
+  HH.apply = function(){ applyStatic(); };           // re-translate freshly inserted [data-en] text
 
   function applyStatic(){
     try { document.documentElement.lang = HH.lang; } catch(e){}
