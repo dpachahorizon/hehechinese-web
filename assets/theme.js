@@ -147,7 +147,10 @@
     var ks = box.querySelectorAll("[data-kind]");
     for(var i=0;i<ks.length;i++) ks[i].addEventListener("click", function(){ g.kind = this.getAttribute("data-kind"); showStart(); });
   }
-  function startGame(){ g.round = 0; g.score = 0; g.recent = []; nextRound(); }
+  function track(name, extra){
+    try { if(window.HH && HH.track){ var p = {page: location.pathname, kind: g.kind}; for(var k in extra) p[k] = extra[k]; HH.track(name, p); } } catch(e){}
+  }
+  function startGame(){ g.round = 0; g.score = 0; g.recent = []; track("game_start", {}); nextRound(); }
   function nextRound(){
     var pl = pool(); if(pl.length < 2) pl = W.slice();
     if(g.round >= ROUNDS) return finish();
@@ -191,6 +194,7 @@
   }
   function finish(){
     var pct = g.score / ROUNDS;
+    track("game_done", {score: g.score, rounds: ROUNDS});
     var stars = pct >= 0.9 ? "⭐⭐⭐" : pct >= 0.6 ? "⭐⭐" : "⭐";
     gameBox().innerHTML = '<div class="done"><div class="stars">' + stars + '</div>' +
       '<h2>' + (pct >= 0.9 ? "太棒了！ " + esc(t(UI.great)) : pct >= 0.6 ? "很好！ " + esc(t(UI.good)) : "加油！ " + esc(t(UI.keep))) + '</h2>' +

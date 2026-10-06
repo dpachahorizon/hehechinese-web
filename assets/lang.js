@@ -97,3 +97,20 @@
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
   try { document.documentElement.lang = HH.lang; } catch(e){}
 })();
+
+/* Visitor statistics — Rybbit (no cookies, no IP stored; site "héhéChinese", id 17724).
+   Loaded from here because every page already loads lang.js. Only on the real domain, never in previews.
+   Card changes on /pinyin/ (history.pushState) count as page views — "SPA navigation" is on in Rybbit.
+   HH.track(name, props) sends a custom event; it silently does nothing if Rybbit is blocked. */
+(function(){
+  "use strict";
+  var HH = window.HH || (window.HH = {});
+  HH.track = function(name, props){ try { if(window.rybbit && rybbit.event) rybbit.event(name, props || {}); } catch(e){} };
+  try {
+    if(!/(^|\.)hehechinese\.com$/.test(location.hostname)) return;
+    var s = document.createElement("script");
+    s.src = "https://app.rybbit.io/api/script.js?siteId=17724";
+    s.async = true;
+    (document.head || document.documentElement).appendChild(s);
+  } catch(e){}
+})();

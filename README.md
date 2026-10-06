@@ -126,3 +126,9 @@ Generated from `../HeHeChinese/03-materialy/声母韵母/skrypty/` (`pinyin_data
 `build-pinyin-pages.py`, `make-audio-pinyin.py`). Words = the class posters' examples. Prototype pictures are cut out of the class posters
 (Twinkl, credited on each card; whole posters and logo are not published) — `pinyin/img/<card>_<key>.webp`. theme.js accepts `audioBase`, `imgBase` and a 10th word field
 (practised syllable index) for these pages; other pages are unaffected.
+
+## Statistics (Rybbit)
+
+Rybbit (cookieless, no IP stored), site "héhéChinese", id 17724 — app.rybbit.io. The script is added by
+`assets/lang.js` on every page, only on hehechinese.com (not in previews). Pinyin card changes count as page
+views (SPA navigation). Custom events: `game_start`, `game_done` (score) from `assets/theme.js`, via `HH.track()`.
