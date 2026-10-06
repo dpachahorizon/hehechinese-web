@@ -3,6 +3,28 @@
   "items": [
     {
       "title": {
+        "en": "Pinyin sounds",
+        "nl": "Pinyin-klanken",
+        "pl": "Dźwięki pinyinu"
+      },
+      "subtitle": {
+        "en": "23 initials · 24 finals · four tones",
+        "nl": "23 beginklanken · 24 eindklanken · vier tonen",
+        "pl": "23 nagłosy · 24 końcówki · cztery tony"
+      },
+      "description": {
+        "en": "One card per sound, with the same words as the class posters. Tap to hear it.",
+        "nl": "Eén kaart per klank, met dezelfde woorden als op de posters in de klas. Tik om te luisteren.",
+        "pl": "Jedna karta na każdy dźwięk, z tymi samymi słowami co na plakatach w klasie. Dotknij, żeby posłuchać."
+      },
+      "icon": "🔤",
+      "href": "pinyin/",
+      "status": "live",
+      "emoji": "🔤",
+      "zh": "拼音"
+    },
+    {
+      "title": {
         "en": "Countries in Chinese",
         "nl": "Landen in het Chinees",
         "pl": "Kraje po chińsku"

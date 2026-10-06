@@ -1,0 +1,64 @@
+/* /pinyin/ — board and card pages. Loaded after theme.css (same tokens). */
+.wrap{max-width:1080px;margin:0 auto}
+
+/* ---------- board ---------- */
+.tabs{max-width:1080px;margin:6px auto 18px;display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{border:2px solid var(--line);background:var(--paper);color:var(--ink);font-size:.98rem;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:baseline;gap:.4em}
+.tabs button .cjk{font-family:var(--cjk);font-weight:700}
+.tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.fam-block{max-width:1080px;margin:0 auto 18px}
+.fam-block h2{margin:0 0 8px;font-size:.95rem;font-weight:700;color:var(--ink-soft);display:flex;gap:.5em;align-items:baseline}
+.fam-block h2 .cjk{font-family:var(--cjk);color:var(--ink)}
+.letters{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
+.lt{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1/1;border:2px solid var(--line);background:var(--paper);border-radius:18px;text-decoration:none;color:var(--ink);font-weight:700;font-size:2.3rem;line-height:1;position:relative}
+.lt:hover{border-color:#9EBBD2}
+.lt:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.lt.long{font-size:1.75rem}
+.lt.soon{border-style:dashed;color:#A9BCCB;background:transparent;cursor:default}
+.lt.soon::after{content:"";position:absolute;right:8px;top:8px;width:7px;height:7px;border-radius:50%;background:#CFDEEA}
+.note{max-width:1080px;margin:-4px auto 18px;font-size:.88rem;color:var(--ink-soft)}
+.builder{max-width:1080px;margin:26px auto 0;border:2px dashed var(--line);border-radius:20px;padding:16px 20px;color:var(--ink-soft);display:flex;gap:14px;align-items:center}
+.builder .blk{display:flex;gap:4px;font-weight:700;font-size:1.3rem;color:#A9BCCB}
+.builder .blk span{border:2px dashed #CFDEEA;border-radius:10px;padding:2px 9px}
+.builder b{color:var(--ink)}
+
+/* ---------- card ---------- */
+.hero{max-width:1080px;margin:0 auto 14px;background:var(--paper);border:2px solid var(--line);border-radius:24px;padding:18px 14px 16px;text-align:center}
+.hero-row{display:flex;align-items:center;justify-content:center;gap:10px}
+.letter{appearance:none;border:0;background:#F4F8FC;border-radius:22px;min-width:9.5rem;padding:6px 26px 10px;cursor:pointer;color:var(--ink);font-family:var(--ui);font-weight:700;font-size:6.2rem;line-height:1.05;display:inline-flex;align-items:center;gap:.12em;position:relative}
+.letter.long{font-size:4.6rem}
+.letter .spk{font-size:1.3rem;position:absolute;right:10px;bottom:10px;opacity:.55}
+.letter.playing{background:#FFF4D2;box-shadow:0 0 0 3px var(--glow)}
+.letter:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.step{display:flex;flex-direction:column;align-items:center;justify-content:center;width:3.2rem;height:3.2rem;border-radius:50%;border:2px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:700;font-size:1.05rem;flex:none}
+.step small{font-size:.6rem;color:var(--ink-soft);font-weight:600;margin-top:-2px}
+.step:hover{border-color:#9EBBD2}
+.step.off{visibility:hidden}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 0}
+.chips a{min-width:2.4rem;padding:4px 10px;border-radius:999px;border:2px solid var(--line);text-decoration:none;color:var(--ink-soft);font-weight:700;font-size:1rem}
+.chips a[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tones{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px auto 0;max-width:460px}
+.tones.n3{grid-template-columns:repeat(3,1fr);max-width:350px}
+.tone{appearance:none;border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:8px 0 6px;font-family:var(--ui);font-weight:700;font-size:1.7rem;cursor:pointer;line-height:1.1}
+.tone small{display:block;font-size:.66rem;color:var(--ink-soft);font-weight:600}
+.tone.playing{border-color:currentColor;background:#FFFDF6}
+.tone:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.hero .lede{margin:12px auto 0;font-size:.95rem}
+.bar{max-width:1080px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar .tip{color:var(--ink-soft);font-size:.86rem;margin-left:auto}
+
+/* practised syllable inside a longer word */
+.hanzi .dim{color:#9FB2C3}
+.pinyin .dim{opacity:.45}
+.pinyin .hl{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+
+@media (max-width:520px){
+  body{padding:22px 14px 56px}
+  .letter{font-size:5rem;min-width:7.5rem;padding:4px 18px 8px}
+  .letter.long{font-size:3.6rem}
+  .step{width:2.8rem;height:2.8rem}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .tile{min-height:178px}
+  .opts{grid-template-columns:repeat(2,1fr)}
+}

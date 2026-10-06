@@ -112,3 +112,17 @@ Order: `?lang=nl` in the link → the visitor's last choice → phone language �
 - Scripts: `HH.t({en, nl, pl})` and `HH.on(fn)` to redraw after a switch.
 - Word data carries all three meanings; Polish lives in `tlumaczenia_pl.py` next to each data table.
 - Share a link in one language: `https://hehechinese.com/food/?lang=nl`.
+
+## Pinyin — permanent section (/pinyin/)
+
+```
+pinyin/index.html        board: tabs 声母 / 韵母 / 整体认读, families, "coming soon" tiles
+pinyin/<slug>/           one card per sound (ü = v): big letter + tone row + words (theme.js) + game
+pinyin/audio/  img/      shared by all cards
+assets/pinyin.css|js     board tabs, card hero (letter, tones, swipe to next card)
+```
+
+Generated from `../HeHeChinese/03-materialy/声母韵母/skrypty/` (`pinyin_data.py` = source of truth,
+`build-pinyin-pages.py`, `make-audio-pinyin.py`). Words = the class posters' examples; the posters
+themselves (Twinkl) are not published. theme.js accepts `audioBase`, `imgBase` and a 10th word field
+(practised syllable index) for these pages; other pages are unaffected.

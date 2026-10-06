@@ -71,3 +71,13 @@
 # Shared engine — pages load it with ?v=N; bump N in build-theme-pages.py when it changes
 /assets/*
   Cache-Control: public, max-age=0, must-revalidate
+
+# Pinyin (permanent section)
+/pinyin/audio/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/pinyin/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Card pages (/pinyin/, /pinyin/b/ …) keep Netlify's default for HTML: max-age=0, must-revalidate.
+# No /pinyin/* rule on purpose — Netlify would add it on top of the audio rule above.

@@ -2,7 +2,9 @@
    Each page defines window.PAGE before loading this file:
    { audio: bool, audioV: "1",
      cats: [[id, zh, pinyinMarked, en, nl, pl], …],        // filter buttons (optional)
-     words: [[key, hz, [[syl, tone]…], en, nl, emoji, cat, img, pl], …],
+     words: [[key, hz, [[syl, tone]…], en, nl, emoji, cat, img, pl, target], …],
+       target (optional) = index of the syllable being practised (pinyin pages): it is highlighted.
+     audioBase / imgBase (optional): folder of the clips / pictures, default "audio/" and "img/".
      sentences: [[key, zh, en, nl, pl], …],
    Meanings and buttons follow the site language (assets/lang.js).
      rounds: 10, options: 6 }
@@ -49,7 +51,7 @@
     if(!P.audio) return;
     var a = clips[key];
     try {
-      if(!a){ a = new Audio("audio/" + key + ".m4a?v=" + (P.audioV || "1")); a.preload = "auto"; clips[key] = a; }
+      if(!a){ a = new Audio((P.audioBase || "audio/") + key + ".m4a?v=" + (P.audioV || "1")); a.preload = "auto"; clips[key] = a; }
       for(var k in clips){ if(clips[k] !== a){ try { clips[k].pause(); } catch(e){} } }
       a.currentTime = 0;
       if(el){ el.classList.add("playing"); a.onended = function(){ el.classList.remove("playing"); }; }
@@ -58,13 +60,23 @@
   }
 
   /* ---------- pieces ---------- */
-  function pinyinHtml(syls){
-    return syls.map(function(s){ return '<span class="t' + (s[1] === 5 ? 0 : s[1]) + '">' + esc(s[0]) + '</span>'; }).join("");
+  function pinyinHtml(syls, tgt){
+    return syls.map(function(s, i){
+      var hl = tgt == null ? "" : (i === tgt ? " hl" : " dim");
+      return '<span class="t' + (s[1] === 5 ? 0 : s[1]) + hl + '">' + esc(s[0]) + '</span>';
+    }).join("");
+  }
+  function hanziHtml(w){
+    var hz = w[1], tgt = w[9];
+    if(tgt == null) return esc(hz);
+    var h = "";
+    for(var i = 0; i < hz.length; i++) h += '<span class="' + (i === tgt ? "hl" : "dim") + '">' + esc(hz.charAt(i)) + '</span>';
+    return h;
   }
   function picHtml(w){
     var emoji = w[5], img = w[7];
     if(!img) return esc(emoji);
-    return '<img src="img/' + esc(img) + '" alt="" width="54" height="54" decoding="async" loading="lazy"' +
+    return '<img src="' + esc(P.imgBase || "img/") + esc(img) + '" alt="" width="54" height="54" decoding="async" loading="lazy"' +
            ' data-e="' + esc(emoji) + '" onerror="this.parentNode.textContent=this.getAttribute(\'data-e\')">';
   }
 
@@ -99,8 +111,8 @@
       b.type = "button"; b.className = "tile";
       b.setAttribute("aria-label", meaning(w) + t(UI.tapHear));
       b.innerHTML = '<span class="pic">' + picHtml(w) + '</span>' +
-        '<span class="hanzi" data-n="' + w[1].length + '">' + esc(w[1]) + '</span>' +
-        '<span class="pinyin">' + pinyinHtml(w[2]) + '</span>' +
+        '<span class="hanzi" data-n="' + w[1].length + '">' + hanziHtml(w) + '</span>' +
+        '<span class="pinyin">' + pinyinHtml(w[2], w[9]) + '</span>' +
         '<span class="en">' + esc(meaning(w)) + '</span>';
       b.addEventListener("click", function(){ b.classList.add("on"); say(w[0]); });
       g.appendChild(b);
@@ -152,8 +164,8 @@
             '<span class="score">⭐ ' + g.score + '</span></div><div class="opts">';
     opts.forEach(function(w, i){
       h += '<button class="opt" type="button" data-i="' + i + '" aria-label="' + esc(t(UI.option)) + (i+1) + '">' +
-           (g.kind === "pics" ? '<span class="pic">' + picHtml(w) + '</span>' : '<span class="hanzi">' + esc(w[1]) + '</span>') +
-           '<span class="pinyin">' + pinyinHtml(w[2]) + '</span></button>';
+           (g.kind === "pics" ? '<span class="pic">' + picHtml(w) + '</span>' : '<span class="hanzi">' + hanziHtml(w) + '</span>') +
+           '<span class="pinyin">' + pinyinHtml(w[2], w[9]) + '</span></button>';
     });
     box.innerHTML = h + '</div>';
     $("again").addEventListener("click", function(){ say(g.target[0]); });
@@ -167,7 +179,7 @@
       g.busy = true;
       if(g.first) g.score++;
       el.classList.add("right", "reveal");
-      if(g.kind === "pics") el.insertAdjacentHTML("beforeend", '<span class="hanzi">' + esc(w[1]) + '</span>');
+      if(g.kind === "pics") el.insertAdjacentHTML("beforeend", '<span class="hanzi">' + hanziHtml(w) + '</span>');
       var bs = gameBox().querySelectorAll(".opt"); for(var i=0;i<bs.length;i++) bs[i].disabled = true;
       say(w[0]);
       setTimeout(nextRound, 1500);
@@ -200,6 +212,8 @@
     if(m === "game") showStart();
     try { history.replaceState(null, "", m === "game" ? "#game" : location.pathname); } catch(e){}
   }
+
+  window.HHsay = say;   // pinyin cards play their big letter through the same player
 
   /* ---------- boot: tiles first, so nothing else can stop them ---------- */
   renderGrid();
