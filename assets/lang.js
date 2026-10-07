@@ -1,15 +1,15 @@
-/* Site language: English, Dutch or Polish. Chinese, pinyin and audio never change.
+/* Site language: English, Dutch, Polish or Russian. Chinese, pinyin and audio never change.
    Choice order: ?lang=xx in the link → the visitor's last choice → phone/browser
    language → Dutch (the class is in a Dutch school).
 
-   Static text:  <span data-en="…" data-nl="…" data-pl="…">…</span>
+   Static text:  <span data-en="…" data-nl="…" data-pl="…" data-ru="…">…</span>
                  (add data-html to set innerHTML instead of textContent;
-                  data-aria-en/-nl/-pl set aria-label)
-   Scripts:      HH.lang, HH.t({en,nl,pl} | "same for all"), HH.on(fn) → fn(lang) after every switch.
-   The switcher (EN · NL · PL) is added to every page, fixed top-right. */
+                  data-aria-en/-nl/-pl/-ru set aria-label)
+   Scripts:      HH.lang, HH.t({en,nl,pl,ru} | "same for all"); a missing or empty language falls back to English, HH.on(fn) → fn(lang) after every switch.
+   The switcher (EN · NL · PL · RU) is added to every page, fixed top-right. */
 (function(){
   "use strict";
-  var LANGS = ["en", "nl", "pl"], KEY = "hh-lang", listeners = [];
+  var LANGS = ["en", "nl", "pl", "ru"], KEY = "hh-lang", listeners = [];
 
   function valid(l){ l = String(l || "").slice(0, 2).toLowerCase(); return LANGS.indexOf(l) >= 0 ? l : ""; }
   function store(l){ try { localStorage.setItem(KEY, l); } catch(e){} }
@@ -64,10 +64,10 @@
     for(var i = 0; i < listeners.length; i++){ try { listeners[i](l); } catch(e){} }
   };
 
-  /* One top bar on every page:  [logo héhéChinese] = home (not shown on the home page) · EN NL PL on the right.
+  /* One top bar on every page:  [logo héhéChinese] = home (not shown on the home page) · EN NL PL RU on the right.
      The old small "← héhéChinese" link inside each page is removed, and the section link that stays
      ("吃和喝 · This week's theme", "拼音 · Pinyin") becomes a clear "‹ back" button above the title. */
-  var HOME_TXT = { en: "Home", nl: "Start", pl: "Start" };
+  var HOME_TXT = { en: "Home", nl: "Start", pl: "Start", ru: "Главная" };
   function isHome(){ return /^\/(index\.html)?$/.test(location.pathname); }
   function tidyCrumbs(){
     var cs = document.querySelectorAll("a.crumb");
@@ -85,7 +85,7 @@
       ".sitebar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:10px;padding:10px 12px;" +
       "background:rgba(255,255,255,.92);border-bottom:2px solid #CFDEEA;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}" +
       ".sitebar .home{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#16324F;" +
-      "font:600 1rem/1 \"Baloo 2\",system-ui,sans-serif;padding:6px 14px 6px 6px;border:2px solid #CFDEEA;border-radius:999px;background:#fff}" +
+      "font:600 1rem/1 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;padding:6px 14px 6px 6px;border:2px solid #CFDEEA;border-radius:999px;background:#fff}" +
       ".sitebar .home:hover{border-color:#9EBBD2}" +
       ".sitebar .home img{width:28px;height:28px;display:block}" +
       ".sitebar .home b{font-weight:700}" +
@@ -101,7 +101,9 @@
       "a.crumb.back::before{content:\"\\2039\";font-size:1.3em;line-height:.8;margin-right:.1em}" +
       "a.crumb.back:hover{border-color:#9EBBD2}" +
       "body{padding-top:84px!important}" +
-      "@media (max-width:420px){.sitebar .home-lab{display:none}.sitebar .home{padding-right:12px}}";
+      "@media (max-width:420px){.sitebar .home-lab{display:none}.sitebar .home{padding-right:12px}}" +
+      "@media (max-width:400px){.langs button{padding:9px 7px;min-width:34px}}" +
+      "@media (max-width:340px){.sitebar{gap:6px;padding:10px 8px}.langs button{padding:9px 5px;min-width:31px}}";
     document.head.appendChild(css);
     var bar = document.createElement("div");
     bar.className = "sitebar";
@@ -114,8 +116,8 @@
     }
     var nav = document.createElement("nav");
     nav.className = "langs";
-    nav.setAttribute("aria-label", "Language · Taal · Język");
-    var names = { en: "English", nl: "Nederlands", pl: "Polski" };
+    nav.setAttribute("aria-label", "Language · Taal · Język · Язык");
+    var names = { en: "English", nl: "Nederlands", pl: "Polski", ru: "Русский" };
     LANGS.forEach(function(l){
       var b = document.createElement("button");
       b.type = "button"; b.setAttribute("data-l", l); b.setAttribute("lang", l);
@@ -148,4 +150,163 @@
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   } catch(e){}
+})();
+
+/* "✏️ Translation mistake?" — a small link at the bottom of every page (not on the tiles, so children
+   don't tap it). It opens a box listing the words and texts of THIS page in the current language; a parent
+   picks one and types how it should be. Page + language are added by themselves. No e-mail, no personal data.
+   Sent to Netlify Forms (form "tlumaczenie"). Netlify only accepts forms it found in static HTML at deploy:
+   the hidden twin of this form lives at the bottom of /index.html — keep the field names in sync. */
+(function(){
+  "use strict";
+  var HH = window.HH || {};
+  var T = {
+    link:   {en:"✏️ Spot a translation mistake?", nl:"✏️ Fout in de vertaling?", pl:"✏️ Błąd w tłumaczeniu?", ru:"✏️ Ошибка в переводе?"},
+    title:  {en:"Suggest a better translation", nl:"Stel een betere vertaling voor", pl:"Zaproponuj lepsze tłumaczenie", ru:"Предложите лучший перевод"},
+    which:  {en:"Which word or text?", nl:"Welk woord of welke tekst?", pl:"Które słowo lub tekst?", ru:"Какое слово или текст?"},
+    other:  {en:"Other text on this page", nl:"Andere tekst op deze pagina", pl:"Inny tekst na tej stronie", ru:"Другой текст на этой странице"},
+    now:    {en:"Now it says:", nl:"Nu staat er:", pl:"Teraz jest:", ru:"Сейчас написано:"},
+    should: {en:"How should it be?", nl:"Hoe moet het zijn?", pl:"Jak powinno być?", ru:"Как должно быть?"},
+    who:    {en:"Your name (optional)", nl:"Je naam (niet verplicht)", pl:"Twoje imię (opcjonalnie)", ru:"Ваше имя (необязательно)"},
+    note:   {en:"No e-mail needed. Please don't write personal details.", nl:"Geen e-mail nodig. Schrijf geen persoonlijke gegevens.", pl:"Nie trzeba e-maila. Nie wpisuj danych osobowych.", ru:"Почта не нужна. Пожалуйста, не пишите личные данные."},
+    send:   {en:"Send", nl:"Versturen", pl:"Wyślij", ru:"Отправить"},
+    cancel: {en:"Cancel", nl:"Annuleren", pl:"Anuluj", ru:"Отмена"},
+    thanks: {en:"Thank you! We'll fix it soon.", nl:"Dank je! We passen het snel aan.", pl:"Dziękujemy! Wkrótce poprawimy.", ru:"Спасибо! Скоро исправим."},
+    fail:   {en:"Could not send. Please try again later.", nl:"Versturen lukte niet. Probeer het later opnieuw.", pl:"Nie udało się wysłać. Spróbuj później.", ru:"Не удалось отправить. Попробуйте позже."},
+    close:  {en:"Close", nl:"Sluiten", pl:"Zamknij", ru:"Закрыть"}
+  };
+  function t(v){ return HH.t ? HH.t(v) : v.en; }
+  function txt(el){ return el ? String(el.textContent || "").replace(/\s+/g, " ").trim() : ""; }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  /* Everything the visitor can read on this page right now, in the current language. */
+  function items(){
+    var out = [], seen = {};
+    function add(zh, tr){
+      tr = String(tr || "").replace(/\s+/g, " ").trim(); zh = String(zh || "").trim();
+      if(!tr || tr.length > 300) return;
+      var k = zh + "|" + tr; if(seen[k]) return; seen[k] = 1;
+      out.push({zh: zh, tr: tr});
+    }
+    var i, n, el;
+    n = document.querySelectorAll(".tile");
+    for(i = 0; i < n.length; i++) add(txt(n[i].querySelector(".hanzi")), txt(n[i].querySelector(".en")));
+    n = document.querySelectorAll(".line");
+    for(i = 0; i < n.length; i++){
+      el = n[i].querySelector(".tr, .en-s"); if(!el) continue;
+      var py = el.querySelector(".py"), tr = txt(el); if(py) tr = tr.slice(txt(py).length);
+      add(txt(n[i].querySelector(".zh")), tr);
+    }
+    n = document.querySelectorAll(".card, .tlink, .hw");
+    for(i = 0; i < n.length; i++) add(txt(n[i].querySelector(".zh")), [txt(n[i].querySelector(".t")), txt(n[i].querySelector(".s"))].filter(Boolean).join(" · "));
+    n = document.querySelectorAll(".filt, .poster-block h3");
+    for(i = 0; i < n.length; i++) add(txt(n[i].querySelector(".cjk")), txt(n[i]).replace(txt(n[i].querySelector(".cjk")), ""));
+    n = document.querySelectorAll("[data-en]");
+    for(i = 0; i < n.length; i++) if(!n[i].closest(".hh-fixbox, .hh-fix")) add("", txt(n[i]));
+    return out;
+  }
+
+  var css = ".hh-fix{max-width:1080px;margin:28px auto 0;text-align:center;font:600 .85rem/1.4 \"Baloo 2\",\"Nunito\",system-ui,sans-serif}" +
+    ".hh-fix button{appearance:none;border:0;background:none;color:#5A748C;cursor:pointer;font:inherit;text-decoration:underline;text-underline-offset:3px;padding:6px 10px}" +
+    ".hh-fix button:hover{color:#16324F}" +
+    ".hh-fixbg{position:fixed;inset:0;z-index:60;background:rgba(22,50,79,.45);display:flex;align-items:center;justify-content:center;padding:16px}" +
+    ".hh-fixbox{background:#fff;color:#16324F;border-radius:20px;max-width:440px;width:100%;max-height:92vh;overflow:auto;padding:20px;box-shadow:0 12px 40px rgba(22,50,79,.3);" +
+    "font:500 1rem/1.4 \"Baloo 2\",\"Nunito\",system-ui,sans-serif}" +
+    ".hh-fixbox h2{margin:0 0 12px;font-size:1.2rem}" +
+    ".hh-fixbox label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 4px}" +
+    ".hh-fixbox select,.hh-fixbox textarea,.hh-fixbox input{width:100%;box-sizing:border-box;font:500 1rem/1.3 \"Baloo 2\",\"Nunito\",\"Noto Sans SC\",system-ui,sans-serif;" +
+    "border:2px solid #CFDEEA;border-radius:12px;padding:8px 10px;color:#16324F;background:#fff}" +
+    ".hh-fixbox textarea{min-height:64px;resize:vertical}" +
+    ".hh-fixbox .now{margin:6px 0 0;font-size:.9rem;color:#5A748C}" +
+    ".hh-fixbox .note{font-size:.8rem;color:#5A748C;margin:10px 0 0}" +
+    ".hh-fixbox .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}" +
+    ".hh-fixbox .row button{font:700 .95rem/1 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;border-radius:999px;padding:11px 18px;cursor:pointer;border:2px solid #CFDEEA;background:#fff;color:#16324F}" +
+    ".hh-fixbox .row .go{background:#16324F;border-color:#16324F;color:#fff}" +
+    ".hh-fixbox .row .go[disabled]{opacity:.5;cursor:default}" +
+    ".hh-fixbox .msg{margin:14px 0 0;font-weight:700}" +
+    ".hh-fixbox .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}";
+
+  function open(){
+    var list = items();
+    var bg = document.createElement("div");
+    bg.className = "hh-fixbg";
+    var opts = list.map(function(it, i){
+      var lab = (it.zh ? it.zh + " · " : "") + it.tr;
+      if(lab.length > 70) lab = lab.slice(0, 68) + "…";
+      return '<option value="' + i + '">' + esc(lab) + '</option>';
+    }).join("");
+    bg.innerHTML = '<form class="hh-fixbox" role="dialog" aria-modal="true" aria-labelledby="hh-fix-h">' +
+      '<h2 id="hh-fix-h">' + esc(t(T.title)) + '</h2>' +
+      '<label for="hh-fix-item">' + esc(t(T.which)) + '</label>' +
+      '<select id="hh-fix-item">' + opts + '<option value="other">' + esc(t(T.other)) + '</option></select>' +
+      '<p class="now"></p>' +
+      '<label for="hh-fix-new">' + esc(t(T.should)) + '</label>' +
+      '<textarea id="hh-fix-new" required></textarea>' +
+      '<label for="hh-fix-who">' + esc(t(T.who)) + '</label>' +
+      '<input id="hh-fix-who" type="text" maxlength="60" autocomplete="off">' +
+      '<p class="hp"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>' +
+      '<p class="note">' + esc(t(T.note)) + '</p>' +
+      '<div class="row"><button type="button" class="no">' + esc(t(T.cancel)) + '</button>' +
+      '<button type="submit" class="go">' + esc(t(T.send)) + '</button></div>' +
+      '<p class="msg" role="status"></p></form>';
+    document.body.appendChild(bg);
+    var f = bg.querySelector("form"), sel = f.querySelector("select"), now = f.querySelector(".now"),
+        ta = f.querySelector("textarea"), who = f.querySelector("#hh-fix-who"), go = f.querySelector(".go"),
+        no = f.querySelector(".no"), msg = f.querySelector(".msg");
+    function shut(){ try { document.removeEventListener("keydown", onKey); bg.parentNode.removeChild(bg); } catch(e){} }
+    function onKey(e){ if(e.key === "Escape") shut(); }
+    function showNow(){
+      var it = list[+sel.value];
+      now.textContent = it ? t(T.now) + " " + it.tr : "";
+      now.style.display = it ? "" : "none";
+    }
+    sel.addEventListener("change", showNow); showNow();
+    no.addEventListener("click", shut);
+    bg.addEventListener("click", function(e){ if(e.target === bg) shut(); });
+    document.addEventListener("keydown", onKey);
+    f.addEventListener("submit", function(e){
+      e.preventDefault();
+      var fix = ta.value.trim(); if(!fix){ ta.focus(); return; }
+      var it = list[+sel.value] || {zh: "", tr: "(" + t(T.other) + ")"};
+      var data = {
+        "form-name": "tlumaczenie",
+        "page": location.pathname + location.hash,
+        "lang": HH.lang || "",
+        "item": it.zh,
+        "current": it.tr,
+        "suggestion": fix,
+        "who": who.value.trim(),
+        "bot-field": f.querySelector('[name="bot-field"]').value
+      };
+      var body = Object.keys(data).map(function(k){ return encodeURIComponent(k) + "=" + encodeURIComponent(data[k]); }).join("&");
+      go.disabled = true; msg.textContent = "";
+      function failed(){ go.disabled = false; msg.textContent = t(T.fail); }
+      try {
+        fetch("/", {method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: body})
+          .then(function(r){
+            if(!r.ok) return failed();
+            try { if(HH.track) HH.track("translation_fix", {lang: data.lang, page: location.pathname}); } catch(e2){}
+            f.innerHTML = '<h2>' + esc(t(T.thanks)) + '</h2><div class="row"><button type="button" class="go">' + esc(t(T.close)) + '</button></div>';
+            f.querySelector(".go").addEventListener("click", shut);
+          })
+          .catch(failed);
+      } catch(e3){ failed(); }
+    });
+    try { sel.focus(); } catch(e){}
+  }
+
+  function boot(){
+    try {
+      if(document.querySelector(".hh-fix")) return;
+      var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+      var p = document.createElement("p"); p.className = "hh-fix";
+      var b = document.createElement("button"); b.type = "button";
+      // data-en/-nl/-pl/-ru: relabelled by applyStatic on every switch (survives HH.reset on pinyin cards)
+      for(var k in T.link) b.setAttribute("data-" + k, T.link[k]);
+      b.textContent = t(T.link);
+      b.addEventListener("click", function(){ try { open(); } catch(e){} });
+      p.appendChild(b); document.body.appendChild(p);
+    } catch(e){}
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

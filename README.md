@@ -102,16 +102,30 @@ Pages are generated — edit the data, then run `build-theme-pages.py`. A page's
 switches on by itself once all its clips are in `<page>/audio/`.
 book2 supports deep links: `book2/#lesson-3`.
 
-## Languages (EN · NL · PL)
+## Languages (EN · NL · PL · RU)
 
-One page per thing, three languages, switched in the browser by `assets/lang.js`
-(loaded in the `<head>` of every page; it adds the EN · NL · PL switcher by itself).
+One page per thing, four languages, switched in the browser by `assets/lang.js`
+(loaded in the `<head>` of every page; it adds the EN · NL · PL · RU switcher by itself).
 Order: `?lang=nl` in the link → the visitor's last choice → phone language → Dutch.
 
-- Static text: `<span data-en="…" data-nl="…" data-pl="…">English</span>` (`data-html` for markup).
-- Scripts: `HH.t({en, nl, pl})` and `HH.on(fn)` to redraw after a switch.
-- Word data carries all three meanings; Polish lives in `tlumaczenia_pl.py` next to each data table.
+- Static text: `<span data-en="…" data-nl="…" data-pl="…" data-ru="…">English</span>` (`data-html` for markup).
+- Scripts: `HH.t({en, nl, pl, ru})` and `HH.on(fn)` to redraw after a switch. A missing or empty language shows English.
+- Word data carries all four meanings; Polish lives in `tlumaczenia_pl.py` and Russian in `tlumaczenia_ru.py`
+  next to each data table (countries: last two columns of DATA in `countries/index.html`). The generators print
+  a warning for every word without Russian.
+- Fonts: Baloo 2 has no Cyrillic, so `--ui` is `"Baloo 2","Nunito",…` and every page loads Nunito from Google Fonts —
+  the browser takes Cyrillic letters from Nunito and everything else from Baloo 2. Pinyin stays in Andika.
 - Share a link in one language: `https://hehechinese.com/food/?lang=nl`.
+
+## Translation mistakes (form)
+
+Every page gets a small "✏️ Spot a translation mistake?" link at the bottom (added by `assets/lang.js`,
+not on the tiles). It opens a box with the words and texts of that page in the current language; a parent
+picks one and types the fix. Page and language are added automatically; no e-mail, no personal data.
+Submissions go to **Netlify Forms**, form `tlumaczenie` (fields: page, lang, item, current, suggestion, who).
+Netlify only registers forms it finds in static HTML, so a hidden twin of the form sits at the bottom of
+`index.html` — keep its field names in sync with lang.js. Needs, once, in the Netlify panel:
+Forms → enable form detection, and Forms → notifications → e-mail. Rybbit event: `translation_fix`.
 
 ## Pinyin — permanent section (/pinyin/)
 

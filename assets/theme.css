@@ -3,7 +3,7 @@
   --sky:#E9F1F8; --paper:#FFFFFF; --ink:#16324F; --ink-soft:#5A748C; --line:#CFDEEA; --glow:#FFD76B;
   --ok:#1E8E52; --bad:#D6452F;
   --t1:#E8871E; --t2:#1E8E52; --t3:#2C6FD1; --t4:#D6452F; --t0:#7A8794;
-  --ui:"Baloo 2","Avenir Next Rounded","Nunito",system-ui,sans-serif;
+  --ui:"Baloo 2","Nunito","Avenir Next Rounded",system-ui,sans-serif;
   --py:"Andika","Baloo 2",system-ui,sans-serif;   /* pinyin: clean tone marks, textbook single-storey ɑ */
   --cjk:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
 }

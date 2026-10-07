@@ -1,11 +1,11 @@
 /* Shared engine for theme word pages (food, drinks, …).
    Each page defines window.PAGE before loading this file:
    { audio: bool, audioV: "1",
-     cats: [[id, zh, pinyinMarked, en, nl, pl], …],        // filter buttons (optional)
-     words: [[key, hz, [[syl, tone]…], en, nl, emoji, cat, img, pl, target], …],
-       target (optional) = index of the syllable being practised (pinyin pages): it is highlighted.
+     cats: [[id, zh, pinyinMarked, en, nl, pl, ru], …],        // filter buttons (optional)
+     words: [[key, hz, [[syl, tone]…], en, nl, emoji, cat, img, pl, target, ru], …],
+       target (optional, null on theme pages) = index of the syllable being practised (pinyin pages): it is highlighted.
      audioBase / imgBase (optional): folder of the clips / pictures, default "audio/" and "img/".
-     sentences: [[key, zh, en, nl, pl], …],
+     sentences: [[key, zh, en, nl, pl, ru], …],
    Meanings and buttons follow the site language (assets/lang.js).
      rounds: 10, options: 6 }
    Two modes: Learn (tap a tile to hear it) and Game (hear a word, find it). */
@@ -18,31 +18,31 @@
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   var UI = {
-    all:     {en:"All", nl:"Alle", pl:"Wszystkie"},
-    tapHear: {en:" — tap to hear it in Chinese", nl:" — tik om het in het Chinees te horen", pl:" — dotknij, żeby usłyszeć po chińsku"},
-    sentence:{en:"Say it in a sentence", nl:"Zeg het in een zin", pl:"Powiedz to w zdaniu"},
-    play:    {en:"▶ Play", nl:"▶ Luister", pl:"▶ Posłuchaj"},
-    find:    {en:"Listen and find", nl:"Luister en zoek", pl:"Posłuchaj i znajdź"},
-    introP:  {en:"You will hear a word. Tap the right picture.", nl:"Je hoort een woord. Tik op het goede plaatje.", pl:"Usłyszysz słowo. Dotknij właściwego obrazka."},
-    introC:  {en:"You will hear a word. Tap the right character.", nl:"Je hoort een woord. Tik op het goede teken.", pl:"Usłyszysz słowo. Dotknij właściwego znaku."},
-    rounds:  {en:" rounds.", nl:" rondes.", pl:" rund."},
-    start:   {en:"▶ Start", nl:"▶ Start", pl:"▶ Start"},
-    kindP:   {en:"Find the picture", nl:"Zoek het plaatje", pl:"Znajdź obrazek"},
-    kindC:   {en:"Find the character", nl:"Zoek het teken", pl:"Znajdź znak"},
-    again:   {en:"🔊 Listen again", nl:"🔊 Nog een keer", pl:"🔊 Jeszcze raz"},
-    round:   {en:"Round ", nl:"Ronde ", pl:"Runda "},
-    option:  {en:"option ", nl:"keuze ", pl:"opcja "},
-    great:   {en:"Great!", nl:"Super!", pl:"Super!"},
-    good:    {en:"Well done!", nl:"Goed zo!", pl:"Brawo!"},
-    keep:    {en:"Keep going!", nl:"Ga zo door!", pl:"Tak trzymaj!"},
-    first:   {en:" right first time", nl:" in één keer goed", pl:" dobrze za pierwszym razem"},
-    replay:  {en:"▶ Play again", nl:"▶ Nog een keer spelen", pl:"▶ Zagraj jeszcze raz"},
-    hide:    {en:"Hide names", nl:"Namen verbergen", pl:"Ukryj nazwy"},
-    show:    {en:"Show names", nl:"Namen tonen", pl:"Pokaż nazwy"},
-    soon:    {en:"Sound is being recorded — coming very soon.", nl:"Het geluid wordt opgenomen — komt heel snel.", pl:"Dźwięk jest w trakcie nagrywania — już niedługo."}
+    all:     {en:"All", nl:"Alle", pl:"Wszystkie", ru:"Все"},
+    tapHear: {en:" — tap to hear it in Chinese", nl:" — tik om het in het Chinees te horen", pl:" — dotknij, żeby usłyszeć po chińsku", ru:" — нажми, чтобы услышать по-китайски"},
+    sentence:{en:"Say it in a sentence", nl:"Zeg het in een zin", pl:"Powiedz to w zdaniu", ru:"Скажи это в предложении"},
+    play:    {en:"▶ Play", nl:"▶ Luister", pl:"▶ Posłuchaj", ru:"▶ Слушать"},
+    find:    {en:"Listen and find", nl:"Luister en zoek", pl:"Posłuchaj i znajdź", ru:"Послушай и найди"},
+    introP:  {en:"You will hear a word. Tap the right picture.", nl:"Je hoort een woord. Tik op het goede plaatje.", pl:"Usłyszysz słowo. Dotknij właściwego obrazka.", ru:"Ты услышишь слово. Нажми на нужную картинку."},
+    introC:  {en:"You will hear a word. Tap the right character.", nl:"Je hoort een woord. Tik op het goede teken.", pl:"Usłyszysz słowo. Dotknij właściwego znaku.", ru:"Ты услышишь слово. Нажми на нужный иероглиф."},
+    rounds:  {en:" rounds.", nl:" rondes.", pl:" rund.", ru:" раундов."},
+    start:   {en:"▶ Start", nl:"▶ Start", pl:"▶ Start", ru:"▶ Старт"},
+    kindP:   {en:"Find the picture", nl:"Zoek het plaatje", pl:"Znajdź obrazek", ru:"Найди картинку"},
+    kindC:   {en:"Find the character", nl:"Zoek het teken", pl:"Znajdź znak", ru:"Найди иероглиф"},
+    again:   {en:"🔊 Listen again", nl:"🔊 Nog een keer", pl:"🔊 Jeszcze raz", ru:"🔊 Ещё раз"},
+    round:   {en:"Round ", nl:"Ronde ", pl:"Runda ", ru:"Раунд "},
+    option:  {en:"option ", nl:"keuze ", pl:"opcja ", ru:"вариант "},
+    great:   {en:"Great!", nl:"Super!", pl:"Super!", ru:"Отлично!"},
+    good:    {en:"Well done!", nl:"Goed zo!", pl:"Brawo!", ru:"Молодец!"},
+    keep:    {en:"Keep going!", nl:"Ga zo door!", pl:"Tak trzymaj!", ru:"Не сдавайся!"},
+    first:   {en:" right first time", nl:" in één keer goed", pl:" dobrze za pierwszym razem", ru:" с первого раза"},
+    replay:  {en:"▶ Play again", nl:"▶ Nog een keer spelen", pl:"▶ Zagraj jeszcze raz", ru:"▶ Сыграть ещё раз"},
+    hide:    {en:"Hide names", nl:"Namen verbergen", pl:"Ukryj nazwy", ru:"Скрыть названия"},
+    show:    {en:"Show names", nl:"Namen tonen", pl:"Pokaż nazwy", ru:"Показать названия"},
+    soon:    {en:"Sound is being recorded — coming very soon.", nl:"Het geluid wordt opgenomen — komt heel snel.", pl:"Dźwięk jest w trakcie nagrywania — już niedługo.", ru:"Звук записывается — уже скоро."}
   };
   function t(v){ return window.HH ? HH.t(v) : (typeof v === "object" ? v.en : v); }
-  function meaning(w){ return t({en:w[3], nl:w[4], pl:w[8]}); }
+  function meaning(w){ return t({en:w[3], nl:w[4], pl:w[8], ru:w[10]}); }
   function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 
   /* ---------- audio ---------- */
@@ -96,7 +96,7 @@
       box.appendChild(b);
     }
     btn(esc(t(UI.all)), "all");
-    C.forEach(function(c){ btn('<span class="cjk">' + esc(c[1]) + '</span>' + esc(t({en:c[3], nl:c[4], pl:c[5]})), c[0]); });
+    C.forEach(function(c){ btn('<span class="cjk">' + esc(c[1]) + '</span>' + esc(t({en:c[3], nl:c[4], pl:c[5], ru:c[6]})), c[0]); });
   }
   function syncFilters(){
     var fs = document.querySelectorAll(".filt");
@@ -124,7 +124,7 @@
     S.forEach(function(s){
       h += '<div class="line"><span class="zh">' + esc(s[1]) + '</span>' +
            '<button class="say" type="button" data-k="' + esc(s[0]) + '">' + esc(t(UI.play)) + '</button>' +
-           '<span class="tr">' + esc(t({en:s[2], nl:s[3], pl:s[4]})) + '</span></div>';
+           '<span class="tr">' + esc(t({en:s[2], nl:s[3], pl:s[4], ru:s[5]})) + '</span></div>';
     });
     box.innerHTML = h;
     var bs = box.querySelectorAll(".say");

@@ -11,7 +11,7 @@
 <script src="assets/lang.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Nunito:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --sky:#E9F1F8;
@@ -24,7 +24,7 @@
     --building:#E8871E;
     --idea:#7A8794;
 
-    --ui:"Baloo 2","Avenir Next Rounded","Nunito",system-ui,sans-serif;
+    --ui:"Baloo 2","Nunito","Avenir Next Rounded",system-ui,sans-serif;
     --cjk:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   }
 
@@ -99,15 +99,23 @@
 <div class="wrap">
   <header class="hero">
     <h1 class="brand" id="title"><img src="img/logo-mark.png" alt="" width="96" height="96"><span class="wm"><b>héhé</b>Chinese</span></h1>
-    <p class="says"><span class="cjk" lang="zh-Hans">和合中文.</span> <span data-en="We learn Chinese together, and in tune." data-nl="We leren samen Chinees, in harmonie." data-pl="Uczymy się chińskiego razem i w zgodzie.">We learn Chinese together, and in tune.</span></p>
+    <p class="says"><span class="cjk" lang="zh-Hans">和合中文.</span> <span data-en="We learn Chinese together, and in tune." data-nl="We leren samen Chinees, in harmonie." data-pl="Uczymy się chińskiego razem i w zgodzie." data-ru="Учим китайский вместе и в ладу.">We learn Chinese together, and in tune.</span></p>
   </header>
 
   <section class="theme" id="theme" hidden></section>
-  <h2 class="sec" id="always" hidden><span class="cjk" lang="zh-Hans">随时练</span><span data-en="Practise any time" data-nl="Oefen wanneer je wilt" data-pl="Ćwicz, kiedy chcesz">Practise any time</span></h2>
+  <h2 class="sec" id="always" hidden><span class="cjk" lang="zh-Hans">随时练</span><span data-en="Practise any time" data-nl="Oefen wanneer je wilt" data-pl="Ćwicz, kiedy chcesz" data-ru="Занимайся, когда хочешь">Practise any time</span></h2>
   <main class="cards" id="cards"></main>
 
   <footer id="foot"></footer>
 </div>
+
+<!-- Netlify Forms finds forms only in static HTML at deploy time. This hidden twin registers the
+     "translation mistake" form that assets/lang.js opens on every page. Keep the field names in sync. -->
+<form name="tlumaczenie" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="tlumaczenie">
+  <input name="page"><input name="lang"><input name="item"><input name="current">
+  <textarea name="suggestion"></textarea><input name="who"><input name="bot-field">
+</form>
 
 <script>
 const CARDS = document.getElementById("cards");
@@ -157,7 +165,8 @@ function T(v){ return window.HH ? HH.t(v) : (v && typeof v === "object" ? v.en :
 const FOOT = {
   en: 'Made by a dad with help from their teacher <span class="cjk" lang="zh-Hans">刘老师</span>, for Helena, Henryk and all the children learning Chinese with them. · <a href="credits/">Credits</a>',
   nl: 'Gemaakt door een vader, met hulp van hun juf <span class="cjk" lang="zh-Hans">刘老师</span>, voor Helena, Henryk en alle kinderen die samen met hen Chinees leren. · <a href="credits/">Verantwoording</a>',
-  pl: 'Zrobione przez tatę z pomocą ich nauczycielki <span class="cjk" lang="zh-Hans">刘老师</span> dla Heleny, Henryka i wszystkich dzieci, które uczą się z nimi chińskiego. · <a href="credits/">Źródła</a>'
+  pl: 'Zrobione przez tatę z pomocą ich nauczycielki <span class="cjk" lang="zh-Hans">刘老师</span> dla Heleny, Henryka i wszystkich dzieci, które uczą się z nimi chińskiego. · <a href="credits/">Źródła</a>',
+  ru: 'Сделано папой с помощью их учительницы <span class="cjk" lang="zh-Hans">刘老师</span> для Хелены, Хенрика и всех детей, которые учат вместе с ними китайский. · <a href="credits/">Источники</a>'
 };
 let DATA = null;
 function render(data){

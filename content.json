@@ -5,17 +5,20 @@
       "title": {
         "en": "Pinyin sounds",
         "nl": "Pinyin-klanken",
-        "pl": "Dźwięki pinyinu"
+        "pl": "Dźwięki pinyinu",
+        "ru": "Звуки пиньиня"
       },
       "subtitle": {
         "en": "23 initials · 33 finals · four tones",
         "nl": "23 beginklanken · 33 eindklanken · vier tonen",
-        "pl": "23 nagłosy · 33 końcówki · cztery tony"
+        "pl": "23 nagłosy · 33 końcówki · cztery tony",
+        "ru": "23 начальных звука · 33 конечных · четыре тона"
       },
       "description": {
         "en": "One card per sound, with the same words as the class posters. Tap to hear it.",
         "nl": "Eén kaart per klank, met dezelfde woorden als op de posters in de klas. Tik om te luisteren.",
-        "pl": "Jedna karta na każdy dźwięk, z tymi samymi słowami co na plakatach w klasie. Dotknij, żeby posłuchać."
+        "pl": "Jedna karta na każdy dźwięk, z tymi samymi słowami co na plakatach w klasie. Dotknij, żeby posłuchać.",
+        "ru": "Одна карточка на каждый звук, с теми же словами, что на плакатах в классе. Нажми, чтобы послушать."
       },
       "icon": "img/pinyin.png",
       "href": "pinyin/",
@@ -27,17 +30,20 @@
       "title": {
         "en": "Countries in Chinese",
         "nl": "Landen in het Chinees",
-        "pl": "Kraje po chińsku"
+        "pl": "Kraje po chińsku",
+        "ru": "Страны по-китайски"
       },
       "subtitle": {
         "en": "59 countries, with flags",
         "nl": "59 landen, met vlaggen",
-        "pl": "59 krajów z flagami"
+        "pl": "59 krajów z flagami",
+        "ru": "59 стран с флагами"
       },
       "description": {
         "en": "Look at the flag, say the country in Chinese, then tap to hear it.",
         "nl": "Kijk naar de vlag, zeg het land in het Chinees en tik om het te horen.",
-        "pl": "Popatrz na flagę, powiedz nazwę kraju po chińsku i dotknij, żeby usłyszeć."
+        "pl": "Popatrz na flagę, powiedz nazwę kraju po chińsku i dotknij, żeby usłyszeć.",
+        "ru": "Посмотри на флаг, назови страну по-китайски и нажми, чтобы услышать."
       },
       "icon": "img/countries.png",
       "href": "countries/",
@@ -49,17 +55,20 @@
       "title": {
         "en": "Words from the book",
         "nl": "Woorden uit het boek",
-        "pl": "Słowa z podręcznika"
+        "pl": "Słowa z podręcznika",
+        "ru": "Слова из учебника"
       },
       "subtitle": {
         "en": "70 words · 10 sentence patterns",
         "nl": "70 woorden · 10 zinspatronen",
-        "pl": "70 słów · 10 wzorów zdań"
+        "pl": "70 słów · 10 wzorów zdań",
+        "ru": "70 слов · 10 моделей предложений"
       },
       "description": {
         "en": "Every word from the textbook, lesson by lesson. Tap to hear it.",
         "nl": "Alle woorden uit het lesboek, les voor les. Tik om ze te horen.",
-        "pl": "Wszystkie słowa z podręcznika, lekcja po lekcji. Dotknij, żeby usłyszeć."
+        "pl": "Wszystkie słowa z podręcznika, lekcja po lekcji. Dotknij, żeby usłyszeć.",
+        "ru": "Все слова из учебника, урок за уроком. Нажми, чтобы услышать."
       },
       "icon": "img/book2.png",
       "href": "book2/",
@@ -93,26 +102,30 @@
       "label": {
         "en": "This week's theme",
         "nl": "Thema van deze week",
-        "pl": "Temat tygodnia"
+        "pl": "Temat tygodnia",
+        "ru": "Тема недели"
       },
       "zh": "吃和喝",
       "title": {
         "en": "Eating & drinking",
         "nl": "Eten & drinken",
-        "pl": "Jedzenie i picie"
+        "pl": "Jedzenie i picie",
+        "ru": "Едим и пьём"
       },
       "links": [
         {
           "title": {
             "en": "Food",
             "nl": "Eten",
-            "pl": "Jedzenie"
+            "pl": "Jedzenie",
+            "ru": "Еда"
           },
           "zh": "吃的",
           "sub": {
             "en": "60 words · listening game",
             "nl": "60 woorden · luisterspel",
-            "pl": "60 słów · gra słuchowa"
+            "pl": "60 słów · gra słuchowa",
+            "ru": "60 слов · игра на слух"
           },
           "href": "food/",
           "icon": "food/img/ping2guo3.png",
@@ -122,13 +135,15 @@
           "title": {
             "en": "Drinks",
             "nl": "Drinken",
-            "pl": "Napoje"
+            "pl": "Napoje",
+            "ru": "Напитки"
           },
           "zh": "喝的",
           "sub": {
             "en": "13 drinks · listening game",
             "nl": "13 drankjes · luisterspel",
-            "pl": "13 napojów · gra słuchowa"
+            "pl": "13 napojów · gra słuchowa",
+            "ru": "13 напитков · игра на слух"
           },
           "href": "drinks/",
           "icon": "drinks/img/niu2nai3.png",
@@ -138,13 +153,15 @@
           "title": {
             "en": "Class posters",
             "nl": "Klassenposters",
-            "pl": "Plakaty z lekcji"
+            "pl": "Plakaty z lekcji",
+            "ru": "Плакаты с уроков"
           },
           "zh": "你吃了吗？",
           "sub": {
             "en": "The posters, with sound",
             "nl": "De posters, met geluid",
-            "pl": "Plakaty z dźwiękiem"
+            "pl": "Plakaty z dźwiękiem",
+            "ru": "Плакаты со звуком"
           },
           "href": "dialogues/",
           "icon": "",
@@ -154,7 +171,8 @@
           "title": {
             "en": "Book lessons 3–4",
             "nl": "Boek: les 3–4",
-            "pl": "Podręcznik: lekcje 3–4"
+            "pl": "Podręcznik: lekcje 3–4",
+            "ru": "Учебник: уроки 3–4"
           },
           "zh": "你吃什么 · 我喝牛奶",
           "sub": "幼儿汉语 2",
@@ -170,13 +188,15 @@
         "label": {
           "en": "Homework",
           "nl": "Huiswerk",
-          "pl": "Zadanie domowe"
+          "pl": "Zadanie domowe",
+          "ru": "Домашнее задание"
         },
         "title": "你吃了吗？",
         "sub": {
           "en": "Listen to the four dialogues on the poster and say them out loud.",
           "nl": "Luister naar de vier gesprekken op de poster en zeg ze hardop na.",
-          "pl": "Posłuchaj czterech rozmów z plakatu i powtórz je na głos."
+          "pl": "Posłuchaj czterech rozmów z plakatu i powtórz je na głos.",
+          "ru": "Послушай четыре диалога с плаката и повтори их вслух."
         }
       }
     }

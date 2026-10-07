@@ -11,7 +11,7 @@
 <script src="../../assets/lang.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@500;600;700&family=Nunito:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/theme.css?v=3">
 <link rel="stylesheet" href="../../assets/pinyin.css?v=7">
 </head>
@@ -19,15 +19,15 @@
 <div id="card">
 <header><div><a class="crumb" href="../../">&larr; <img src="../../img/logo-mark.png" alt="" width="18" height="18" style="width:1.15em;height:1.15em;vertical-align:-.22em;margin:0 .2em 0 .25em"><b>héhé</b>Chinese</a><a class="crumb" href="../#finals">拼音 · Pinyin</a><h1>e<span class="cjk">韵母</span></h1></div></header>
 <section class="hero" aria-label="sound">
-<div class="hero-row"><a class="step prev" href="../o/" aria-label="previous">‹<small>o</small></a><button class="letter" id="letter" type="button" data-k="say-e" data-aria-en="hear e" data-aria-nl="luister naar e" data-aria-pl="posłuchaj e">e<span class="spk" aria-hidden="true">🔊</span></button><a class="step next" href="../i/" aria-label="next">›<small>i</small></a></div>
-<div class="tones"><button class="tone t1" type="button" data-k="tone-e-1">ē<small data-en="1st" data-nl="1e" data-pl="1.">1st</small></button><button class="tone t2" type="button" data-k="tone-e-2">é<small data-en="2nd" data-nl="2e" data-pl="2.">2nd</small></button><button class="tone t3" type="button" data-k="tone-e-3">ě<small data-en="3rd" data-nl="3e" data-pl="3.">3rd</small></button><button class="tone t4" type="button" data-k="tone-e-4">è<small data-en="4th" data-nl="4e" data-pl="4.">4th</small></button></div>
+<div class="hero-row"><a class="step prev" href="../o/" aria-label="previous">‹<small>o</small></a><button class="letter" id="letter" type="button" data-k="say-e" data-aria-en="hear e" data-aria-nl="luister naar e" data-aria-pl="posłuchaj e" data-aria-ru="послушать e">e<span class="spk" aria-hidden="true">🔊</span></button><a class="step next" href="../i/" aria-label="next">›<small>i</small></a></div>
+<div class="tones"><button class="tone t1" type="button" data-k="tone-e-1">ē<small data-en="1st" data-nl="1e" data-pl="1." data-ru="1-й">1st</small></button><button class="tone t2" type="button" data-k="tone-e-2">é<small data-en="2nd" data-nl="2e" data-pl="2." data-ru="2-й">2nd</small></button><button class="tone t3" type="button" data-k="tone-e-3">ě<small data-en="3rd" data-nl="3e" data-pl="3." data-ru="3-й">3rd</small></button><button class="tone t4" type="button" data-k="tone-e-4">è<small data-en="4th" data-nl="4e" data-pl="4." data-ru="4-й">4th</small></button></div>
 <nav class="chips" aria-label="family"><a href="../a/">a</a><a href="../o/">o</a><a href="../e/" aria-current="page">e</a><a href="../i/">i</a><a href="../u/">u</a><a href="../v/">ü</a></nav>
-<p class="lede"><span data-en="Tap the sound, then the four tones. Each word below practises one tone — say it, then tap to check." data-nl="Tik op de klank en dan op de vier tonen. Elk woord hieronder oefent één toon — zeg het en tik om te controleren." data-pl="Dotknij dźwięku, potem czterech tonów. Każde słowo niżej ćwiczy jeden ton — powiedz je i dotknij, żeby sprawdzić.">Tap the sound, then the four tones. Each word below practises one tone — say it, then tap to check.</span></p>
+<p class="lede"><span data-en="Tap the sound, then the four tones. Each word below practises one tone — say it, then tap to check." data-nl="Tik op de klank en dan op de vier tonen. Elk woord hieronder oefent één toon — zeg het en tik om te controleren." data-pl="Dotknij dźwięku, potem czterech tonów. Każde słowo niżej ćwiczy jeden ton — powiedz je i dotknij, żeby sprawdzić." data-ru="Нажми на звук, потом на четыре тона. Каждое слово ниже тренирует один тон — скажи его и нажми, чтобы проверить.">Tap the sound, then the four tones. Each word below practises one tone — say it, then tap to check.</span></p>
 </section>
 <div class="bar">
   <span class="seg" role="group" aria-label="Mode">
-    <button type="button" data-mode="learn" aria-pressed="true">学 <span data-en="Learn" data-nl="Leren" data-pl="Nauka">Learn</span></button>
-    <button type="button" data-mode="game" aria-pressed="false">听 <span data-en="Game" data-nl="Spel" data-pl="Gra">Game</span></button>
+    <button type="button" data-mode="learn" aria-pressed="true">学 <span data-en="Learn" data-nl="Leren" data-pl="Nauka" data-ru="Учим">Learn</span></button>
+    <button type="button" data-mode="game" aria-pressed="false">听 <span data-en="Game" data-nl="Spel" data-pl="Gra" data-ru="Игра">Game</span></button>
   </span>
   <button class="ctl" id="guess" type="button" aria-pressed="false">Hide names</button>
 </div>
@@ -36,15 +36,15 @@
 <main class="grid" id="grid"></main>
 <section class="game" id="game" hidden></section>
 <div class="legend">
-  <span data-en="Pinyin colours show the tone:" data-nl="De kleur van de pinyin laat de toon zien:" data-pl="Kolor pinyinu pokazuje ton:">Pinyin colours show the tone:</span>
-  <span class="t1"><b>mā</b> <span data-en="1st" data-nl="1e" data-pl="1.">1st</span></span><span class="t2"><b>má</b> <span data-en="2nd" data-nl="2e" data-pl="2.">2nd</span></span>
-  <span class="t3"><b>mǎ</b> <span data-en="3rd" data-nl="3e" data-pl="3.">3rd</span></span><span class="t4"><b>mà</b> <span data-en="4th" data-nl="4e" data-pl="4.">4th</span></span><span class="t0"><b>ma</b> <span data-en="neutral" data-nl="neutraal" data-pl="neutralny">neutral</span></span>
+  <span data-en="Pinyin colours show the tone:" data-nl="De kleur van de pinyin laat de toon zien:" data-pl="Kolor pinyinu pokazuje ton:" data-ru="Цвет пиньиня показывает тон:">Pinyin colours show the tone:</span>
+  <span class="t1"><b>mā</b> <span data-en="1st" data-nl="1e" data-pl="1." data-ru="1-й">1st</span></span><span class="t2"><b>má</b> <span data-en="2nd" data-nl="2e" data-pl="2." data-ru="2-й">2nd</span></span>
+  <span class="t3"><b>mǎ</b> <span data-en="3rd" data-nl="3e" data-pl="3." data-ru="3-й">3rd</span></span><span class="t4"><b>mà</b> <span data-en="4th" data-nl="4e" data-pl="4." data-ru="4-й">4th</span></span><span class="t0"><b>ma</b> <span data-en="neutral" data-nl="neutraal" data-pl="neutralny" data-ru="нейтральный">neutral</span></span>
 </div>
 <p class="lede" id="audionote" style="max-width:1080px;margin:10px auto 0"></p>
-<p class="credit"><span data-en="Pictures from the class posters by Twinkl" data-nl="Plaatjes van de posters uit de klas, door Twinkl" data-pl="Obrazki z plakatów z lekcji, autor: Twinkl">Pictures from the class posters by Twinkl</span> (<a href="https://www.twinkl.com" rel="noopener" target="_blank">twinkl.com</a>)</p>
+<p class="credit"><span data-en="Pictures from the class posters by Twinkl" data-nl="Plaatjes van de posters uit de klas, door Twinkl" data-pl="Obrazki z plakatów z lekcji, autor: Twinkl" data-ru="Картинки с плакатов в классе, автор: Twinkl">Pictures from the class posters by Twinkl</span> (<a href="https://www.twinkl.com" rel="noopener" target="_blank">twinkl.com</a>)</p>
 </div>
 <script>
-window.PAGE = {"audio": true, "audioV": "1", "audioBase": "../audio/", "imgBase": "../img/", "rounds": 8, "options": 4, "cats": [], "words": [["he1", "喝", [["hē", 1]], "drink", "drinken", "🥤", "", "e_he1.webp", "pić", null], ["ge1zi5", "鸽子", [["gē", 1], ["zi", 5]], "pigeon", "duif", "🕊️", "", "e_ge1zi5.webp", "gołąb", 0], ["he2", "河", [["hé", 2]], "river", "rivier", "🏞️", "", "e_he2.webp", "rzeka", null], ["he2zi5", "盒子", [["hé", 2], ["zi", 5]], "box", "doos", "📦", "", "e_he2zi5.webp", "pudełko", 0], ["ke3", "渴", [["kě", 3]], "thirsty", "dorst", "💧", "", "e_ke3.webp", "spragniony", null], ["bai3zhe3qun2", "百褶裙", [["bǎi", 3], ["zhě", 3], ["qún", 2]], "pleated skirt", "plooirok", "👗", "", "e_bai3zhe3qun2.webp", "spódnica plisowana", 1], ["shang4ke4", "上课", [["shàng", 4], ["kè", 4]], "have a lesson", "les hebben", "🧑‍🏫", "", "e_shang4ke4.webp", "mieć lekcję", 1], ["re4", "热", [["rè", 4]], "hot", "warm", "🥵", "", "e_re4.webp", "gorąco", null]], "sentences": []};
+window.PAGE = {"audio": true, "audioV": "1", "audioBase": "../audio/", "imgBase": "../img/", "rounds": 8, "options": 4, "cats": [], "words": [["he1", "喝", [["hē", 1]], "drink", "drinken", "🥤", "", "e_he1.webp", "pić", null, "пить"], ["ge1zi5", "鸽子", [["gē", 1], ["zi", 5]], "pigeon", "duif", "🕊️", "", "e_ge1zi5.webp", "gołąb", 0, "голубь"], ["he2", "河", [["hé", 2]], "river", "rivier", "🏞️", "", "e_he2.webp", "rzeka", null, "река"], ["he2zi5", "盒子", [["hé", 2], ["zi", 5]], "box", "doos", "📦", "", "e_he2zi5.webp", "pudełko", 0, "коробка"], ["ke3", "渴", [["kě", 3]], "thirsty", "dorst", "💧", "", "e_ke3.webp", "spragniony", null, "хочется пить"], ["bai3zhe3qun2", "百褶裙", [["bǎi", 3], ["zhě", 3], ["qún", 2]], "pleated skirt", "plooirok", "👗", "", "e_bai3zhe3qun2.webp", "spódnica plisowana", 1, "юбка в складку"], ["shang4ke4", "上课", [["shàng", 4], ["kè", 4]], "have a lesson", "les hebben", "🧑‍🏫", "", "e_shang4ke4.webp", "mieć lekcję", 1, "быть на уроке"], ["re4", "热", [["rè", 4]], "hot", "warm", "🥵", "", "e_re4.webp", "gorąco", null, "жарко"]], "sentences": []};
 </script>
 <script src="../../assets/theme.js?v=4"></script>
 <script src="../../assets/pinyin.js?v=7"></script>

@@ -1,8 +1,8 @@
 /* Posters with sound: the teacher's posters stay exactly as drawn; invisible
    buttons sit on her speaker icons, speech bubbles and word boxes.
-   window.PAGE = { audio, audioV, items: {id: [kind, zh, pinyin, {en,nl,pl}]},
-                   posters: [{id, src, title, sub: {en,nl,pl}, w, h, hotspots: [[x1,y1,x2,y2,id]],
-                              dialogues: {dN: [ids]}, list: [[zh title, {en,nl,pl} | null, [ids]]]}] }
+   window.PAGE = { audio, audioV, items: {id: [kind, zh, pinyin, {en,nl,pl,ru}]},
+                   posters: [{id, src, title, sub: {en,nl,pl,ru}, w, h, hotspots: [[x1,y1,x2,y2,id]],
+                              dialogues: {dN: [ids]}, list: [[zh title, {en,nl,pl,ru} | null, [ids]]]}] }
    Translations follow the site language (assets/lang.js).
    An id starting with "@" plays a whole dialogue (question, then answer). */
 (function(){
@@ -10,10 +10,10 @@
   var P = window.PAGE || {}, I = P.items || {};
   function $(id){ return document.getElementById(id); }
   var UI = {
-    dialogue: {en:"▶ Play the dialogue", nl:"▶ Speel het gesprek af", pl:"▶ Odtwórz rozmowę"},
-    homework: {en:"Homework", nl:"Huiswerk", pl:"Zadanie domowe"},
-    dlgLabel: {en:"Play the dialogue", nl:"Speel het gesprek af", pl:"Odtwórz rozmowę"},
-    soon:     {en:"Sound is being recorded — coming very soon.", nl:"Het geluid wordt opgenomen — komt heel snel.", pl:"Dźwięk jest w trakcie nagrywania — już niedługo."}
+    dialogue: {en:"▶ Play the dialogue", nl:"▶ Speel het gesprek af", pl:"▶ Odtwórz rozmowę", ru:"▶ Включить диалог"},
+    homework: {en:"Homework", nl:"Huiswerk", pl:"Zadanie domowe", ru:"Домашнее задание"},
+    dlgLabel: {en:"Play the dialogue", nl:"Speel het gesprek af", pl:"Odtwórz rozmowę", ru:"Включить диалог"},
+    soon:     {en:"Sound is being recorded — coming very soon.", nl:"Het geluid wordt opgenomen — komt heel snel.", pl:"Dźwięk jest w trakcie nagrywania — już niedługo.", ru:"Звук записывается — уже скоро."}
   };
   function t(v){ return window.HH ? HH.t(v) : (v && typeof v === "object" ? v.en : v); }
   function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }

@@ -11,7 +11,7 @@
 <script src="../../assets/lang.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@500;600;700&family=Nunito:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/theme.css?v=3">
 <link rel="stylesheet" href="../../assets/pinyin.css?v=7">
 </head>
@@ -19,14 +19,14 @@
 <div id="card">
 <header><div><a class="crumb" href="../../">&larr; <img src="../../img/logo-mark.png" alt="" width="18" height="18" style="width:1.15em;height:1.15em;vertical-align:-.22em;margin:0 .2em 0 .25em"><b>héhé</b>Chinese</a><a class="crumb" href="../#initials">拼音 · Pinyin</a><h1>l<span class="cjk">声母</span></h1></div></header>
 <section class="hero" aria-label="sound">
-<div class="hero-row"><a class="step prev" href="../n/" aria-label="previous">‹<small>n</small></a><button class="letter" id="letter" type="button" data-k="say-l" data-aria-en="hear l" data-aria-nl="luister naar l" data-aria-pl="posłuchaj l">l<span class="spk" aria-hidden="true">🔊</span></button><a class="step next" href="../g/" aria-label="next">›<small>g</small></a></div>
+<div class="hero-row"><a class="step prev" href="../n/" aria-label="previous">‹<small>n</small></a><button class="letter" id="letter" type="button" data-k="say-l" data-aria-en="hear l" data-aria-nl="luister naar l" data-aria-pl="posłuchaj l" data-aria-ru="послушать l">l<span class="spk" aria-hidden="true">🔊</span></button><a class="step next" href="../g/" aria-label="next">›<small>g</small></a></div>
 <nav class="chips" aria-label="family"><a href="../d/">d</a><a href="../t/">t</a><a href="../n/">n</a><a href="../l/" aria-current="page">l</a></nav>
-<p class="lede"><span data-en="Tap the letter to hear it. Then say each word that starts with l, and tap to check." data-nl="Tik op de letter om hem te horen. Zeg dan elk woord met l en tik om te controleren." data-pl="Dotknij litery, żeby ją usłyszeć. Potem powiedz każde słowo z l i dotknij, żeby sprawdzić.">Tap the letter to hear it. Then say each word that starts with l, and tap to check.</span></p>
+<p class="lede"><span data-en="Tap the letter to hear it. Then say each word that starts with l, and tap to check." data-nl="Tik op de letter om hem te horen. Zeg dan elk woord met l en tik om te controleren." data-pl="Dotknij litery, żeby ją usłyszeć. Potem powiedz każde słowo z l i dotknij, żeby sprawdzić." data-ru="Нажми на букву, чтобы её услышать. Потом скажи каждое слово с l и нажми, чтобы проверить.">Tap the letter to hear it. Then say each word that starts with l, and tap to check.</span></p>
 </section>
 <div class="bar">
   <span class="seg" role="group" aria-label="Mode">
-    <button type="button" data-mode="learn" aria-pressed="true">学 <span data-en="Learn" data-nl="Leren" data-pl="Nauka">Learn</span></button>
-    <button type="button" data-mode="game" aria-pressed="false">听 <span data-en="Game" data-nl="Spel" data-pl="Gra">Game</span></button>
+    <button type="button" data-mode="learn" aria-pressed="true">学 <span data-en="Learn" data-nl="Leren" data-pl="Nauka" data-ru="Учим">Learn</span></button>
+    <button type="button" data-mode="game" aria-pressed="false">听 <span data-en="Game" data-nl="Spel" data-pl="Gra" data-ru="Игра">Game</span></button>
   </span>
   <button class="ctl" id="guess" type="button" aria-pressed="false">Hide names</button>
 </div>
@@ -35,15 +35,15 @@
 <main class="grid" id="grid"></main>
 <section class="game" id="game" hidden></section>
 <div class="legend">
-  <span data-en="Pinyin colours show the tone:" data-nl="De kleur van de pinyin laat de toon zien:" data-pl="Kolor pinyinu pokazuje ton:">Pinyin colours show the tone:</span>
-  <span class="t1"><b>mā</b> <span data-en="1st" data-nl="1e" data-pl="1.">1st</span></span><span class="t2"><b>má</b> <span data-en="2nd" data-nl="2e" data-pl="2.">2nd</span></span>
-  <span class="t3"><b>mǎ</b> <span data-en="3rd" data-nl="3e" data-pl="3.">3rd</span></span><span class="t4"><b>mà</b> <span data-en="4th" data-nl="4e" data-pl="4.">4th</span></span><span class="t0"><b>ma</b> <span data-en="neutral" data-nl="neutraal" data-pl="neutralny">neutral</span></span>
+  <span data-en="Pinyin colours show the tone:" data-nl="De kleur van de pinyin laat de toon zien:" data-pl="Kolor pinyinu pokazuje ton:" data-ru="Цвет пиньиня показывает тон:">Pinyin colours show the tone:</span>
+  <span class="t1"><b>mā</b> <span data-en="1st" data-nl="1e" data-pl="1." data-ru="1-й">1st</span></span><span class="t2"><b>má</b> <span data-en="2nd" data-nl="2e" data-pl="2." data-ru="2-й">2nd</span></span>
+  <span class="t3"><b>mǎ</b> <span data-en="3rd" data-nl="3e" data-pl="3." data-ru="3-й">3rd</span></span><span class="t4"><b>mà</b> <span data-en="4th" data-nl="4e" data-pl="4." data-ru="4-й">4th</span></span><span class="t0"><b>ma</b> <span data-en="neutral" data-nl="neutraal" data-pl="neutralny" data-ru="нейтральный">neutral</span></span>
 </div>
 <p class="lede" id="audionote" style="max-width:1080px;margin:10px auto 0"></p>
-<p class="credit"><span data-en="Pictures from the class posters by Twinkl" data-nl="Plaatjes van de posters uit de klas, door Twinkl" data-pl="Obrazki z plakatów z lekcji, autor: Twinkl">Pictures from the class posters by Twinkl</span> (<a href="https://www.twinkl.com" rel="noopener" target="_blank">twinkl.com</a>)</p>
+<p class="credit"><span data-en="Pictures from the class posters by Twinkl" data-nl="Plaatjes van de posters uit de klas, door Twinkl" data-pl="Obrazki z plakatów z lekcji, autor: Twinkl" data-ru="Картинки с плакатов в классе, автор: Twinkl">Pictures from the class posters by Twinkl</span> (<a href="https://www.twinkl.com" rel="noopener" target="_blank">twinkl.com</a>)</p>
 </div>
 <script>
-window.PAGE = {"audio": true, "audioV": "1", "audioBase": "../audio/", "imgBase": "../img/", "rounds": 8, "options": 4, "cats": [], "words": [["la4jiao1", "辣椒", [["là", 4], ["jiāo", 1]], "chilli pepper", "chilipeper", "🌶️", "", "l_la4jiao1.webp", "papryczka chili", 0], ["la3ba5", "喇叭", [["lǎ", 3], ["ba", 5]], "loudspeaker", "toeter", "📢", "", "l_la3ba5.webp", "megafon", 0], ["liu4", "六", [["liù", 4]], "six", "zes", "6️⃣", "", "l_liu4.webp", "sześć", null], ["lan2zi5", "篮子", [["lán", 2], ["zi", 5]], "basket", "mand", "🧺", "", "l_lan2zi5.webp", "koszyk", 0], ["lu4", "鹿", [["lù", 4]], "deer", "hert", "🦌", "", "l_lu4.webp", "jeleń", null], ["long2", "龙", [["lóng", 2]], "dragon", "draak", "🐉", "", "l_long2.webp", "smok", null]], "sentences": []};
+window.PAGE = {"audio": true, "audioV": "1", "audioBase": "../audio/", "imgBase": "../img/", "rounds": 8, "options": 4, "cats": [], "words": [["la4jiao1", "辣椒", [["là", 4], ["jiāo", 1]], "chilli pepper", "chilipeper", "🌶️", "", "l_la4jiao1.webp", "papryczka chili", 0, "перец чили"], ["la3ba5", "喇叭", [["lǎ", 3], ["ba", 5]], "loudspeaker", "toeter", "📢", "", "l_la3ba5.webp", "megafon", 0, "рупор"], ["liu4", "六", [["liù", 4]], "six", "zes", "6️⃣", "", "l_liu4.webp", "sześć", null, "шесть"], ["lan2zi5", "篮子", [["lán", 2], ["zi", 5]], "basket", "mand", "🧺", "", "l_lan2zi5.webp", "koszyk", 0, "корзинка"], ["lu4", "鹿", [["lù", 4]], "deer", "hert", "🦌", "", "l_lu4.webp", "jeleń", null, "олень"], ["long2", "龙", [["lóng", 2]], "dragon", "draak", "🐉", "", "l_long2.webp", "smok", null, "дракон"]], "sentences": []};
 </script>
 <script src="../../assets/theme.js?v=4"></script>
 <script src="../../assets/pinyin.js?v=7"></script>
