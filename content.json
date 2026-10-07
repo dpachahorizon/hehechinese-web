@@ -210,10 +210,10 @@
       "ru": "Игры"
     },
     "sub": {
-      "en": "Hear a word in Chinese and tap the right picture. 10 rounds, stars at the end.",
-      "nl": "Hoor een woord in het Chinees en tik op het goede plaatje. 10 rondes, sterren aan het eind.",
-      "pl": "Usłysz słowo po chińsku i dotknij właściwego obrazka. 10 rund, gwiazdki na koniec.",
-      "ru": "Услышь слово по-китайски и нажми на нужную картинку. 10 раундов, звёзды в конце."
+      "en": "Hear a word in Chinese and tap the right answer. 10 rounds, stars at the end.",
+      "nl": "Hoor een woord in het Chinees en tik op het goede antwoord. 10 rondes, sterren aan het eind.",
+      "pl": "Usłysz słowo po chińsku i dotknij właściwej odpowiedzi. 10 rund, gwiazdki na koniec.",
+      "ru": "Услышь слово по-китайски и нажми на правильный ответ. 10 раундов, звёзды в конце."
     },
     "links": [
       {
@@ -280,9 +280,18 @@
         "icon": "img/pinyin.png",
         "emoji": "🔤",
         "preview": [
-          "pinyin/img/an_san3.webp",
-          "pinyin/img/ao_mao1.webp",
-          "pinyin/img/ao_shu1bao1.webp"
+          {
+            "py": "mā",
+            "t": 1
+          },
+          {
+            "py": "má",
+            "t": 2
+          },
+          {
+            "py": "mǎ",
+            "t": 3
+          }
         ]
       }
     ]
