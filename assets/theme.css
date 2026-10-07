@@ -128,3 +128,8 @@ h1 .cjk{font-family:var(--cjk);font-size:.8em;margin-left:.3em;color:var(--ink-s
 .tone-opts .opt .big-py{font-size:2rem}
 .tone-opts .opt small{font-size:.8rem;font-weight:700;color:var(--ink-soft)}
 @media (min-width:760px){.opts.tone-opts{grid-template-columns:repeat(4,1fr);max-width:640px;margin:0 auto}}
+/* tone answers in the tone colours (.opt's color:inherit would otherwise win) */
+.tone-opts .opt.t1{color:var(--t1)} .tone-opts .opt.t2{color:var(--t2)}
+.tone-opts .opt.t3{color:var(--t3)} .tone-opts .opt.t4{color:var(--t4)}
+.tone-opts .opt small{color:inherit;opacity:.8}
+.tone-opts .opt:not(.right):not(.wrong):hover{border-color:currentColor}
