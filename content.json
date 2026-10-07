@@ -271,10 +271,10 @@
         },
         "zh": "拼音",
         "sub": {
-          "en": "Read pinyin · hear tones",
-          "nl": "Pinyin lezen · tonen horen",
-          "pl": "Czytaj pinyin · słuchaj tonów",
-          "ru": "Читай пиньинь · слушай тоны"
+          "en": "Hear it: tones · letters",
+          "nl": "Luister: tonen · letters",
+          "pl": "Słuchaj: tony · litery",
+          "ru": "Слушай: тоны · буквы"
         },
         "href": "pinyin/game/#game",
         "icon": "img/pinyin.png",

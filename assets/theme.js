@@ -9,8 +9,9 @@
    Meanings and buttons follow the site language (assets/lang.js).
      rounds: 10, options: 6,
      kinds (optional): game types offered, first = default. Default ["pics","chars"] (hear a word, find it).
-       Pinyin pages: "read" = read the pinyin (no sound), find the picture;
-                     "tone" = hear the word, pick the tone of the underlined syllable. }
+       Pinyin pages: "tone"  = hear the word, pick the tone of the underlined syllable;
+                     "spell" = hear the word, pick how the underlined syllable is written (bēi / pēi / mēi …),
+                               wrong answers come from w[11] (real pinyin only, made by build-pinyin-pages.py). }
    Two modes: Learn (tap a tile to hear it) and Game. */
 (function(){
   "use strict";
@@ -42,11 +43,11 @@
     replay:  {en:"▶ Play again", nl:"▶ Nog een keer spelen", pl:"▶ Zagraj jeszcze raz", ru:"▶ Сыграть ещё раз"},
     hide:    {en:"Hide names", nl:"Namen verbergen", pl:"Ukryj nazwy", ru:"Скрыть названия"},
     show:    {en:"Show names", nl:"Namen tonen", pl:"Pokaż nazwy", ru:"Показать названия"},
-    findR:   {en:"Read and find", nl:"Lees en zoek", pl:"Przeczytaj i znajdź", ru:"Прочитай и найди"},
+    findS:   {en:"What do you hear?", nl:"Wat hoor je?", pl:"Co słyszysz?", ru:"Что ты слышишь?"},
     findT:   {en:"Which tone?", nl:"Welke toon?", pl:"Który ton?", ru:"Какой тон?"},
-    introR:  {en:"Read the pinyin and tap the right picture.", nl:"Lees het pinyin en tik op het goede plaatje.", pl:"Przeczytaj pinyin i dotknij właściwego obrazka.", ru:"Прочитай пиньинь и нажми на нужную картинку."},
+    introS:  {en:"Listen to the word and tap how the underlined syllable is written.", nl:"Luister naar het woord en tik op hoe de onderstreepte lettergreep geschreven wordt.", pl:"Posłuchaj słowa i dotknij, jak zapisuje się podkreśloną sylabę.", ru:"Послушай слово и нажми, как пишется подчёркнутый слог."},
     introT:  {en:"Listen to the word and tap the tone of the underlined syllable.", nl:"Luister naar het woord en tik op de toon van de onderstreepte lettergreep.", pl:"Posłuchaj słowa i dotknij tonu podkreślonej sylaby.", ru:"Послушай слово и нажми на тон подчёркнутого слога."},
-    kindR:   {en:"Read", nl:"Lezen", pl:"Czytaj", ru:"Читаем"},
+    kindS:   {en:"Letters", nl:"Letters", pl:"Litery", ru:"Буквы"},
     kindT:   {en:"Tones", nl:"Tonen", pl:"Tony", ru:"Тоны"},
     tn:      [{en:"1st", nl:"1e", pl:"1.", ru:"1-й"}, {en:"2nd", nl:"2e", pl:"2.", ru:"2-й"}, {en:"3rd", nl:"3e", pl:"3.", ru:"3-й"}, {en:"4th", nl:"4e", pl:"4.", ru:"4-й"}],
     soon:    {en:"Sound is being recorded — coming very soon.", nl:"Het geluid wordt opgenomen — komt heel snel.", pl:"Dźwięk jest w trakcie nagrywania — już niedługo.", ru:"Звук записывается — уже скоро."}
@@ -146,7 +147,7 @@
   var KIND = {
     pics:  {zh:"听一听，找一找", title:UI.find,  intro:UI.introP, label:UI.kindP},
     chars: {zh:"听一听，找一找", title:UI.find,  intro:UI.introC, label:UI.kindC},
-    read:  {zh:"读一读，找一找", title:UI.findR, intro:UI.introR, label:UI.kindR},
+    spell: {zh:"听一听，选一选", title:UI.findS, intro:UI.introS, label:UI.kindS},
     tone:  {zh:"听一听，第几声", title:UI.findT, intro:UI.introT, label:UI.kindT}
   };
   var g = { round:0, score:0, target:null, first:true, recent:[], kind:KINDS[0], busy:false };
@@ -171,7 +172,7 @@
     try { if(window.HH && HH.track){ var p = {page: location.pathname, kind: g.kind}; for(var k in extra) p[k] = extra[k]; HH.track(name, p); } } catch(e){}
   }
   function startGame(){ g.round = 0; g.score = 0; g.recent = []; track("game_start", {}); nextRound(); }
-  /* ---- pinyin helpers for "read" and "tone" ---- */
+  /* ---- pinyin helpers for "tone" and "spell" ---- */
   var MARK = {a:"āáǎà", e:"ēéěè", i:"īíǐì", o:"ōóǒò", u:"ūúǔù", "ü":"ǖǘǚǜ"};
   var PLAIN = {};
   for(var mv in MARK) for(var mi = 0; mi < 4; mi++) PLAIN[MARK[mv].charAt(mi)] = mv;
@@ -196,42 +197,39 @@
            '<span class="round">' + esc(t(UI.round)) + g.round + ' / ' + ROUNDS + '</span>' +
            '<span class="score">⭐ ' + g.score + '</span></div>';
   }
-  function roundRead(pl){
+  function initialOf(syl){ var m = /^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])/.exec(syl); return m ? m[1] : ""; }
+  function spellPool(pl){ return pl.filter(function(w){ return w[11] && w[11].length; }); }
+  function roundAsk(pl){                 // "tone" and "spell": hear the word, choose how the underlined syllable is written
     pickTarget(pl);
-    var others = shuffle(pl.filter(function(w){ return w[0] !== g.target[0] && w[1] !== g.target[1]; })).slice(0, Math.min(OPTS, pl.length) - 1);
-    var opts = shuffle(others.concat([g.target]));
-    var h = bar(false) + '<div class="prompt"><span class="pinyin big-py">' + pinyinHtml(g.target[2], g.target[1].length > 1 ? tgt(g.target) : null) + '</span></div><div class="opts">';
-    opts.forEach(function(w, i){
-      h += '<button class="opt" type="button" data-i="' + i + '" aria-label="' + esc(t(UI.option)) + (i+1) + '"><span class="pic">' + picHtml(w) + '</span></button>';
-    });
-    gameBox().innerHTML = h + '</div>';
-    var bs = gameBox().querySelectorAll(".opt");
-    for(var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ pick(this, opts[+this.getAttribute("data-i")]); });
-  }
-  function roundTone(pl){
-    pickTarget(pl);
-    var w = g.target, ti = tgt(w), syl = w[2][ti], b = bare(syl[0]);
+    var w = g.target, ti = tgt(w), syl = w[2][ti], b = bare(syl[0]), spell = g.kind === "spell";
+    var ini = initialOf(syl[0]);
+    var asked = spell ? '?' + syl[0].slice(ini.length) : b;   // spell: ?ēi   tone: bei
     var py = w[2].map(function(s, i){
-      return i === ti ? '<span class="hl ask">' + esc(b) + '</span>'
+      return i === ti ? '<span class="hl ask' + (spell ? ' t' + syl[1] : '') + '">' + esc(asked) + '</span>'
                       : '<span class="t' + (s[1] === 5 ? 0 : s[1]) + ' dim">' + esc(s[0]) + '</span>';
     }).join("");
     var h = bar(true) + '<div class="prompt tone-q"><span class="pic">' + picHtml(w) + '</span>' +
             '<span class="hanzi">' + hanziHtml(w) + '</span>' +
             '<span class="pinyin big-py">' + py + '</span></div><div class="opts tone-opts">';
-    for(var k = 1; k <= 4; k++){
-      h += '<button class="opt t' + k + '" type="button" data-tone="' + k + '"><span class="big-py">' + esc(withTone(b, k)) + '</span>' +
+    if(spell){
+      var forms = shuffle(w[11].concat([syl[0]]));
+      forms.forEach(function(f){
+        h += '<button class="opt t' + syl[1] + '" type="button" data-ans="' + esc(f) + '"><span class="big-py">' + esc(f) + '</span></button>';
+      });
+    } else for(var k = 1; k <= 4; k++){
+      h += '<button class="opt t' + k + '" type="button" data-ans="' + esc(withTone(b, k)) + '"><span class="big-py">' + esc(withTone(b, k)) + '</span>' +
            '<small>' + esc(t(UI.tn[k-1])) + '</small></button>';
     }
     gameBox().innerHTML = h + '</div>';
     $("again").addEventListener("click", function(){ say(w[0]); });
     var bs = gameBox().querySelectorAll(".opt");
-    for(var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ pickTone(this, +this.getAttribute("data-tone")); });
+    for(var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ pickAsk(this, this.getAttribute("data-ans")); });
     setTimeout(function(){ say(w[0]); }, 250);
   }
-  function pickTone(el, tone){
+  function pickAsk(el, ans){
     if(g.busy) return;
-    var w = g.target, ti = tgt(w);
-    if(tone === w[2][ti][1]){
+    var w = g.target, ti = tgt(w), tone = w[2][ti][1];
+    if(ans === w[2][ti][0]){
       g.busy = true;
       if(g.first) g.score++;
       el.classList.add("right");
@@ -250,10 +248,11 @@
   function nextRound(){
     var pl = pool(); if(pl.length < 2) pl = W.slice();
     if(g.kind === "tone"){ var tp = tonePool(pl); if(tp.length) pl = tp; }
+    if(g.kind === "spell"){ var sp = spellPool(pl); if(sp.length) pl = sp; }
     if(g.round >= ROUNDS) return finish();
-    if(g.kind === "read" || g.kind === "tone"){
+    if(g.kind === "tone" || g.kind === "spell"){
       g.round++; g.first = true; g.busy = false;
-      return g.kind === "read" ? roundRead(pl) : roundTone(pl);
+      return roundAsk(pl);
     }
     if(g.round >= ROUNDS) return finish();
     g.round++; g.first = true; g.busy = false;
@@ -284,14 +283,14 @@
       g.busy = true;
       if(g.first) g.score++;
       el.classList.add("right", "reveal");
-      if(g.kind === "pics" || g.kind === "read") el.insertAdjacentHTML("beforeend", '<span class="hanzi">' + hanziHtml(w) + '</span>');
+      if(g.kind === "pics") el.insertAdjacentHTML("beforeend", '<span class="hanzi">' + hanziHtml(w) + '</span>');
       var bs = gameBox().querySelectorAll(".opt"); for(var i=0;i<bs.length;i++) bs[i].disabled = true;
       say(w[0]);
       setTimeout(nextRound, 1500);
     } else {
       g.first = false;
       el.classList.remove("wrong"); void el.offsetWidth; el.classList.add("wrong");
-      if(g.kind !== "read") setTimeout(function(){ say(g.target[0]); }, 380);   // reading: no sound hint
+      setTimeout(function(){ say(g.target[0]); }, 380);
     }
   }
   function finish(){
