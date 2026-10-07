@@ -122,10 +122,10 @@
           },
           "zh": "吃的",
           "sub": {
-            "en": "60 words · listening game",
-            "nl": "60 woorden · luisterspel",
-            "pl": "60 słów · gra słuchowa",
-            "ru": "60 слов · игра на слух"
+            "en": "60 words",
+            "nl": "60 woorden",
+            "pl": "60 słów",
+            "ru": "60 слов"
           },
           "href": "food/",
           "icon": "food/img/ping2guo3.png",
@@ -140,10 +140,10 @@
           },
           "zh": "喝的",
           "sub": {
-            "en": "13 drinks · listening game",
-            "nl": "13 drankjes · luisterspel",
-            "pl": "13 napojów · gra słuchowa",
-            "ru": "13 напитков · игра на слух"
+            "en": "13 drinks",
+            "nl": "13 drankjes",
+            "pl": "13 napojów",
+            "ru": "13 напитков"
           },
           "href": "drinks/",
           "icon": "drinks/img/niu2nai3.png",
@@ -232,7 +232,12 @@
         },
         "href": "food/#game",
         "icon": "food/img/ping2guo3.png",
-        "emoji": "🍎"
+        "emoji": "🍎",
+        "preview": [
+          "food/img/mi3fan4.png",
+          "food/img/ping2guo3.png",
+          "food/img/xiang1jiao1.png"
+        ]
       },
       {
         "title": {
@@ -250,7 +255,12 @@
         },
         "href": "drinks/#game",
         "icon": "drinks/img/niu2nai3.png",
-        "emoji": "🥛"
+        "emoji": "🥛",
+        "preview": [
+          "drinks/img/cha2.png",
+          "drinks/img/niu2nai3.png",
+          "drinks/img/shui3.png"
+        ]
       },
       {
         "title": {
@@ -261,14 +271,19 @@
         },
         "zh": "拼音",
         "sub": {
-          "en": "313 words from the pinyin cards",
-          "nl": "313 woorden van de pinyinkaarten",
-          "pl": "313 słów z kart pinyinu",
-          "ru": "313 слов с карточек пиньиня"
+          "en": "313 words",
+          "nl": "313 woorden",
+          "pl": "313 słów",
+          "ru": "313 слов"
         },
         "href": "pinyin/game/#game",
         "icon": "img/pinyin.png",
-        "emoji": "🔤"
+        "emoji": "🔤",
+        "preview": [
+          "pinyin/img/an_san3.webp",
+          "pinyin/img/ao_mao1.webp",
+          "pinyin/img/ao_shu1bao1.webp"
+        ]
       }
     ]
   }

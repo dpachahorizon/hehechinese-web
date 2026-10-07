@@ -145,7 +145,7 @@ Generated from `../HeHeChinese/03-materialy/声母韵母/skrypty/` (`pinyin_data
 
 Parents scrolled past the "Game" switch on each page, so the hub has a green **玩一玩 · Games** block
 right under the current theme. It is rendered from `content.json → games` (`zh`, `title`, `sub`, `links[]` —
-same link shape as a theme). Links open the game straight away with `#game` (theme.js reads it):
+same link shape as a theme, plus `preview`: three picture paths shown as a mini game screen — speaker + 3 answers, the middle one ticked; no separate icon, so the cards do not repeat the theme tiles). Links open the game straight away with `#game` (theme.js reads it):
 `food/#game`, `drinks/#game`, `pinyin/game/#game`. When the theme changes, swap the theme links here too.
 
 `pinyin/game/` = one game with every word of all live pinyin cards (deduplicated, 10 rounds × 6 options),
