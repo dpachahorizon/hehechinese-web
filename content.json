@@ -271,10 +271,10 @@
         },
         "zh": "拼音",
         "sub": {
-          "en": "313 words",
-          "nl": "313 woorden",
-          "pl": "313 słów",
-          "ru": "313 слов"
+          "en": "Read pinyin · hear tones",
+          "nl": "Pinyin lezen · tonen horen",
+          "pl": "Czytaj pinyin · słuchaj tonów",
+          "ru": "Читай пиньинь · слушай тоны"
         },
         "href": "pinyin/game/#game",
         "icon": "img/pinyin.png",

@@ -114,3 +114,17 @@ h1 .cjk{font-family:var(--cjk);font-size:.8em;margin-left:.3em;color:var(--ink-s
 
 /* pinyin always in Andika — Baloo 2's ī / ū marks sit off-centre */
 .pinyin,.legend b,.group .py{font-family:var(--py)}
+
+/* pinyin games: "read" (pinyin → picture) and "tone" (hear → pick the tone) */
+.prompt{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 14px;margin:0 0 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.prompt .pinyin{opacity:1;transform:none}
+.big-py{font-family:var(--py);font-size:2.4rem;font-weight:700;line-height:1.2}
+.prompt .pinyin.big-py{gap:.3em}
+.prompt .ask{color:var(--ink);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.tone-q .pic img{width:6rem;height:6rem}
+.tone-q .hanzi{font-size:2rem}
+.opts.tone-opts{grid-template-columns:repeat(4,1fr)}
+.tone-opts .opt{min-height:110px}
+.tone-opts .opt .big-py{font-size:2rem}
+.tone-opts .opt small{font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+@media (min-width:760px){.opts.tone-opts{grid-template-columns:repeat(4,1fr);max-width:640px;margin:0 auto}}

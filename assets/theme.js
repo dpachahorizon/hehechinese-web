@@ -7,8 +7,11 @@
      audioBase / imgBase (optional): folder of the clips / pictures, default "audio/" and "img/".
      sentences: [[key, zh, en, nl, pl, ru], …],
    Meanings and buttons follow the site language (assets/lang.js).
-     rounds: 10, options: 6 }
-   Two modes: Learn (tap a tile to hear it) and Game (hear a word, find it). */
+     rounds: 10, options: 6,
+     kinds (optional): game types offered, first = default. Default ["pics","chars"] (hear a word, find it).
+       Pinyin pages: "read" = read the pinyin (no sound), find the picture;
+                     "tone" = hear the word, pick the tone of the underlined syllable. }
+   Two modes: Learn (tap a tile to hear it) and Game. */
 (function(){
   "use strict";
   var P = window.PAGE || {};
@@ -39,6 +42,13 @@
     replay:  {en:"▶ Play again", nl:"▶ Nog een keer spelen", pl:"▶ Zagraj jeszcze raz", ru:"▶ Сыграть ещё раз"},
     hide:    {en:"Hide names", nl:"Namen verbergen", pl:"Ukryj nazwy", ru:"Скрыть названия"},
     show:    {en:"Show names", nl:"Namen tonen", pl:"Pokaż nazwy", ru:"Показать названия"},
+    findR:   {en:"Read and find", nl:"Lees en zoek", pl:"Przeczytaj i znajdź", ru:"Прочитай и найди"},
+    findT:   {en:"Which tone?", nl:"Welke toon?", pl:"Który ton?", ru:"Какой тон?"},
+    introR:  {en:"Read the pinyin and tap the right picture.", nl:"Lees het pinyin en tik op het goede plaatje.", pl:"Przeczytaj pinyin i dotknij właściwego obrazka.", ru:"Прочитай пиньинь и нажми на нужную картинку."},
+    introT:  {en:"Listen to the word and tap the tone of the underlined syllable.", nl:"Luister naar het woord en tik op de toon van de onderstreepte lettergreep.", pl:"Posłuchaj słowa i dotknij tonu podkreślonej sylaby.", ru:"Послушай слово и нажми на тон подчёркнутого слога."},
+    kindR:   {en:"Read", nl:"Lezen", pl:"Czytaj", ru:"Читаем"},
+    kindT:   {en:"Tones", nl:"Tonen", pl:"Tony", ru:"Тоны"},
+    tn:      [{en:"1st", nl:"1e", pl:"1.", ru:"1-й"}, {en:"2nd", nl:"2e", pl:"2.", ru:"2-й"}, {en:"3rd", nl:"3e", pl:"3.", ru:"3-й"}, {en:"4th", nl:"4e", pl:"4.", ru:"4-й"}],
     soon:    {en:"Sound is being recorded — coming very soon.", nl:"Het geluid wordt opgenomen — komt heel snel.", pl:"Dźwięk jest w trakcie nagrywania — już niedługo.", ru:"Звук записывается — уже скоро."}
   };
   function t(v){ return window.HH ? HH.t(v) : (typeof v === "object" ? v.en : v); }
@@ -132,17 +142,27 @@
   }
 
   /* ---------- game ---------- */
-  var g = { round:0, score:0, target:null, first:true, recent:[], kind:"pics", busy:false };
+  var KINDS = P.kinds && P.kinds.length ? P.kinds : ["pics", "chars"];
+  var KIND = {
+    pics:  {zh:"听一听，找一找", title:UI.find,  intro:UI.introP, label:UI.kindP},
+    chars: {zh:"听一听，找一找", title:UI.find,  intro:UI.introC, label:UI.kindC},
+    read:  {zh:"读一读，找一找", title:UI.findR, intro:UI.introR, label:UI.kindR},
+    tone:  {zh:"听一听，第几声", title:UI.findT, intro:UI.introT, label:UI.kindT}
+  };
+  var g = { round:0, score:0, target:null, first:true, recent:[], kind:KINDS[0], busy:false };
   function gameBox(){ return $("game"); }
   function showStart(){
-    var box = gameBox();
+    var box = gameBox(), K = KIND[g.kind];
+    var seg = "";
+    if(KINDS.length > 1){
+      seg = '<div class="kind"><span class="seg" role="group" aria-label="Game type">';
+      KINDS.forEach(function(k){ seg += '<button type="button" data-kind="' + k + '" aria-pressed="' + (g.kind === k) + '">' + esc(t(KIND[k].label)) + '</button>'; });
+      seg += '</span></div>';
+    }
     box.innerHTML =
-      '<div class="start"><h2>听一听，找一找 · ' + esc(t(UI.find)) + '</h2>' +
-      '<p>' + esc(t(g.kind === "pics" ? UI.introP : UI.introC)) + ' ' + ROUNDS + esc(t(UI.rounds)) + '</p>' +
-      '<button class="big" type="button" id="go">' + esc(t(UI.start)) + '</button>' +
-      '<div class="kind"><span class="seg" role="group" aria-label="Game type">' +
-      '<button type="button" data-kind="pics" aria-pressed="' + (g.kind === "pics") + '">' + esc(t(UI.kindP)) + '</button>' +
-      '<button type="button" data-kind="chars" aria-pressed="' + (g.kind === "chars") + '">' + esc(t(UI.kindC)) + '</button></span></div></div>';
+      '<div class="start"><h2>' + K.zh + ' · ' + esc(t(K.title)) + '</h2>' +
+      '<p>' + esc(t(K.intro)) + ' ' + ROUNDS + esc(t(UI.rounds)) + '</p>' +
+      '<button class="big" type="button" id="go">' + esc(t(UI.start)) + '</button>' + seg + '</div>';
     $("go").addEventListener("click", startGame);
     var ks = box.querySelectorAll("[data-kind]");
     for(var i=0;i<ks.length;i++) ks[i].addEventListener("click", function(){ g.kind = this.getAttribute("data-kind"); showStart(); });
@@ -151,8 +171,90 @@
     try { if(window.HH && HH.track){ var p = {page: location.pathname, kind: g.kind}; for(var k in extra) p[k] = extra[k]; HH.track(name, p); } } catch(e){}
   }
   function startGame(){ g.round = 0; g.score = 0; g.recent = []; track("game_start", {}); nextRound(); }
+  /* ---- pinyin helpers for "read" and "tone" ---- */
+  var MARK = {a:"āáǎà", e:"ēéěè", i:"īíǐì", o:"ōóǒò", u:"ūúǔù", "ü":"ǖǘǚǜ"};
+  var PLAIN = {};
+  for(var mv in MARK) for(var mi = 0; mi < 4; mi++) PLAIN[MARK[mv].charAt(mi)] = mv;
+  function bare(syl){ var o = ""; for(var i = 0; i < syl.length; i++){ var c = syl.charAt(i); o += PLAIN[c] || c; } return o; }
+  function withTone(b, tone){            // tone mark on a > e > o (ou) > last of i/u/ü
+    var at = b.indexOf("a"); if(at < 0) at = b.indexOf("e"); if(at < 0) at = b.indexOf("o");
+    if(at < 0) for(var i = b.length - 1; i >= 0; i--){ if("iuü".indexOf(b.charAt(i)) >= 0){ at = i; break; } }
+    if(at < 0) return b;
+    return b.slice(0, at) + MARK[b.charAt(at)].charAt(tone - 1) + b.slice(at + 1);
+  }
+  function tgt(w){ return w[9] == null ? 0 : w[9]; }
+  function tonePool(pl){ return pl.filter(function(w){ var s = w[2][tgt(w)]; return s && s[1] >= 1 && s[1] <= 4; }); }
+
+  function pickTarget(pl){
+    var choices = pl.filter(function(w){ return g.recent.indexOf(w[0]) < 0; });
+    if(!choices.length) choices = pl.slice();
+    g.target = choices[Math.floor(Math.random()*choices.length)];
+    g.recent.push(g.target[0]); if(g.recent.length > Math.min(5, pl.length - 1)) g.recent.shift();
+  }
+  function bar(withAgain){
+    return '<div class="gbar">' + (withAgain ? '<button class="again" type="button" id="again">' + esc(t(UI.again)) + '</button>' : '') +
+           '<span class="round">' + esc(t(UI.round)) + g.round + ' / ' + ROUNDS + '</span>' +
+           '<span class="score">⭐ ' + g.score + '</span></div>';
+  }
+  function roundRead(pl){
+    pickTarget(pl);
+    var others = shuffle(pl.filter(function(w){ return w[0] !== g.target[0] && w[1] !== g.target[1]; })).slice(0, Math.min(OPTS, pl.length) - 1);
+    var opts = shuffle(others.concat([g.target]));
+    var h = bar(false) + '<div class="prompt"><span class="pinyin big-py">' + pinyinHtml(g.target[2], g.target[1].length > 1 ? tgt(g.target) : null) + '</span></div><div class="opts">';
+    opts.forEach(function(w, i){
+      h += '<button class="opt" type="button" data-i="' + i + '" aria-label="' + esc(t(UI.option)) + (i+1) + '"><span class="pic">' + picHtml(w) + '</span></button>';
+    });
+    gameBox().innerHTML = h + '</div>';
+    var bs = gameBox().querySelectorAll(".opt");
+    for(var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ pick(this, opts[+this.getAttribute("data-i")]); });
+  }
+  function roundTone(pl){
+    pickTarget(pl);
+    var w = g.target, ti = tgt(w), syl = w[2][ti], b = bare(syl[0]);
+    var py = w[2].map(function(s, i){
+      return i === ti ? '<span class="hl ask">' + esc(b) + '</span>'
+                      : '<span class="t' + (s[1] === 5 ? 0 : s[1]) + ' dim">' + esc(s[0]) + '</span>';
+    }).join("");
+    var h = bar(true) + '<div class="prompt tone-q"><span class="pic">' + picHtml(w) + '</span>' +
+            '<span class="hanzi">' + hanziHtml(w) + '</span>' +
+            '<span class="pinyin big-py">' + py + '</span></div><div class="opts tone-opts">';
+    for(var k = 1; k <= 4; k++){
+      h += '<button class="opt t' + k + '" type="button" data-tone="' + k + '"><span class="big-py">' + esc(withTone(b, k)) + '</span>' +
+           '<small>' + esc(t(UI.tn[k-1])) + '</small></button>';
+    }
+    gameBox().innerHTML = h + '</div>';
+    $("again").addEventListener("click", function(){ say(w[0]); });
+    var bs = gameBox().querySelectorAll(".opt");
+    for(var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ pickTone(this, +this.getAttribute("data-tone")); });
+    setTimeout(function(){ say(w[0]); }, 250);
+  }
+  function pickTone(el, tone){
+    if(g.busy) return;
+    var w = g.target, ti = tgt(w);
+    if(tone === w[2][ti][1]){
+      g.busy = true;
+      if(g.first) g.score++;
+      el.classList.add("right");
+      var ask = gameBox().querySelector(".ask");
+      if(ask){ ask.textContent = w[2][ti][0]; ask.className = "hl t" + tone; }
+      var bs = gameBox().querySelectorAll(".opt"); for(var i=0;i<bs.length;i++) bs[i].disabled = true;
+      say(w[0]);
+      setTimeout(nextRound, 1600);
+    } else {
+      g.first = false;
+      el.classList.remove("wrong"); void el.offsetWidth; el.classList.add("wrong");
+      setTimeout(function(){ say(w[0]); }, 380);
+    }
+  }
+
   function nextRound(){
     var pl = pool(); if(pl.length < 2) pl = W.slice();
+    if(g.kind === "tone"){ var tp = tonePool(pl); if(tp.length) pl = tp; }
+    if(g.round >= ROUNDS) return finish();
+    if(g.kind === "read" || g.kind === "tone"){
+      g.round++; g.first = true; g.busy = false;
+      return g.kind === "read" ? roundRead(pl) : roundTone(pl);
+    }
     if(g.round >= ROUNDS) return finish();
     g.round++; g.first = true; g.busy = false;
     var choices = pl.filter(function(w){ return g.recent.indexOf(w[0]) < 0; });
@@ -182,14 +284,14 @@
       g.busy = true;
       if(g.first) g.score++;
       el.classList.add("right", "reveal");
-      if(g.kind === "pics") el.insertAdjacentHTML("beforeend", '<span class="hanzi">' + hanziHtml(w) + '</span>');
+      if(g.kind === "pics" || g.kind === "read") el.insertAdjacentHTML("beforeend", '<span class="hanzi">' + hanziHtml(w) + '</span>');
       var bs = gameBox().querySelectorAll(".opt"); for(var i=0;i<bs.length;i++) bs[i].disabled = true;
       say(w[0]);
       setTimeout(nextRound, 1500);
     } else {
       g.first = false;
       el.classList.remove("wrong"); void el.offsetWidth; el.classList.add("wrong");
-      setTimeout(function(){ say(g.target[0]); }, 380);
+      if(g.kind !== "read") setTimeout(function(){ say(g.target[0]); }, 380);   // reading: no sound hint
     }
   }
   function finish(){
