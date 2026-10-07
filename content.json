@@ -200,5 +200,76 @@
         }
       }
     }
-  ]
+  ],
+  "games": {
+    "zh": "玩一玩",
+    "title": {
+      "en": "Games",
+      "nl": "Spelletjes",
+      "pl": "Gry",
+      "ru": "Игры"
+    },
+    "sub": {
+      "en": "Hear a word in Chinese and tap the right picture. 10 rounds, stars at the end.",
+      "nl": "Hoor een woord in het Chinees en tik op het goede plaatje. 10 rondes, sterren aan het eind.",
+      "pl": "Usłysz słowo po chińsku i dotknij właściwego obrazka. 10 rund, gwiazdki na koniec.",
+      "ru": "Услышь слово по-китайски и нажми на нужную картинку. 10 раундов, звёзды в конце."
+    },
+    "links": [
+      {
+        "title": {
+          "en": "Food",
+          "nl": "Eten",
+          "pl": "Jedzenie",
+          "ru": "Еда"
+        },
+        "zh": "吃的",
+        "sub": {
+          "en": "60 words",
+          "nl": "60 woorden",
+          "pl": "60 słów",
+          "ru": "60 слов"
+        },
+        "href": "food/#game",
+        "icon": "food/img/ping2guo3.png",
+        "emoji": "🍎"
+      },
+      {
+        "title": {
+          "en": "Drinks",
+          "nl": "Drinken",
+          "pl": "Napoje",
+          "ru": "Напитки"
+        },
+        "zh": "喝的",
+        "sub": {
+          "en": "13 drinks",
+          "nl": "13 drankjes",
+          "pl": "13 napojów",
+          "ru": "13 напитков"
+        },
+        "href": "drinks/#game",
+        "icon": "drinks/img/niu2nai3.png",
+        "emoji": "🥛"
+      },
+      {
+        "title": {
+          "en": "Pinyin",
+          "nl": "Pinyin",
+          "pl": "Pinyin",
+          "ru": "Пиньинь"
+        },
+        "zh": "拼音",
+        "sub": {
+          "en": "313 words from the pinyin cards",
+          "nl": "313 woorden van de pinyinkaarten",
+          "pl": "313 słów z kart pinyinu",
+          "ru": "313 слов с карточек пиньиня"
+        },
+        "href": "pinyin/game/#game",
+        "icon": "img/pinyin.png",
+        "emoji": "🔤"
+      }
+    ]
+  }
 }

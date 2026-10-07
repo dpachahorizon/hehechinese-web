@@ -72,3 +72,12 @@
 
 /* letters and tone marks in the pinyin font (see theme.css --py) */
 .letter,.tone,.lt,.chips a,.step small,.builder .blk{font-family:var(--py)}
+/* board: link to the mixed game (pinyin/game/) */
+.playall{max-width:1080px;margin:0 auto 16px;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;
+  background:#FFF6DC;border:2px solid #F2B630;color:var(--ink);text-decoration:none;line-height:1.35;transition:transform .15s,box-shadow .15s}
+.playall:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,50,79,.08)}
+.playall:focus-visible{outline:3px solid #FFD76B;outline-offset:3px}
+.playall b{font-size:1.08rem}
+.pa-ico{font-size:2rem;line-height:1;flex:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.pa-go{margin-left:auto;font-size:1.4rem;font-weight:700;color:#9A6A00;flex:none}
+@media (prefers-reduced-motion:reduce){.playall{transition:none}.playall:hover{transform:none}}

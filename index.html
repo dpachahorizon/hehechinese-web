@@ -87,6 +87,13 @@
   .hw .cjk{font-family:var(--cjk)}
   .hw .t .cjk{font-size:1.15rem}
   .hw-go{margin-left:auto;font-size:1.4rem;font-weight:700;color:#9A6A00;flex:none}
+  /* games: every listening game in one place (content.json → games) */
+  .games{background:var(--paper);border:3px solid #1E8E52;border-radius:24px;padding:20px 22px 22px;margin-bottom:30px}
+  .games .lab{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1E8E52}
+  .games h2{margin:2px 0 2px;font-size:1.9rem;line-height:1.1}
+  .games h2 .cjk{font-family:var(--cjk);margin-right:.35em}
+  .games .gsub{margin:4px 0 0;color:var(--ink-soft);font-weight:600;line-height:1.4}
+  .games .tlink .go{margin-left:auto;font-size:1.3rem;font-weight:700;color:#1E8E52;flex:none}
   .sec{margin:0 0 12px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
   .sec .cjk{font-family:var(--cjk);letter-spacing:0;margin-right:.5em;font-size:.95rem}
   @media (prefers-reduced-motion:reduce){.tlink,.card{transition:none}a.tlink:hover,a.card:hover{transform:none}}
@@ -103,6 +110,7 @@
   </header>
 
   <section class="theme" id="theme" hidden></section>
+  <section class="games" id="games" hidden></section>
   <h2 class="sec" id="always" hidden><span class="cjk" lang="zh-Hans">随时练</span><span data-en="Practise any time" data-nl="Oefen wanneer je wilt" data-pl="Ćwicz, kiedy chcesz" data-ru="Занимайся, когда хочешь">Practise any time</span></h2>
   <main class="cards" id="cards"></main>
 
@@ -161,6 +169,23 @@ function renderTheme(themes){
   document.getElementById("always").hidden = false;
 }
 
+function renderGames(gm){
+  if(!gm || !gm.links || !gm.links.length) return;
+  const box = document.getElementById("games");
+  let h = '<div class="lab">' + esc(T({en:"Play", nl:"Spelen", pl:"Zagraj", ru:"Играем"})) + '</div>' +
+          '<h2><span class="cjk">' + esc(gm.zh) + '</span>' + esc(T(gm.title)) + '</h2>' +
+          (gm.sub ? '<p class="gsub">' + esc(T(gm.sub)) + '</p>' : '') + '<div class="tlinks">';
+  gm.links.forEach(function(l){
+    h += '<a class="tlink" href="' + esc(l.href) + '"><span class="icon">' + iconHtml(l) + '</span>' +
+         '<span class="titles"><span class="t">' + esc(T(l.title)) + '</span>' +
+         (l.zh ? '<span class="zh">' + esc(l.zh) + '</span>' : '') +
+         (l.sub ? '<span class="s">' + esc(T(l.sub)) + '</span>' : '') + '</span>' +
+         '<span class="go" aria-hidden="true">▶</span></a>';
+  });
+  box.innerHTML = h + '</div>';
+  box.hidden = false;
+}
+
 function T(v){ return window.HH ? HH.t(v) : (v && typeof v === "object" ? v.en : v); }
 const FOOT = {
   en: 'Made by a dad with help from their teacher <span class="cjk" lang="zh-Hans">刘老师</span>, for Helena, Henryk and all the children learning Chinese with them. · <a href="credits/">Credits</a>',
@@ -173,6 +198,7 @@ function render(data){
   DATA = data;
   CARDS.innerHTML = "";
   try { renderTheme(data.themes); } catch(e){}
+  try { renderGames(data.games); } catch(e){}
 
   const items = (data.items || []).filter(function(it){ return !it.hidden; });
 
