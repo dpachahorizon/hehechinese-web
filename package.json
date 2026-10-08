@@ -1,0 +1,10 @@
+{
+  "name": "hehechinese-web",
+  "private": true,
+  "description": "hehechinese.com — static pages; these dependencies are only for the push functions in netlify/functions.",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@netlify/blobs": "10.7.13",
+    "web-push": "3.6.7"
+  }
+}

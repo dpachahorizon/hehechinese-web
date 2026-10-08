@@ -4,3 +4,4 @@
 _carrier.*
 site.zip
 .netlify/
+node_modules/

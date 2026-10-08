@@ -167,3 +167,34 @@ so the edge never shows. Phones: text above, picture pulled up under it (`margin
 on top of the picture, sky cropped from the top (`aspect-ratio:2.15/1`, `object-position:50% 100%`).
 Picture: NightCafe, Nano Banana 2, 16:9 — source JPG and `make-hero.py` in
 `../HeHeChinese/05-serwis-www/hero/`. A new picture = new number (`hero-kids-2`), never overwrite.
+
+## On the phone: home-screen app + notifications (PWA, October 2026)
+
+```
+manifest.webmanifest   name, icons, start_url /?source=homescreen, display standalone
+icons/                 hh-192/512 (any), hh-maskable-192/512, hh-badge-96 — from ../HeHeChinese/05-serwis-www/make-icons.py
+sw.js                  service worker at the root: offline page for navigations only (audio/pictures untouched,
+                       Safari plays audio with Range requests), push, notificationclick, pushsubscriptionchange
+assets/app.js          loaded by lang.js on every page: environment detection, SW, install flows, push;
+                       the visible part only on the home page (#hh-app "手机上 · On your phone" + iPhone tip)
+netlify/functions/     push.mjs  GET /api/push/key · POST/DELETE /api/push/subscribe
+                       push-send.mjs  POST /api/push/send (Bearer PUSH_ADMIN_TOKEN)
+netlify/lib/           push-store.mjs: Netlify Blobs store, endpoint allow-list, validation
+package.json           web-push + @netlify/blobs, only for the functions
+```
+
+Every page's `<head>` has the manifest link and the apple-* meta tags (also in the generators' templates).
+
+Two install mechanisms, never one shared button: Android/Chromium uses `beforeinstallprompt` (caught early in lang.js)
+→ our "Install" button, or a short ⋮-menu instruction when the event does not come; iPhone/iPad Safari gets
+Share → Add to Home Screen steps (iOS 26: ••• → Share), and a small tip on the home page from the second visit or after
+a finished game (✕ = 14 days). In-app browsers (WeChat, Instagram, Facebook, …) get "open in Safari / Chrome" instead —
+WeChat with the exact menu item in Chinese too. Most visitors come from WeChat (Rybbit, Oct 2026).
+
+Push: classic Web Push. iPhone only in the app started from the icon (iOS 16.4+); Android in Chrome, installed or not.
+Permission is asked only on the button tap. Stored per device: endpoint, keys, language, platform, browser family,
+app/tab, dates — no user agent, no IP. Production (hehechinese.com) and preview/branch deploys use separate stores.
+Netlify environment variables (all contexts): `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (mailto:…),
+`PUSH_ADMIN_TOKEN` (32+ random characters). Sending: `../HeHeChinese/05-serwis-www/push/wyslij.mjs`.
+Rybbit events: `app_install`, `push_on`, `push_off`. The publish dir is the repo root, so `_redirects` hides
+`node_modules/`, `netlify/` and `package*.json`.

@@ -152,6 +152,27 @@
   } catch(e){}
 })();
 
+/* Home-screen app + notifications: assets/app.js (service worker, install, push; the visible part only on
+   the home page). Loaded from here because every page already loads lang.js. Chrome may fire
+   beforeinstallprompt before app.js arrives, so the event is caught here and kept in HH._bip. */
+(function(){
+  "use strict";
+  var HH = window.HH || (window.HH = {});
+  try {
+    window.addEventListener("beforeinstallprompt", function(e){
+      try { e.preventDefault(); } catch(x){}
+      HH._bip = e;
+      try { if(HH._onbip) HH._onbip(e); } catch(x){}
+    });
+  } catch(e){}
+  try {
+    var s = document.createElement("script");
+    s.src = "/assets/app.js?v=1";
+    s.async = true;
+    (document.head || document.documentElement).appendChild(s);
+  } catch(e){}
+})();
+
 /* "✏️ Translation mistake?" — a small link at the bottom of every page (not on the tiles, so children
    don't tap it). It opens a box listing the words and texts of THIS page in the current language; a parent
    picks one and types how it should be. Page + language are added by themselves. No e-mail, no personal data.

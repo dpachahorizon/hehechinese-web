@@ -81,3 +81,15 @@
 
 # Card pages (/pinyin/, /pinyin/b/ …) keep Netlify's default for HTML: max-age=0, must-revalidate.
 # No /pinyin/* rule on purpose — Netlify would add it on top of the audio rule above.
+
+# Home-screen app + push. The service worker and manifest must always be re-checked.
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/manifest.webmanifest
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Type: application/manifest+json
+
+# App icons: never overwrite, give a changed icon a new name (manifest + sw.js).
+/icons/*
+  Cache-Control: public, max-age=31536000, immutable
