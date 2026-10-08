@@ -40,15 +40,22 @@
 
   .wrap{max-width:1080px;margin:0 auto}
 
-  header{margin-bottom:34px}
-  .hero{display:block}
-  .brand{display:flex;align-items:center;gap:14px;margin:0;font-weight:400}
-  .brand img{width:5.2rem;height:5.2rem;flex:none}
-  .brand .wm{font-size:3rem;line-height:1;letter-spacing:-.01em;color:#1C1A24;font-weight:500}
-  .brand .wm b{font-weight:800}
-  .says{margin:12px 0 0;font-size:1.05rem;font-weight:600;line-height:1.4;color:#1C1A24}
-  .says .cjk{font-family:var(--cjk);font-weight:700;margin-right:.2em}
-  @media (max-width:560px){.brand img{width:4rem;height:4rem}.brand .wm{font-size:2.3rem}}
+  header{margin-bottom:26px}
+  /* the logo lives in the top bar (assets/lang.js); the h1 stays for search engines and screen readers */
+  .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  /* hero banner: the slogan over the empty sky of the picture; banner colour = the picture's sky, so the edge never shows */
+  .banner{--hero-sky:#D6EAF7;position:relative;background:var(--hero-sky);border:2px solid var(--line);border-radius:24px;overflow:hidden}
+  .says{position:relative;z-index:1;margin:0;padding:18px 18px 0;text-align:center;color:var(--ink);
+    font-size:1.05rem;font-weight:600;line-height:1.35;text-wrap:balance;
+    text-shadow:0 0 6px var(--hero-sky),0 0 14px var(--hero-sky),0 0 22px var(--hero-sky)}
+  .says .cjk{display:block;font-family:var(--cjk);font-weight:700;font-size:1.7rem;line-height:1.2;letter-spacing:.06em;margin-bottom:2px}
+  .kids{display:block;width:100%;height:auto;margin-top:-18%}
+  @media (min-width:700px){
+    .says{position:absolute;top:0;left:0;right:0;padding:24px 28px 0;font-size:1.2rem}
+    .says .cjk{font-size:2.2rem}
+    /* wide screens: crop the empty sky from the top, never the children at the sides */
+    .kids{aspect-ratio:2.15/1;height:auto;object-fit:cover;object-position:50% 100%;margin-top:0}
+  }
   .tagline{margin:8px 0 0;color:var(--ink-soft);font-size:1.05rem;max-width:46ch;line-height:1.45}
 
   .cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
@@ -125,8 +132,11 @@
 
 <div class="wrap">
   <header class="hero">
-    <h1 class="brand" id="title"><img src="img/logo-mark.png" alt="" width="96" height="96"><span class="wm"><b>héhé</b>Chinese</span></h1>
-    <p class="says"><span class="cjk" lang="zh-Hans">和合中文.</span> <span data-en="We learn Chinese together, and in tune." data-nl="We leren samen Chinees, in harmonie." data-pl="Uczymy się chińskiego razem i w zgodzie." data-ru="Учим китайский вместе и в ладу.">We learn Chinese together, and in tune.</span></p>
+    <h1 class="vh" id="title">héhéChinese · 和合中文</h1>
+    <div class="banner">
+      <p class="says"><span class="cjk" lang="zh-Hans" title="hé hé zhōng wén">和合中文</span><span data-en="We learn Chinese together, and in tune." data-nl="We leren samen Chinees, in harmonie." data-pl="Uczymy się chińskiego razem i w zgodzie." data-ru="Учим китайский вместе и в ладу.">We learn Chinese together, and in tune.</span></p>
+      <img class="kids" src="img/hero-kids-1.webp" srcset="img/hero-kids-1-800.webp 800w, img/hero-kids-1.webp 1600w" sizes="(max-width:1120px) 100vw, 1080px" width="1600" height="893" alt="">
+    </div>
   </header>
 
   <section class="theme" id="theme" hidden></section>

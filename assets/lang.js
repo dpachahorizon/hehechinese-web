@@ -64,7 +64,7 @@
     for(var i = 0; i < listeners.length; i++){ try { listeners[i](l); } catch(e){} }
   };
 
-  /* One top bar on every page:  [logo héhéChinese] = home (not shown on the home page) · EN NL PL RU on the right.
+  /* One top bar on every page:  [logo héhéChinese] = home (on the home page too, without the "Home" label) · EN NL PL RU on the right.
      The old small "← héhéChinese" link inside each page is removed, and the section link that stays
      ("吃和喝 · This week's theme", "拼音 · Pinyin") becomes a clear "‹ back" button above the title. */
   var HOME_TXT = { en: "Home", nl: "Start", pl: "Start", ru: "Главная" };
@@ -90,6 +90,8 @@
       ".sitebar .home img{width:28px;height:28px;display:block}" +
       ".sitebar .home b{font-weight:700}" +
       ".sitebar .home-lab{font-size:.78rem;color:#5A748C;font-weight:600;border-left:2px solid #CFDEEA;padding-left:8px}" +
+      ".sitebar .home.on-home{border-color:transparent;background:transparent;padding:4px 6px 4px 2px}.sitebar .home.on-home .home-lab{display:none}" +
+      "@media (min-width:421px){.sitebar .home.on-home{font-size:1.2rem}.sitebar .home.on-home img{width:36px;height:36px}}" +
       ".langs{margin-left:auto;display:flex;gap:2px;padding:3px;border-radius:999px;background:#fff;border:2px solid #CFDEEA}" +
       ".langs button{font:700 .85rem/1 \"Baloo 2\",system-ui,sans-serif;letter-spacing:.04em;border:0;background:transparent;" +
       "color:#5A748C;padding:9px 11px;border-radius:999px;cursor:pointer;min-width:40px}" +
@@ -107,13 +109,11 @@
     document.head.appendChild(css);
     var bar = document.createElement("div");
     bar.className = "sitebar";
-    if(!isHome()){
-      var a = document.createElement("a");
-      a.className = "home"; a.href = "/";
-      a.innerHTML = '<img src="/img/logo-mark.png" alt="" width="28" height="28"><span><b>héhé</b>Chinese</span><span class="home-lab"></span>';
-      a.setAttribute("aria-label", "héhéChinese — home");
-      bar.appendChild(a);
-    }
+    var a = document.createElement("a");
+    a.className = "home" + (isHome() ? " on-home" : ""); a.href = "/";
+    a.innerHTML = '<img src="/img/logo-mark.png" alt="" width="28" height="28"><span><b>héhé</b>Chinese</span><span class="home-lab"></span>';
+    a.setAttribute("aria-label", "héhéChinese — home");
+    bar.appendChild(a);
     var nav = document.createElement("nav");
     nav.className = "langs";
     nav.setAttribute("aria-label", "Language · Taal · Język · Язык");
