@@ -133,3 +133,72 @@ h1 .cjk{font-family:var(--cjk);font-size:.8em;margin-left:.3em;color:var(--ink-s
 .tone-opts .opt.t3{color:var(--t3)} .tone-opts .opt.t4{color:var(--t4)}
 .tone-opts .opt small{color:inherit;opacity:.8}
 .tone-opts .opt:not(.right):not(.wrong):hover{border-color:currentColor}
+
+/* character cards (Oct 2026): the teacher's poster cut into its cards; under (or, on a phone, next to)
+   each picture the chips with sound. --tint = the card's own frame colour from the poster. */
+.pcards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:4px}
+.pcard{--tint:#9EBBD2;--tint-l:#EEF4F9;--tint-m:#CFDEEA;
+  --tint-l:color-mix(in srgb,var(--tint) 13%,#fff);--tint-m:color-mix(in srgb,var(--tint) 45%,#fff);
+  background:var(--paper);border:2px solid var(--tint-m);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 2px 0 var(--line),0 6px 18px rgba(22,50,79,.07)}
+.pcard.wide{grid-column:1/-1}
+.pimg{position:relative;overflow:hidden;width:100%;background:var(--tint-l)}
+.pimg > img{position:absolute;max-width:none;height:auto;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px;align-content:flex-start}
+.chip{position:relative;flex:1 1 auto;min-width:0;text-align:left;border:2px solid var(--tint-m);background:var(--tint-l);color:var(--ink);
+  border-radius:16px;padding:6px 40px 7px 12px;cursor:pointer;font-size:1rem;line-height:1.25;transition:box-shadow .15s ease,border-color .15s ease}
+.chip:hover{border-color:var(--tint)}
+.chip:focus-visible,.phero:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.chip.playing,.phero.playing{box-shadow:0 0 0 3px var(--glow);border-color:var(--glow)}
+.cz{font-family:var(--cjk);font-size:1.3rem;font-weight:700;margin-right:.35em}
+.cp{font-family:var(--py);font-weight:700;font-size:1rem;white-space:normal}
+.ct{display:block;font-size:.85rem;color:var(--ink-soft);margin-top:1px}
+.cplay{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;
+  background:var(--tint);background:color-mix(in srgb,var(--tint) 72%,#16324F);color:#fff;font-size:.66rem;display:flex;align-items:center;justify-content:center;padding-left:2px}
+.chip.k-sent{flex-basis:100%}
+.chip.k-sent .cz{display:block;font-size:1.12rem;margin:0 0 1px}
+.chip.dlg{flex-basis:100%;text-align:center;font-weight:700;padding:8px 12px;background:var(--tint-m)}
+.show-taps .chip{box-shadow:inset 0 0 0 2px rgba(214,69,47,.35)}
+
+/* cards without a poster picture: big character, pinyin, meaning pill, emoji (like the teacher's cards) */
+.phero{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"pz ppy" "pz pmean" "pemo pemo";gap:2px 12px;align-items:center;
+  width:100%;border:0;background:var(--tint-l);color:var(--ink);text-align:left;padding:14px 14px 8px;cursor:pointer;font-size:1rem}
+.pz{grid-area:pz;font-family:var(--cjk);font-size:3.6rem;font-weight:700;line-height:1}
+.ppy{grid-area:ppy;font-family:var(--py);font-size:1.45rem;font-weight:700;align-self:end}
+.pmean{grid-area:pmean;justify-self:start;align-self:start;background:var(--tint-m);border-radius:999px;padding:1px 12px 2px;font-weight:700;font-size:.95rem}
+.pemo{grid-area:pemo;justify-self:center;text-align:center;font-size:3.2rem;line-height:1.15;padding:8px 0 4px;max-width:100%}
+.pemo:not([data-n="1"]):not([data-n="2"]){font-size:2.1rem;max-width:11ch}
+.pemo[data-n="7"],.pemo[data-n="8"],.pemo[data-n="9"],.pemo[data-n="10"]{font-size:1.65rem;max-width:6.5em}
+
+details.whole{margin-top:14px}
+details.whole > summary{display:inline-block;list-style:none;cursor:pointer;border:2px solid var(--line);background:var(--paper);border-radius:999px;
+  padding:7px 16px;font-weight:700;color:var(--ink)}
+details.whole > summary::-webkit-details-marker{display:none}
+details.whole[open] > summary{margin-bottom:12px;background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* phone: tall cards and emoji cards side by side with their chips — less scrolling, picture still large */
+@media (max-width:600px){
+  body{padding-left:14px;padding-right:14px}
+  .pcards{grid-template-columns:1fr;gap:12px}
+  .pcard.tall{flex-direction:row;align-items:stretch}
+  .pcard.tall .pimg{flex:0 0 46%;width:46%;align-self:flex-start}
+  .pcard.emo .phero{grid-template-columns:auto 1fr auto;grid-template-areas:"pz ppy pemo" "pz pmean pemo";padding:12px 12px 6px}
+  .pcard.emo .pz{font-size:3.2rem}
+  .pcard.tall .chips{flex:1 1 auto;flex-direction:column;flex-wrap:nowrap;padding:8px;min-width:0}
+  .pcard.tall .chip{flex:0 0 auto;padding-right:36px}
+  .pcard.tall .chip.k-sent .cz{font-size:1.02rem}
+  .pcard.tall .cp{font-size:.92rem}
+  .pcard.emo .pemo{justify-self:end;align-self:center;font-size:2.8rem;padding:0}
+  .pcard.emo .pemo:not([data-n="1"]):not([data-n="2"]){font-size:1.35rem;max-width:5.4em;text-align:right}
+  .pcard.emo .pemo[data-n="7"],.pcard.emo .pemo[data-n="8"],.pcard.emo .pemo[data-n="9"],.pcard.emo .pemo[data-n="10"]{font-size:1.1rem}
+}
+
+/* /words/: totals and jump links between groups */
+.wstats{max-width:1080px;margin:0 auto 10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.wstats .big{background:var(--ink);color:#fff;border-radius:18px;padding:8px 16px;font-weight:700;font-size:1.05rem}
+.wstats .big b{font-size:1.6rem;margin-right:.2em}
+.gnav{max-width:1080px;margin:0 auto 22px;display:flex;flex-wrap:wrap;gap:8px}
+.gnav a{border:2px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;border-radius:999px;padding:6px 14px;font-weight:600;font-size:.92rem}
+.gnav a .cjk{font-family:var(--cjk);margin-right:.35em}
+.gnav a.play{background:#1E8E52;border-color:#1E8E52;color:#fff}
+.poster-block .when{display:inline-block;margin:0 0 4px;font-size:.85rem;font-weight:700;color:var(--ink-soft);background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:2px 12px}

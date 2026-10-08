@@ -1,8 +1,15 @@
 /* Posters with sound: the teacher's posters stay exactly as drawn; invisible
    buttons sit on her speaker icons, speech bubbles and word boxes.
-   window.PAGE = { audio, audioV, items: {id: [kind, zh, pinyin, {en,nl,pl,ru}]},
+   window.PAGE = { audio, audioV, audioBase, items: {id: [kind, zh, pinyin, {en,nl,pl,ru}]},
                    posters: [{id, src, title, sub: {en,nl,pl,ru}, w, h, hotspots: [[x1,y1,x2,y2,id]],
-                              dialogues: {dN: [ids]}, list: [[zh title, {en,nl,pl,ru} | null, [ids]]]}] }
+                              dialogues: {dN: [ids]}, list: [[zh title, {en,nl,pl,ru} | null, [ids]]],
+                              audio / audioBase (optional, per poster),
+                              cards: [{crop: [x1,y1,x2,y2] | null, tint: "#hex", ids: [ids],
+                                       emoji (cards without a crop), hero: id (big character of an emoji card)}] }] }
+   Cards (Oct 2026): the poster cut into its own cards, each card = the picture
+   from the poster + "chips" (word / sentence buttons with sound) under or next to it.
+   The whole poster is still there behind "The whole poster". Posters without
+   cards keep the old list. Pinyin is coloured by tone everywhere.
    Translations follow the site language (assets/lang.js).
    An id starting with "@" plays a whole dialogue (question, then answer). */
 (function(){
@@ -13,28 +20,66 @@
     dialogue: {en:"▶ Play the dialogue", nl:"▶ Speel het gesprek af", pl:"▶ Odtwórz rozmowę", ru:"▶ Включить диалог"},
     homework: {en:"Homework", nl:"Huiswerk", pl:"Zadanie domowe", ru:"Домашнее задание"},
     dlgLabel: {en:"Play the dialogue", nl:"Speel het gesprek af", pl:"Odtwórz rozmowę", ru:"Включить диалог"},
+    whole:    {en:"The whole poster", nl:"De hele poster", pl:"Cały plakat", ru:"Весь плакат"},
     soon:     {en:"Sound is being recorded — coming very soon.", nl:"Het geluid wordt opgenomen — komt heel snel.", pl:"Dźwięk jest w trakcie nagrywania — już niedługo.", ru:"Звук записывается — уже скоро."}
   };
   function t(v){ return window.HH ? HH.t(v) : (v && typeof v === "object" ? v.en : v); }
   function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
+  /* ---- pinyin coloured by tone: split into syllables, colour each by its mark ---- */
+  var MARKS = {"ā":1,"á":2,"ǎ":3,"à":4,"ē":1,"é":2,"ě":3,"è":4,"ī":1,"í":2,"ǐ":3,"ì":4,"ō":1,"ó":2,"ǒ":3,"ò":4,
+               "ū":1,"ú":2,"ǔ":3,"ù":4,"ǖ":1,"ǘ":2,"ǚ":3,"ǜ":4,"Ā":1,"Á":2,"Ǎ":3,"À":4,"Ē":1,"É":2,"Ě":3,"È":4,
+               "Ō":1,"Ó":2,"Ǒ":3,"Ò":4,"Ī":1,"Í":2,"Ǐ":3,"Ì":4,"Ū":1,"Ú":2,"Ǔ":3,"Ù":4};
+  var VOW = "aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ";
+  function isV(c){ return c && VOW.indexOf(c.toLowerCase()) >= 0; }
+  function syllables(w){
+    var out = [], i = 0, n = w.length;
+    while(i < n){
+      var s = i;
+      while(i < n && !isV(w.charAt(i))) i++;            // initial (zh, x, y, w …)
+      while(i < n && isV(w.charAt(i))) i++;             // vowels
+      var c = (w.charAt(i) || "").toLowerCase();
+      if(c === "n"){
+        if((w.charAt(i + 1) || "").toLowerCase() === "g" && !isV(w.charAt(i + 2))) i += 2;
+        else if(!isV(w.charAt(i + 1))) i += 1;
+      } else if(c === "r" && !isV(w.charAt(i + 1)) && /^[eéèēě]$/i.test(w.charAt(i - 1)) && i - s === 1) i += 1;   // ér / èr
+      if(i === s) i++;
+      out.push(w.slice(s, i));
+    }
+    return out;
+  }
+  function toneOf(s){ for(var i=0;i<s.length;i++){ var m = MARKS[s.charAt(i)]; if(m) return m; } return 0; }
+  function pyHtml(py){
+    var h = "", re = /([A-Za-zÀ-ɏüÜǖǘǚǜ]+)|([^A-Za-zÀ-ɏüÜǖǘǚǜ]+)/g, m;
+    py = String(py || "");
+    while((m = re.exec(py))){
+      if(m[2]){ h += esc(m[2]); continue; }
+      syllables(m[1]).forEach(function(s){ h += '<span class="t' + toneOf(s) + '">' + esc(s) + '</span>'; });
+    }
+    return h;
+  }
+
+  /* ---- sound ---- */
   var clips = {}, seq = null;
-  function clip(id){
-    if(!clips[id]){ clips[id] = new Audio("audio/" + id + ".m4a?v=" + (P.audioV || "1")); clips[id].preload = "auto"; }
-    return clips[id];
+  function baseOf(poster){ return (poster && poster.audioBase) || P.audioBase || "audio/"; }
+  function audioOn(poster){ return poster && poster.audio !== undefined ? poster.audio : P.audio; }
+  function clip(id, base){
+    var k = base + id;
+    if(!clips[k]){ clips[k] = new Audio(base + id + ".m4a?v=" + (P.audioV || "1")); clips[k].preload = "none"; clips[k].hhId = id; }
+    return clips[k];
   }
   function mark(id, on){
     var els = document.querySelectorAll('[data-a="' + id + '"]');
     for(var i=0;i<els.length;i++){ if(on) els[i].classList.add("playing"); else els[i].classList.remove("playing"); }
   }
   function stopAll(){
-    for(var k in clips){ try { clips[k].pause(); clips[k].onended = null; } catch(e){} mark(k, false); }
+    for(var k in clips){ try { clips[k].pause(); clips[k].onended = null; } catch(e){} mark(clips[k].hhId, false); }
     seq = null;
   }
   function playIds(ids, poster){
-    if(!P.audio) return;
+    if(!audioOn(poster)) return;
     stopAll();
-    var list = [];
+    var list = [], base = baseOf(poster);
     ids.forEach(function(id){
       if(id.charAt(0) === "@" && poster && poster.dialogues) list = list.concat(poster.dialogues[id.slice(1)] || []);
       else list.push(id);
@@ -44,43 +89,94 @@
       if(seq !== token || i >= list.length) return;
       var id = list[i];
       try {
-        var a = clip(id); a.currentTime = 0; mark(id, true);
+        var a = clip(id, base); a.currentTime = 0; mark(id, true);
         a.onended = function(){ mark(id, false); setTimeout(function(){ next(i + 1); }, 450); };
         var pr = a.play(); if(pr && pr.catch) pr.catch(function(){ mark(id, false); });
       } catch(e){}
     })(0);
   }
 
-  function render(poster){
-    var sec = document.createElement("section");
-    sec.className = "poster-block" + (poster.homework ? " homework" : "");
-    sec.id = poster.id;
-    var h = (poster.homework ? '<div class="hw-badge">📝 作业 · ' + esc(t(UI.homework)) + '</div>' : '') +
-            '<h2>' + esc(poster.title) + '</h2><p class="lede">' + esc(t(poster.sub)) + '</p>' +
-            '<div class="poster" style="aspect-ratio:' + poster.w + '/' + poster.h + '">' +
-            '<img src="' + esc(poster.src) + '" alt="' + esc(poster.title) + '" width="' + poster.w + '" height="' + poster.h + '" decoding="async">';
-    poster.hotspots.forEach(function(s){
-      var x = s[0] / poster.w * 100, y = s[1] / poster.h * 100, w = (s[2] - s[0]) / poster.w * 100, hh = (s[3] - s[1]) / poster.h * 100;
-      var label = s[4].charAt(0) === "@" ? t(UI.dlgLabel) : (I[s[4]] ? I[s[4]][1] : s[4]);
-      h += '<button type="button" class="hot" data-a="' + esc(s[4]) + '" aria-label="' + esc(label) + '" ' +
-           'style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%;width:' + w.toFixed(2) + '%;height:' + hh.toFixed(2) + '%"></button>';
-    });
-    h += '</div><div class="readalong">';
-    poster.list.forEach(function(group){
-      h += '<div class="group"><h3>' + esc(group[0]) + (group[1] ? ' · ' + esc(t(group[1])) : '') + '</h3>';
-      group[2].forEach(function(id){
-        if(id.charAt(0) === "@"){
-          h += '<button type="button" class="say whole" data-a="' + esc(id) + '">' + esc(t(UI.dialogue)) + '</button>';
-          return;
-        }
-        var it = I[id]; if(!it) return;
-        h += '<div class="line"><span class="zh">' + esc(it[1]) + '</span>' +
-             '<button type="button" class="say" data-a="' + esc(id) + '">▶</button>' +
-             '<span class="tr"><span class="py">' + esc(it[2]) + '</span>' + esc(t(it[3])) + '</span></div>';
+  /* ---- building blocks ---- */
+  function hot(s, x0, y0, w, h){
+    var x = (Math.max(s[0], x0) - x0) / w * 100, y = (Math.max(s[1], y0) - y0) / h * 100,
+        ww = (Math.min(s[2], x0 + w) - Math.max(s[0], x0)) / w * 100, hh = (Math.min(s[3], y0 + h) - Math.max(s[1], y0)) / h * 100;
+    var label = s[4].charAt(0) === "@" ? t(UI.dlgLabel) : (I[s[4]] ? I[s[4]][1] : s[4]);
+    return '<button type="button" class="hot" data-a="' + esc(s[4]) + '" aria-label="' + esc(label) + '" ' +
+           'style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%;width:' + ww.toFixed(2) + '%;height:' + hh.toFixed(2) + '%"></button>';
+  }
+  function wholePoster(poster){
+    var h = '<div class="poster" style="aspect-ratio:' + poster.w + '/' + poster.h + '">' +
+            '<img src="' + esc(poster.src) + '" alt="' + esc(poster.title) + '" width="' + poster.w + '" height="' + poster.h + '" decoding="async" loading="lazy">';
+    (poster.hotspots || []).forEach(function(s){ h += hot(s, 0, 0, poster.w, poster.h); });
+    return h + '</div>';
+  }
+  function chip(id){
+    if(id.charAt(0) === "@") return '<button type="button" class="chip dlg" data-a="' + esc(id) + '">' + esc(t(UI.dialogue)) + '</button>';
+    var it = I[id]; if(!it) return "";
+    return '<button type="button" class="chip k-' + esc(it[0]) + '" data-a="' + esc(id) + '">' +
+           '<span class="cz">' + esc(it[1]) + '</span>' +
+           '<span class="cp">' + pyHtml(it[2]) + '</span>' +
+           '<span class="ct">' + esc(t(it[3])) + '</span>' +
+           '<span class="cplay" aria-hidden="true">▶</span></button>';
+  }
+  function glyphs(s){ return String(s || "").replace(/[\uFE0F\u200D]/g, "").replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, "_").length; }
+  function card(c, poster){
+    var h, cls = "pcard", style = c.tint ? ' style="--tint:' + esc(c.tint) + '"' : '';
+    if(c.crop){
+      var x0 = c.crop[0], y0 = c.crop[1], w = c.crop[2] - x0, hh = c.crop[3] - y0;
+      if(hh / w > 1.15) cls += " tall"; else if(w / hh > 1.9) cls += " wide";
+      h = '<div class="pimg" style="aspect-ratio:' + w + '/' + hh + '">' +
+          '<img src="' + esc(poster.src) + '" alt="" decoding="async" loading="lazy" style="width:' + (poster.w / w * 100).toFixed(3) +
+          '%;left:' + (-x0 / w * 100).toFixed(3) + '%;top:' + (-y0 / hh * 100).toFixed(3) + '%">';
+      (poster.hotspots || []).forEach(function(s){
+        var cx = (s[0] + s[2]) / 2, cy = (s[1] + s[3]) / 2;
+        if(cx > x0 && cx < x0 + w && cy > y0 && cy < y0 + hh) h += hot(s, x0, y0, w, hh);
       });
       h += '</div>';
-    });
-    sec.innerHTML = h + '</div>';
+    } else {
+      cls += " emo";
+      var it = I[c.hero] || ["", "", "", ""];
+      h = '<button type="button" class="phero" data-a="' + esc(c.hero) + '" aria-label="' + esc(it[1]) + '">' +
+          '<span class="pz">' + esc(it[1]) + '</span>' +
+          '<span class="ppy">' + pyHtml(it[2]) + '</span>' +
+          '<span class="pmean">' + esc(t(it[3])) + '</span>' +
+          '<span class="pemo" data-n="' + glyphs(c.emoji) + '">' + esc(c.emoji || "") + '</span></button>';
+    }
+    var chips = (c.ids || []).filter(function(id){ return id !== c.hero; }).map(chip).join("");
+    return '<article class="' + cls + '"' + style + '>' + h + '<div class="chips">' + chips + '</div></article>';
+  }
+
+  function render(poster){
+    var sec = document.createElement("section");
+    sec.className = "poster-block" + (poster.homework ? " homework" : "") + (poster.cards ? " carded" : "");
+    sec.id = poster.id;
+    var h = (poster.homework ? '<div class="hw-badge">📝 作业 · ' + esc(t(UI.homework)) + '</div>' : '') +
+            (poster.when ? '<div class="when">' + esc(t(poster.when)) + '</div>' : '') +
+            '<h2>' + esc(poster.title) + '</h2>' + (poster.sub ? '<p class="lede">' + esc(t(poster.sub)) + '</p>' : '');
+    if(poster.cards){
+      h += '<div class="pcards">';
+      poster.cards.forEach(function(c){ try { h += card(c, poster); } catch(e){} });
+      h += '</div>';
+      if(poster.src) h += '<details class="whole"><summary>🖼️ ' + esc(t(UI.whole)) + '</summary>' + wholePoster(poster) + '</details>';
+    } else {
+      h += wholePoster(poster) + '<div class="readalong">';
+      (poster.list || []).forEach(function(group){
+        h += '<div class="group"><h3>' + esc(group[0]) + (group[1] ? ' · ' + esc(t(group[1])) : '') + '</h3>';
+        group[2].forEach(function(id){
+          if(id.charAt(0) === "@"){
+            h += '<button type="button" class="say whole" data-a="' + esc(id) + '">' + esc(t(UI.dialogue)) + '</button>';
+            return;
+          }
+          var it = I[id]; if(!it) return;
+          h += '<div class="line"><span class="zh">' + esc(it[1]) + '</span>' +
+               '<button type="button" class="say" data-a="' + esc(id) + '">▶</button>' +
+               '<span class="tr"><span class="py">' + pyHtml(it[2]) + '</span>' + esc(t(it[3])) + '</span></div>';
+        });
+        h += '</div>';
+      });
+      h += '</div>';
+    }
+    sec.innerHTML = h;
     var bs = sec.querySelectorAll("[data-a]");
     for(var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ playIds([this.getAttribute("data-a")], poster); });
     return sec;
@@ -88,8 +184,14 @@
 
   var root = $("posters");
   function renderAll(){
-    stopAll(); root.innerHTML = "";
-    (P.posters || []).forEach(function(p){ try { root.appendChild(render(p)); } catch(e){} });
+    if(!root) return;
+    stopAll();
+    var open = {}, ds = root.querySelectorAll("details.whole");
+    for(var i=0;i<ds.length;i++) if(ds[i].open) open[ds[i].parentNode.id] = true;   // keep "whole poster" open across a language switch
+    root.innerHTML = "";
+    (P.posters || []).forEach(function(p){
+      try { var s = root.appendChild(render(p)); if(open[p.id]){ var d = s.querySelector("details.whole"); if(d) d.open = true; } } catch(e){}
+    });
   }
   renderAll();
   // Deep link (dialogues/#p2): posters are drawn by script, so scroll once they exist.
@@ -106,7 +208,11 @@
     if(on) document.body.classList.add("show-taps"); else document.body.classList.remove("show-taps");
     this.setAttribute("aria-pressed", String(on));
   });
-  function labelNote(){ if(!P.audio){ var n = $("audionote"); if(n) n.textContent = t(UI.soon); } }
+  function labelNote(){
+    var all = P.audio; (P.posters || []).forEach(function(p){ if(p.audio === false) all = false; });
+    if(!all){ var n = $("audionote"); if(n) n.textContent = t(UI.soon); }
+  }
   labelNote();
   if(window.HH) HH.on(function(){ renderAll(); labelNote(); });
+  window.HHpy = pyHtml;   // shared with pages that colour pinyin outside the cards
 })();

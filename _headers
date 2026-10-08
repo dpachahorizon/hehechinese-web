@@ -93,3 +93,10 @@
 # App icons: never overwrite, give a changed icon a new name (manifest + sw.js).
 /icons/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Our characters (学过的字)
+/words/audio/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/words/img/*
+  Cache-Control: public, max-age=31536000, immutable

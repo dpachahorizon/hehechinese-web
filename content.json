@@ -3,6 +3,31 @@
   "items": [
     {
       "title": {
+        "en": "Our characters",
+        "nl": "Onze karakters",
+        "pl": "Nasze znaki",
+        "ru": "Наши иероглифы"
+      },
+      "subtitle": {
+        "en": "61 characters from class, newest first",
+        "nl": "61 karakters uit de les, de nieuwste eerst",
+        "pl": "61 znaków z lekcji, od najnowszych",
+        "ru": "61 иероглиф с уроков, сначала новые"
+      },
+      "description": {
+        "en": "Every character we have learned, with the teacher's cards, sound and a game to review them all.",
+        "nl": "Alle karakters die we hebben geleerd, met de kaarten van de juf, geluid en een spel om alles te herhalen.",
+        "pl": "Wszystkie znaki, których się nauczyliśmy: karty nauczycielki, dźwięk i gra do powtórki.",
+        "ru": "Все выученные иероглифы: карточки учительницы, звук и игра для повторения."
+      },
+      "icon": "字",
+      "href": "words/",
+      "status": "live",
+      "emoji": "字",
+      "zh": "学过的字"
+    },
+    {
+      "title": {
         "en": "Pinyin sounds",
         "nl": "Pinyin-klanken",
         "pl": "Dźwięki pinyinu",
@@ -216,6 +241,34 @@
       "ru": "Услышь слово по-китайски и нажми на правильный ответ. 10 раундов, звёзды в конце."
     },
     "links": [
+      {
+        "title": {
+          "en": "Characters",
+          "nl": "Karakters",
+          "pl": "Znaki",
+          "ru": "Иероглифы"
+        },
+        "zh": "学过的字",
+        "sub": {
+          "en": "All 61 from class",
+          "nl": "Alle 61 uit de les",
+          "pl": "Wszystkie 61 z lekcji",
+          "ru": "Все 61 с уроков"
+        },
+        "href": "words/game/#game",
+        "emoji": "字",
+        "preview": [
+          {
+            "zh": "他"
+          },
+          {
+            "zh": "你"
+          },
+          {
+            "zh": "我"
+          }
+        ]
+      },
       {
         "title": {
           "en": "Food",

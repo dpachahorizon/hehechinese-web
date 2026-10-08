@@ -198,3 +198,24 @@ Netlify environment variables (all contexts): `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE
 `PUSH_ADMIN_TOKEN` (32+ random characters). Sending: `../HeHeChinese/05-serwis-www/push/wyslij.mjs`.
 Rybbit events: `app_install`, `push_on`, `push_off`. The publish dir is the repo root, so `_redirects` hides
 `node_modules/`, `netlify/` and `package*.json`.
+
+## Our characters (/words/, 学过的字) and character cards — October 2026
+
+```
+words/              every character learned in class, newest group first; total on top
+words/game/         theme.js "find the character" over all of them; filter = group
+words/img/          the teacher's poster as WebP, versioned name (plakat-0808-v1.webp)
+words/audio/        c-<key> character · w-<key> 组词 words · s-<key> sentence (+ copies of /dialogues/ c-* clips for the game)
+```
+
+Source of truth and generators: `../HeHeChinese/03-materialy/znaki/skrypty/`
+(`data_znaki.py` = all four languages, `build-words-page.py`, `make-audio-words.py`,
+`fix0808.py` = corrections pasted into the teacher's poster with letters copied from the same poster).
+New batch from the teacher = one group at the top of `GROUPS`; a poster in `../plakaty/` with its grid in
+`POSTERS` of build-words-page.py, or no poster → cards with an emoji.
+
+**Character cards (assets/posters.js, also on /dialogues/):** a poster with `cards` is cut into its own cards
+(crop boxes in poster pixels, one image download — CSS crop). Each card = the picture (hotspots still work)
++ chips with sound; pinyin in chips is coloured by tone (posters.js splits syllables). On a phone tall cards
+sit next to their chips. The whole poster stays behind "The whole poster". `tint` = the card's frame colour,
+measured by `03-materialy/eten-drinken/skrypty/karty.py`. Posters without `cards` keep the old list.
