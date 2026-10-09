@@ -227,3 +227,8 @@ Interface emoji in the shared code were replaced by plain text symbols (↻ ★ 
 Site-wide: `assets/theme.js` turns any word without a picture into `/img/e/<name>.svg` (map `EMO` inside theme.js,
 built from `_mapa-emoji.json`; emoji text only if the SVG fails). Flaticon/Twinkl pictures still win where they exist.
 /words/ cards without a poster are tinted with the tone colour of the character.
+
+**Text overlays on posters (Oct 2026):** in EN/PL/RU the Dutch on the teacher's cards (meaning pill, sentence
+translation, "wat") is covered by the site language, in the poster's own colours (`over` in a card: box, item id,
+kind line/pill/word; colours measured by `karty.py colors()`). Dutch shows the untouched picture. Text is fitted
+to the box by posters.js (`fitOverlays`). No image is regenerated for translations.

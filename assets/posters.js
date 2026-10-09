@@ -104,9 +104,31 @@
     return '<button type="button" class="hot" data-a="' + esc(s[4]) + '" aria-label="' + esc(label) + '" ' +
            'style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%;width:' + ww.toFixed(2) + '%;height:' + hh.toFixed(2) + '%"></button>';
   }
+  // Text overlays: the Dutch on the teacher's poster (meaning pill, sentence translation) is covered by the
+  // site language in the poster's own colours. Dutch shows the original picture untouched.
+  function ovHtml(o, x0, y0, w, h){
+    if(!o || (window.HH && HH.lang === "nl")) return "";
+    var it = I[o.id]; if(!it) return "";
+    var b = o.box;
+    return '<div class="ov k-' + esc(o.kind) + '" style="left:' + ((b[0] - x0) / w * 100).toFixed(2) + '%;top:' + ((b[1] - y0) / h * 100).toFixed(2) +
+           '%;width:' + ((b[2] - b[0]) / w * 100).toFixed(2) + '%;height:' + ((b[3] - b[1]) / h * 100).toFixed(2) + '%;background:' + esc(o.bg) +
+           ';color:' + esc(o.fg) + '"><span>' + esc(t(it[3])) + '</span></div>';
+  }
+  function fitOverlays(scope){
+    var els = (scope || document).querySelectorAll(".ov");
+    for(var i=0;i<els.length;i++){
+      var el = els[i], sp = el.firstChild, H = el.clientHeight, W = el.clientWidth;
+      if(!sp || !H || !W) continue;
+      var fs = H * (/k-pill/.test(el.className) ? 0.5 : 0.78);
+      sp.style.fontSize = fs + "px";
+      var n = 0;
+      while(sp.scrollWidth > W - 2 && fs > 6 && n++ < 60){ fs -= 0.5; sp.style.fontSize = fs + "px"; }
+    }
+  }
   function wholePoster(poster){
     var h = '<div class="poster" style="aspect-ratio:' + poster.w + '/' + poster.h + '">' +
             '<img src="' + esc(poster.src) + '" alt="' + esc(poster.title) + '" width="' + poster.w + '" height="' + poster.h + '" decoding="async" loading="lazy">';
+    (poster.cards || []).forEach(function(c){ (c.over || []).forEach(function(o){ h += ovHtml(o, 0, 0, poster.w, poster.h); }); });
     (poster.hotspots || []).forEach(function(s){ h += hot(s, 0, 0, poster.w, poster.h); });
     return h + '</div>';
   }
@@ -133,6 +155,7 @@
       h = '<div class="pimg" style="aspect-ratio:' + w + '/' + hh + '">' +
           '<img src="' + esc(poster.src) + '" alt="" decoding="async" loading="lazy" style="width:' + (poster.w / w * 100).toFixed(3) +
           '%;left:' + (-x0 / w * 100).toFixed(3) + '%;top:' + (-y0 / hh * 100).toFixed(3) + '%">';
+      (c.over || []).forEach(function(o){ h += ovHtml(o, x0, y0, w, hh); });
       (poster.hotspots || []).forEach(function(s){
         var cx = (s[0] + s[2]) / 2, cy = (s[1] + s[3]) / 2;
         if(cx > x0 && cx < x0 + w && cy > y0 && cy < y0 + hh) h += hot(s, x0, y0, w, hh);
@@ -199,6 +222,17 @@
     });
   }
   renderAll();
+  function fitSoon(){ setTimeout(function(){ try { fitOverlays(root); } catch(e){} }, 30); }
+  fitSoon();
+  try {
+    var rt = null;
+    window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(fitSoon, 120); });
+    window.addEventListener("load", fitSoon);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitSoon);
+    if(root) root.addEventListener("toggle", fitSoon, true);
+    var imgs = root ? root.getElementsByTagName("img") : [];
+    for(var k=0;k<imgs.length;k++) imgs[k].addEventListener("load", fitSoon);
+  } catch(e){}
   // Deep link (dialogues/#p2): posters are drawn by script, so scroll once they exist.
   function jump(){
     var id = (location.hash || "").slice(1), el = id && document.getElementById(id);
@@ -218,6 +252,6 @@
     if(!all){ var n = $("audionote"); if(n) n.textContent = t(UI.soon); }
   }
   labelNote();
-  if(window.HH) HH.on(function(){ renderAll(); labelNote(); });
+  if(window.HH) HH.on(function(){ renderAll(); labelNote(); fitSoon(); });
   window.HHpy = pyHtml;   // shared with pages that colour pinyin outside the cards
 })();

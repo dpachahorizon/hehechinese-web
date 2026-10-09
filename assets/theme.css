@@ -212,3 +212,8 @@ details.whole[open] > summary{margin-bottom:12px;background:var(--ink);border-co
   .pcard.emo .pemo[data-n="2"] img{width:40px;height:40px}
 }
 .score,.done .stars{color:#E9A800}
+/* overlays: the Dutch on the teacher's poster replaced by the site language (not shown in NL) */
+.ov{position:absolute;display:flex;align-items:center;overflow:hidden;pointer-events:none;font-family:var(--ui);font-weight:500;line-height:1.05;white-space:nowrap}
+.ov span{display:block;white-space:nowrap}
+.ov.k-pill{justify-content:center;border-radius:999px}
+.ov.k-word,.ov.k-line{justify-content:flex-start;border-radius:4px}
