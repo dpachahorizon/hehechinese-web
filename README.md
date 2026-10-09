@@ -224,3 +224,6 @@ measured by `03-materialy/eten-drinken/skrypty/karty.py`. Posters without `cards
 **Fluent Emoji Flat** (Microsoft, MIT — `words/img/e/`, licence in `LICENSE.txt` there, credit line on the page).
 Source: `../HeHeChinese/03-materialy/znaki/ikony/` (`_mapa-emoji.json` emoji → icon name, `make-ikony.mjs`).
 Interface emoji in the shared code were replaced by plain text symbols (↻ ★ ✎). Emoji stay in the data only as a fallback.
+Site-wide: `assets/theme.js` turns any word without a picture into `/img/e/<name>.svg` (map `EMO` inside theme.js,
+built from `_mapa-emoji.json`; emoji text only if the SVG fails). Flaticon/Twinkl pictures still win where they exist.
+/words/ cards without a poster are tinted with the tone colour of the character.
