@@ -120,6 +120,11 @@
            '<span class="cplay" aria-hidden="true">▶</span></button>';
   }
   function glyphs(s){ return String(s || "").replace(/[\uFE0F\u200D]/g, "").replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, "_").length; }
+  // pictures as SVG files (no emoji font needed — school computers have none); emoji text only as a fallback
+  function picsHtml(c){
+    if(!c.icons || !c.icons.length) return esc(c.emoji || "");
+    return c.icons.map(function(src){ return '<img src="' + esc(src) + '" alt="" decoding="async" loading="lazy">'; }).join("");
+  }
   function card(c, poster){
     var h, cls = "pcard", style = c.tint ? ' style="--tint:' + esc(c.tint) + '"' : '';
     if(c.crop){
@@ -140,7 +145,7 @@
           '<span class="pz">' + esc(it[1]) + '</span>' +
           '<span class="ppy">' + pyHtml(it[2]) + '</span>' +
           '<span class="pmean">' + esc(t(it[3])) + '</span>' +
-          '<span class="pemo" data-n="' + glyphs(c.emoji) + '">' + esc(c.emoji || "") + '</span></button>';
+          '<span class="pemo" data-n="' + (c.icons ? c.icons.length : glyphs(c.emoji)) + '">' + picsHtml(c) + '</span></button>';
     }
     var chips = (c.ids || []).filter(function(id){ return id !== c.hero; }).map(chip).join("");
     return '<article class="' + cls + '"' + style + '>' + h + '<div class="chips">' + chips + '</div></article>';
@@ -150,14 +155,14 @@
     var sec = document.createElement("section");
     sec.className = "poster-block" + (poster.homework ? " homework" : "") + (poster.cards ? " carded" : "");
     sec.id = poster.id;
-    var h = (poster.homework ? '<div class="hw-badge">📝 作业 · ' + esc(t(UI.homework)) + '</div>' : '') +
+    var h = (poster.homework ? '<div class="hw-badge">作业 · ' + esc(t(UI.homework)) + '</div>' : '') +
             (poster.when ? '<div class="when">' + esc(t(poster.when)) + '</div>' : '') +
             '<h2>' + esc(poster.title) + '</h2>' + (poster.sub ? '<p class="lede">' + esc(t(poster.sub)) + '</p>' : '');
     if(poster.cards){
       h += '<div class="pcards">';
       poster.cards.forEach(function(c){ try { h += card(c, poster); } catch(e){} });
       h += '</div>';
-      if(poster.src) h += '<details class="whole"><summary>🖼️ ' + esc(t(UI.whole)) + '</summary>' + wholePoster(poster) + '</details>';
+      if(poster.src) h += '<details class="whole"><summary>' + esc(t(UI.whole)) + '</summary>' + wholePoster(poster) + '</details>';
     } else {
       h += wholePoster(poster) + '<div class="readalong">';
       (poster.list || []).forEach(function(group){

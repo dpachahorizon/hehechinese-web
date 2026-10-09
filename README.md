@@ -219,3 +219,8 @@ New batch from the teacher = one group at the top of `GROUPS`; a poster in `../p
 + chips with sound; pinyin in chips is coloured by tone (posters.js splits syllables). On a phone tall cards
 sit next to their chips. The whole poster stays behind "The whole poster". `tint` = the card's frame colour,
 measured by `03-materialy/eten-drinken/skrypty/karty.py`. Posters without `cards` keep the old list.
+
+**No emoji on pages (Oct 2026):** the school computer has no emoji font. /words/ draws every picture as an SVG from
+**Fluent Emoji Flat** (Microsoft, MIT — `words/img/e/`, licence in `LICENSE.txt` there, credit line on the page).
+Source: `../HeHeChinese/03-materialy/znaki/ikony/` (`_mapa-emoji.json` emoji → icon name, `make-ikony.mjs`).
+Interface emoji in the shared code were replaced by plain text symbols (↻ ★ ✎). Emoji stay in the data only as a fallback.

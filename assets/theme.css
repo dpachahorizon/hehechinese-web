@@ -202,3 +202,13 @@ details.whole[open] > summary{margin-bottom:12px;background:var(--ink);border-co
 .gnav a .cjk{font-family:var(--cjk);margin-right:.35em}
 .gnav a.play{background:#1E8E52;border-color:#1E8E52;color:#fff}
 .poster-block .when{display:inline-block;margin:0 0 4px;font-size:.85rem;font-weight:700;color:var(--ink-soft);background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:2px 12px}
+/* card pictures as SVG (Fluent Emoji): one big, several = a counting row */
+.pemo img{display:inline-block;width:64px;height:64px;vertical-align:middle;margin:1px}
+.pemo:not([data-n="1"]) img{width:30px;height:30px}
+.pemo[data-n="2"] img{width:46px;height:46px}
+@media (max-width:600px){
+  .pcard.emo .pemo img{width:56px;height:56px}
+  .pcard.emo .pemo:not([data-n="1"]) img{width:22px;height:22px}
+  .pcard.emo .pemo[data-n="2"] img{width:40px;height:40px}
+}
+.score,.done .stars{color:#E9A800}

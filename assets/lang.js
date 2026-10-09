@@ -182,7 +182,7 @@
   "use strict";
   var HH = window.HH || {};
   var T = {
-    link:   {en:"✏️ Spot a translation mistake?", nl:"✏️ Fout in de vertaling?", pl:"✏️ Błąd w tłumaczeniu?", ru:"✏️ Ошибка в переводе?"},
+    link:   {en:"✎ Spot a translation mistake?", nl:"✎ Fout in de vertaling?", pl:"✎ Błąd w tłumaczeniu?", ru:"✎ Ошибка в переводе?"},
     title:  {en:"Suggest a better translation", nl:"Stel een betere vertaling voor", pl:"Zaproponuj lepsze tłumaczenie", ru:"Предложите лучший перевод"},
     which:  {en:"Which word or text?", nl:"Welk woord of welke tekst?", pl:"Które słowo lub tekst?", ru:"Какое слово или текст?"},
     other:  {en:"Other text on this page", nl:"Andere tekst op deze pagina", pl:"Inny tekst na tej stronie", ru:"Другой текст на этой странице"},

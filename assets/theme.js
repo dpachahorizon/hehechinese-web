@@ -33,7 +33,7 @@
     start:   {en:"▶ Start", nl:"▶ Start", pl:"▶ Start", ru:"▶ Старт"},
     kindP:   {en:"Find the picture", nl:"Zoek het plaatje", pl:"Znajdź obrazek", ru:"Найди картинку"},
     kindC:   {en:"Find the character", nl:"Zoek het teken", pl:"Znajdź znak", ru:"Найди иероглиф"},
-    again:   {en:"🔊 Listen again", nl:"🔊 Nog een keer", pl:"🔊 Jeszcze raz", ru:"🔊 Ещё раз"},
+    again:   {en:"↻ Listen again", nl:"↻ Nog een keer", pl:"↻ Jeszcze raz", ru:"↻ Ещё раз"},
     round:   {en:"Round ", nl:"Ronde ", pl:"Runda ", ru:"Раунд "},
     option:  {en:"option ", nl:"keuze ", pl:"opcja ", ru:"вариант "},
     great:   {en:"Great!", nl:"Super!", pl:"Super!", ru:"Отлично!"},
@@ -195,7 +195,7 @@
   function bar(withAgain){
     return '<div class="gbar">' + (withAgain ? '<button class="again" type="button" id="again">' + esc(t(UI.again)) + '</button>' : '') +
            '<span class="round">' + esc(t(UI.round)) + g.round + ' / ' + ROUNDS + '</span>' +
-           '<span class="score">⭐ ' + g.score + '</span></div>';
+           '<span class="score">★ ' + g.score + '</span></div>';
   }
   function initialOf(syl){ var m = /^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])/.exec(syl); return m ? m[1] : ""; }
   function spellPool(pl){ return pl.filter(function(w){ return w[11] && w[11].length; }); }
@@ -265,7 +265,7 @@
     var box = gameBox();
     var h = '<div class="gbar"><button class="again" type="button" id="again">' + esc(t(UI.again)) + '</button>' +
             '<span class="round">' + esc(t(UI.round)) + g.round + ' / ' + ROUNDS + '</span>' +
-            '<span class="score">⭐ ' + g.score + '</span></div><div class="opts">';
+            '<span class="score">★ ' + g.score + '</span></div><div class="opts">';
     opts.forEach(function(w, i){
       h += '<button class="opt" type="button" data-i="' + i + '" aria-label="' + esc(t(UI.option)) + (i+1) + '">' +
            (g.kind === "pics" ? '<span class="pic">' + picHtml(w) + '</span>' : '<span class="hanzi">' + hanziHtml(w) + '</span>') +
@@ -296,7 +296,7 @@
   function finish(){
     var pct = g.score / ROUNDS;
     track("game_done", {score: g.score, rounds: ROUNDS});
-    var stars = pct >= 0.9 ? "⭐⭐⭐" : pct >= 0.6 ? "⭐⭐" : "⭐";
+    var stars = pct >= 0.9 ? "★★★" : pct >= 0.6 ? "★★" : "★";
     gameBox().innerHTML = '<div class="done"><div class="stars">' + stars + '</div>' +
       '<h2>' + (pct >= 0.9 ? "太棒了！ " + esc(t(UI.great)) : pct >= 0.6 ? "很好！ " + esc(t(UI.good)) : "加油！ " + esc(t(UI.keep))) + '</h2>' +
       '<p>' + g.score + ' / ' + ROUNDS + esc(t(UI.first)) + '</p>' +
