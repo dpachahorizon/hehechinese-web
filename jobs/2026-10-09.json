@@ -1,0 +1,41 @@
+{
+ "items": [
+  {
+   "id": "ta-kot",
+   "ref": "ref/ta-in.png",
+   "n": 4,
+   "aspect": "4:3",
+   "prompt": "Edit this illustration from a children's Chinese class poster. Remove all the children and replace them with ONE cute cartoon cat (orange and white tabby kitten, sitting, smiling, looking at the viewer), centred in the frame and about as big as the group of children was. Keep everything else exactly the same: the same soft children's-book watercolour style, the same pastel colours, the yellow sparkle lines at the top, the green leaves at the bottom left, the same light background and the same rounded light-blue frame. No text."
+  },
+  {
+   "id": "bo1cai4",
+   "prompt": "a bunch of fresh spinach: several dark green, smooth, spade-shaped leaves on thin green stems, tied together. Flat vector illustration in the style of Microsoft Fluent Emoji Flat: simple bold rounded shapes, smooth flat colours with a little soft shading, no black outlines. One single object, centred, filling about 80% of the square frame, on a plain pure white background. No text, no letters, no shadow on the background, no border.",
+   "n": 2,
+   "aspect": "1:1"
+  },
+  {
+   "id": "qin2cai4",
+   "prompt": "celery: a bundle of long pale-green ribbed celery stalks with a few small bright green leaves at the top. Flat vector illustration in the style of Microsoft Fluent Emoji Flat: simple bold rounded shapes, smooth flat colours with a little soft shading, no black outlines. One single object, centred, filling about 80% of the square frame, on a plain pure white background. No text, no letters, no shadow on the background, no border.",
+   "n": 2,
+   "aspect": "1:1"
+  },
+  {
+   "id": "sheng1cai4",
+   "prompt": "a head of lettuce: a round, loose head of light green frilly lettuce leaves, seen from the side. Flat vector illustration in the style of Microsoft Fluent Emoji Flat: simple bold rounded shapes, smooth flat colours with a little soft shading, no black outlines. One single object, centred, filling about 80% of the square frame, on a plain pure white background. No text, no letters, no shadow on the background, no border.",
+   "n": 2,
+   "aspect": "1:1"
+  },
+  {
+   "id": "bai2cai4",
+   "prompt": "a Chinese napa cabbage: an elongated oval cabbage with thick white stalks at the bottom and pale yellow-green crinkled leaves at the top. Flat vector illustration in the style of Microsoft Fluent Emoji Flat: simple bold rounded shapes, smooth flat colours with a little soft shading, no black outlines. One single object, centred, filling about 80% of the square frame, on a plain pure white background. No text, no letters, no shadow on the background, no border.",
+   "n": 2,
+   "aspect": "1:1"
+  },
+  {
+   "id": "qing1cai4",
+   "prompt": "a bok choy (qing cai): a small head of bok choy with spoon-shaped pale green stalks and dark green rounded leaves. Flat vector illustration in the style of Microsoft Fluent Emoji Flat: simple bold rounded shapes, smooth flat colours with a little soft shading, no black outlines. One single object, centred, filling about 80% of the square frame, on a plain pure white background. No text, no letters, no shadow on the background, no border.",
+   "n": 2,
+   "aspect": "1:1"
+  }
+ ]
+}

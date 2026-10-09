@@ -1,0 +1,34 @@
+# Image generation for hehechinese.com (Nano Banana / Gemini API).
+# Claude writes a job file into jobs/ on this branch and pushes; this workflow generates the missing
+# pictures into out/<job>/ and commits them back. Nothing here is published by Netlify.
+name: generate
+on:
+  push:
+    branches: [studio]
+    paths: ["jobs/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: generate
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/generate.py
+      - name: Commit results
+        run: |
+          git config user.name "studio-bot"
+          git config user.email "studio-bot@users.noreply.github.com"
+          git add out
+          git diff --cached --quiet || git commit -m "studio: generated images"
+          git push
