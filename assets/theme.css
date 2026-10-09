@@ -217,3 +217,5 @@ details.whole[open] > summary{margin-bottom:12px;background:var(--ink);border-co
 .ov span{display:block;white-space:nowrap}
 .ov.k-pill{justify-content:center;border-radius:999px}
 .ov.k-word,.ov.k-line{justify-content:flex-start;border-radius:4px}
+.ov.k-block{justify-content:center;text-align:center;border-radius:10px;padding:0 2px}
+.ov.k-block span{white-space:normal;line-height:1.12;max-width:100%}

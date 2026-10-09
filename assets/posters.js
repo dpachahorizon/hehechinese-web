@@ -107,22 +107,25 @@
   // Text overlays: the Dutch on the teacher's poster (meaning pill, sentence translation) is covered by the
   // site language in the poster's own colours. Dutch shows the original picture untouched.
   function ovHtml(o, x0, y0, w, h){
-    if(!o || (window.HH && HH.lang === "nl")) return "";
+    // o.fix = the Dutch on the poster has a mistake: cover it in Dutch too (with the corrected text)
+    if(!o || (window.HH && HH.lang === "nl" && !o.fix)) return "";
     var it = I[o.id]; if(!it) return "";
     var b = o.box;
     return '<div class="ov k-' + esc(o.kind) + '" style="left:' + ((b[0] - x0) / w * 100).toFixed(2) + '%;top:' + ((b[1] - y0) / h * 100).toFixed(2) +
            '%;width:' + ((b[2] - b[0]) / w * 100).toFixed(2) + '%;height:' + ((b[3] - b[1]) / h * 100).toFixed(2) + '%;background:' + esc(o.bg) +
-           ';color:' + esc(o.fg) + '"><span>' + esc(t(it[3])) + '</span></div>';
+           ';color:' + esc(o.fg) + (o.rot ? ';transform:rotate(' + (+o.rot) + 'deg)' : '') + '"><span>' + esc(t(it[3])) + '</span></div>';
   }
   function fitOverlays(scope){
     var els = (scope || document).querySelectorAll(".ov");
     for(var i=0;i<els.length;i++){
       var el = els[i], sp = el.firstChild, H = el.clientHeight, W = el.clientWidth;
       if(!sp || !H || !W) continue;
-      var fs = H * (/k-pill/.test(el.className) ? 0.5 : 0.78);
+      var block = /k-block/.test(el.className);
+      // block = two or three short lines (a speech bubble, a description): wraps, shrinks until it fits
+      var fs = H * (block ? 0.42 : /k-pill/.test(el.className) ? 0.5 : 0.78);
       sp.style.fontSize = fs + "px";
       var n = 0;
-      while(sp.scrollWidth > W - 2 && fs > 6 && n++ < 60){ fs -= 0.5; sp.style.fontSize = fs + "px"; }
+      while((sp.scrollWidth > W - 2 || (block && sp.scrollHeight > H)) && fs > 4 && n++ < 90){ fs -= 0.5; sp.style.fontSize = fs + "px"; }
     }
   }
   function wholePoster(poster){
