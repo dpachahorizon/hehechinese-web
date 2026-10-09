@@ -1,0 +1,14 @@
+ta-kot-1 gemini-3.1-flash-image-preview: ok
+ta-kot-2 gemini-3.1-flash-image-preview: ok
+ta-kot-3 gemini-3.1-flash-image-preview: ok
+ta-kot-4 gemini-3.1-flash-image-preview: ok
+bo1cai4-1 gemini-3.1-flash-image-preview: ok
+bo1cai4-2 gemini-3.1-flash-image-preview: ok
+qin2cai4-1 gemini-3.1-flash-image-preview: ok
+qin2cai4-2 gemini-3.1-flash-image-preview: ok
+sheng1cai4-1 gemini-3.1-flash-image-preview: ok
+sheng1cai4-2 gemini-3.1-flash-image-preview: ok
+bai2cai4-1 gemini-3.1-flash-image-preview: ok
+bai2cai4-2 gemini-3.1-flash-image-preview: ok
+qing1cai4-1 gemini-3.1-flash-image-preview: ok
+qing1cai4-2 gemini-3.1-flash-image-preview: ok
