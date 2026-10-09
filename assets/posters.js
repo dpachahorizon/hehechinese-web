@@ -174,7 +174,29 @@
           '<span class="pemo" data-n="' + (c.icons ? c.icons.length : glyphs(c.emoji)) + '">' + picsHtml(c) + '</span></button>';
     }
     var chips = (c.ids || []).filter(function(id){ return id !== c.hero; }).map(chip).join("");
-    return '<article class="' + cls + '"' + style + '>' + h + '<div class="chips">' + chips + '</div></article>';
+    var cid = charId(c), anchor = poster.toc && cid ? ' id="' + esc(poster.id + "-" + cid) + '"' : '';
+    return '<article class="' + cls + '"' + anchor + style + '>' + h + '<div class="chips">' + chips + '</div></article>';
+  }
+
+  // the card's own character (c-… item): the hero of an emoji card, else the first c- chip
+  function charId(c){
+    if(c.hero) return c.hero;
+    var ids = c.ids || [];
+    for(var i=0;i<ids.length;i++) if(/^c-/.test(ids[i])) return ids[i];
+    return "";
+  }
+  function plural(n, one, few, many){ var a = n % 10, b = n % 100; return n === 1 ? one : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? few : many; }
+  // table of contents: one tile per character, a link to its card (instead of a long string of characters as the heading)
+  function tocHtml(poster){
+    var h = "", n = 0;
+    (poster.cards || []).forEach(function(c){
+      var id = charId(c), it = I[id]; if(!it) return;
+      n++;
+      h += '<a class="ztile t' + toneOf(it[2]) + '" href="#' + esc(poster.id + "-" + id) + '" title="' + esc(it[2] + " · " + t(it[3])) + '">' + esc(it[1]) + '</a>';
+    });
+    var head = {en: n + (n === 1 ? " character" : " characters"), nl: n + (n === 1 ? " karakter" : " karakters"),
+                pl: n + " " + plural(n, "znak", "znaki", "znaków"), ru: n + " " + plural(n, "иероглиф", "иероглифа", "иероглифов")};
+    return '<h2 class="ztitle">' + esc(t(head)) + '</h2><nav class="ztoc" aria-label="' + esc(t(head)) + '">' + h + '</nav>';
   }
 
   function render(poster){
@@ -183,7 +205,7 @@
     sec.id = poster.id;
     var h = (poster.homework ? '<div class="hw-badge">作业 · ' + esc(t(UI.homework)) + '</div>' : '') +
             (poster.when ? '<div class="when">' + esc(t(poster.when)) + '</div>' : '') +
-            '<h2>' + esc(poster.title) + '</h2>' + (poster.sub ? '<p class="lede">' + esc(t(poster.sub)) + '</p>' : '');
+            (poster.toc ? tocHtml(poster) : '<h2>' + esc(poster.title) + '</h2>') + (poster.sub ? '<p class="lede">' + esc(t(poster.sub)) + '</p>' : '');
     if(poster.cards){
       h += '<div class="pcards">';
       poster.cards.forEach(function(c){ try { h += card(c, poster); } catch(e){} });
@@ -240,7 +262,16 @@
   function jump(){
     var id = (location.hash || "").slice(1), el = id && document.getElementById(id);
     if(el && el.scrollIntoView){ try { el.scrollIntoView({behavior:"smooth", block:"start"}); } catch(e){ el.scrollIntoView(); } }
+    if(el && el.classList && /\bpcard\b/.test(el.className)){   // a character tile: briefly light up the card it lands on
+      el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+      setTimeout(function(){ el.classList.remove("flash"); }, 1700);
+    }
   }
+  // the same tile twice: no hashchange, so jump by hand
+  if(root) root.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a.ztile") : null;
+    if(a && a.getAttribute("href") === location.hash){ e.preventDefault(); jump(); }
+  });
   setTimeout(jump, 80);
   try { window.addEventListener("hashchange", jump); } catch(e){}
 

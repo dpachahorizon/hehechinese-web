@@ -219,3 +219,18 @@ details.whole[open] > summary{margin-bottom:12px;background:var(--ink);border-co
 .ov.k-word,.ov.k-line{justify-content:flex-start;border-radius:4px}
 .ov.k-block{justify-content:center;text-align:center;border-radius:10px;padding:0 2px}
 .ov.k-block span{white-space:normal;line-height:1.12;max-width:100%}
+
+/* /words/: the characters of a group as tiles (tone colour) linking to their cards — instead of one long string as the heading */
+.poster-block h2.ztitle{margin-bottom:8px}
+.ztoc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.ztile{--tc:#7A8794;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;
+  font-family:var(--cjk);font-size:1.45rem;font-weight:700;line-height:1;text-decoration:none;color:var(--ink);
+  background:#F1F3F5;background:color-mix(in srgb,var(--tc) 14%,#fff);border:2px solid #CDD3D9;border-color:color-mix(in srgb,var(--tc) 45%,#fff);
+  transition:transform .12s ease,border-color .12s ease}
+.ztile:hover{transform:translateY(-2px);border-color:var(--tc)}
+.ztile:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.ztile.t1{--tc:#E8871E}.ztile.t2{--tc:#1E8E52}.ztile.t3{--tc:#2C6FD1}.ztile.t4{--tc:#D6452F}
+.pcard{scroll-margin-top:80px}
+.pcard.flash{animation:pflash 1.6s ease-out}
+@keyframes pflash{0%,35%{box-shadow:0 0 0 5px var(--glow),0 6px 18px rgba(22,50,79,.07)}100%{box-shadow:0 2px 0 var(--line),0 6px 18px rgba(22,50,79,.07)}}
+@media (max-width:600px){.ztile{width:40px;height:40px;font-size:1.3rem}.ztoc{gap:5px}}
