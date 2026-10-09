@@ -6,10 +6,15 @@
                  (add data-html to set innerHTML instead of textContent;
                   data-aria-en/-nl/-pl/-ru set aria-label)
    Scripts:      HH.lang, HH.t({en,nl,pl,ru} | "same for all"); a missing or empty language falls back to English, HH.on(fn) → fn(lang) after every switch.
-   The switcher (EN · NL · PL · RU) is added to every page, fixed top-right. */
+   The switcher is added to every page, fixed top-right: closed = name of the current language, a tap slides open all four. */
 (function(){
   "use strict";
   var LANGS = ["en", "nl", "pl", "ru"], KEY = "hh-lang", listeners = [];
+  var NAMES = { en: "English", nl: "Nederlands", pl: "Polski", ru: "Русский" };
+  // "picked" = the visitor chose a language themselves (switcher) or came back with one stored earlier.
+  // Until then the switcher shows a one-time hint in all four languages (max. 3 visits).
+  var PICKED = "hh-lang-picked", HINTS = "hh-lang-hint", hadStored = false, viaLink = false;
+  try { hadStored = !!localStorage.getItem(KEY); viaLink = /[?&]lang=[a-z]{2}/i.test(location.search); } catch(e){}
 
   function valid(l){ l = String(l || "").slice(0, 2).toLowerCase(); return LANGS.indexOf(l) >= 0 ? l : ""; }
   function store(l){ try { localStorage.setItem(KEY, l); } catch(e){} }
@@ -51,6 +56,8 @@
     }
     var bs = document.querySelectorAll(".langs button");
     for(var k = 0; k < bs.length; k++) bs[k].setAttribute("aria-pressed", String(bs[k].getAttribute("data-l") === HH.lang));
+    var cur = document.querySelector(".lsw .lname");
+    if(cur) cur.textContent = NAMES[HH.lang];
   }
 
   HH.set = function(l){
@@ -92,20 +99,41 @@
       ".sitebar .home-lab{font-size:.78rem;color:#5A748C;font-weight:600;border-left:2px solid #CFDEEA;padding-left:8px}" +
       ".sitebar .home.on-home{border-color:transparent;background:transparent;padding:4px 6px 4px 2px}.sitebar .home.on-home .home-lab{display:none}" +
       "@media (min-width:421px){.sitebar .home.on-home{font-size:1.2rem}.sitebar .home.on-home img{width:36px;height:36px}}" +
-      ".langs{margin-left:auto;display:flex;gap:2px;padding:3px;border-radius:999px;background:#fff;border:2px solid #CFDEEA}" +
-      ".langs button{font:700 .85rem/1 \"Baloo 2\",system-ui,sans-serif;letter-spacing:.04em;border:0;background:transparent;" +
-      "color:#5A748C;padding:9px 11px;border-radius:999px;cursor:pointer;min-width:40px}" +
-      ".langs button:hover{color:#16324F}" +
+      /* language: closed = globe + name of the current language; open = all four names in one capsule
+         that slides open to the left (full bar width on a phone) */
+      ".lsw{margin-left:auto;position:relative;display:flex}" +
+      ".lcur{display:inline-flex;align-items:center;gap:7px;font:700 .95rem/1 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;color:#16324F;" +
+      "background:#fff;border:2px solid #CFDEEA;border-radius:999px;padding:8px 12px 8px 10px;cursor:pointer;" +
+      "box-shadow:0 2px 0 #CFDEEA;transition:border-color .15s ease,box-shadow .3s ease}" +
+      ".lcur:hover{border-color:#9EBBD2}" +
+      ".lcur svg{flex:none;display:block}.lcur .lchev{transition:transform .25s ease}" +
+      ".lsw.open .lcur .lchev{transform:rotate(180deg)}" +
+      ".lcur.hint{border-color:#F2C230;box-shadow:0 0 0 4px rgba(255,215,107,.55);animation:lhint 2.2s ease-in-out 3}" +
+      "@keyframes lhint{0%,100%{box-shadow:0 0 0 4px rgba(255,215,107,.55)}50%{box-shadow:0 0 0 8px rgba(255,215,107,.18)}}" +
+      ".ltip{position:absolute;right:0;top:calc(100% + 10px);white-space:nowrap;background:#16324F;color:#fff;border-radius:12px;" +
+      "padding:7px 12px;font:700 .8rem/1.2 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;pointer-events:none;" +
+      "box-shadow:0 6px 18px rgba(22,50,79,.22);animation:ltip .35s ease-out both}" +
+      ".ltip::before{content:\"\";position:absolute;right:22px;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:#16324F}" +
+      "@keyframes ltip{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}" +
+      ".langs{position:absolute;right:0;top:50%;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;border:2px solid #CFDEEA;" +
+      "box-shadow:0 10px 26px rgba(22,50,79,.18);transform:translateY(-50%);visibility:hidden;opacity:0;" +
+      "clip-path:inset(0 0 0 72% round 999px);transition:clip-path .32s cubic-bezier(.2,.8,.2,1),opacity .2s ease,visibility 0s linear .32s}" +
+      ".lsw.open .langs{visibility:visible;opacity:1;clip-path:inset(0 0 0 0 round 999px);transition:clip-path .32s cubic-bezier(.2,.8,.2,1),opacity .15s ease,visibility 0s}" +
+      ".langs button{font:700 .92rem/1 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;border:0;background:transparent;white-space:nowrap;" +
+      "color:#5A748C;padding:10px 16px;border-radius:999px;cursor:pointer;transition:background .2s ease,color .2s ease}" +
+      ".langs button:hover{color:#16324F;background:#EEF4F9}" +
       ".langs button[aria-pressed=\"true\"]{background:#16324F;color:#fff}" +
-      ".langs button:focus-visible,.sitebar .home:focus-visible,a.crumb.back:focus-visible{outline:3px solid #FFD76B;outline-offset:2px}" +
+      ".langs button:focus-visible,.lcur:focus-visible,.sitebar .home:focus-visible,a.crumb.back:focus-visible{outline:3px solid #FFD76B;outline-offset:2px}" +
       "a.crumb.back{display:inline-flex!important;align-items:center;gap:.35em;margin:0 0 12px!important;padding:7px 16px 7px 12px;" +
       "border:2px solid #CFDEEA;border-radius:999px;background:#fff;color:#16324F!important;font-size:.95rem!important;font-weight:700!important;text-decoration:none}" +
       "a.crumb.back::before{content:\"\\2039\";font-size:1.3em;line-height:.8;margin-right:.1em}" +
       "a.crumb.back:hover{border-color:#9EBBD2}" +
       "body{padding-top:84px!important}" +
       "@media (max-width:420px){.sitebar .home-lab{display:none}.sitebar .home{padding-right:12px}}" +
-      "@media (max-width:400px){.langs button{padding:9px 7px;min-width:34px}}" +
-      "@media (max-width:340px){.sitebar{gap:6px;padding:10px 8px}.langs button{padding:9px 5px;min-width:31px}}";
+      "@media (max-width:600px){.lsw{position:static}.sitebar .langs{left:8px;right:8px;justify-content:space-between}" +
+      ".sitebar .langs button{flex:1 1 auto;padding:10px 4px;font-size:.88rem}.ltip{right:12px}}" +
+      "@media (max-width:360px){.lcur .lglobe{display:none}.lcur{padding:8px 10px}.sitebar .langs button{font-size:.8rem;padding:10px 2px}}" +
+      "@media (prefers-reduced-motion:reduce){.langs,.lsw.open .langs,.lcur .lchev{transition:none}.lcur.hint,.ltip{animation:none}}";
     document.head.appendChild(css);
     var bar = document.createElement("div");
     bar.className = "sitebar";
@@ -114,19 +142,57 @@
     a.innerHTML = '<img src="/img/logo-mark.png" alt="" width="28" height="28"><span><b>héhé</b>Chinese</span><span class="home-lab"></span>';
     a.setAttribute("aria-label", "héhéChinese — home");
     bar.appendChild(a);
+    var sw = document.createElement("div");
+    sw.className = "lsw";
+    var GLOBE = '<svg class="lglobe" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2">' +
+                '<circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4" ry="9.2"/><path d="M3 12h18"/></g></svg>';
+    var CHEV = '<svg class="lchev" width="11" height="11" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var cur = document.createElement("button");
+    cur.type = "button"; cur.className = "lcur";
+    cur.setAttribute("aria-haspopup", "true"); cur.setAttribute("aria-expanded", "false");
+    cur.setAttribute("aria-label", "Language · Taal · Język · Язык");
+    cur.innerHTML = GLOBE + '<span class="lname"></span>' + CHEV;
+    sw.appendChild(cur);
     var nav = document.createElement("nav");
     nav.className = "langs";
     nav.setAttribute("aria-label", "Language · Taal · Język · Язык");
-    var names = { en: "English", nl: "Nederlands", pl: "Polski", ru: "Русский" };
+    var tip = null;
+    function picked(){ try { localStorage.setItem(PICKED, "1"); } catch(e){} if(tip && tip.parentNode) tip.parentNode.removeChild(tip); tip = null; cur.classList.remove("hint"); }
+    function setOpen(on){
+      if(on) sw.classList.add("open"); else sw.classList.remove("open");
+      cur.setAttribute("aria-expanded", String(on));
+      if(on){ picked(); var b = nav.querySelector('[aria-pressed="true"]'); if(b) try { b.focus({preventScroll:true}); } catch(e){ b.focus(); } }
+    }
     LANGS.forEach(function(l){
       var b = document.createElement("button");
       b.type = "button"; b.setAttribute("data-l", l); b.setAttribute("lang", l);
-      b.setAttribute("title", names[l]); b.setAttribute("aria-label", names[l]);
-      b.textContent = l.toUpperCase();
-      b.addEventListener("click", function(){ HH.set(l); });
+      b.textContent = NAMES[l];
+      b.addEventListener("click", function(){ HH.set(l); picked(); setOpen(false); try { cur.focus({preventScroll:true}); } catch(e){} });
       nav.appendChild(b);
     });
-    bar.appendChild(nav);
+    sw.appendChild(nav);
+    cur.addEventListener("click", function(e){ e.stopPropagation(); setOpen(!sw.classList.contains("open")); });
+    nav.addEventListener("click", function(e){ e.stopPropagation(); });
+    document.addEventListener("click", function(){ if(sw.classList.contains("open")) setOpen(false); });
+    document.addEventListener("keydown", function(e){ if((e.key === "Escape" || e.key === "Esc") && sw.classList.contains("open")){ setOpen(false); cur.focus(); } });
+    bar.appendChild(sw);
+    // one-time hint for visitors whose language was only guessed (phone language / default Dutch)
+    try {
+      var isPicked = localStorage.getItem(PICKED) === "1" || (hadStored && !viaLink);
+      if(isPicked) localStorage.setItem(PICKED, "1");
+      else {
+        var n = (+localStorage.getItem(HINTS) || 0) + 1;
+        localStorage.setItem(HINTS, String(n));
+        if(n <= 3){
+          cur.classList.add("hint");
+          tip = document.createElement("div");
+          tip.className = "ltip"; tip.setAttribute("aria-hidden", "true");
+          tip.textContent = "Language · Taal · Język · Язык";
+          sw.appendChild(tip);
+          setTimeout(function(){ if(tip){ tip.style.transition = "opacity .4s"; tip.style.opacity = "0"; setTimeout(function(){ if(tip && tip.parentNode) tip.parentNode.removeChild(tip); tip = null; }, 450); } }, 9000);
+        }
+      }
+    } catch(e){}
     document.body.insertBefore(bar, document.body.firstChild);
   }
 
