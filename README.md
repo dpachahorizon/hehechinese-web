@@ -232,3 +232,8 @@ built from `_mapa-emoji.json`; emoji text only if the SVG fails). Flaticon/Twink
 translation, "wat") is covered by the site language, in the poster's own colours (`over` in a card: box, item id,
 kind line/pill/word; colours measured by `karty.py colors()`). Dutch shows the untouched picture. Text is fitted
 to the box by posters.js (`fitOverlays`). No image is regenerated for translations.
+
+**Generated pictures (Oct 2026):** branch `studio` (orphan, never deployed) + GitHub Actions + secret `GEMINI_API_KEY`
+(Nano Banana 2, `gemini-3.1-flash-image-preview`). Claude pushes `jobs/<date>.json`, the workflow commits `out/<date>/`,
+Claude picks a variant. First batch: cat on the 它 card (poster v2), and spinach / celery / lettuce / napa cabbage /
+bok choy for /food/ (they all shared one 🥬 before). Copies of the picked files: `../HeHeChinese/generacje/`.
