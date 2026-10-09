@@ -84,6 +84,20 @@
     }
     var h = document.querySelector(".sitebar .home-lab");
     if(h) h.textContent = HOME_TXT[HH.lang] || HOME_TXT.en;
+    // every page except home gets a way back: top-level sections (words, pinyin, book2, countries, credits)
+    // have no section link of their own, so they get "‹ Home" — on phones the bar hides its "Home" label
+    if(!isHome()){
+      var auto = document.querySelector("a.crumb.back.auto");
+      if(!document.querySelector("a.crumb.back:not(.auto)")){
+        var h1 = document.querySelector("h1");
+        if(!auto && h1 && h1.parentNode){
+          auto = document.createElement("a");
+          auto.className = "crumb back auto"; auto.href = "/";
+          h1.parentNode.insertBefore(auto, h1);
+        }
+        if(auto) auto.textContent = HOME_TXT[HH.lang] || HOME_TXT.en;
+      }
+    }
   }
   function addSwitcher(){
     if(document.querySelector(".sitebar")) return;
