@@ -1,0 +1,58 @@
+{
+ "items": [
+  {
+   "id": "c2-zw1",
+   "n": 2,
+   "aspect": "4:3",
+   "prompt": "A soft watercolour children's picture-book illustration, hand-painted look with gentle pencil outlines and light paper texture. Five cheerful young children play outdoors in spring: in the upper left a girl in a red dress blows soap bubbles; in the upper right a smiling girl sits beside the trunk of a big tree whose green leaves hang in from the right edge; in the lower left two children sit on the grass among round green bushes; in the lower right a boy crouches on a sandy path with flat stepping stones. Fresh spring greens, many leaves, soap bubbles floating upwards. The upper edge of the painting fades softly into pure white paper, and the left and right edges are loosely painted. Original characters and drawings, not copied from any existing book. No text, no letters, no numbers, no logos."
+  },
+  {
+   "id": "c2-yh1",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "A collage of six small rectangular pictures WITHOUT frames, scattered like snapshots: each one tilted at a different angle, overlapping its neighbours a little, together forming a loose cluster that fills about 88% of the square frame, on a plain pure white background. Each picture is a little scene with young children: a family at home in the living room, children greeting each other at a school gate, children in a classroom, a child saying thank you for a present, children playing on monkey bars in a playground, a doctor with a child. Drawn in the cheerful style of an early-2000s children's textbook: simple cartoon figures with thin black outlines and bright, flat, saturated colours.  Original characters and drawings, not copied from any existing book. No text, no letters, no numbers, no logos."
+  },
+  {
+   "id": "c2-yh2",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "A collage of six small rectangular pictures WITHOUT frames, scattered like snapshots: each one tilted at a different angle, overlapping its neighbours a little, together forming a loose cluster that fills about 88% of the square frame, on a plain pure white background. Each picture is a little scene with young children: a child at a computer, children watching a panda at the zoo, a family eating fruit at a table, a child flying a kite in a park, children with toys — a teddy bear and a ball — in a playroom, a child decorating a small tree in winter. Drawn in the cheerful style of an early-2000s children's textbook: simple cartoon figures with thin black outlines and bright, flat, saturated colours.  Original characters and drawings, not copied from any existing book. No text, no letters, no numbers, no logos."
+  },
+  {
+   "id": "c2-yh3",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "A collage of six small rectangular pictures WITHOUT frames, scattered like snapshots: each one tilted at a different angle, overlapping its neighbours a little, together forming a loose cluster that fills about 88% of the square frame, on a plain pure white background. Each picture is a little scene with young children: children holding colourful balloons in a park, children swimming at the beach, a market stall with fruit, an elephant at the zoo, children riding in a small bus, a child painting with bright colours. Drawn in the cheerful style of an early-2000s children's textbook: simple cartoon figures with thin black outlines and bright, flat, saturated colours.  Original characters and drawings, not copied from any existing book. No text, no letters, no numbers, no logos."
+  },
+  {
+   "id": "c2-leaves",
+   "n": 2,
+   "aspect": "3:4",
+   "prompt": "A decorative page border for a portrait page: a band of dense, overlapping, bright green ivy leaves runs along all four edges of the picture and touches the edges; the band is narrow, about one fifteenth of the picture width, with an irregular leafy inner edge. The leaves are simple cartoon leaves in two or three greens with darker green outlines. The entire large centre of the picture is completely empty, plain pure white. Original characters and drawings, not copied from any existing book. No text, no letters, no numbers, no logos."
+  },
+  {
+   "id": "c2-py-hill",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "A small rounded green hill covered with trees, with a little traditional Chinese pavilion with a yellow roof on its top. Loose hand-painted watercolour sketch with soft edges and a little ink line, like a spot illustration on a schoolbook cover. One single motif, centred, filling about 80% of the frame, on a plain pure white background. Original characters and drawings, not copied from any existing book. No text, no letters, no numbers, no logos."
+  },
+  {
+   "id": "c2-py-temple",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "A round traditional Chinese temple hall with three tiers of blue-green roofs on a white stone terrace, seen from the front. Loose hand-painted watercolour sketch with soft edges and a little ink line, like a spot illustration on a schoolbook cover. One single motif, centred, filling about 80% of the frame, on a plain pure white background. Original characters and drawings, not copied from any existing book. No text, no letters, no numbers, no logos."
+  },
+  {
+   "id": "c2-py-woodpecker",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "A green woodpecker with a red crown clinging to the side of a brown tree trunk. Loose hand-painted watercolour sketch with soft edges and a little ink line, like a spot illustration on a schoolbook cover. One single motif, centred, filling about 80% of the frame, on a plain pure white background. Original characters and drawings, not copied from any existing book. No text, no letters, no numbers, no logos."
+  },
+  {
+   "id": "c2-py-plants",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "A little clump of green water plants and leafy sprigs with a small brown hedgehog sitting beside it. Loose hand-painted watercolour sketch with soft edges and a little ink line, like a spot illustration on a schoolbook cover. One single motif, centred, filling about 80% of the frame, on a plain pure white background. Original characters and drawings, not copied from any existing book. No text, no letters, no numbers, no logos."
+  }
+ ]
+}
