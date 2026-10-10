@@ -252,8 +252,11 @@ assets/runner.css
 ```
 
 `play/data.js` is made by `../HeHeChinese/05-serwis-www/gra-biegacz/build-runner.py`. It reads `window.PAGE`
-from the generated pages (`food/`, `drinks/`, `words/game/`), so run it **after** their generators whenever words
+from the generated pages (`food/`, `drinks/`, `words/game/`, `pinyin/game/`) and from `countries/index.html`, so run it **after** their generators whenever words
 change (`HEHE_WEB=<worktree>` builds into a worktree). A new word set = one line in `SETS` in that script.
-Pictures mode uses only words with a picture; the pinyin cards' Twinkl cut-outs are a different style, so pinyin
-would be a Characters-only set. Link straight to a set: `play/?set=food&kind=pics` (`kind=chars`).
+Sets: food, drinks, countries (pics/chars), words (chars/tone), pinyin (spell/tone). Modes: `pics` pictures on the
+lanes, `chars` characters, `spell` how the practised syllable is written (bēi / pēi / mēi — wrong ones are the real-pinyin
+alternatives from the pinyin cards), `tone` that syllable in three tones. In spell/tone a card at the top shows the
+picture and the word with the syllable hidden. Countries come from the hand-written DATA in `countries/index.html`
+(flags 4:3). Pictures mode uses only words with a picture. Link straight to a set: `play/?set=pinyin&kind=tone`.
 Rybbit: `game_start` / `game_done` with `page: "/play/"`, `set`, `kind`.

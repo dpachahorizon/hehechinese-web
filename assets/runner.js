@@ -1,7 +1,10 @@
 /* 熊猫快跑 · Panda run (/play/). ES5 only, every risky call in try/catch.
    Data: window.RUN_DATA from play/data.js (build-runner.py):
      sets: [{id, names:[en,nl,pl,ru], zh, kinds:["pics","chars"], audio, page,
-             words: [[key, hz, [[syl,tone]…], [en,nl,pl,ru], picUrl, audioUrl, cat], …]}]
+             words: [[key, hz, [[syl,tone]…], [en,nl,pl,ru], picUrl, audioUrl, cat, practisedSyllable, [wrongSpellings]], …]}]
+   Modes (kind): pics = pictures on the lanes, chars = characters, spell = how the practised syllable is written
+   (bēi / pēi / mēi; wrong ones are real pinyin from the pinyin cards), tone = that syllable in three tones.
+   In spell/tone a card at the top shows the picture and the word with the syllable hidden (?ēi / bei).
    Game: a word is spoken, a row of three things comes down three lanes, the panda runs into the right one.
    Between words a short line of stars to catch. No game over: a mistake makes the panda trip and slows the run,
    and the word comes back later. 15 words per run. Link: /play/?set=food&kind=pics */
@@ -19,8 +22,13 @@
   var UI = {
     words:  {en:"Words: ", nl:"Woorden: ", pl:"Słów: ", ru:"Слов: "},
     chars:  {en:"Characters: ", nl:"Karakters: ", pl:"Znaków: ", ru:"Иероглифов: "},
-    picsOnly:{en:"Pictures: also for little ones who can't read yet.", nl:"Plaatjes: ook voor kleintjes die nog niet lezen.", pl:"Obrazki: także dla maluchów, które jeszcze nie czytają.", ru:"Картинки: и для малышей, которые ещё не читают."},
-    charsOnly:{en:"Only characters here.", nl:"Hier alleen karakters.", pl:"Tu tylko znaki.", ru:"Здесь только иероглифы."},
+    countries:{en:"Countries: ", nl:"Landen: ", pl:"Krajów: ", ru:"Стран: "},
+    kinds:  {pics:{en:"Pictures", nl:"Plaatjes", pl:"Obrazki", ru:"Картинки"}, chars:{en:"Characters", nl:"Karakters", pl:"Znaki", ru:"Иероглифы"},
+             spell:{en:"Letters", nl:"Letters", pl:"Litery", ru:"Буквы"}, tone:{en:"Tones", nl:"Tonen", pl:"Tony", ru:"Тоны"}},
+    hints:  {pics:{en:"Pictures: also for little ones who can't read yet.", nl:"Plaatjes: ook voor kleintjes die nog niet lezen.", pl:"Obrazki: także dla maluchów, które jeszcze nie czytają.", ru:"Картинки: и для малышей, которые ещё не читают."},
+             chars:{en:"Hear the word, run to its characters.", nl:"Hoor het woord, ren naar de karakters.", pl:"Usłysz słowo i biegnij do jego znaków.", ru:"Услышь слово и беги к его иероглифам."},
+             spell:{en:"Hear the word, run to the right spelling of the hidden syllable.", nl:"Hoor het woord, ren naar de goede schrijfwijze van de verborgen lettergreep.", pl:"Usłysz słowo i biegnij do właściwego zapisu ukrytej sylaby.", ru:"Услышь слово и беги к правильной записи спрятанного слога."},
+             tone:{en:"Hear the word, run to the right tone.", nl:"Hoor het woord, ren naar de goede toon.", pl:"Usłysz słowo i biegnij do właściwego tonu.", ru:"Услышь слово и беги к правильному тону."}},
     again:  {en:"Again", nl:"Nog eens", pl:"Jeszcze raz", ru:"Ещё раз"},
     tip:    {en:"Tap a lane or swipe", nl:"Tik op een baan of veeg", pl:"Dotknij toru albo przesuń palcem", ru:"Нажми на дорожку или проведи пальцем"},
     tipKeys:{en:"← → or tap a lane", nl:"← → of klik op een baan", pl:"← → albo kliknij tor", ru:"← → или нажми на дорожку"},
@@ -39,9 +47,23 @@
   var sel = {set: null, kind: "pics"};
   function q(name){ var m = new RegExp("[?&#]" + name + "=([^&#]+)").exec(location.search + location.hash); return m ? decodeURIComponent(m[1]) : ""; }
   function setById(id){ for(var i=0;i<D.sets.length;i++) if(D.sets[i].id === id) return D.sets[i]; return null; }
+  var MARK = {a:"āáǎà", e:"ēéěè", i:"īíǐì", o:"ōóǒò", u:"ūúǔù", "ü":"ǖǘǚǜ"}, PLAIN = {};
+  for(var mv in MARK) for(var mi = 0; mi < 4; mi++) PLAIN[MARK[mv].charAt(mi)] = mv;
+  function bare(syl){ var o = ""; for(var i = 0; i < syl.length; i++){ var c = syl.charAt(i); o += PLAIN[c] || c; } return o; }
+  function withTone(b, tone){            // tone mark on a > e > o (ou) > last of i/u/ü (same rule as theme.js)
+    var at = b.indexOf("a"); if(at < 0) at = b.indexOf("e"); if(at < 0) at = b.indexOf("o");
+    if(at < 0) for(var i = b.length - 1; i >= 0; i--){ if("iuü".indexOf(b.charAt(i)) >= 0){ at = i; break; } }
+    if(at < 0) return b;
+    return b.slice(0, at) + MARK[b.charAt(at)].charAt(tone - 1) + b.slice(at + 1);
+  }
+  function initialOf(syl){ var m = /^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])/.exec(syl); return m ? m[1] : ""; }
+  function tsyl(w){ return w[2][w[7] || 0] || w[2][0]; }       // the practised syllable [text, tone]
   function pool(set, kind){
     var out = [];
-    for(var i=0;i<set.words.length;i++){ var w = set.words[i]; if(kind === "chars" || w[4]) out.push(w); }
+    for(var i=0;i<set.words.length;i++){
+      var w = set.words[i], sy = tsyl(w);
+      if(kind === "pics" ? w[4] : kind === "spell" ? (w[8] && w[8].length >= 2) : kind === "tone" ? (sy && sy[1] >= 1 && sy[1] <= 4) : true) out.push(w);
+    }
     return out;
   }
   function drawMenu(){
@@ -52,11 +74,12 @@
       for(var j=0;j<s.words.length && c<3;j++){
         var w = s.words[j];
         if(s.kinds[0] === "pics"){ if(w[4]){ pv += '<img src="' + esc(w[4]) + '" alt="" width="42" height="42">'; c++; } }
+        else if(s.kinds[0] === "spell"){ var y = tsyl(w); if(y[1] >= 1 && y[1] <= 4){ pv += '<span class="py t' + y[1] + 'c">' + esc(y[0]) + '</span>'; c++; } }
         else { pv += '<span class="hz">' + esc(w[1]) + '</span>'; c++; }
       }
       h += '<button type="button" class="rset" data-set="' + esc(s.id) + '" aria-pressed="' + (sel.set === s ? "true" : "false") + '">' +
            '<span class="pv">' + pv + '</span><span class="zh">' + esc(s.zh) + '</span><span class="nm">' + esc(nm(s.names)) + '</span>' +
-           '<span class="n">' + t(s.kinds[0] === "chars" ? UI.chars : UI.words) + s.words.length + '</span></button>';
+           '<span class="n">' + t(s.id === "words" ? UI.chars : s.id === "countries" ? UI.countries : UI.words) + s.words.length + '</span></button>';
     }
     box.innerHTML = h;
     var bs = box.getElementsByTagName("button");
@@ -71,14 +94,14 @@
     drawKinds();
   }
   function drawKinds(){
-    var s = sel.set, bs = $("rkinds").getElementsByTagName("button");
-    for(var k=0;k<bs.length;k++){
-      var kd = bs[k].getAttribute("data-kind"), ok = !s || s.kinds.indexOf(kd) >= 0;
-      bs[k].disabled = !ok;
-      bs[k].setAttribute("aria-pressed", kd === sel.kind ? "true" : "false");
-      bs[k].onclick = function(){ if(this.disabled) return; sel.kind = this.getAttribute("data-kind"); drawKinds(); };
-    }
-    $("rkhint").textContent = !s ? "" : (s.kinds.length === 1 ? t(UI.charsOnly) : (sel.kind === "pics" ? t(UI.picsOnly) : ""));
+    var s = sel.set, seg = $("rkseg"), h = "";
+    if(!s || !seg) return;
+    for(var k=0;k<s.kinds.length;k++)
+      h += '<button type="button" data-kind="' + s.kinds[k] + '" aria-pressed="' + (s.kinds[k] === sel.kind ? "true" : "false") + '">' + esc(t(UI.kinds[s.kinds[k]])) + '</button>';
+    seg.innerHTML = h;
+    var bs = seg.getElementsByTagName("button");
+    for(var j=0;j<bs.length;j++) bs[j].onclick = function(){ sel.kind = this.getAttribute("data-kind"); drawKinds(); };
+    $("rkhint").textContent = t(UI.hints[sel.kind]);
     $("rnote").textContent = s && !s.audio ? t(UI.noSound) : "";
   }
 
@@ -161,6 +184,7 @@
   function z2d(z){ return z - G.dist + PD; }      // world position → distance in front of the camera
   function spawnWord(z){
     var w = G.queue.shift(); if(!w) return;
+    if(G.kind === "spell" || G.kind === "tone") return spawnAsk(w, z);
     var others = [], same = [], p = G.pool, pSame = Math.min(0.8, 0.25 + 0.05 * G.firstOk);
     for(var i=0;i<p.length;i++){
       var o = p[i];
@@ -173,12 +197,32 @@
       var useSame = same.length && (Math.random() < pSame || !others.length);
       picks.push(useSame ? same.shift() : others.shift());
     }
+    var tl = targetLane(), row = {type: "row", z: z, word: w, said: false, done: false, items: []}, k = 0;
+    for(var l=-1;l<=1;l++) row.items.push({lane: l, w: l === tl ? w : (picks[k++] || null), target: l === tl, gone: false, knock: 0});
+    G.objs.push(row);
+    G.current = row;
+  }
+  function targetLane(){
     var lanes = [-1, 0, 1], tl;
     do { tl = lanes[Math.floor(Math.random()*3)]; } while(G.lastLanes.length >= 2 && G.lastLanes[0] === tl && G.lastLanes[1] === tl);
     G.lastLanes.unshift(tl); G.lastLanes.length = Math.min(G.lastLanes.length, 2);
-    var row = {type: "row", z: z, word: w, said: false, done: false, items: []};
-    var k = 0;
-    for(var l=-1;l<=1;l++) row.items.push({lane: l, w: l === tl ? w : (picks[k++] || null), target: l === tl, gone: false, knock: 0});
+    return tl;
+  }
+  // spell / tone: the lanes carry pinyin of the practised syllable — the right one and two wrong ones
+  function spawnAsk(w, z){
+    var sy = tsyl(w), opts = [];
+    if(G.kind === "spell"){
+      var alts = shuffle(w[8].slice());
+      opts = [[alts[0], sy[1]], [alts[1], sy[1]]];
+    } else {
+      var b = bare(sy[0]), tones = shuffle([1, 2, 3, 4].filter(function(x){ return x !== sy[1]; }));
+      opts = [[withTone(b, tones[0]), tones[0]], [withTone(b, tones[1]), tones[1]]];
+    }
+    var tl = targetLane(), row = {type: "row", z: z, word: w, said: false, done: false, items: []}, k = 0;
+    for(var l=-1;l<=1;l++){
+      var o = l === tl ? [sy[0], sy[1]] : opts[k++];
+      row.items.push({lane: l, w: w, label: o[0], tone: o[1], target: l === tl, gone: false, knock: 0});
+    }
     G.objs.push(row);
     G.current = row;
   }
@@ -226,7 +270,7 @@
     for(var i=G.objs.length-1;i>=0;i--){
       var o = G.objs[i], d = z2d(o.z);
       if(o.type === "row"){
-        if(!o.said && d <= SAY_D){ o.said = true; say(o.word); showTip(); }
+        if(!o.said && d <= SAY_D){ o.said = true; say(o.word); showTip(); showAsk(o.word); }
         if(!o.done && d <= PD) resolve(o);
         for(var k=0;k<o.items.length;k++) if(o.items[k].knock) o.items[k].knock += dt;
       } else if(o.type === "star"){
@@ -247,7 +291,7 @@
     if(first) G.order.push(w);
     if(hit && hit.target){
       hit.gone = true;
-      G.fly.push({w: w, x: sx(lane, PD), y: sy(PD) - LW * 0.8, t: 0});
+      G.fly.push({w: w, it: hit, x: sx(lane, PD), y: sy(PD) - LW * 0.8, t: 0});
       G.stars += 3; $("rstars").textContent = G.stars;
       if(first){ G.res[w[0]] = true; G.firstOk++; }
       G.cleared++;
@@ -276,8 +320,26 @@
     for(var i=0;i<w[2].length;i++) h += (i ? " " : "") + '<b class="t' + w[2][i][1] + 'c">' + esc(w[2][i][0]) + '</b>';
     return h;
   }
+  // spell / tone: picture + word with the practised syllable hidden, while the row comes down
+  function showAsk(w){
+    var a = $("rask");
+    if(G.kind !== "spell" && G.kind !== "tone"){ a.hidden = true; return; }
+    var ti = w[7] || 0, sy = tsyl(w), hz = "", py = "";
+    for(var i=0;i<w[1].length;i++) hz += i === ti ? '<b class="hl">' + esc(w[1].charAt(i)) + '</b>' : '<span class="dim">' + esc(w[1].charAt(i)) + '</span>';
+    for(var j=0;j<w[2].length;j++){
+      var s = w[2][j];
+      if(j === ti){
+        var asked = G.kind === "spell" ? "?" + s[0].slice(initialOf(s[0]).length) : bare(s[0]);
+        py += (j ? " " : "") + '<b class="ask' + (G.kind === "spell" ? " t" + s[1] + "c" : "") + '">' + esc(asked) + '</b>';
+      } else py += (j ? " " : "") + '<span class="dim t' + s[1] + 'c">' + esc(s[0]) + '</span>';
+    }
+    a.innerHTML = (w[4] ? '<img src="' + esc(w[4]) + '" alt="" width="64" height="64">' : '') +
+      '<div class="tx"><div class="hz">' + hz + '</div><div class="py">' + py + '</div></div>';
+    a.hidden = false; $("rreveal").hidden = true;
+  }
   var revT = 0;
   function reveal(w, ok){
+    $("rask").hidden = true;
     var r = $("rreveal");
     r.className = "rreveal" + (ok ? "" : " bad");
     r.innerHTML = (ok ? "" : '<div class="lbl">' + esc(t(UI.was)) + '</div>') +
@@ -352,7 +414,7 @@
     for(var f=0;f<G.fly.length;f++){
       var fl = G.fly[f], u = fl.t / 0.6, tx = W - 70, ty = 34;
       var fx = fl.x + (tx - fl.x) * u, fy = fl.y + (ty - fl.y) * u - Math.sin(u*Math.PI) * 60, sz = LW * 0.75 * (1 - u*0.6);
-      cx.globalAlpha = 1 - u*0.5; thing(fl.w, fx, fy, sz, false); cx.globalAlpha = 1;
+      cx.globalAlpha = 1 - u*0.5; thing(fl.w, fx, fy, sz, false, fl.it); cx.globalAlpha = 1;
     }
   }
   function cloud(x, y, r){ ell(x, y, r*1.6, r*0.8, "rgba(255,255,255,.9)"); ell(x - r*1.1, y + r*0.2, r, r*0.6, "rgba(255,255,255,.9)"); ell(x + r*1.2, y + r*0.25, r*1.1, r*0.6, "rgba(255,255,255,.9)"); }
@@ -383,16 +445,38 @@
     if(it.knock){ var u = Math.min(1, it.knock / 0.5); x += it.lane * sz * 2.5 * u + (it.lane === 0 ? sz*2*u : 0); base -= Math.sin(u*Math.PI) * sz; cx.globalAlpha = 1 - u; }
     var bob = Math.sin(G.runT * 3 + it.lane) * sz * 0.04;
     ell(x, base, sz*0.42, sz*0.11, "rgba(0,0,0,.14)");
-    thing(it.w, x, base - sz*0.62 + bob, sz, it.glow && row.done);
+    thing(it.w, x, base - sz*0.62 + bob, sz, it.glow && row.done, it);
     cx.globalAlpha = 1;
   }
-  function thing(w, x, y, sz, glow){
+  var TONE_C = ["#7A8794", "#E8871E", "#1E8E52", "#2C6FD1", "#D6452F", "#7A8794"];
+  function thing(w, x, y, sz, glow, it){
     var pic = G.kind === "pics" ? img(w[4]) : null;
     if(glow){ ell(x, y, sz*0.62, sz*0.62, "rgba(255,215,107,.85)"); }
+    if(it && it.label){
+      // never wider than the lane: long syllables (zhuāng) get a smaller font instead
+      var maxW = sz / 0.86 * 0.94, fs = sz * 0.42, F = 'px "Andika","Baloo 2",system-ui,sans-serif';
+      cx.font = "700 " + Math.round(fs) + F;
+      var tw = cx.measureText(it.label).width;
+      if(tw + sz * 0.3 > maxW){ fs = fs * (maxW - sz * 0.3) / tw; cx.font = "700 " + Math.round(fs) + F; tw = cx.measureText(it.label).width; }
+      var lw = Math.min(maxW, Math.max(sz * 0.95, tw + sz * 0.3)), lh = sz * 0.72;
+      cx.fillStyle = "rgba(22,50,79,.14)"; rr(x - lw/2, y - lh/2 + sz*0.04, lw, lh, sz*0.2); cx.fill();
+      cx.fillStyle = "#FFFFFF"; rr(x - lw/2, y - lh/2, lw, lh, sz*0.2); cx.fill();
+      cx.fillStyle = TONE_C[it.tone] || "#16324F"; cx.textAlign = "center"; cx.textBaseline = "middle";
+      cx.fillText(it.label, x, y + sz*0.02);
+      return;
+    }
     if(G.kind === "pics"){
       ell(x, y + sz*0.03, sz*0.52, sz*0.52, "rgba(22,50,79,.12)");
       ell(x, y, sz*0.5, sz*0.5, "#FFFFFF");
-      if(pic){ cx.drawImage(pic, x - sz*0.36, y - sz*0.36, sz*0.72, sz*0.72); return; }
+      if(pic){
+        var asp = G.set.aspect || 1;
+        if(asp > 1.05){                                   // flags: keep 4:3, rounded corners, thin edge for white flags
+          var fw = sz * 0.76, fh = fw / asp;
+          cx.save(); rr(x - fw/2, y - fh/2, fw, fh, sz*0.06); cx.clip(); cx.drawImage(pic, x - fw/2, y - fh/2, fw, fh); cx.restore();
+          cx.strokeStyle = "#CFDEEA"; cx.lineWidth = Math.max(1, sz*0.02); rr(x - fw/2, y - fh/2, fw, fh, sz*0.06); cx.stroke();
+        } else cx.drawImage(pic, x - sz*0.36, y - sz*0.36, sz*0.72, sz*0.72);
+        return;
+      }
     }
     // character tile (or picture not loaded yet)
     var tw = sz * (w[1].length > 2 ? 1.25 : w[1].length > 1 ? 1.05 : 0.9), th = sz * 0.9;
@@ -486,7 +570,7 @@
     audioInit(G.queue[0] && G.queue[0][5]);
     for(var i=0;i<G.queue.length;i++) loadClip(G.queue[i][5]);
     $("rstage").hidden = false; document.body.className += " rplaying";
-    $("rend").hidden = true; $("rstage").className = "rstage"; $("rpause").hidden = true; $("rreveal").hidden = true;
+    $("rend").hidden = true; $("rstage").className = "rstage"; $("rpause").hidden = true; $("rask").hidden = true; $("rreveal").hidden = true;
     $("rstars").textContent = "0"; $("rprog").textContent = "0/" + G.total;
     $("rsayt").textContent = t(UI.again);
     layout(); draw();
@@ -516,12 +600,12 @@
     for(var j=0;j<all.length;j++){
       var w = all[j], m = G.res[w[0]] !== true;
       h += '<button type="button" class="w' + (m ? ' miss' : '') + '" data-i="' + j + '">' +
-        (G.kind === "pics" && w[4] ? '<img src="' + esc(w[4]) + '" alt="">' : '') +
+        (G.kind !== "chars" && w[4] ? '<img src="' + esc(w[4]) + '" alt="">' : '') +
         '<div class="hz">' + esc(w[1]) + '</div><div class="py">' + pyHtml(w) + '</div></button>';
     }
     h += '</div><div class="acts"><button type="button" class="rstart" id="ragain">' + esc(t(UI.replay)) + '</button>' +
       '<button type="button" class="ghost" id="rmenu2">' + esc(t(UI.menu)) + '</button></div>';
-    var e = $("rend"); e.innerHTML = h; e.hidden = false; $("rstage").className = "rstage ended"; $("rreveal").hidden = true; $("rtip").hidden = true;
+    var e = $("rend"); e.innerHTML = h; e.hidden = false; $("rstage").className = "rstage ended"; $("rreveal").hidden = true; $("rask").hidden = true; $("rtip").hidden = true;
     var bs = e.getElementsByClassName("w");
     for(var k=0;k<bs.length;k++) bs[k].onclick = function(){ say(all[+this.getAttribute("data-i")]); };
     $("ragain").onclick = start;
@@ -534,7 +618,7 @@
     cv = $("rcanvas"); if(!cv || !cv.getContext) return;
     cx = cv.getContext("2d");
     sel.set = setById(q("set")) || null;
-    var k = q("kind"); if(k === "chars" || k === "pics") sel.kind = k;
+    var k = q("kind"); if(UI.kinds[k]) sel.kind = k;
     if(sel.set && sel.set.kinds.indexOf(sel.kind) < 0) sel.kind = sel.set.kinds[0];
     if(!sel.set && D.sets.length) sel.set = D.sets[0];
     drawMenu();

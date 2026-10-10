@@ -229,16 +229,16 @@
   "games": {
     "zh": "玩一玩",
     "title": {
-      "en": "Games",
-      "nl": "Spelletjes",
-      "pl": "Gry",
-      "ru": "Игры"
+      "en": "Test yourself",
+      "nl": "Test jezelf",
+      "pl": "Sprawdź się",
+      "ru": "Проверь себя"
     },
     "sub": {
-      "en": "Hear a word in Chinese and tap the right answer. 10 rounds, stars at the end.",
-      "nl": "Hoor een woord in het Chinees en tik op het goede antwoord. 10 rondes, sterren aan het eind.",
-      "pl": "Usłysz słowo po chińsku i dotknij właściwej odpowiedzi. 10 rund, gwiazdki na koniec.",
-      "ru": "Услышь слово по-китайски и нажми на правильный ответ. 10 раундов, звёзды в конце."
+      "en": "A running game, listening quizzes and talking practice with AI — always with words from class.",
+      "nl": "Een renspel, luisterquizzen en spreekoefening met AI — altijd met woorden uit de les.",
+      "pl": "Gra w bieganie, quizy ze słuchu i rozmowa z AI — zawsze słowami z lekcji.",
+      "ru": "Игра-бег, викторины на слух и разговор с ИИ — всегда со словами с уроков."
     },
     "links": [
       {
@@ -250,10 +250,10 @@
         },
         "zh": "熊猫快跑",
         "sub": {
-          "en": "Running game: hear it, run to it",
-          "nl": "Renspel: hoor het, ren ernaartoe",
-          "pl": "Gra w bieganie: usłysz i biegnij",
-          "ru": "Игра-бег: услышь и беги"
+          "en": "Pictures · characters · pinyin · countries",
+          "nl": "Plaatjes · karakters · pinyin · landen",
+          "pl": "Obrazki · znaki · pinyin · kraje",
+          "ru": "Картинки · иероглифы · пиньинь · страны"
         },
         "href": "play/",
         "emoji": "🐼",

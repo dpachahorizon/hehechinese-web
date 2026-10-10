@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="héhéChinese">
 <title>Panda run 熊猫快跑 · héhéChinese</title>
-<meta name="description" content="A running game: hear a word in Chinese and run to the right picture or character.">
+<meta name="description" content="A running game: hear a word in Chinese and run to the right picture, character, spelling or tone.">
 <script src="../assets/lang.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,10 +33,7 @@
   <h2 data-en="What do we practise?" data-nl="Wat oefenen we?" data-pl="Co ćwiczymy?" data-ru="Что тренируем?">What do we practise?</h2>
   <div class="rsets" id="rsets"></div>
   <div class="rkinds" id="rkinds">
-    <span class="seg" role="group" aria-label="Mode">
-      <button type="button" data-kind="pics" aria-pressed="true" data-en="Pictures" data-nl="Plaatjes" data-pl="Obrazki" data-ru="Картинки">Pictures</button>
-      <button type="button" data-kind="chars" aria-pressed="false" data-en="Characters" data-nl="Karakters" data-pl="Znaki" data-ru="Иероглифы">Characters</button>
-    </span>
+    <span class="seg" role="group" aria-label="Mode" id="rkseg"></span>
     <span class="rkhint" id="rkhint"></span>
   </div>
   <button class="rstart" id="rstart" type="button" data-en="▶ Start" data-nl="▶ Start" data-pl="▶ Start" data-ru="▶ Старт">▶ Start</button>
@@ -50,6 +47,7 @@
     <button class="rbtn rsay" id="rsay" type="button"><span class="rsay-i">↻</span><span class="rsay-t" id="rsayt"></span></button>
     <div class="rscore"><span class="rstar">★</span><b id="rstars">0</b><span class="rprog" id="rprog"></span></div>
   </div>
+  <div class="rask" id="rask" hidden></div>
   <div class="rreveal" id="rreveal" hidden></div>
   <div class="rtip" id="rtip" hidden></div>
   <div class="rpause" id="rpause" hidden><button type="button" class="rstart" id="rresume">▶</button></div>
