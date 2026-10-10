@@ -237,3 +237,23 @@ to the box by posters.js (`fitOverlays`). No image is regenerated for translatio
 (Nano Banana 2, `gemini-3.1-flash-image-preview`). Claude pushes `jobs/<date>.json`, the workflow commits `out/<date>/`,
 Claude picks a variant. First batch: cat on the 它 card (poster v2), and spinach / celery / lettuce / napa cabbage /
 bok choy for /food/ (they all shared one 🥬 before). Copies of the picked files: `../HeHeChinese/generacje/`.
+
+## Panda run 熊猫快跑 (/play/) — running game
+
+A word is spoken, three pictures (or characters) come down three lanes, the panda runs into the right one
+(tap a lane, swipe, or ← →). Stars to catch between words. No game over: a mistake makes the panda trip,
+slows the run, shows the right word and brings it back later. 15 words per run, then a review screen.
+
+```
+play/index.html    menu (word set + Pictures / Characters) and the full-screen stage
+play/data.js       GENERATED — do not edit
+assets/runner.js   engine (canvas, ES5, sound via Web Audio with an <audio> fallback)
+assets/runner.css
+```
+
+`play/data.js` is made by `../HeHeChinese/05-serwis-www/gra-biegacz/build-runner.py`. It reads `window.PAGE`
+from the generated pages (`food/`, `drinks/`, `words/game/`), so run it **after** their generators whenever words
+change (`HEHE_WEB=<worktree>` builds into a worktree). A new word set = one line in `SETS` in that script.
+Pictures mode uses only words with a picture; the pinyin cards' Twinkl cut-outs are a different style, so pinyin
+would be a Characters-only set. Link straight to a set: `play/?set=food&kind=pics` (`kind=chars`).
+Rybbit: `game_start` / `game_done` with `page: "/play/"`, `set`, `kind`.

@@ -243,6 +243,28 @@
     "links": [
       {
         "title": {
+          "en": "Panda run",
+          "nl": "Pandarun",
+          "pl": "Biegnij, panda!",
+          "ru": "Беги, панда!"
+        },
+        "zh": "熊猫快跑",
+        "sub": {
+          "en": "Running game: hear it, run to it",
+          "nl": "Renspel: hoor het, ren ernaartoe",
+          "pl": "Gra w bieganie: usłysz i biegnij",
+          "ru": "Игра-бег: услышь и беги"
+        },
+        "href": "play/",
+        "emoji": "🐼",
+        "preview": [
+          "food/img/xi1gua1.png",
+          "food/img/ping2guo3.png",
+          "drinks/img/niu2nai3.png"
+        ]
+      },
+      {
+        "title": {
           "en": "Characters",
           "nl": "Karakters",
           "pl": "Znaki",
