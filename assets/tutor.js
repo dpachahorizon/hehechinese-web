@@ -16,7 +16,7 @@
 (function(){
   "use strict";
   var HH = window.HH || (window.HH = {});
-  var TUTOR_V = 1;
+  var TUTOR_V = 2;
   var D = document;
 
   function T(v){ try { return HH.t ? HH.t(v) : v.en; } catch(e){ return v && v.en || ""; } }
@@ -47,11 +47,12 @@
               pl:"Najpierw temat tygodnia, potem powtórka ze wszystkiego", ru:"Сначала тема недели, потом повторение всего"},
     homeAll: {en:"We practise: theme of the week + a review of everything", nl:"We oefenen: thema van de week + alles herhalen",
               pl:"Ćwiczymy: temat tygodnia + powtórka ze wszystkiego", ru:"Тренируем: тема недели + повторение всего"},
-    copy:    {en:"Copy the practice", nl:"Oefening kopiëren", pl:"Kopiuj trening", ru:"Скопировать тренировку"},
+    copy:    {en:"Choose your AI app", nl:"Kies je AI-app", pl:"Wybierz aplikację AI", ru:"Выберите AI-приложение"},
     copied:  {en:"Copied ✓", nl:"Gekopieerd ✓", pl:"Skopiowane ✓", ru:"Скопировано ✓"},
+    ready:   {en:"The practice is copied ✓", nl:"De oefening is gekopieerd ✓", pl:"Trening jest skopiowany ✓", ru:"Тренировка скопирована ✓"},
     copyAgain:{en:"Copy again", nl:"Opnieuw kopiëren", pl:"Kopiuj jeszcze raz", ru:"Скопировать ещё раз"},
     open:    {en:"Open", nl:"Open", pl:"Otwórz", ru:"Открыть"},
-    step1m:  {en:"Open ChatGPT or Gemini:", nl:"Open ChatGPT of Gemini:", pl:"Otwórz ChatGPT albo Gemini:", ru:"Откройте ChatGPT или Gemini:"},
+    step1m:  {en:"Open the app:", nl:"Open de app:", pl:"Otwórz aplikację:", ru:"Откройте приложение:"},
     step2m:  {en:"Press and hold the message box → Paste → send.", nl:"Houd het berichtveld ingedrukt → Plakken → verstuur.",
               pl:"Przytrzymaj palcem pole wiadomości → Wklej → wyślij.", ru:"Удерживайте поле сообщения → Вставить → отправьте."},
     step3:   {en:"Tap the voice button and say hello together.", nl:"Tik op de spraakknop en zeg samen hallo.",
@@ -178,6 +179,8 @@
       ".tbig{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:16px;padding:14px 12px;font:700 1.12rem/1.1 'Baloo 2','Nunito',system-ui,sans-serif;" +
       "cursor:pointer;color:#fff;background:#1E8E52;box-shadow:0 3px 0 #14683B;margin-bottom:12px}.tbig.done{background:#E6F5EC;color:#14683B;box-shadow:0 3px 0 #BFE0CC}" +
       ".tbig[disabled]{opacity:.6;cursor:wait}" +
+      ".tready{margin:0 0 12px;font-weight:700;font-size:1.02rem;color:#14683B;background:#E6F5EC;border-radius:14px;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}" +
+      ".tagain{border:0;background:none;padding:0;font:600 .85rem/1.2 inherit;color:#14683B;text-decoration:underline;cursor:pointer}" +
       ".apps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}" +
       ".app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:16px;padding:12px 8px;font:inherit;cursor:pointer;color:#fff;" +
       "background:#16324F;box-shadow:0 3px 0 #0B1E31;text-decoration:none;text-align:center}" +
@@ -233,7 +236,7 @@
       if(state === "start"){
         h += '<button type="button" class="tbig" data-a="copy"' + (ready() ? "" : " disabled") + '>' + esc(ready() ? T(L.copy) : T(L.loading)) + '</button>';
       } else {
-        h += '<button type="button" class="tbig done" data-a="copy">' + esc(T(L.copied)) + ' · <span style="font-weight:600">' + esc(T(L.copyAgain)) + '</span></button>';
+        h += '<p class="tready">' + esc(T(L.ready)) + ' <button type="button" class="tagain" data-a="copy">' + esc(T(L.copyAgain)) + '</button></p>';
         if(state === "manual") h += '<p class="twarn">' + esc(T(L.manual)) + '<textarea class="tman" readonly>' + esc(text(scope)) + '</textarea></p>';
         if(isWeChat) h += '<p class="twarn">' + esc(T(L.wechat)) + '</p>';
         h += '<ol class="tsteps">' +
