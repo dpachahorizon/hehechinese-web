@@ -1,0 +1,18 @@
+{
+ "items": [
+  {
+   "id": "zw1-swing-a",
+   "n": 2,
+   "aspect": "4:3",
+   "ref": "ref/zw1-a.png",
+   "prompt": "Edit this illustration and keep its flat vector style, colours and composition exactly as they are. Add one more child: a happy young girl sitting on a simple rope swing with a wooden seat that hangs from a branch of the tree on the RIGHT side of the picture; she swings gently and smiles. She is drawn in exactly the same style and at the same scale as the other children. Keep all the other children, the path, the bushes, the trees and the soap bubbles unchanged. The top of the picture stays light and fades to white. No text, no letters, no logos."
+  },
+  {
+   "id": "zw1-swing-b",
+   "n": 2,
+   "aspect": "4:3",
+   "ref": "ref/zw1-b.png",
+   "prompt": "Edit this illustration and keep its flat vector style, colours and composition exactly as they are. Add one more child: a happy young girl sitting on a simple rope swing with a wooden seat that hangs from a branch of the tree on the RIGHT side of the picture; she swings gently and smiles. She is drawn in exactly the same style and at the same scale as the other children. Keep all the other children, the path, the bushes, the trees and the soap bubbles unchanged. The top of the picture stays light and fades to white. No text, no letters, no logos."
+  }
+ ]
+}
