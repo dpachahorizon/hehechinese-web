@@ -16,7 +16,7 @@
 (function(){
   "use strict";
   var HH = window.HH || (window.HH = {});
-  var TUTOR_V = 2;
+  var TUTOR_V = 3;
   var D = document;
 
   function T(v){ try { return HH.t ? HH.t(v) : v.en; } catch(e){ return v && v.en || ""; } }
@@ -185,6 +185,7 @@
       ".app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:16px;padding:12px 8px;font:inherit;cursor:pointer;color:#fff;" +
       "background:#16324F;box-shadow:0 3px 0 #0B1E31;text-decoration:none;text-align:center}" +
       ".app b{font-size:1.08rem;line-height:1.1}.app small{font-size:.76rem;font-weight:600;opacity:.8}.app.g{background:#2C6FD1;box-shadow:0 3px 0 #1C4E99}" +
+      ".apps.one{grid-template-columns:1fr}" +
       ".app[aria-disabled=true]{opacity:.5;pointer-events:none}" +
       ".tsteps{margin:0 0 12px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}" +
       ".tsteps li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:.95rem;line-height:1.3}" +
@@ -248,9 +249,9 @@
       }
     } else {
       var dis = ready() ? "" : ' aria-disabled="true"';
-      h += '<div class="apps">' +
-        '<a class="app c" data-a="desk" data-app="chatgpt" href="' + esc(gptHref()) + '" target="_blank" rel="noopener"' + dis + '><b>ChatGPT</b><small>' + esc(T(L.open)) + '</small></a>' +
-        '<a class="app g" data-a="desk" data-app="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener"' + dis + '><b>Gemini</b><small>' + esc(T(L.open)) + '</small></a></div>';
+      // Gemini has no voice mode on desktop (checked by Dave, Oct 2026): ChatGPT only here; Gemini stays on phones
+      h += '<div class="apps one">' +
+        '<a class="app c" data-a="desk" data-app="chatgpt" href="' + esc(gptHref()) + '" target="_blank" rel="noopener"' + dis + '><b>ChatGPT</b><small>' + esc(T(L.open)) + '</small></a></div>';
       if(lastApp === "chatgpt")
         h += '<div class="tmsg"><b>' + esc(T(L.gptDone)) + '</b>' + esc(T(L.gptNext)) + '<small>' + esc(T(L.gptEmpty)) + key() + '.</small></div>';
       else if(lastApp === "gemini")

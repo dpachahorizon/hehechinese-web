@@ -259,7 +259,7 @@
   "use strict";
   try {
     var s = document.createElement("script");
-    s.src = "/assets/tutor.js?v=2";
+    s.src = "/assets/tutor.js?v=3";
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   } catch(e){}
