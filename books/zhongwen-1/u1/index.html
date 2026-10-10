@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="héhéChinese">
+<title>Unit 1 有趣的象形字 · 《中文》 1 · héhéChinese</title>
+<meta name="description" content="Unit 1 of 《中文》 小学·欧洲版 · 第一册: every word with a picture and sound, the characters, and a listening game.">
+<script src="/assets/lang.js?v=1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@500;600;700&family=Nunito:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/theme.css?v=5">
+<link rel="stylesheet" href="/assets/book.css?v=1">
+</head>
+<body class="lesson">
+<header>
+  <div>
+    <a class="crumb" href="/">&larr; <img src="/img/logo-mark.png" alt="" width="18" height="18" style="width:1.15em;height:1.15em;vertical-align:-.22em;margin:0 .2em 0 .25em"><b>héhé</b>Chinese</a><a class="crumb" href="/books/zhongwen-1/">《中文》 1</a>
+    <p class="lkick"><span data-en="Unit 1" data-nl="Deel 1" data-pl="Część 1" data-ru="Раздел 1">Unit 1</span> · 《中文》 1</p>
+    <h1 class="ltitle"><span class="lzh">有趣的象形字</span><span class="lpy pinyin on"><span class="t3">yǒu</span><span class="t4">qù</span><span class="t0">de</span><span class="t4">xiàng</span><span class="t2">xíng</span><span class="t4">zì</span></span></h1>
+    <p class="lede lmean" data-en="Unit 1 · Picture characters" data-nl="Deel 1 · Tekens als plaatjes" data-pl="Część 1 · Znaki-obrazki" data-ru="Раздел 1 · Иероглифы-картинки">Unit 1 · Picture characters</p>
+  </div>
+  <div class="controls">
+    <span class="seg" role="group" aria-label="Mode">
+      <button type="button" data-mode="learn" aria-pressed="true">学 <span data-en="Learn" data-nl="Leren" data-pl="Nauka" data-ru="Учим">Learn</span></button>
+      <button type="button" data-mode="game" aria-pressed="false">听 <span data-en="Game" data-nl="Spel" data-pl="Gra" data-ru="Игра">Game</span></button>
+    </span>
+    <button class="ctl" id="guess" type="button" aria-pressed="false">Hide names</button>
+  </div>
+</header>
+
+<section class="lx zis" id="chars" aria-label="Characters">
+  <h2><span class="cjk">生字</span> <span data-en="Characters of this lesson" data-nl="Karakters van deze les" data-pl="Znaki z tej lekcji" data-ru="Иероглифы этого урока">Characters of this lesson</span> <small>23</small></h2>
+  <div class="zirow">
+    <button type="button" class="zi z2" data-k="words/audio/c-ren2" aria-label="person"><span class="zih">人</span><span class="zip">rén</span></button>
+    <button type="button" class="zi z3" data-k="book2/audio/shou3" aria-label="hand"><span class="zih">手</span><span class="zip">shǒu</span></button>
+    <button type="button" class="zi z4" data-k="book2/audio/mu4" aria-label="wood · tree"><span class="zih">木</span><span class="zip">mù</span></button>
+    <button type="button" class="zi z4" data-k="book2/audio/ri4" aria-label="sun · day"><span class="zih">日</span><span class="zip">rì</span></button>
+    <button type="button" class="zi z4" data-k="book2/audio/yue4" aria-label="moon · month"><span class="zih">月</span><span class="zip">yuè</span></button>
+    <button type="button" class="zi z3" data-k="book2/audio/huo3" aria-label="fire"><span class="zih">火</span><span class="zip">huǒ</span></button>
+    <button type="button" class="zi z2" data-k="food/audio/yu2" aria-label="fish"><span class="zih">鱼</span><span class="zip">yú</span></button>
+    <button type="button" class="zi z2" data-k="pinyin/audio/yang2" aria-label="sheep"><span class="zih">羊</span><span class="zip">yáng</span></button>
+    <button type="button" class="zi z3" data-k="words/audio/c-niao3" aria-label="bird"><span class="zih">鸟</span><span class="zip">niǎo</span></button>
+    <button type="button" class="zi z3" data-k="pinyin/audio/kou3" aria-label="mouth"><span class="zih">口</span><span class="zip">kǒu</span></button>
+    <button type="button" class="zi z3" data-k="books/audio/er3" aria-label="ear"><span class="zih">耳</span><span class="zip">ěr</span></button>
+    <button type="button" class="zi z4" data-k="books/audio/mu4-eye" aria-label="eye"><span class="zih">目</span><span class="zip">mù</span></button>
+    <button type="button" class="zi z1" data-k="book2/audio/shan1" aria-label="mountain"><span class="zih">山</span><span class="zip">shān</span></button>
+    <button type="button" class="zi z3" data-k="drinks/audio/shui3" aria-label="water"><span class="zih">水</span><span class="zip">shuǐ</span></button>
+    <button type="button" class="zi z2" data-k="book2/audio/tian2" aria-label="field"><span class="zih">田</span><span class="zip">tián</span></button>
+    <button type="button" class="zi z2" data-k="pinyin/audio/niu2" aria-label="cow"><span class="zih">牛</span><span class="zip">niú</span></button>
+    <button type="button" class="zi z3" data-k="pinyin/audio/ma3" aria-label="horse"><span class="zih">马</span><span class="zip">mǎ</span></button>
+    <button type="button" class="zi z2" data-k="books/audio/chong2" aria-label="insect, bug"><span class="zih">虫</span><span class="zip">chóng</span></button>
+    <button type="button" class="zi z2" data-k="pinyin/audio/yun2" aria-label="cloud"><span class="zih">云</span><span class="zip">yún</span></button>
+    <button type="button" class="zi z3" data-k="pinyin/audio/tu3" aria-label="soil"><span class="zih">土</span><span class="zip">tǔ</span></button>
+    <button type="button" class="zi z2" data-k="book2/audio/men2" aria-label="door"><span class="zih">门</span><span class="zip">mén</span></button>
+    <button type="button" class="zi z3" data-k="books/audio/li3" aria-label="in, inside"><span class="zih">里</span><span class="zip">lǐ</span></button>
+    <button type="button" class="zi z3" data-k="book2/audio/you3" aria-label="have · has"><span class="zih">有</span><span class="zip">yǒu</span></button>
+  </div>
+</section>
+
+<p class="lx lhint" id="lhint"><span data-en="Look at the picture, say it in Chinese, then tap to hear it." data-nl="Kijk naar het plaatje, zeg het in het Chinees en tik om het te horen." data-pl="Popatrz na obrazek, powiedz to po chińsku i dotknij, żeby usłyszeć." data-ru="Посмотри на картинку, скажи это по-китайски и нажми, чтобы услышать.">Look at the picture, say it in Chinese, then tap to hear it.</span></p>
+<nav class="filters" id="filters" aria-label="Filter"></nav>
+<section class="pattern" id="pattern" hidden></section>
+<main class="grid" id="grid"></main>
+<section class="game" id="game" hidden></section>
+
+<section class="lx pattern says" id="say">
+  <h2><span class="cjk">说一说</span> <span data-en="Say it" data-nl="Zeg het" data-pl="Powiedz to" data-ru="Скажи">Say it</span></h2>
+  <div class="line"><span class="zhp"><span class="zh">土里有虫。</span><span class="pinyin on"><span class="t3">tǔ</span><span class="t3">lǐ</span><span class="t3">yǒu</span><span class="t2">chóng</span></span></span><button class="say" type="button" data-k="books/audio/zw1-u1-a" data-en="▶ Play" data-nl="▶ Luister" data-pl="▶ Posłuchaj" data-ru="▶ Слушать">▶ Play</button><span class="tr" data-en="There is a bug in the soil." data-nl="Er zit een beestje in de aarde." data-pl="W ziemi jest robak." data-ru="В земле жучок.">There is a bug in the soil.</span></div>
+</section>
+
+<section class="lx playbox" id="playbox">
+  <h2><span class="cjk">玩一玩</span> <span data-en="Play with this lesson" data-nl="Spelen met deze les" data-pl="Zagraj słowami z tej lekcji" data-ru="Играем со словами урока">Play with this lesson</span></h2>
+  <div class="playrow">
+    <a class="pbtn run" href="/play/?book=zhongwen-1&amp;set=zw1-u1"><span class="cjk">熊猫快跑</span><span data-en="Panda run" data-nl="Pandarun" data-pl="Biegnij, panda!" data-ru="Беги, панда!">Panda run</span></a>
+    <button class="pbtn" type="button" data-mode="game"><span class="cjk">听一听</span><span data-en="Listen and find" data-nl="Luister en zoek" data-pl="Posłuchaj i znajdź" data-ru="Послушай и найди">Listen and find</span></button>
+  </div>
+</section>
+
+<nav class="lnav" aria-label="Lessons"><span class="prev none"></span><a class="next" href="/books/zhongwen-1/u2/"><span class="ar">›</span><span><small><span data-en="Unit 2" data-nl="Deel 2" data-pl="Część 2" data-ru="Раздел 2">Unit 2</span></small><b class="cjk">有趣的会意字</b></span></a><a class="all" href="/books/zhongwen-1/"><span data-en="All lessons" data-nl="Alle lessen" data-pl="Wszystkie lekcje" data-ru="Все уроки">All lessons</span></a></nav>
+
+<div class="legend">
+  <span data-en="Pinyin colours show the tone:" data-nl="De kleur van de pinyin laat de toon zien:" data-pl="Kolor pinyinu pokazuje ton:" data-ru="Цвет пиньиня показывает тон:">Pinyin colours show the tone:</span>
+  <span class="t1"><b>mā</b> <span data-en="1st" data-nl="1e" data-pl="1." data-ru="1-й">1st</span></span><span class="t2"><b>má</b> <span data-en="2nd" data-nl="2e" data-pl="2." data-ru="2-й">2nd</span></span>
+  <span class="t3"><b>mǎ</b> <span data-en="3rd" data-nl="3e" data-pl="3." data-ru="3-й">3rd</span></span><span class="t4"><b>mà</b> <span data-en="4th" data-nl="4e" data-pl="4." data-ru="4-й">4th</span></span><span class="t0"><b>ma</b> <span data-en="neutral" data-nl="neutraal" data-pl="neutralny" data-ru="нейтральный">neutral</span></span>
+</div>
+<p class="nobook" data-en="No pages, texts or pictures from the book are shown here — only its word list, with our own pictures and recordings. héhéChinese is not connected to the publisher." data-nl="Hier staan geen pagina&#x27;s, teksten of plaatjes uit het boek — alleen de woordenlijst, met onze eigen plaatjes en opnames. héhéChinese is niet verbonden aan de uitgever." data-pl="Nie pokazujemy tu stron, tekstów ani ilustracji z książki — tylko listę słów, z naszymi obrazkami i nagraniami. héhéChinese nie jest związane z wydawcą." data-ru="Здесь нет страниц, текстов и иллюстраций из учебника — только список слов с нашими картинками и записями. héhéChinese не связан с издательством.">No pages, texts or pictures from the book are shown here — only its word list, with our own pictures and recordings. héhéChinese is not connected to the publisher.</p>
+<p class="credit">Icons made by <a href="https://www.magnific.com" title="Magnific" rel="noopener" target="_blank">Magnific</a> from <a href="https://www.flaticon.com/" title="Flaticon" rel="noopener" target="_blank">www.flaticon.com</a> · Fluent Emoji © Microsoft (MIT) · <span data-en="some pictures drawn for this site" data-nl="sommige plaatjes voor deze site getekend" data-pl="część obrazków narysowana dla tej strony" data-ru="часть картинок нарисована для этого сайта">some pictures drawn for this site</span> · <a href="/credits/" data-en="all credits" data-nl="verantwoording" data-pl="źródła" data-ru="источники">all credits</a></p>
+
+<script>
+window.LESSON = {"book": "zhongwen-1", "id": "u1", "zh": "有趣的象形字", "label": ["Unit 1", "Deel 1", "Część 1", "Раздел 1"], "bookZh": "《中文》 1"};
+window.PAGE = {"audio":true,"audioV":"1","audioBase":"/","imgBase":"/","rounds":10,"options":6,"kinds":["pics","chars"],"cats":[["w","词语","cí yǔ","Words","Woorden","Słowa","Слова"],["c","生字","shēng zì","Characters","Karakters","Znaki","Иероглифы"]],"words":[["books/audio/shan1yang2","山羊",[["shān",1],["yáng",2]],"goat","geit","","w","img/e/goat.svg","koza",null,"коза"],["books/audio/shui3tian2","水田",[["shuǐ",3],["tián",2]],"rice paddy","rijstveld","","w","books/img/shui3tian2.png","pole ryżowe",null,"рисовое поле"],["books/audio/huo3shan1","火山",[["huǒ",3],["shān",1]],"volcano","vulkaan","","w","img/e/volcano.svg","wulkan",null,"вулкан"],["books/audio/shui3shou3","水手",[["shuǐ",3],["shǒu",3]],"sailor","matroos","","w","books/img/shui3shou3.png","marynarz",null,"моряк"],["books/audio/shui3niao3","水鸟",[["shuǐ",3],["niǎo",3]],"water bird","watervogel","","w","books/img/shui3niao3.png","ptak wodny",null,"водоплавающая птица"],["books/audio/shan1shui3","山水",[["shān",1],["shuǐ",3]],"mountains and water (a landscape)","bergen en water (een landschap)","","w","books/img/shan1shui3.png","góry i woda (krajobraz)",null,"горы и вода (пейзаж)"],["books/audio/ri4yue4","日月",[["rì",4],["yuè",4]],"sun and moon","zon en maan","","w","books/img/c1-ri4yue4.svg","słońce i księżyc",null,"солнце и луна"],["books/audio/xiao3yu2","小鱼",[["xiǎo",3],["yú",2]],"little fish","visje","","w","books/img/c1-xiao3yu2.svg","rybka",null,"рыбка"],["books/audio/da4huo3","大火",[["dà",4],["huǒ",3]],"big fire","grote brand","","w","img/e/fire.svg","wielki ogień",null,"большой огонь"],["books/audio/gao1shan1","高山",[["gāo",1],["shān",1]],"high mountain","hoge berg","","w","img/e/snow-capped-mountain.svg","wysoka góra",null,"высокая гора"],["books/audio/huo3che1","火车",[["huǒ",3],["chē",1]],"train","trein","","w","img/e/locomotive.svg","pociąg",null,"поезд"],["books/audio/fei1niao3","飞鸟",[["fēi",1],["niǎo",3]],"flying bird","vliegende vogel","","w","img/e/eagle.svg","lecący ptak",null,"летящая птица"],["books/audio/niu2yang2","牛羊",[["niú",2],["yáng",2]],"cattle and sheep","koeien en schapen","","w","books/img/c1-niu2yang2.svg","krowy i owce",null,"коровы и овцы"],["books/audio/men2kou3","门口",[["mén",2],["kǒu",3]],"doorway, entrance","ingang, bij de deur","","w","books/img/men2kou3.png","wejście, przy drzwiach",null,"вход, у двери"],["books/audio/ren2kou3","人口",[["rén",2],["kǒu",3]],"population","bevolking","","w","books/img/ren2kou3.png","ludność",null,"население"],["words/audio/c-ren2","人",[["rén",2]],"person","persoon / mens","","c","words/img/e/person.svg","człowiek",null,"человек"],["book2/audio/shou3","手",[["shǒu",3]],"hand","hand","","c","book2/img/shou3.png","ręka",null,"рука"],["book2/audio/mu4","木",[["mù",4]],"wood · tree","hout · boom","","c","book2/img/mu4.png","drewno · drzewo",null,"дерево"],["book2/audio/ri4","日",[["rì",4]],"sun · day","zon · dag","","c","book2/img/ri4.png","słońce · dzień",null,"солнце · день"],["book2/audio/yue4","月",[["yuè",4]],"moon · month","maan · maand","","c","book2/img/yue4.png","księżyc · miesiąc",null,"луна · месяц"],["book2/audio/huo3","火",[["huǒ",3]],"fire","vuur","","c","book2/img/huo3.png","ogień",null,"огонь"],["food/audio/yu2","鱼",[["yú",2]],"fish","vis","","c","img/e/fish.svg","ryba",null,"рыба"],["pinyin/audio/yang2","羊",[["yáng",2]],"sheep","schaap","","c","img/e/ram.svg","owca",null,"овца"],["words/audio/c-niao3","鸟",[["niǎo",3]],"bird","vogel","","c","words/img/e/bird.svg","ptak",null,"птица"],["pinyin/audio/kou3","口",[["kǒu",3]],"mouth","mond","","c","img/e/mouth.svg","usta",null,"рот"],["books/audio/er3","耳",[["ěr",3]],"ear","oor","","c","img/e/ear.svg","ucho",null,"ухо"],["books/audio/mu4-eye","目",[["mù",4]],"eye","oog","","c","img/e/eye.svg","oko",null,"глаз"],["book2/audio/shan1","山",[["shān",1]],"mountain","berg","","c","book2/img/shan1.png","góra",null,"гора"],["drinks/audio/shui3","水",[["shuǐ",3]],"water","water","","c","drinks/img/shui3.png","woda",null,"вода"],["book2/audio/tian2","田",[["tián",2]],"field","veld · akker","","c","book2/img/tian2.png","pole",null,"поле"],["pinyin/audio/niu2","牛",[["niú",2]],"cow","koe","","c","img/e/ox.svg","krowa",null,"корова"],["pinyin/audio/ma3","马",[["mǎ",3]],"horse","paard","","c","img/e/horse.svg","koń",null,"лошадь"],["books/audio/chong2","虫",[["chóng",2]],"insect, bug","insect, beestje","","c","img/e/bug.svg","owad, robak",null,"насекомое, жучок"],["pinyin/audio/yun2","云",[["yún",2]],"cloud","wolk","","c","img/e/cloud.svg","chmura",null,"облако"],["pinyin/audio/tu3","土",[["tǔ",3]],"soil","aarde","","c","books/img/tu3.png","ziemia",null,"земля"],["book2/audio/men2","门",[["mén",2]],"door","deur","","c","book2/img/men2.png","drzwi",null,"дверь"],["books/audio/li3","里",[["lǐ",3]],"in, inside","in, binnen","","c","img/e/inbox-tray.svg","w, w środku",null,"в, внутри"],["book2/audio/you3","有",[["yǒu",3]],"have · has","hebben","","c","book2/img/you3.png","mieć",null,"иметь · есть"]],"sentences":[]};
+</script>
+<script src="/assets/theme.js?v=5"></script>
+<script src="/assets/book.js?v=1"></script>
+</body>
+</html>

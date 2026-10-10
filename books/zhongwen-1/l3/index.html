@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="héhéChinese">
+<title>Lesson 3 你几岁了 · 《中文》 1 · héhéChinese</title>
+<meta name="description" content="Lesson 3 of 《中文》 小学·欧洲版 · 第一册: every word with a picture and sound, the characters, and a listening game.">
+<script src="/assets/lang.js?v=1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@500;600;700&family=Nunito:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/theme.css?v=5">
+<link rel="stylesheet" href="/assets/book.css?v=1">
+</head>
+<body class="lesson">
+<header>
+  <div>
+    <a class="crumb" href="/">&larr; <img src="/img/logo-mark.png" alt="" width="18" height="18" style="width:1.15em;height:1.15em;vertical-align:-.22em;margin:0 .2em 0 .25em"><b>héhé</b>Chinese</a><a class="crumb" href="/books/zhongwen-1/">《中文》 1</a>
+    <p class="lkick"><span data-en="Lesson 3" data-nl="Les 3" data-pl="Lekcja 3" data-ru="Урок 3">Lesson 3</span> · 《中文》 1</p>
+    <h1 class="ltitle"><span class="lzh">你几岁了</span><span class="lpy pinyin on"><span class="t3">nǐ</span><span class="t3">jǐ</span><span class="t4">suì</span><span class="t0">le</span></span></h1>
+    <p class="lede lmean" data-en="How old are you?" data-nl="Hoe oud ben je?" data-pl="Ile masz lat?" data-ru="Сколько тебе лет?">How old are you?</p>
+  </div>
+  <div class="controls">
+    <span class="seg" role="group" aria-label="Mode">
+      <button type="button" data-mode="learn" aria-pressed="true">学 <span data-en="Learn" data-nl="Leren" data-pl="Nauka" data-ru="Учим">Learn</span></button>
+      <button type="button" data-mode="game" aria-pressed="false">听 <span data-en="Game" data-nl="Spel" data-pl="Gra" data-ru="Игра">Game</span></button>
+    </span>
+    <button class="ctl" id="guess" type="button" aria-pressed="false">Hide names</button>
+  </div>
+</header>
+
+<section class="lx zis" id="chars" aria-label="Characters">
+  <h2><span class="cjk">生字</span> <span data-en="Characters of this lesson" data-nl="Karakters van deze les" data-pl="Znaki z tej lekcji" data-ru="Иероглифы этого урока">Characters of this lesson</span> <small>14</small></h2>
+  <div class="zirow">
+    <button type="button" class="zi z1" data-k="words/audio/c-yi1" aria-label="one"><span class="zih">一</span><span class="zip">yī</span></button>
+    <button type="button" class="zi z4" data-k="words/audio/c-er4" aria-label="two"><span class="zih">二</span><span class="zip">èr</span></button>
+    <button type="button" class="zi z1" data-k="words/audio/c-san1" aria-label="three"><span class="zih">三</span><span class="zip">sān</span></button>
+    <button type="button" class="zi z4" data-k="words/audio/c-si4" aria-label="four"><span class="zih">四</span><span class="zip">sì</span></button>
+    <button type="button" class="zi z4" data-k="words/audio/c-liu4" aria-label="six"><span class="zih">六</span><span class="zip">liù</span></button>
+    <button type="button" class="zi z1" data-k="words/audio/c-qi1" aria-label="seven"><span class="zih">七</span><span class="zip">qī</span></button>
+    <button type="button" class="zi z1" data-k="words/audio/c-ba1" aria-label="eight"><span class="zih">八</span><span class="zip">bā</span></button>
+    <button type="button" class="zi z3" data-k="words/audio/c-jiu3" aria-label="nine"><span class="zih">九</span><span class="zip">jiǔ</span></button>
+    <button type="button" class="zi z2" data-k="words/audio/c-shi2" aria-label="ten"><span class="zih">十</span><span class="zip">shí</span></button>
+    <button type="button" class="zi z3" data-k="words/audio/c-xiao3" aria-label="small"><span class="zih">小</span><span class="zip">xiǎo</span></button>
+    <button type="button" class="zi z3" data-k="book2/audio/ji3" aria-label="how many"><span class="zih">几</span><span class="zip">jǐ</span></button>
+    <button type="button" class="zi z4" data-k="books/audio/sui4-age" aria-label="years old"><span class="zih">岁</span><span class="zip">suì</span></button>
+    <button type="button" class="zi z0" data-k="words/audio/c-le5" aria-label="(done, already)"><span class="zih">了</span><span class="zip">le</span></button>
+    <button type="button" class="zi z2" data-k="words/audio/c-er2" aria-label="child, son"><span class="zih">儿</span><span class="zip">ér</span></button>
+  </div>
+</section>
+
+<p class="lx lhint" id="lhint"><span data-en="Look at the picture, say it in Chinese, then tap to hear it." data-nl="Kijk naar het plaatje, zeg het in het Chinees en tik om het te horen." data-pl="Popatrz na obrazek, powiedz to po chińsku i dotknij, żeby usłyszeć." data-ru="Посмотри на картинку, скажи это по-китайски и нажми, чтобы услышать.">Look at the picture, say it in Chinese, then tap to hear it.</span></p>
+<nav class="filters" id="filters" aria-label="Filter"></nav>
+<section class="pattern" id="pattern" hidden></section>
+<main class="grid" id="grid"></main>
+<section class="game" id="game" hidden></section>
+
+<section class="lx pattern says" id="say">
+  <h2><span class="cjk">说一说</span> <span data-en="Say it" data-nl="Zeg het" data-pl="Powiedz to" data-ru="Скажи">Say it</span></h2>
+  <div class="line"><span class="zhp"><span class="zh">你几岁了？</span><span class="pinyin on"><span class="t3">nǐ</span><span class="t3">jǐ</span><span class="t4">suì</span><span class="t0">le</span></span></span><button class="say" type="button" data-k="books/audio/zw1-l3-q" data-en="▶ Play" data-nl="▶ Luister" data-pl="▶ Posłuchaj" data-ru="▶ Слушать">▶ Play</button><span class="tr" data-en="How old are you?" data-nl="Hoe oud ben je?" data-pl="Ile masz lat?" data-ru="Сколько тебе лет?">How old are you?</span></div>
+  <div class="line"><span class="zhp"><span class="zh">我八岁了。</span><span class="pinyin on"><span class="t3">wǒ</span><span class="t1">bā</span><span class="t4">suì</span><span class="t0">le</span></span></span><button class="say" type="button" data-k="books/audio/zw1-l3-a" data-en="▶ Play" data-nl="▶ Luister" data-pl="▶ Posłuchaj" data-ru="▶ Слушать">▶ Play</button><span class="tr" data-en="I am eight." data-nl="Ik ben acht." data-pl="Mam osiem lat." data-ru="Мне восемь лет.">I am eight.</span></div>
+</section>
+
+<section class="lx sounds" id="sounds">
+  <h2><span class="cjk">拼音</span> <span data-en="Sounds of this lesson" data-nl="Klanken van deze les" data-pl="Dźwięki z tej lekcji" data-ru="Звуки этого урока">Sounds of this lesson</span></h2>
+  <div class="sndrow"><a class="snd" href="/pinyin/ui/">ui</a><a class="snd" href="/pinyin/s/">s</a><a class="snd" href="/pinyin/sh/">sh</a><a class="snd" href="/pinyin/l/">l</a><a class="snd" href="/pinyin/q/">q</a><a class="snd" href="/pinyin/b/">b</a><a class="snd" href="/pinyin/ve/">üe</a><a class="snd" href="/pinyin/er/">er</a><a class="snd" href="/pinyin/iu/">iu</a><a class="snd" href="/pinyin/an/">an</a></div>
+</section>
+
+<section class="lx playbox" id="playbox">
+  <h2><span class="cjk">玩一玩</span> <span data-en="Play with this lesson" data-nl="Spelen met deze les" data-pl="Zagraj słowami z tej lekcji" data-ru="Играем со словами урока">Play with this lesson</span></h2>
+  <div class="playrow">
+    <a class="pbtn run" href="/play/?book=zhongwen-1&amp;set=zw1-l3"><span class="cjk">熊猫快跑</span><span data-en="Panda run" data-nl="Pandarun" data-pl="Biegnij, panda!" data-ru="Беги, панда!">Panda run</span></a>
+    <button class="pbtn" type="button" data-mode="game"><span class="cjk">听一听</span><span data-en="Listen and find" data-nl="Luister en zoek" data-pl="Posłuchaj i znajdź" data-ru="Послушай и найди">Listen and find</span></button>
+  </div>
+</section>
+
+<nav class="lnav" aria-label="Lessons"><a class="prev" href="/books/zhongwen-1/l2/"><span class="ar">‹</span><span><small><span data-en="Lesson 2" data-nl="Les 2" data-pl="Lekcja 2" data-ru="Урок 2">Lesson 2</span></small><b class="cjk">你好</b></span></a><a class="next" href="/books/zhongwen-1/l4/"><span class="ar">›</span><span><small><span data-en="Lesson 4" data-nl="Les 4" data-pl="Lekcja 4" data-ru="Урок 4">Lesson 4</span></small><b class="cjk">拼音复习1</b></span></a><a class="all" href="/books/zhongwen-1/"><span data-en="All lessons" data-nl="Alle lessen" data-pl="Wszystkie lekcje" data-ru="Все уроки">All lessons</span></a></nav>
+
+<div class="legend">
+  <span data-en="Pinyin colours show the tone:" data-nl="De kleur van de pinyin laat de toon zien:" data-pl="Kolor pinyinu pokazuje ton:" data-ru="Цвет пиньиня показывает тон:">Pinyin colours show the tone:</span>
+  <span class="t1"><b>mā</b> <span data-en="1st" data-nl="1e" data-pl="1." data-ru="1-й">1st</span></span><span class="t2"><b>má</b> <span data-en="2nd" data-nl="2e" data-pl="2." data-ru="2-й">2nd</span></span>
+  <span class="t3"><b>mǎ</b> <span data-en="3rd" data-nl="3e" data-pl="3." data-ru="3-й">3rd</span></span><span class="t4"><b>mà</b> <span data-en="4th" data-nl="4e" data-pl="4." data-ru="4-й">4th</span></span><span class="t0"><b>ma</b> <span data-en="neutral" data-nl="neutraal" data-pl="neutralny" data-ru="нейтральный">neutral</span></span>
+</div>
+<p class="nobook" data-en="No pages, texts or pictures from the book are shown here — only its word list, with our own pictures and recordings. héhéChinese is not connected to the publisher." data-nl="Hier staan geen pagina&#x27;s, teksten of plaatjes uit het boek — alleen de woordenlijst, met onze eigen plaatjes en opnames. héhéChinese is niet verbonden aan de uitgever." data-pl="Nie pokazujemy tu stron, tekstów ani ilustracji z książki — tylko listę słów, z naszymi obrazkami i nagraniami. héhéChinese nie jest związane z wydawcą." data-ru="Здесь нет страниц, текстов и иллюстраций из учебника — только список слов с нашими картинками и записями. héhéChinese не связан с издательством.">No pages, texts or pictures from the book are shown here — only its word list, with our own pictures and recordings. héhéChinese is not connected to the publisher.</p>
+<p class="credit">Icons made by <a href="https://www.magnific.com" title="Magnific" rel="noopener" target="_blank">Magnific</a> from <a href="https://www.flaticon.com/" title="Flaticon" rel="noopener" target="_blank">www.flaticon.com</a> · Fluent Emoji © Microsoft (MIT) · <span data-en="some pictures drawn for this site" data-nl="sommige plaatjes voor deze site getekend" data-pl="część obrazków narysowana dla tej strony" data-ru="часть картинок нарисована для этого сайта">some pictures drawn for this site</span> · <a href="/credits/" data-en="all credits" data-nl="verantwoording" data-pl="źródła" data-ru="источники">all credits</a></p>
+
+<script>
+window.LESSON = {"book": "zhongwen-1", "id": "l3", "zh": "你几岁了", "label": ["Lesson 3", "Les 3", "Lekcja 3", "Урок 3"], "bookZh": "《中文》 1"};
+window.PAGE = {"audio":true,"audioV":"1","audioBase":"/","imgBase":"/","rounds":10,"options":6,"kinds":["pics","chars"],"cats":[["w","词语","cí yǔ","Words","Woorden","Słowa","Слова"],["c","生字","shēng zì","Characters","Karakters","Znaki","Иероглифы"],["x","更多","gèng duō","More from this lesson","Meer uit deze les","Więcej z tej lekcji","Ещё из этого урока"]],"words":[["books/audio/shi2er4","十二",[["shí",2],["èr",4]],"twelve","twaalf","","w","books/img/c1-shi2er4.svg","dwanaście",null,"двенадцать"],["books/audio/er4shi2","二十",[["èr",4],["shí",2]],"twenty","twintig","","w","books/img/c1-er4shi2.svg","dwadzieścia",null,"двадцать"],["books/audio/si4shi2","四十",[["sì",4],["shí",2]],"forty","veertig","","w","books/img/c1-si4shi2.svg","czterdzieści",null,"сорок"],["books/audio/shi2si4","十四",[["shí",2],["sì",4]],"fourteen","veertien","","w","books/img/c1-shi2si4.svg","czternaście",null,"четырнадцать"],["books/audio/shi2ji3","十几",[["shí",2],["jǐ",3]],"ten-something (11–19)","tien en nog wat (11–19)","","w","books/img/c1-shi2ji3.svg","kilkanaście",null,"десять с лишним (11–19)"],["books/audio/si4ren2","四人",[["sì",4],["rén",2]],"four people","vier mensen","","w","books/img/c1-si4ren2.svg","cztery osoby",null,"четыре человека"],["books/audio/liu4tian1","六天",[["liù",4],["tiān",1]],"six days","zes dagen","","w","books/img/c1-liu4tian1.svg","sześć dni",null,"шесть дней"],["books/audio/liu4yue4","六月",[["liù",4],["yuè",4]],"June","juni","","w","books/img/c1-liu4yue4.svg","czerwiec",null,"июнь"],["books/audio/wu3shi2","五十",[["wǔ",3],["shí",2]],"fifty","vijftig","","w","books/img/c1-wu3shi2.svg","pięćdziesiąt",null,"пятьдесят"],["books/audio/qi1yue4","七月",[["qī",1],["yuè",4]],"July","juli","","w","books/img/c1-qi1yue4.svg","lipiec",null,"июль"],["books/audio/ba1yue4","八月",[["bā",1],["yuè",4]],"August","augustus","","w","books/img/c1-ba1yue4.svg","sierpień",null,"август"],["books/audio/yi4tian1","一天",[["yì",4],["tiān",1]],"one day","één dag","","w","img/e/tear-off-calendar.svg","jeden dzień",null,"один день"],["books/audio/si4tian1","四天",[["sì",4],["tiān",1]],"four days","vier dagen","","w","books/img/c1-si4tian1.svg","cztery dni",null,"четыре дня"],["pinyin/audio/er2zi5","儿子",[["ér",2],["zi",5]],"son","zoon","","w","books/img/er2zi5.png","syn",null,"сын"],["books/audio/nv3er2","女儿",[["nǚ",3],["ér",2]],"daughter","dochter","","w","books/img/nv3er2.png","córka",null,"дочь"],["books/audio/tian1qi4","天气",[["tiān",1],["qì",4]],"weather","weer","","w","img/e/sun-behind-rain-cloud.svg","pogoda",null,"погода"],["book2/audio/shu1bao1","书包",[["shū",1],["bāo",1]],"school bag","schooltas","","w","book2/img/shu1bao1.png","tornister",null,"портфель"],["words/audio/c-yi1","一",[["yī",1]],"one","één","","c","words/img/e/index-pointing-up.svg","jeden",null,"один"],["words/audio/c-er4","二",[["èr",4]],"two","twee","","c","words/img/e/front-facing-baby-chick.svg","dwa",null,"два"],["words/audio/c-san1","三",[["sān",1]],"three","drie","","c","words/img/e/cat-face.svg","trzy",null,"три"],["words/audio/c-si4","四",[["sì",4]],"four","vier","","c","words/img/e/automobile.svg","cztery",null,"четыре"],["words/audio/c-liu4","六",[["liù",4]],"six","zes","","c","words/img/e/lady-beetle.svg","sześć",null,"шесть"],["words/audio/c-qi1","七",[["qī",1]],"seven","zeven","","c","words/img/e/star.svg","siedem",null,"семь"],["words/audio/c-ba1","八",[["bā",1]],"eight","acht","","c","words/img/e/fish.svg","osiem",null,"восемь"],["words/audio/c-jiu3","九",[["jiǔ",3]],"nine","negen","","c","words/img/e/red-heart.svg","dziewięć",null,"девять"],["words/audio/c-shi2","十",[["shí",2]],"ten","tien","","c","words/img/e/leaf-fluttering-in-wind.svg","dziesięć",null,"десять"],["words/audio/c-xiao3","小",[["xiǎo",3]],"small","klein","","c","words/img/e/mouse-face.svg","mały",null,"маленький"],["book2/audio/ji3","几",[["jǐ",3]],"how many","hoeveel","","c","book2/img/ji3.png","ile",null,"сколько"],["books/audio/sui4-age","岁",[["suì",4]],"years old","jaar (oud)","","c","img/e/birthday-cake.svg","lat (wiek)",null,"лет (возраст)"],["words/audio/c-le5","了",[["le",5]],"(done, already)","(klaar, al gebeurd)","","c","words/img/e/check-mark.svg","(już, zrobione)",null,"(уже, сделано)"],["words/audio/c-er2","儿",[["ér",2]],"child, son","kind / zoon","","c","words/img/e/child.svg","dziecko, syn",null,"ребёнок, сын"],["pinyin/audio/liu3shu4","柳树",[["liǔ",3],["shù",4]],"willow","wilg","","x","img/e/deciduous-tree.svg","wierzba",null,"ива"]],"sentences":[]};
+</script>
+<script src="/assets/theme.js?v=5"></script>
+<script src="/assets/book.js?v=1"></script>
+</body>
+</html>

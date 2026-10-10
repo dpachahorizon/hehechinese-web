@@ -57,6 +57,25 @@
 <p class="credit">Icons made by <a href="https://www.magnific.com" title="Magnific" rel="noopener" target="_blank">Magnific</a> from <a href="https://www.flaticon.com/" title="Flaticon" rel="noopener" target="_blank">www.flaticon.com</a> · Fluent Emoji © Microsoft (MIT) · <span data-en="some pictures drawn for this site" data-nl="sommige plaatjes voor deze site getekend" data-pl="część obrazków narysowana dla tej strony" data-ru="часть картинок нарисована для этого сайта">some pictures drawn for this site</span> · <a href="../credits/" data-en="all credits" data-nl="verantwoording" data-pl="źródła" data-ru="источники">all credits</a></p>
 
 <script src="data.js?v=1"></script>
+<script>
+/* A lesson of a book: /play/?book=zhongwen-1&set=zw1-l1 loads that book's word sets (books/<book>/run.js, made by
+   build-books.py) and puts the asked lesson first in the menu. */
+(function(){
+  try {
+    var m = /[?&]book=([a-z0-9-]+)/.exec(location.search);
+    if(m) document.write('<script src="/books/' + m[1] + '/run.js?v=1"><\/script>');
+  } catch(e){}
+})();
+</script>
+<script>
+(function(){
+  try {
+    var B = window.RUN_BOOK, D = window.RUN_DATA, m = /[?&]set=([a-z0-9-]+)/.exec(location.search);
+    if(!B || !D || !m) return;
+    for(var i=0;i<B.length;i++) if(B[i].id === m[1]) D.sets = [B[i]].concat(D.sets);
+  } catch(e){}
+})();
+</script>
 <script src="../assets/runner.js?v=1"></script>
 </body>
 </html>

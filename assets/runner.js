@@ -182,13 +182,18 @@
   }
 
   function z2d(z){ return z - G.dist + PD; }      // world position → distance in front of the camera
+  function sameSound(a, b){
+    if(a[2].length !== b[2].length) return false;
+    for(var i=0;i<a[2].length;i++) if(a[2][i][0] !== b[2][i][0] || a[2][i][1] !== b[2][i][1]) return false;
+    return true;
+  }
   function spawnWord(z){
     var w = G.queue.shift(); if(!w) return;
     if(G.kind === "spell" || G.kind === "tone") return spawnAsk(w, z);
     var others = [], same = [], p = G.pool, pSame = Math.min(0.8, 0.25 + 0.05 * G.firstOk);
     for(var i=0;i<p.length;i++){
       var o = p[i];
-      if(o[0] === w[0] || o[1] === w[1] || (G.kind === "pics" && o[4] === w[4])) continue;
+      if(o[0] === w[0] || o[1] === w[1] || (G.kind === "pics" && o[4] === w[4]) || sameSound(o, w)) continue;   // 他 她 它 sound the same
       (o[6] === w[6] ? same : others).push(o);
     }
     shuffle(same); shuffle(others);

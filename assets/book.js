@@ -1,0 +1,69 @@
+/* Book pages (/books/…): the parts a lesson adds to the shared word engine (theme.js).
+   - 生字 strip and sentence lines play their clips through theme.js (window.HHsay), or on their own when a page has no word grid
+   - "your book": the phone remembers the last lesson of every book (localStorage hh-books) for the book page and the home page
+   ES5, every entry point in try/catch: nothing here may stop the tiles (theme.js draws them first). */
+(function(){
+  "use strict";
+  var L = window.LESSON, B = window.BOOK;
+  function t(v){ try { return window.HH ? HH.t(v) : v.en; } catch(e){ return v.en; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  /* ---------- sound ---------- */
+  var clips = {};
+  function say(key, el){
+    try {
+      if(window.HHsay && window.PAGE){ window.HHsay(key, el); return; }
+      var a = clips[key];
+      if(!a){ a = new Audio("/" + key + ".m4a?v=1"); a.preload = "auto"; clips[key] = a; }
+      for(var k in clips){ if(clips[k] !== a){ try { clips[k].pause(); } catch(e){} } }
+      a.currentTime = 0;
+      if(el){ el.classList.add("playing"); a.onended = function(){ el.classList.remove("playing"); }; }
+      var pr = a.play(); if(pr && pr.catch) pr.catch(function(){});
+    } catch(e){}
+  }
+  try {
+    var bs = document.querySelectorAll(".zi[data-k], .says .say[data-k]");
+    for(var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ say(this.getAttribute("data-k"), this); });
+  } catch(e){}
+
+  /* ---------- game mode hides the lesson parts (they would give the answers away) ---------- */
+  try {
+    var ms = document.querySelectorAll("[data-mode]");
+    var sync = function(m){
+      if(m === "game") document.body.classList.add("gaming"); else document.body.classList.remove("gaming");
+    };
+    for(var j=0;j<ms.length;j++) ms[j].addEventListener("click", function(){
+      var m = this.getAttribute("data-mode"); sync(m);
+      if(m === "game"){ try { window.scrollTo(0, 0); } catch(e){} }
+    });
+    if(/#game/.test(location.hash)) sync("game");
+  } catch(e){}
+
+  /* ---------- your books: last lesson of each book ---------- */
+  function load(){ try { return JSON.parse(localStorage.getItem("hh-books") || "{}") || {}; } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem("hh-books", JSON.stringify(o)); } catch(e){} }
+  try {
+    if(L && L.book){
+      var o = load();
+      o[L.book] = {l: L.id, zh: L.zh, label: L.label, book: L.bookZh, t: Date.now()};
+      save(o);
+    }
+  } catch(e){}
+  try {
+    if(B && B.id){
+      var st = load()[B.id], box = document.getElementById("resume");
+      if(st && B.lessons[st.l] && box){
+        var info = B.lessons[st.l];
+        var draw = function(){
+          box.href = "/books/" + B.id + "/" + st.l + "/";
+          box.innerHTML = '<span><small>' + esc(t({en:"Pick up where you stopped", nl:"Ga verder waar je was", pl:"Wróć tam, gdzie skończyliście", ru:"Продолжить с того же места"})) +
+            ' · ' + esc(t({en:info[1], nl:info[2], pl:info[3], ru:info[4]})) + '</small><b>' + esc(info[0]) + '</b></span><span class="go">›</span>';
+          box.hidden = false;
+        };
+        draw();
+        if(window.HH && HH.on) HH.on(draw);
+        var c = document.querySelector('.lcard[data-lesson="' + st.l + '"]'); if(c) c.classList.add("last");
+      }
+    }
+  } catch(e){}
+})();

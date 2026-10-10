@@ -252,6 +252,8 @@
     }
   }
 
+  function soundOf(w){ var k = ""; for(var i=0;i<w[2].length;i++) k += w[2][i][0] + w[2][i][1] + " "; return k; }
+  function picOf(w){ return w[7] || w[5] || w[0]; }
   function nextRound(){
     var pl = pool(); if(pl.length < 2) pl = W.slice();
     if(g.kind === "tone"){ var tp = tonePool(pl); if(tp.length) pl = tp; }
@@ -267,7 +269,14 @@
     if(!choices.length) choices = pl.slice();
     g.target = choices[Math.floor(Math.random()*choices.length)];
     g.recent.push(g.target[0]); if(g.recent.length > Math.min(5, pl.length - 1)) g.recent.shift();
-    var others = shuffle(pl.filter(function(w){ return w[0] !== g.target[0]; })).slice(0, Math.min(OPTS, pl.length) - 1);
+    // never offer two answers that sound the same (他 她 它) or, with pictures, look the same (哥 and 哥哥 share one drawing)
+    var tSound = soundOf(g.target), seenPic = {}; seenPic[picOf(g.target)] = 1;
+    var others = [], want = Math.min(OPTS, pl.length) - 1;
+    shuffle(pl.slice()).forEach(function(w){
+      if(others.length >= want || w[0] === g.target[0] || soundOf(w) === tSound) return;
+      if(g.kind === "pics"){ var pk = picOf(w); if(seenPic[pk]) return; seenPic[pk] = 1; }
+      others.push(w);
+    });
     var opts = shuffle(others.concat([g.target]));
     var box = gameBox();
     var h = '<div class="gbar"><button class="again" type="button" id="again">' + esc(t(UI.again)) + '</button>' +
