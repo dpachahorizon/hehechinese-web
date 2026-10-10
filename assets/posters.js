@@ -156,7 +156,9 @@
       var x0 = c.crop[0], y0 = c.crop[1], w = c.crop[2] - x0, hh = c.crop[3] - y0;
       if(hh / w > 1.15) cls += " tall"; else if(w / hh > 1.9) cls += " wide";
       h = '<div class="pimg" style="aspect-ratio:' + w + '/' + hh + '">' +
-          '<img src="' + esc(poster.src) + '" alt="" decoding="async" loading="lazy" style="width:' + (poster.w / w * 100).toFixed(3) +
+          // eager on purpose: every card shows a crop of the SAME poster file (one download either way), and Safari
+          // never loads lazy images that are absolutely positioned far outside their clipping box (blank cards, Oct 2026)
+          '<img src="' + esc(poster.src) + '" alt="" decoding="async" style="width:' + (poster.w / w * 100).toFixed(3) +
           '%;left:' + (-x0 / w * 100).toFixed(3) + '%;top:' + (-y0 / hh * 100).toFixed(3) + '%">';
       (c.over || []).forEach(function(o){ h += ovHtml(o, x0, y0, w, hh); });
       (poster.hotspots || []).forEach(function(s){
