@@ -78,28 +78,41 @@
     },
     {
       "title": {
-        "en": "Words from the book",
-        "nl": "Woorden uit het boek",
-        "pl": "Słowa z podręcznika",
-        "ru": "Слова из учебника"
+        "en": "Food",
+        "nl": "Eten",
+        "pl": "Jedzenie",
+        "ru": "Еда"
       },
+      "zh": "吃的",
       "subtitle": {
-        "en": "70 words · 10 sentence patterns",
-        "nl": "70 woorden · 10 zinspatronen",
-        "pl": "70 słów · 10 wzorów zdań",
-        "ru": "70 слов · 10 моделей предложений"
+        "en": "60 words",
+        "nl": "60 woorden",
+        "pl": "60 słów",
+        "ru": "60 слов"
       },
-      "description": {
-        "en": "Every word from the textbook, lesson by lesson. Tap to hear it.",
-        "nl": "Alle woorden uit het lesboek, les voor les. Tik om ze te horen.",
-        "pl": "Wszystkie słowa z podręcznika, lekcja po lekcji. Dotknij, żeby usłyszeć.",
-        "ru": "Все слова из учебника, урок за уроком. Нажми, чтобы услышать."
+      "icon": "food/img/ping2guo3.png",
+      "emoji": "🍎",
+      "href": "food/",
+      "status": "live"
+    },
+    {
+      "title": {
+        "en": "Drinks",
+        "nl": "Drinken",
+        "pl": "Napoje",
+        "ru": "Напитки"
       },
-      "icon": "img/book2.png",
-      "href": "books/youer-hanyu-2/",
-      "status": "live",
-      "emoji": "📗",
-      "zh": "幼儿汉语 2"
+      "zh": "喝的",
+      "subtitle": {
+        "en": "13 drinks",
+        "nl": "13 drankjes",
+        "pl": "13 napojów",
+        "ru": "13 напитков"
+      },
+      "icon": "drinks/img/niu2nai3.png",
+      "emoji": "🥛",
+      "href": "drinks/",
+      "status": "live"
     },
     {
       "title": "Guess-along videos",
@@ -125,10 +138,10 @@
       "id": "eat-drink",
       "current": true,
       "label": {
-        "en": "This week's theme",
-        "nl": "Thema van deze week",
-        "pl": "Temat tygodnia",
-        "ru": "Тема недели"
+        "en": "This week in 刘老师's class",
+        "nl": "Deze week in de klas van 刘老师",
+        "pl": "Ten tydzień w klasie 刘老师",
+        "ru": "На этой неделе в классе 刘老师"
       },
       "zh": "吃和喝",
       "title": {
@@ -222,6 +235,16 @@
           "nl": "Luister naar de vier gesprekken op de poster en zeg ze hardop na.",
           "pl": "Posłuchaj czterech rozmów z plakatu i powtórz je na głos.",
           "ru": "Послушай четыре диалога с плаката и повтори их вслух."
+        }
+      },
+      "since": "2026-10-10",
+      "print": {
+        "href": "#print",
+        "sub": {
+          "en": "4 colour A4 sheets for this theme, with a QR code back to the sound",
+          "nl": "4 A4-bladen in kleur bij dit thema, met een QR-code naar het geluid",
+          "pl": "4 kolorowe kartki A4 do tego tematu, z kodem QR do nagrań",
+          "ru": "4 цветных листа A4 по этой теме, с QR-кодом к звуку"
         }
       }
     }
@@ -368,6 +391,193 @@
             "t": 3
           }
         ]
+      }
+    ]
+  },
+  "tagline": {
+    "en": "Free Mandarin practice for young children: every word with sound, games to review, all checked by a teacher.",
+    "nl": "Gratis Chinees oefenen voor jonge kinderen: elk woord met geluid, spelletjes om te herhalen, alles nagekeken door een juf.",
+    "pl": "Darmowa nauka chińskiego dla małych dzieci: każde słowo z dźwiękiem, gry do powtórek, wszystko sprawdza nauczycielka.",
+    "ru": "Бесплатная практика китайского для малышей: каждое слово со звуком, игры для повторения, всё проверяет учительница."
+  },
+  "news": [
+    {
+      "date": "2026-10-10",
+      "new": true,
+      "href": "books/",
+      "title": {
+        "en": "Books, lesson by lesson",
+        "nl": "Boeken, les voor les",
+        "pl": "Książki lekcja po lekcji",
+        "ru": "Учебники урок за уроком"
+      },
+      "sub": {
+        "en": "《中文》 1 and 《幼儿汉语》 2: every lesson word with a picture and sound",
+        "nl": "《中文》 1 en 《幼儿汉语》 2: elk woord uit de les met plaatje en geluid",
+        "pl": "《中文》 1 i 《幼儿汉语》 2: każde słowo z lekcji z obrazkiem i dźwiękiem",
+        "ru": "《中文》 1 и 《幼儿汉语》 2: каждое слово урока с картинкой и звуком"
+      }
+    },
+    {
+      "date": "2026-10-10",
+      "new": true,
+      "href": "books/zhongwen-1/l1/#write",
+      "zh": "写一写",
+      "title": {
+        "en": "Write it",
+        "nl": "Schrijf het",
+        "pl": "Napisz to",
+        "ru": "Напиши"
+      },
+      "sub": {
+        "en": "Stroke by stroke for 105 characters, then trace with a finger",
+        "nl": "Streek voor streek voor 105 karakters, daarna overtrekken met je vinger",
+        "pl": "Kreska po kresce dla 105 znaków, potem rysowanie palcem",
+        "ru": "Черта за чертой для 105 иероглифов, потом обводим пальцем"
+      }
+    },
+    {
+      "date": "2026-10-10",
+      "new": true,
+      "href": "#books",
+      "title": {
+        "en": "Find your book by its cover",
+        "nl": "Vind je boek aan de kaft",
+        "pl": "Znajdź książkę po okładce",
+        "ru": "Найди учебник по обложке"
+      },
+      "sub": {
+        "en": "Pick your book once, the phone remembers your lesson",
+        "nl": "Kies je boek één keer, de telefoon onthoudt je les",
+        "pl": "Wybierz książkę raz, telefon zapamięta lekcję",
+        "ru": "Выбери учебник один раз — телефон запомнит урок"
+      }
+    },
+    {
+      "date": "2026-10-10",
+      "href": "#print",
+      "title": {
+        "en": "Print at home",
+        "nl": "Thuis printen",
+        "pl": "Wydruki do domu",
+        "ru": "Печатаем дома"
+      },
+      "sub": {
+        "en": "4 A4 sheets: vegetables, fruit, food, drinks",
+        "nl": "4 A4-bladen: groenten, fruit, eten, drinken",
+        "pl": "4 kartki A4: warzywa, owoce, jedzenie, napoje",
+        "ru": "4 листа A4: овощи, фрукты, еда, напитки"
+      }
+    },
+    {
+      "date": "2026-10-10",
+      "href": "play/",
+      "zh": "熊猫快跑",
+      "title": {
+        "en": "Panda run",
+        "nl": "Pandarun",
+        "pl": "Biegnij, panda!",
+        "ru": "Беги, панда!"
+      },
+      "sub": {
+        "en": "A running game with all our words",
+        "nl": "Een renspel met al onze woorden",
+        "pl": "Gra w bieganie ze wszystkimi naszymi słowami",
+        "ru": "Игра-бег со всеми нашими словами"
+      }
+    },
+    {
+      "date": "2026-10-10",
+      "href": "#ai",
+      "title": {
+        "en": "AI practice",
+        "nl": "Oefenen met AI",
+        "pl": "Trening z AI",
+        "ru": "Тренировка с ИИ"
+      },
+      "sub": {
+        "en": "10 minutes of talking in ChatGPT or Gemini",
+        "nl": "10 minuten praten in ChatGPT of Gemini",
+        "pl": "10 minut rozmowy w ChatGPT albo Gemini",
+        "ru": "10 минут разговора в ChatGPT или Gemini"
+      }
+    },
+    {
+      "date": "2026-10-09",
+      "href": "words/",
+      "zh": "学过的字",
+      "title": {
+        "en": "Our characters",
+        "nl": "Onze karakters",
+        "pl": "Nasze znaki",
+        "ru": "Наши иероглифы"
+      },
+      "sub": {
+        "en": "Sound for every character from class",
+        "nl": "Geluid bij elk karakter uit de les",
+        "pl": "Dźwięk do każdego znaku z lekcji",
+        "ru": "Звук для каждого иероглифа с уроков"
+      }
+    },
+    {
+      "date": "2026-10-08",
+      "href": "pinyin/game/#game",
+      "title": {
+        "en": "Pinyin game",
+        "nl": "Pinyin-spel",
+        "pl": "Gra pinyin",
+        "ru": "Игра с пиньинем"
+      },
+      "sub": {
+        "en": "313 words: tones and letters",
+        "nl": "313 woorden: tonen en letters",
+        "pl": "313 słów: tony i litery",
+        "ru": "313 слов: тоны и буквы"
+      }
+    }
+  ],
+  "print": {
+    "all": "print/hehechinese-eten-drinken-alle-4.pdf",
+    "sheets": [
+      {
+        "href": "print/hehechinese-1-groenten-vegetables.pdf",
+        "img": "print/hehechinese-1-groenten-vegetables.webp",
+        "title": {
+          "en": "Vegetables",
+          "nl": "Groenten",
+          "pl": "Warzywa",
+          "ru": "Овощи"
+        }
+      },
+      {
+        "href": "print/hehechinese-2-fruit.pdf",
+        "img": "print/hehechinese-2-fruit.webp",
+        "title": {
+          "en": "Fruit",
+          "nl": "Fruit",
+          "pl": "Owoce",
+          "ru": "Фрукты"
+        }
+      },
+      {
+        "href": "print/hehechinese-3-eten-food.pdf",
+        "img": "print/hehechinese-3-eten-food.webp",
+        "title": {
+          "en": "Food",
+          "nl": "Eten",
+          "pl": "Jedzenie",
+          "ru": "Еда"
+        }
+      },
+      {
+        "href": "print/hehechinese-4-drinken-drinks.pdf",
+        "img": "print/hehechinese-4-drinken-drinks.webp",
+        "title": {
+          "en": "Drinks",
+          "nl": "Drinken",
+          "pl": "Napoje",
+          "ru": "Напитки"
+        }
       }
     ]
   }

@@ -15,20 +15,31 @@ body.gaming .lx{display:none}
 .lmean{font-size:1.1rem;font-weight:600}
 .lhint{margin:0 auto 12px;color:var(--ink-soft);font-size:.95rem}
 
-/* 生字 strip: tone-coloured tiles */
+/* 生字 strip: tiles in the tone colour — colours, border, hover and focus are the shared .ztile/.zi rules in theme.css */
 .zis{margin-bottom:18px}
 .zirow{display:flex;flex-wrap:wrap;gap:8px}
-.zi{appearance:none;border:2px solid transparent;border-radius:14px;min-width:3.6rem;padding:6px 8px 5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;color:var(--ink);background:#EEF1F3}
-.zi .zih{font-family:var(--cjk);font-size:1.75rem;font-weight:700;line-height:1.15}
-.zi .zip{font-family:var(--py);font-size:.86rem;font-weight:700}
-.zi.z1{background:#FDF0DF}.zi.z1 .zip{color:var(--t1)}
-.zi.z2{background:#E3F3EA}.zi.z2 .zip{color:var(--t2)}
-.zi.z3{background:#E4EDFB}.zi.z3 .zip{color:var(--t3)}
-.zi.z4{background:#FBE7E3}.zi.z4 .zip{color:var(--t4)}
-.zi.z0 .zip{color:var(--t0)}
-.zi:hover{border-color:#9EBBD2}
-.zi.playing{border-color:var(--ink);box-shadow:0 0 0 3px var(--glow)}
-.zi:focus-visible,.pbtn:focus-visible,.snd:focus-visible,.lcard:focus-visible,.bcard:focus-visible,.lnav a:focus-visible,.resume:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.zi{appearance:none;border-radius:14px;min-width:3.6rem;padding:6px 8px 5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0}
+.zi .zih{font-size:1.75rem;line-height:1.15}
+.zi .zip{font-family:var(--py);font-size:.86rem;font-weight:700;line-height:1.25;color:var(--tc)}
+.zi.playing{border-color:var(--tc);box-shadow:0 0 0 3px var(--glow)}
+.pbtn:focus-visible,.snd:focus-visible,.lcard:focus-visible,.bcard:focus-visible,.lnav a:focus-visible,.resume:focus-visible,.lbook:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+
+/* lesson header: small cover + book name and lesson number, both lead to the book page */
+.lhead{display:flex;gap:14px;align-items:flex-start}
+.lhead > div{min-width:0}
+.lcover{flex:none;line-height:0;border-radius:4px;transition:transform .12s ease}
+.lcover:hover{transform:translateY(-2px)}
+.cover.cv-xs{font-size:6.4px}
+a.lkick{display:inline-block;text-decoration:none;color:var(--ink-soft)}
+a.lkick:hover{color:var(--ink);text-decoration:underline}
+a.lkick .cjk{color:var(--ink)}
+
+/* "also in …": words this lesson shares with a lesson of another book */
+.also{margin:0 auto 14px;display:flex;flex-direction:column;gap:6px}
+.also p{margin:0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;background:#F3FAF6;border:2px solid #D7EBDF;border-radius:14px;padding:8px 12px;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
+.also b{font-family:var(--cjk);color:var(--ink);font-size:1.05rem}
+.also a{color:var(--ink);font-weight:700}
+.also a .cjk{font-weight:700}
 
 /* sentences with pinyin */
 .says{margin-top:22px}

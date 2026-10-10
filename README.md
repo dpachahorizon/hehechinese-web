@@ -299,3 +299,18 @@ theme.js / runner.js: wrong answers never sound like the right one (他 她 它)
 character from `books/strokes/u<code point>.json` — unmodified files of hanzi-writer-data 2.0.1 (Make Me a Hanzi; derived
 from Arphic fonts, Arphic Public License: `books/strokes/ARPHICPL.TXT` must stay next to the data). Only the characters we
 teach are copied, by build-books.py, from `../HeHeChinese/03-materialy/ksiazki/strokes/`. Credits: /credits/ "Stroke order".
+
+## Home page (new layout, October 2026)
+
+`index.html` renders, in this order: hero + one-line pitch (`content.json → tagline`) → **找课本 · Which book?** (books that work,
+with covers, from `books/shelf.js`; a phone that already opened a lesson sees **Your books** with "Pick up where you stopped" —
+localStorage `hh-books`, written by assets/book.js) → this week's theme next to **新 · New on the site** (`content.json → news`:
+date, title, sub, href, `new`) → 随时练 topics (`items`) → 玩一玩 (`games`) → **课本 · Lesson by lesson** (every lesson as a chip) →
+关于 About → 手机上 (assets/app.js) → **打印 · Print at home** (`content.json → print`; PDFs and thumbnails in `/print/`) → footer.
+
+- Theme of the week: `themes[].since` = the day the teacher picked it. 14 days later the frame takes a theme by rotation, says
+  "Picked for this week" and hides the homework, until somebody sets a new `since`.
+- "Your book is not here? Tell us" posts to Netlify Forms `ksiazka` (hidden twin at the bottom of index.html).
+- A new book appears on the home page by itself: build-books.py writes `books/shelf.js` from its `BOOKS` list.
+- Rybbit events: `book_pick` (book, from), `book_missing`, `print_pdf`, `write_try`.
+- Character tiles: `.ztile` (/words/) and `.zi` (生字 strip of a lesson) share one rule block in theme.css (`--tc` = tone colour).

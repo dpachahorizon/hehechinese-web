@@ -13,11 +13,13 @@
 <meta name="apple-mobile-web-app-title" content="héhéChinese">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>héhéChinese · 和合中文</title>
-<meta name="description" content="Things we are making to learn Mandarin.">
+<meta name="description" content="Free Mandarin practice for young children: every word with sound, games to review, book lessons with pictures — checked by a teacher.">
 <script src="assets/lang.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Baloo+2:wght@500;600;700&family=Nunito:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E4%B8%AD%E6%96%87&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/book.css?v=3">
 <style>
   :root{
     --sky:#E9F1F8;
@@ -133,6 +135,106 @@
   @media (prefers-reduced-motion:reduce){.tlink,.card{transition:none}a.tlink:hover,a.card:hover{transform:none}}
   footer{margin-top:40px;border-top:2px dashed var(--line);padding-top:16px;
     font-size:.85rem;color:var(--ink-soft);line-height:1.5}
+
+  /* ---------- new home page (Oct 2026): which book → this week + news → topics → games → shelf → about → phone → print ---------- */
+  .says .pitch{display:block;font-size:.86em;color:#34506B;margin-top:4px;font-weight:600}
+  .cjk{font-family:var(--cjk)}
+  .lab2{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  .lab2 .cjk{letter-spacing:0;margin-right:.4em;font-size:.95rem}
+  .box{background:var(--paper);border:2px solid var(--line);border-radius:24px;padding:20px 22px 22px;margin-bottom:30px}
+  .box h2{margin:2px 0 4px;font-size:1.9rem;line-height:1.12}
+  .box h2 .cjk{margin-right:.35em}
+  .box .lead{margin:0 0 6px;color:var(--ink-soft);font-weight:600;line-height:1.4}
+  .pick{border:3px solid #2C6FD1}
+  .pick .lab2{color:#2C6FD1}
+  .btiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:12px}
+  .btile{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none;color:inherit;background:#FBFDFF;
+    transition:border-color .15s,transform .15s,box-shadow .15s;min-height:112px}
+  a.btile:hover{border-color:#2C6FD1;transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,50,79,.08)}
+  .btile:focus-visible,.chip:focus-visible,.pickup:focus-visible,.other:focus-visible,.psheet:focus-visible,.pall:focus-visible,.nrow:focus-visible,.linkbtn:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+  .btile .t{font-size:1.2rem}
+  .btile.nobook{border-style:dashed}
+  .btile .noico{width:60px;height:60px;border-radius:14px;background:var(--sky);display:flex;align-items:center;justify-content:center;flex:none}
+  .pick .missing{margin:12px 0 0;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
+  .linkbtn{appearance:none;border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;cursor:pointer}
+  .bform{display:none;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .bform.open{display:flex}
+  .bform input{flex:1 1 220px;font:inherit;font-weight:600;border:2px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--ink);min-width:0}
+  .bform button{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:9px 18px;cursor:pointer}
+  .bform .ok{flex-basis:100%;font-weight:700;color:#1E8E52}
+  /* your books (returning visitor) */
+  .yhead{display:flex;align-items:center;gap:10px}
+  .yhead .linkbtn{margin-left:auto;font-size:.9rem}
+  .ybook{display:flex;align-items:center;gap:14px;margin-top:8px}
+  .ybook .t{font-size:1.25rem}
+  .pickup{display:flex;align-items:center;gap:12px;margin-top:12px;background:#2C6FD1;color:#fff;text-decoration:none;border-radius:16px;padding:12px 16px;min-height:56px}
+  .pickup small{display:block;font-size:.82rem;font-weight:700;opacity:.92}
+  .pickup b{display:block;font-size:1.15rem}
+  .pickup .go,.other .go{margin-left:auto;font-size:1.4rem;font-weight:700;flex:none}
+  .other{display:flex;align-items:center;gap:12px;margin-top:8px;border:2px solid var(--line);border-radius:16px;padding:8px 12px;text-decoration:none;color:inherit;min-height:56px}
+  .other small{display:block;font-size:.82rem;font-weight:700;color:var(--ink-soft)}
+  .other b{display:block;font-size:1.02rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:999px;padding:5px 14px 5px 5px;background:#FBFDFF;text-decoration:none;color:inherit;
+    font-weight:700;font-size:.9rem;min-height:44px}
+  .chip:hover{border-color:#2C6FD1}
+  .chip .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--sky);font-weight:700;font-size:.9rem;flex:none}
+  .chip.last{border-color:var(--glow);background:#FFF6DC}
+  .chip.last .num{background:var(--glow)}
+  @media (max-width:640px){ .yours .chips{flex-wrap:nowrap;overflow-x:auto;margin-left:-22px;margin-right:-22px;padding:0 22px 4px} .yours .chip{flex:none} }
+  /* this week + news side by side */
+  .row2{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;margin-bottom:30px}
+  .row2 > .theme{flex:999 1 560px;min-width:0;margin-bottom:0}
+  .row2 > .news{flex:1 1 300px;min-width:0;margin-bottom:0}
+  .row2 > .hh-tip{flex:1 1 100%;margin:0}
+  .tprint{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 14px;border-radius:16px;border:2px dashed var(--line);text-decoration:none;color:inherit}
+  .tprint:hover{border-color:#9EBBD2}
+  .tprint img{width:34px;height:48px;object-fit:cover;border:1px solid var(--line);border-radius:4px;flex:none}
+  .pdf{flex:none;margin-left:auto;background:var(--ink);color:#fff;font-weight:700;border-radius:999px;padding:5px 14px;font-size:.9rem;white-space:nowrap}
+  .nrow{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);text-decoration:none;color:inherit}
+  .nrow:hover .t{text-decoration:underline}
+  .nrow .date{flex:none;width:3.5rem;font-size:.8rem;font-weight:700;color:var(--ink-soft);padding-top:3px}
+  .nrow .t{font-size:1rem}
+  .nrow .t .cjk{color:var(--ink-soft);font-size:.9rem;margin-left:.3em}
+  .nrow .new{background:#1E8E52;color:#fff;border-radius:999px;padding:1px 7px;font-size:.68rem;margin-left:.4em;vertical-align:2px;font-weight:700}
+  .news .more{margin-top:8px;font-size:.9rem}
+  .news .nrow.extra{display:none}
+  .news.all .nrow.extra{display:flex}
+  .news.all .more{display:none}
+  .sec{scroll-margin-top:80px}
+  .cover.cv-mini{font-size:4.4px}
+  .btile .cover,.ybook .cover,.other .cover{flex:none}
+  .cards{margin-bottom:30px}
+  /* shelf */
+  .brow{display:flex;gap:16px;padding:16px 0;border-bottom:1px dashed var(--line)}
+  .brow:last-of-type{border-bottom:0}
+  .brow > div{flex:1;min-width:0}
+  .brow .bname{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .brow .bname a{font-size:1.25rem;font-weight:700;text-decoration:none;color:inherit}
+  .brow .bname a:hover{text-decoration:underline}
+  .brow .cover{font-size:6.4px}
+  .shelf .note{margin:10px 0 0;font-size:.88rem;font-weight:600;color:var(--ink-soft);line-height:1.45}
+  /* about */
+  .about{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+  .about .txt{flex:3 1 420px;min-width:0}
+  .about p{margin:6px 0 0;font-size:1.05rem;font-weight:600;line-height:1.5}
+  .about p.small{font-size:.95rem;color:var(--ink-soft)}
+  .facts{flex:2 1 280px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .facts div{background:var(--sky);border-radius:14px;padding:12px 14px}
+  .facts .t,.facts .s{display:block}
+  /* print at home */
+  .phead{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .phead > div{flex:1 1 420px;min-width:0}
+  .pall{flex:none;display:inline-flex;align-items:center;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 20px;min-height:44px}
+  .psheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:16px;margin-top:16px}
+  .psheet{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+  .psheet img{display:block;width:100%;aspect-ratio:210/297;object-fit:cover;border:2px solid var(--line);border-radius:8px;background:#fff}
+  .psheet:hover img{border-color:#9EBBD2}
+  .psheet .cap{display:flex;align-items:center;gap:8px}
+  .psheet .dl{margin-left:auto;font-weight:700;font-size:1.1rem}
+  .print .next{margin:12px 0 0;font-size:.88rem;font-weight:600;color:var(--ink-soft)}
+  .box[id],.theme,.games{scroll-margin-top:80px}
+  @media (max-width:640px){ .box,.theme,.games{padding:16px 16px 18px;border-radius:20px} .box h2,.theme h2,.games h2{font-size:1.55rem} .btile{min-height:0} }
 </style>
 </head>
 <body>
@@ -141,38 +243,73 @@
   <header class="hero">
     <h1 class="vh" id="title">héhéChinese · 和合中文</h1>
     <div class="banner">
-      <p class="says"><span class="cjk" lang="zh-Hans" title="hé hé zhōng wén">和合中文</span><span data-en="We learn Chinese together, and in tune." data-nl="We leren samen Chinees, in harmonie." data-pl="Uczymy się chińskiego razem i w zgodzie." data-ru="Учим китайский вместе и в ладу.">We learn Chinese together, and in tune.</span></p>
+      <p class="says"><span class="cjk" lang="zh-Hans" title="hé hé zhōng wén">和合中文</span><span data-en="We learn Chinese together, and in tune." data-nl="We leren samen Chinees, in harmonie." data-pl="Uczymy się chińskiego razem i w zgodzie." data-ru="Учим китайский вместе и в ладу.">We learn Chinese together, and in tune.</span><span class="pitch" id="pitch"></span></p>
       <img class="kids" src="img/hero-kids-1.webp" srcset="img/hero-kids-1-800.webp 800w, img/hero-kids-1.webp 1600w" sizes="(max-width:1120px) 100vw, 1080px" width="1600" height="893" alt="">
     </div>
   </header>
 
-  <section class="theme" id="theme" hidden></section>
-  <section class="games" id="games" hidden></section>
-  <h2 class="sec" id="always" hidden><span class="cjk" lang="zh-Hans">随时练</span><span data-en="Practise any time" data-nl="Oefen wanneer je wilt" data-pl="Ćwicz, kiedy chcesz" data-ru="Занимайся, когда хочешь">Practise any time</span></h2>
+  <!-- 找课本 · Which book? — or, for a phone that already picked one, "Your books" (localStorage hh-books, written by assets/book.js) -->
+  <section class="box pick" id="books" hidden></section>
+
+  <div class="row2">
+    <section class="theme" id="theme" hidden></section>
+    <section class="box news" id="news" hidden></section>
+  </div>
+
+  <h2 class="sec" id="topics" hidden><span class="cjk" lang="zh-Hans">随时练</span><span data-en="Topics, any time" data-nl="Onderwerpen, wanneer je wilt" data-pl="Tematy, kiedy chcesz" data-ru="Темы — в любое время">Topics, any time</span></h2>
   <main class="cards" id="cards"></main>
+
+  <section class="games" id="games" hidden></section>
+
+  <section class="box shelf" id="shelf" hidden></section>
+
+  <section class="box about" id="about">
+    <div class="txt">
+      <div class="lab2"><span class="cjk" lang="zh-Hans">关于</span><span data-en="About this site" data-nl="Over deze site" data-pl="O tej stronie" data-ru="Об этом сайте">About this site</span></div>
+      <p data-html data-en="A dad in the Netherlands makes it for his children, Helena and Henryk, and every child learning Chinese with them. Their teacher &lt;span class=&quot;cjk&quot; lang=&quot;zh-Hans&quot;&gt;刘老师&lt;/span&gt; checks the words, the pinyin and the sound." data-nl="Een vader in Nederland maakt deze site voor zijn kinderen, Helena en Henryk, en voor elk kind dat samen met hen Chinees leert. Hun juf &lt;span class=&quot;cjk&quot; lang=&quot;zh-Hans&quot;&gt;刘老师&lt;/span&gt; controleert de woorden, de pinyin en het geluid." data-pl="Stronę robi tata z Holandii dla swoich dzieci, Heleny i Henryka, i dla każdego dziecka, które uczy się z nimi chińskiego. Ich nauczycielka &lt;span class=&quot;cjk&quot; lang=&quot;zh-Hans&quot;&gt;刘老师&lt;/span&gt; sprawdza słowa, pinyin i nagrania." data-ru="Сайт делает папа из Нидерландов для своих детей, Хелены и Хенрика, и для всех детей, которые учат вместе с ними китайский. Их учительница &lt;span class=&quot;cjk&quot; lang=&quot;zh-Hans&quot;&gt;刘老师&lt;/span&gt; проверяет слова, пиньинь и звук.">A dad in the Netherlands makes it for his children, Helena and Henryk, and every child learning Chinese with them. Their teacher <span class="cjk" lang="zh-Hans">刘老师</span> checks the words, the pinyin and the sound.</p>
+      <p class="small" data-en="Teachers: every page has its own link, so you can send any lesson or game straight to your class group." data-nl="Leerkrachten: elke pagina heeft een eigen link, dus je kunt elke les of elk spel zo naar je klasgroep sturen." data-pl="Nauczyciele: każda strona ma własny link, więc każdą lekcję albo grę można wysłać prosto do grupy klasowej." data-ru="Учителям: у каждой страницы своя ссылка — любой урок или игру можно отправить прямо в группу класса.">Teachers: every page has its own link, so you can send any lesson or game straight to your class group.</p>
+    </div>
+    <div class="facts">
+      <div><span class="t" data-en="Free" data-nl="Gratis" data-pl="Za darmo" data-ru="Бесплатно">Free</span><span class="s" data-en="for every family" data-nl="voor elk gezin" data-pl="dla każdej rodziny" data-ru="для каждой семьи">for every family</span></div>
+      <div><span class="t" data-en="No ads" data-nl="Geen reclame" data-pl="Bez reklam" data-ru="Без рекламы">No ads</span><span class="s" data-en="and no accounts" data-nl="en geen accounts" data-pl="i bez kont" data-ru="и без регистрации">and no accounts</span></div>
+      <div><span class="t" data-en="Every word with sound" data-nl="Elk woord met geluid" data-pl="Każde słowo z dźwiękiem" data-ru="Каждое слово со звуком">Every word with sound</span><span class="s" data-en="tones checked by a teacher" data-nl="tonen nagekeken door een juf" data-pl="tony sprawdza nauczycielka" data-ru="тоны проверяет учительница">tones checked by a teacher</span></div>
+      <div><span class="t" data-en="4 languages" data-nl="4 talen" data-pl="4 języki" data-ru="4 языка">4 languages</span><span class="s">EN · NL · PL · RU</span></div>
+    </div>
+  </section>
 
   <!-- 手机上 · On your phone: install + notifications, filled by assets/app.js (hidden when there is nothing to show) -->
   <section class="hh-app" id="hh-app" hidden></section>
 
+  <section class="box print" id="print" hidden style="margin-top:30px"></section>
+
   <footer id="foot"></footer>
 </div>
 
-<!-- Netlify Forms finds forms only in static HTML at deploy time. This hidden twin registers the
-     "translation mistake" form that assets/lang.js opens on every page. Keep the field names in sync. -->
+<!-- Netlify Forms finds forms only in static HTML at deploy time. These hidden twins register the "translation mistake" form
+     that assets/lang.js opens on every page, and the "missing book" form of this page. Keep the field names in sync. -->
 <form name="tlumaczenie" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input type="hidden" name="form-name" value="tlumaczenie">
   <input name="page"><input name="lang"><input name="item"><input name="current">
   <textarea name="suggestion"></textarea><input name="who"><input name="bot-field">
 </form>
+<form name="ksiazka" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="ksiazka">
+  <input name="book"><input name="lang"><input name="bot-field">
+</form>
 
+<script src="books/shelf.js?v=1"></script>
 <script>
 const CARDS = document.getElementById("cards");
+const BOOKS = window.HH_BOOKS || [];
 
 function esc(s){
   return String(s == null ? "" : s)
     .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
     .replace(/"/g,"&quot;");
 }
+function T(v){ return window.HH ? HH.t(v) : (v && typeof v === "object" ? v.en : v); }
+function L4(a){ return T({en:a[0], nl:a[1], pl:a[2], ru:a[3]}); }
+function track(name, props){ try { if(window.HH && HH.track) HH.track(name, props); } catch(e){} }
 
 // "icon" is either an emoji or a path to a picture (e.g. "img/countries.svg");
 // "emoji" is the fallback if the picture fails to load.
@@ -183,6 +320,83 @@ function iconHtml(it){
          ' data-e="' + esc(it.emoji || "📄") + '" onerror="this.parentNode.textContent=this.getAttribute(\'data-e\')">';
 }
 
+/* ---------- 找课本 · Which book? / Your books ---------- */
+function myBooks(){
+  let o = {};
+  try { o = JSON.parse(localStorage.getItem("hh-books") || "{}") || {}; } catch(e){}
+  const out = [];
+  BOOKS.forEach(function(b){
+    const st = o[b.id];
+    if(!st) return;
+    const les = b.lessons.filter(function(l){ return l.id === st.l; })[0];
+    if(les) out.push({book: b, lesson: les, t: st.t || 0});
+  });
+  out.sort(function(a, c){ return c.t - a.t; });
+  return out;
+}
+let pickMode = "";          // "" = decide from localStorage, "choose" = show the tiles although a book is remembered
+function renderPick(){
+  const box = document.getElementById("books");
+  if(!BOOKS.length){ box.hidden = true; return; }
+  const mine = pickMode === "choose" ? [] : myBooks();
+  let h = "";
+  if(mine.length){
+    const m = mine[0];
+    h += '<div class="yours"><div class="yhead"><span class="lab2">' + esc(T({en:"Your books", nl:"Jouw boeken", pl:"Twoje książki", ru:"Ваши учебники"})) + '</span>' +
+         '<button type="button" class="linkbtn" id="pchange">' + esc(T({en:"Change", nl:"Wijzig", pl:"Zmień", ru:"Изменить"})) + '</button></div>' +
+         '<div class="ybook">' + m.book.cover.xs + '<span class="titles"><span class="t cjk">' + esc(m.book.name) + '</span><span class="s">' + esc(L4(m.book.meta)) + '</span></span></div>' +
+         '<a class="pickup" href="books/' + m.book.id + '/' + m.lesson.id + '/" data-book="' + m.book.id + '"><span><small>' +
+         esc(T({en:"Pick up where you stopped", nl:"Ga verder waar je was", pl:"Wróć tam, gdzie skończyliście", ru:"Продолжить с того же места"})) + '</small><b>' +
+         esc(L4(m.lesson.label)) + ' · <span class="cjk">' + esc(m.lesson.zh) + '</span></b></span><span class="go" aria-hidden="true">→</span></a>';
+    mine.slice(1).forEach(function(o){
+      h += '<a class="other" href="books/' + o.book.id + '/' + o.lesson.id + '/" data-book="' + o.book.id + '">' + o.book.cover.xs.replace("cv-xs", "cv-xs cv-mini") +
+           '<span><small><span class="cjk">' + esc(o.book.name) + '</span></small><b>' + esc(L4(o.lesson.label)) + ' · <span class="cjk">' + esc(o.lesson.zh) + '</span></b></span>' +
+           '<span class="go" aria-hidden="true">→</span></a>';
+    });
+    h += '<div class="chips">';
+    m.book.lessons.forEach(function(l){
+      h += '<a class="chip' + (l.id === m.lesson.id ? ' last' : '') + '" href="books/' + m.book.id + '/' + l.id + '/"><span class="num cjk">' + esc(l.no) + '</span><span class="cjk">' + esc(l.zh) + '</span></a>';
+    });
+    h += '</div></div>';
+  } else {
+    h += '<div class="lab2">' + esc(T({en:"Start here", nl:"Begin hier", pl:"Zacznij tutaj", ru:"Начните здесь"})) + '</div>' +
+         '<h2><span class="cjk" lang="zh-Hans">找课本</span>' + esc(T({en:"Which book is your child learning from?", nl:"Uit welk boek leert je kind?", pl:"Z której książki uczy się Twoje dziecko?", ru:"По какому учебнику занимается ребёнок?"})) + '</h2>' +
+         '<div class="btiles">';
+    BOOKS.forEach(function(b){
+      h += '<a class="btile" href="books/' + b.id + '/" data-book="' + b.id + '">' + b.cover.xs + '<span class="titles"><span class="t cjk">' + esc(b.name) + '</span>' +
+           '<span class="s">' + esc(L4(b.meta)) + '</span></span></a>';
+    });
+    h += '<a class="btile nobook" href="#topics" data-book="none"><span class="noico" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#16324F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.5c-.8.4-1.1 1-1.1 1.8M12 17h.01"/></svg></span>' +
+         '<span class="titles"><span class="t">' + esc(T({en:"No book", nl:"Geen boek", pl:"Bez książki", ru:"Без учебника"})) + '</span><span class="s">' +
+         esc(T({en:"Topics and games", nl:"Onderwerpen en spelletjes", pl:"Tematy i gry", ru:"Темы и игры"})) + '</span></span></a></div>';
+  }
+  h += '<p class="missing">' + esc(T({en:"Your book is not here?", nl:"Staat je boek er niet bij?", pl:"Nie ma Twojej książki?", ru:"Нет вашего учебника?"})) +
+       ' <button type="button" class="linkbtn" id="btell">' + esc(T({en:"Tell us which one", nl:"Laat weten welk boek", pl:"Napisz, której", ru:"Напишите, какого"})) + '</button> ' +
+       esc(T({en:"and we will add it.", nl:"en we voegen het toe.", pl:"— dodamy ją.", ru:"— мы его добавим."})) + '</p>' +
+       '<form class="bform" id="bform"><input id="bname" maxlength="120" autocomplete="off" aria-label="' + esc(T({en:"Name of the book", nl:"Naam van het boek", pl:"Tytuł książki", ru:"Название учебника"})) +
+       '" placeholder="' + esc(T({en:"Name of the book, volume", nl:"Naam van het boek, deel", pl:"Tytuł książki, tom", ru:"Название учебника, том"})) + '">' +
+       '<button type="submit">' + esc(T({en:"Send", nl:"Verstuur", pl:"Wyślij", ru:"Отправить"})) + '</button><span class="ok" id="bok" hidden></span></form>';
+  box.innerHTML = h;
+  box.hidden = false;
+  const ch = document.getElementById("pchange");
+  if(ch) ch.addEventListener("click", function(){ pickMode = "choose"; renderPick(); });
+  const links = box.querySelectorAll("[data-book]");
+  for(let i = 0; i < links.length; i++) links[i].addEventListener("click", function(){ track("book_pick", {book: this.getAttribute("data-book"), from: "home"}); });
+  document.getElementById("btell").addEventListener("click", function(){ const f = document.getElementById("bform"); f.classList.add("open"); try { document.getElementById("bname").focus(); } catch(e){} });
+  document.getElementById("bform").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    const v = (document.getElementById("bname").value || "").trim();
+    if(!v) return;
+    const data = {"form-name": "ksiazka", book: v, lang: (window.HH && HH.lang) || "", "bot-field": ""};
+    const body = Object.keys(data).map(function(k){ return encodeURIComponent(k) + "=" + encodeURIComponent(data[k]); }).join("&");
+    const ok = document.getElementById("bok");
+    const done = function(){ ok.textContent = T({en:"Thank you! We read every message.", nl:"Dank je! We lezen elk bericht.", pl:"Dziękujemy! Czytamy każdą wiadomość.", ru:"Спасибо! Мы читаем каждое сообщение."}); ok.hidden = false; document.getElementById("bname").value = ""; };
+    try { fetch("/", {method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: body}).then(done, done); } catch(e){ done(); }
+    track("book_missing", {});
+  });
+}
+
+/* ---------- this week ---------- */
 function homeworkHtml(hw){
   if(!hw || !hw.href) return "";
   return '<a class="hw" href="' + esc(hw.href) + '"><span class="hw-ico">' + esc(hw.emoji || "📝") + '</span>' +
@@ -190,23 +404,65 @@ function homeworkHtml(hw){
     '<span class="t"><span class="cjk">' + esc(T(hw.title)) + '</span></span>' +
     (hw.sub ? '<span class="s">' + esc(T(hw.sub)) + '</span>' : '') + '</span><span class="hw-go" aria-hidden="true">→</span></a>';
 }
-
-function renderTheme(themes){
-  const t = (themes || []).filter(function(x){ return x.current; })[0];
-  if(!t) return;
+// The teacher's theme stays for 14 days after "since". After that the frame picks a theme by itself (one per week, in turn),
+// says "Picked for this week" and drops the homework — nobody has to remember to change it every week.
+function pickTheme(themes){
+  const list = (themes || []).filter(function(x){ return x && x.links; });
+  const cur = list.filter(function(x){ return x.current; })[0] || list[0];
+  if(!cur) return null;
+  let days = 0;
+  try { days = (Date.now() - new Date(cur.since + "T00:00:00").getTime()) / 864e5; } catch(e){}
+  if(!cur.since || !(days > 14)) return {t: cur, auto: false};
+  const week = Math.floor(Date.now() / (7 * 864e5));
+  return {t: list[week % list.length], auto: true};
+}
+function renderTheme(themes, print){
+  const pk = pickTheme(themes);
+  if(!pk) return;
+  const t = pk.t;
   const box = document.getElementById("theme");
-  let h = '<div class="lab">' + esc(T(t.label)) + '</div>' +
+  let h = '<div class="lab">' + esc(pk.auto ? T({en:"Picked for this week", nl:"Gekozen voor deze week", pl:"Wybrane na ten tydzień", ru:"Выбрано на эту неделю"}) : T(t.label)) + '</div>' +
           '<h2><span class="cjk">' + esc(t.zh) + '</span>' + esc(T(t.title)) + '</h2>' +
-          homeworkHtml(t.homework) + '<div class="tlinks">';
+          (pk.auto ? "" : homeworkHtml(t.homework)) + '<div class="tlinks">';
   (t.links || []).forEach(function(l){
     h += '<a class="tlink" href="' + esc(l.href) + '"><span class="icon">' + iconHtml(l) + '</span>' +
          '<span class="titles"><span class="t">' + esc(T(l.title)) + '</span>' +
          (l.zh ? '<span class="zh">' + esc(l.zh) + '</span>' : '') +
          (l.sub ? '<span class="s">' + esc(T(l.sub)) + '</span>' : '') + '</span></a>';
   });
-  box.innerHTML = h + '</div>';
+  h += '</div>';
+  if(t.print && print && print.sheets && print.sheets.length){
+    h += '<a class="tprint" href="' + esc(t.print.href || "#print") + '"><img src="' + esc(print.sheets[0].img) + '" alt="" width="34" height="48" decoding="async">' +
+         '<span class="titles"><span class="t"><span class="cjk">打印</span> ' + esc(T({en:"Print at home", nl:"Thuis printen", pl:"Wydruki do domu", ru:"Печатаем дома"})) + '</span>' +
+         (t.print.sub ? '<span class="s">' + esc(T(t.print.sub)) + '</span>' : '') + '</span><span class="pdf">PDF ↓</span></a>';
+  }
+  box.innerHTML = h;
   box.hidden = false;
-  document.getElementById("always").hidden = false;
+}
+
+/* ---------- 新 · New on the site ---------- */
+const MONTHS = {en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], nl:["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"],
+                pl:["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"], ru:["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"]};
+function shortDate(iso){
+  const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || ""); if(!m) return "";
+  return (+m[3]) + " " + T({en:MONTHS.en[m[2]-1], nl:MONTHS.nl[m[2]-1], pl:MONTHS.pl[m[2]-1], ru:MONTHS.ru[m[2]-1]});
+}
+function renderNews(news){
+  const box = document.getElementById("news");
+  if(!news || !news.length){ box.hidden = true; return; }
+  const SHOW = 5;
+  let h = '<div class="lab2"><span class="cjk" lang="zh-Hans">新</span>' + esc(T({en:"New on the site", nl:"Nieuw op de site", pl:"Nowe na stronie", ru:"Новое на сайте"})) + '</div>';
+  news.forEach(function(n, i){
+    h += '<a class="nrow' + (i >= SHOW ? ' extra' : '') + '" href="' + esc(n.href) + '"><span class="date">' + esc(shortDate(n.date)) + '</span>' +
+         '<span class="titles"><span class="t">' + esc(T(n.title)) + (n.zh ? '<span class="cjk">' + esc(n.zh) + '</span>' : '') +
+         (n["new"] ? '<span class="new">' + esc(T({en:"NEW", nl:"NIEUW", pl:"NOWE", ru:"НОВОЕ"})) + '</span>' : '') + '</span>' +
+         (n.sub ? '<span class="s">' + esc(T(n.sub)) + '</span>' : '') + '</span></a>';
+  });
+  if(news.length > SHOW) h += '<button type="button" class="linkbtn more" id="nmore">' + esc(T({en:"All updates →", nl:"Alle updates →", pl:"Wszystkie nowości →", ru:"Все обновления →"})) + '</button>';
+  box.innerHTML = h;
+  box.hidden = false;
+  const m = document.getElementById("nmore");
+  if(m) m.addEventListener("click", function(){ box.classList.add("all"); });
 }
 
 function renderGames(gm){
@@ -240,7 +496,54 @@ function renderGames(gm){
   box.hidden = false;
 }
 
-function T(v){ return window.HH ? HH.t(v) : (v && typeof v === "object" ? v.en : v); }
+/* ---------- 课本 · Lesson by lesson ---------- */
+function renderShelf(){
+  const box = document.getElementById("shelf");
+  if(!BOOKS.length){ box.hidden = true; return; }
+  let h = '<div class="lab2">' + esc(T({en:"Books and lessons", nl:"Boeken en lessen", pl:"Książki i lekcje", ru:"Учебники и уроки"})) + '</div>' +
+          '<h2><span class="cjk" lang="zh-Hans">课本</span>' + esc(T({en:"Lesson by lesson", nl:"Les voor les", pl:"Lekcja po lekcji", ru:"Урок за уроком"})) + '</h2>' +
+          '<p class="lead">' + esc(T({en:"Pick your lesson: every word with sound, pictures and a game.", nl:"Kies je les: elk woord met geluid, plaatjes en een spel.", pl:"Wybierz lekcję: każde słowo z dźwiękiem, obrazkiem i grą.", ru:"Выберите урок: каждое слово со звуком, картинкой и игрой."})) + '</p>';
+  BOOKS.forEach(function(b){
+    h += '<div class="brow"><a href="books/' + b.id + '/" data-book="' + b.id + '" aria-label="' + esc(b.name) + '" style="line-height:0;flex:none">' + b.cover.s + '</a><div>' +
+         '<div class="bname"><a class="cjk" href="books/' + b.id + '/" data-book="' + b.id + '">' + esc(b.name) + '</a><span class="s">' + esc(L4(b.meta)) + '</span></div><div class="chips">';
+    b.lessons.forEach(function(l){
+      h += '<a class="chip" href="books/' + b.id + '/' + l.id + '/"><span class="num cjk">' + esc(l.no) + '</span><span class="cjk">' + esc(l.zh) + '</span></a>';
+    });
+    h += '</div></div></div>';
+  });
+  h += '<p class="note">' + esc(T({en:"We show the lesson words, not pages from the books, and we are not connected to the publishers. More books are on the way.",
+        nl:"We tonen de woorden uit de lessen, geen pagina's uit de boeken, en we zijn niet verbonden aan de uitgevers. Er komen meer boeken bij.",
+        pl:"Pokazujemy słowa z lekcji, nie strony z książek, i nie jesteśmy związani z wydawcami. Kolejne książki są w drodze.",
+        ru:"Мы показываем слова уроков, а не страницы учебников, и не связаны с издательствами. Скоро появятся другие учебники."})) + '</p>';
+  box.innerHTML = h;
+  box.hidden = false;
+  const links = box.querySelectorAll("[data-book]");
+  for(let i = 0; i < links.length; i++) links[i].addEventListener("click", function(){ track("book_pick", {book: this.getAttribute("data-book"), from: "shelf"}); });
+}
+
+/* ---------- 打印 · Print at home ---------- */
+function renderPrint(pr){
+  const box = document.getElementById("print");
+  if(!pr || !pr.sheets || !pr.sheets.length){ box.hidden = true; return; }
+  let h = '<div class="phead"><div><div class="lab2">' + esc(T({en:"Downloads", nl:"Downloads", pl:"Do pobrania", ru:"Скачать"})) + '</div>' +
+          '<h2><span class="cjk" lang="zh-Hans">打印</span>' + esc(T({en:"Print at home", nl:"Thuis printen", pl:"Wydruki do domu", ru:"Печатаем дома"})) + '</h2>' +
+          '<p class="lead">' + esc(T({en:"One A4 sheet per topic for the fridge or the folder: pictures, characters, pinyin in tone colours and the theme's sentences. Scan the QR code to hear every word.",
+            nl:"Eén A4 per onderwerp voor op de koelkast of in de map: plaatjes, karakters, pinyin in toonkleuren en de zinnen van het thema. Scan de QR-code om elk woord te horen.",
+            pl:"Jedna kartka A4 na temat, na lodówkę albo do segregatora: obrazki, znaki, pinyin w kolorach tonów i zdania z tematu. Zeskanuj kod QR, żeby usłyszeć każde słowo.",
+            ru:"Один лист A4 на тему — на холодильник или в папку: картинки, иероглифы, пиньинь в цветах тонов и фразы темы. Отсканируйте QR-код, чтобы услышать каждое слово."})) + '</p></div>';
+  if(pr.all) h += '<a class="pall" href="' + esc(pr.all) + '" download>' + esc(T({en:"All 4 in one PDF ↓", nl:"Alle 4 in één PDF ↓", pl:"Wszystkie 4 w jednym PDF ↓", ru:"Все 4 в одном PDF ↓"})) + '</a>';
+  h += '</div><div class="psheets">';
+  pr.sheets.forEach(function(sh){
+    h += '<a class="psheet" href="' + esc(sh.href) + '" download><img src="' + esc(sh.img) + '" alt="" width="331" height="468" loading="lazy" decoding="async">' +
+         '<span class="cap"><span class="titles"><span class="t">' + esc(T(sh.title)) + '</span><span class="s">A4 · PDF</span></span><span class="dl" aria-hidden="true">↓</span></span></a>';
+  });
+  h += '</div><p class="next">' + esc(T({en:"Next: one sheet for every book lesson on this site.", nl:"Binnenkort: één blad voor elke boekles op deze site.", pl:"Wkrótce: jedna kartka do każdej lekcji z książek na tej stronie.", ru:"Скоро: по листу на каждый урок из учебников на этом сайте."})) + '</p>';
+  box.innerHTML = h;
+  box.hidden = false;
+  const links = box.querySelectorAll("a[download]");
+  for(let i = 0; i < links.length; i++) links[i].addEventListener("click", function(){ track("print_pdf", {file: this.getAttribute("href")}); });
+}
+
 const FOOT = {
   en: 'Made by a dad with help from their teacher <span class="cjk" lang="zh-Hans">刘老师</span>, for Helena, Henryk and all the children learning Chinese with them. · <a href="credits/">Credits</a>',
   nl: 'Gemaakt door een vader, met hulp van hun juf <span class="cjk" lang="zh-Hans">刘老师</span>, voor Helena, Henryk en alle kinderen die samen met hen Chinees leren. · <a href="credits/">Verantwoording</a>',
@@ -251,10 +554,16 @@ let DATA = null;
 function render(data){
   DATA = data;
   CARDS.innerHTML = "";
-  try { renderTheme(data.themes); } catch(e){}
+  try { document.getElementById("pitch").textContent = data.tagline ? T(data.tagline) : ""; } catch(e){}
+  try { renderPick(); } catch(e){}
+  try { renderTheme(data.themes, data.print); } catch(e){}
+  try { renderNews(data.news); } catch(e){}
   try { renderGames(data.games); } catch(e){}
+  try { renderShelf(); } catch(e){}
+  try { renderPrint(data.print); } catch(e){}
 
   const items = (data.items || []).filter(function(it){ return !it.hidden; });
+  document.getElementById("topics").hidden = !items.length;
 
   items.forEach(function(it){
     const status = it.status || "idea";
@@ -284,6 +593,7 @@ function fallback(msg){
   CARDS.innerHTML =
     '<a class="card" href="countries/"><span class="icon">🌍</span><span class="titles">' +
     '<span class="t">Countries in Chinese</span><span class="s">59 countries with audio</span></span></a>';
+  try { renderPick(); renderShelf(); } catch(e){}
   document.getElementById("foot").textContent = msg;
 }
 
