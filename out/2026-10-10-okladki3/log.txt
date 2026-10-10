@@ -1,0 +1,4 @@
+zw1-swing-a-1 gemini-3.1-flash-image-preview: ok
+zw1-swing-a-2 gemini-3.1-flash-image-preview: ok
+zw1-swing-b-1 gemini-3.1-flash-image-preview: ok
+zw1-swing-b-2 gemini-3.1-flash-image-preview: ok
