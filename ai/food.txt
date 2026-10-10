@@ -1,0 +1,72 @@
+# héhéChinese — Theme 吃和喝 — food (吃的)
+Source: hehechinese.com. Simplified characters, pinyin with tone marks; 一 and 不 written as pronounced in sentences.
+
+## Theme 吃和喝 — food (吃的)
+- 西蓝花 xī lán huā — broccoli
+- 菠菜 bō cài — spinach
+- 西红柿 xī hóng shì — tomato
+- 白菜 bái cài — Chinese cabbage
+- 茄子 qié zi — aubergine
+- 芹菜 qín cài — celery
+- 洋葱 yáng cōng — onion
+- 生菜 shēng cài — lettuce
+- 青椒 qīng jiāo — green pepper
+- 蘑菇 mó gu — mushroom
+- 萝卜 luó bo — radish
+- 黄瓜 huáng guā — cucumber
+- 豆角儿 dòu jiǎor — green beans
+- 胡萝卜 hú luó bo — carrot
+- 红薯 hóng shǔ — sweet potato
+- 葱 cōng — spring onion
+- 蒜 suàn — garlic
+- 土豆 tǔ dòu — potato
+- 青菜 qīng cài — greens
+- 苹果 píng guǒ — apple
+- 杏 xìng — apricot
+- 葡萄 pú tao — grapes
+- 菠萝 bō luó — pineapple
+- 梨 lí — pear
+- 草莓 cǎo méi — strawberry
+- 桃 táo — peach
+- 芒果 máng guǒ — mango
+- 香蕉 xiāng jiāo — banana
+- 橘子 jú zi — mandarin
+- 猕猴桃 mí hóu táo — kiwi
+- 木瓜 mù guā — papaya
+- 西瓜 xī guā — watermelon
+- 柚子 yòu zi — pomelo
+- 李子 lǐ zi — plum
+- 柠檬 níng méng — lemon
+- 荔枝 lì zhī — lychee
+- 樱桃 yīng tao — cherries
+- 哈密瓜 hā mì guā — honeydew melon
+- 面包 miàn bāo — bread
+- 香肠 xiāng cháng — sausage
+- 饼干 bǐng gān — biscuit
+- 米饭 mǐ fàn — rice
+- 面条 miàn tiáo — noodles
+- 汤 tāng — soup
+- 豆腐 dòu fu — tofu
+- 饺子 jiǎo zi — dumplings
+- 三明治 sān míng zhì — sandwich
+- 汉堡 hàn bǎo — hamburger
+- 薯条 shǔ tiáo — chips · fries
+- 热狗 rè gǒu — hot dog
+- 沙拉 shā lā — salad
+- 果酱 guǒ jiàng — jam
+- 麦片 mài piàn — oats · cereal
+- 比萨饼 bǐ sà bǐng — pizza
+- 意大利面 yì dà lì miàn — spaghetti
+- 鸡蛋 jī dàn — egg
+- 鱼 yú — fish
+- 包子 bāo zi — steamed bun
+- 蛋糕 dàn gāo — cake
+- 冰淇淋 bīng qí lín — ice cream
+
+## Sentence patterns
+- 你想吃什么？ — What do you want to eat?
+- 我想吃面包。 — I want to eat bread.
+- 你想吃面包还是米饭？ — Do you want bread or rice?
+- 我喜欢吃水果。 — I like eating fruit.
+- 你喜欢吃什么蔬菜？ — Which vegetables do you like?
+- 我喜欢吃西红柿。 — I like tomatoes.

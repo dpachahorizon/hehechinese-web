@@ -1,0 +1,23 @@
+# héhéChinese — Theme 吃和喝 — drinks (喝的)
+Source: hehechinese.com. Simplified characters, pinyin with tone marks; 一 and 不 written as pronounced in sentences.
+
+## Theme 吃和喝 — drinks (喝的)
+- 牛奶 niú nǎi — milk
+- 果汁 guǒ zhī — fruit juice
+- 汽水 qì shuǐ — soft drink
+- 水 shuǐ — water
+- 豆浆 dòu jiāng — soy milk
+- 茶 chá — tea
+- 咖啡 kā fēi — coffee
+- 可乐 kě lè — cola
+- 酸奶 suān nǎi — yoghurt
+- 奶茶 nǎi chá — milk tea
+- 橙汁 chéng zhī — orange juice
+- 柠檬水 níng méng shuǐ — lemonade
+- 热巧克力 rè qiǎo kè lì — hot chocolate
+
+## Sentence patterns
+- 你想喝什么？ — What do you want to drink?
+- 我想喝牛奶。 — I want to drink milk.
+- 你喝水还是喝果汁？ — Do you drink water or juice?
+- 我喝水。 — I drink water.
