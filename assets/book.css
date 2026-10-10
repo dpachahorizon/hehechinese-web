@@ -94,3 +94,64 @@ body.gaming .lx{display:none}
   .lnav b{font-size:1.05rem}
   .pbtn{flex:1 1 100%}
 }
+
+/* ---------- book covers, our own interpretation (not scans): colour, layout and title like the real book so a parent
+   recognises it; our own illustration; title and volume number are set by the page. Everything is in em:
+   the size class sets font-size, a cover is always 10em x 14em. ---------- */
+.cover{position:relative;display:inline-block;flex:none;width:10em;height:14em;font-size:12px;border-radius:.25em .55em .55em .25em;overflow:hidden;
+  box-shadow:0 .12em .35em rgba(22,50,79,.28), inset .22em 0 .3em -.18em rgba(0,0,0,.35);background:#fff;color:#16324F;line-height:1;text-align:center;user-select:none}
+.cover.cv-s{font-size:9px}.cover.cv-m{font-size:12px}.cover.cv-l{font-size:20px}.cover.cv-xl{font-size:28px}
+.cover > *{position:absolute;margin:0;white-space:nowrap}
+.cover img{display:block}
+.cover .cjk{font-family:var(--cjk)}
+
+/* 《幼儿汉语》: flat colour per volume, leafy green frame, number in a yellow oval, red title with a white edge, picture cards */
+.cv-youer{background:
+  radial-gradient(circle at 30% 30%, #49C34D 0 34%, transparent 36%) 0 0/.62em .62em,
+  radial-gradient(circle at 70% 75%, #1C8A2B 0 30%, transparent 32%) .31em .2em/.62em .62em, #2FA63A}
+.cv-youer .cv-panel{left:.5em;top:.5em;right:.5em;bottom:.5em;border-radius:.2em;background:var(--vol,#FFC928)}
+.cv-y1{--vol:#FFC928}.cv-y2{--vol:#F58BE2}.cv-y3{--vol:#A5EC4E}
+.cv-youer .cv-num{left:50%;top:1em;width:1.7em;height:1.05em;margin-left:-.85em;border-radius:50%;background:#FFEE4D;box-shadow:0 0 0 .07em #16324F;
+  font:700 .95em/1.1 Georgia,"Times New Roman",serif;color:#16324F}
+.cv-youer .cv-num b{font-size:1em;line-height:1.1}
+.cv-youer .cv-latin{left:0;right:0;top:2.75em;font-family:var(--ui);font-weight:700;font-size:.82em;letter-spacing:.04em;color:#fff;
+  text-shadow:.06em 0 0 #5B6B2E,-.06em 0 0 #5B6B2E,0 .06em 0 #5B6B2E,0 -.06em 0 #5B6B2E,.05em .05em 0 #5B6B2E,-.05em .05em 0 #5B6B2E,.05em -.05em 0 #5B6B2E,-.05em -.05em 0 #5B6B2E}
+.cv-youer .cv-title{left:0;right:0;top:1.85em;font-family:var(--cjk);font-weight:700;font-size:1.95em;letter-spacing:.06em;color:#E8231A;
+  text-shadow:.045em 0 0 #fff,-.045em 0 0 #fff,0 .045em 0 #fff,0 -.045em 0 #fff,.035em .035em 0 #fff,-.035em .035em 0 #fff,.035em -.035em 0 #fff,-.035em -.035em 0 #fff,.08em .09em .02em rgba(0,0,0,.25)}
+.cv-youer .cv-art{left:.8em;right:.8em;bottom:.8em;top:5.9em}
+.cv-youer .cv-art img,.cv-zw .cv-art img{width:100%;height:100%;object-fit:contain}
+
+/* 《汉语拼音》: cream cover sprinkled with pale letters, green latin title, yellow Chinese title, blue field with letters */
+.cv-py{background:#F5F2E7;font-family:var(--py)}
+.cv-py .cv-l{font-weight:700;color:#B9D36A}
+.cv-py .cv-g{color:#C9C7C2}
+.cv-py .cv-tag{left:50%;top:.55em;transform:translateX(-50%);white-space:nowrap;font-family:var(--cjk);font-weight:700;font-size:.42em;letter-spacing:.12em;color:#fff;background:#C8A72C;padding:.25em .7em}
+.cv-py .cv-latin{left:0;right:0;top:1.75em;font-family:Georgia,"Times New Roman",serif;font-size:.78em;letter-spacing:.12em;color:#3F8A3A}
+.cv-py .cv-title{left:0;right:0;top:1.4em;font-family:var(--cjk);font-weight:700;font-size:1.9em;letter-spacing:.04em;color:#FFD21F;
+  text-shadow:.05em .06em 0 #A8641A,.03em .03em 0 #A8641A}
+.cv-py .cv-field{left:2em;top:5.1em;width:6.3em;height:7.4em;background:#789FD4;box-shadow:.05em .08em .12em rgba(0,0,0,.25)}
+.cv-py .cv-field span{position:absolute;font-weight:700;font-size:1em;color:#fff;text-shadow:.04em .05em .05em rgba(0,0,0,.25)}
+.cv-py .cv-art{width:2.5em;height:2.5em}
+.cv-py .cv-art img{width:100%;height:100%;object-fit:contain}
+
+/* 《中文》 小学·欧洲版: white cover, brush title with a red volume seal, "CHINESE", children playing outdoors below */
+.cv-zw{background:#fff;box-shadow:0 .12em .35em rgba(22,50,79,.28), inset 0 0 0 .05em #E3E8EC, inset .22em 0 .3em -.18em rgba(0,0,0,.25)}
+.cv-zw .cv-ed{right:.6em;top:.55em;font-family:var(--cjk);font-weight:700;font-size:.4em;color:#7A8794;letter-spacing:.05em}
+.cv-zw .cv-title{left:0;right:.35em;top:.24em;font-family:"Ma Shan Zheng","Kaiti SC","STKaiti","KaiTi",var(--cjk);font-weight:400;font-size:3.5em;color:#111;letter-spacing:.02em}
+.cv-zw .cv-seal{right:3.1em;top:2.6em;width:1.4em;padding:.3em 0;border-radius:.16em;background:#C6261E;color:#fff;font-family:var(--cjk);font-weight:700;font-size:.55em;line-height:1.12;
+  display:flex;flex-direction:column;align-items:center}
+.cv-zw .cv-seal i{font-style:normal;display:block}
+.cv-zw .cv-latin{left:0;right:0;top:5.05em;font-family:Georgia,"Times New Roman",serif;font-size:.95em;letter-spacing:.06em;color:#8A5A2B}
+.cv-zw .cv-art{left:0;right:0;bottom:0;top:6.3em}
+.cv-zw .cv-art img{object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(transparent 4%,#000 34%);mask-image:linear-gradient(transparent 4%,#000 34%)}
+
+/* covers on the shelf and on a book page */
+.bcard.has-cover{flex-direction:row;gap:14px;align-items:flex-start;border-left-width:2px;border-radius:20px;min-height:0}
+.bcard.has-cover .binfo{display:flex;flex-direction:column;gap:2px;min-height:168px;flex:1}
+.bookhead{display:flex;gap:18px;align-items:flex-start}
+.covpick{max-width:1080px;margin:0 auto 26px;background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.covpick h2{margin:0 0 4px;font-size:1.2rem}
+.covpick p{margin:0 0 12px;color:var(--ink-soft);font-size:.92rem}
+.covrow{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end}
+.covrow figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.covrow figcaption{font-size:.8rem;font-weight:700;color:var(--ink-soft)}
