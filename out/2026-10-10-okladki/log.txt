@@ -1,0 +1,14 @@
+cover-zw1-1 gemini-3.1-flash-image-preview: ok
+cover-zw1-2 gemini-3.1-flash-image-preview: ok
+cover-yh1-1 gemini-3.1-flash-image-preview: ok
+cover-yh1-2 gemini-3.1-flash-image-preview: ok
+cover-yh2-1 gemini-3.1-flash-image-preview: ok
+cover-yh2-2 gemini-3.1-flash-image-preview: ok
+cover-yh3-1 gemini-3.1-flash-image-preview: ok
+cover-yh3-2 gemini-3.1-flash-image-preview: ok
+cover-py-pavilion-1 gemini-3.1-flash-image-preview: ok
+cover-py-pavilion-2 gemini-3.1-flash-image-preview: ok
+cover-py-bird-1 gemini-3.1-flash-image-preview: ok
+cover-py-bird-2 gemini-3.1-flash-image-preview: ok
+cover-py-bamboo-1 gemini-3.1-flash-image-preview: ok
+cover-py-bamboo-2 gemini-3.1-flash-image-preview: ok
