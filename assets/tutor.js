@@ -16,7 +16,7 @@
 (function(){
   "use strict";
   var HH = window.HH || (window.HH = {});
-  var TUTOR_V = 4;
+  var TUTOR_V = 5;
   var D = document;
 
   function T(v){ try { return HH.t ? HH.t(v) : v.en; } catch(e){ return v && v.en || ""; } }
@@ -81,7 +81,7 @@
   };
   var NAMES = {
     food: {en:"Food", nl:"Eten", pl:"Jedzenie", ru:"Еда"}, drinks: {en:"Drinks", nl:"Drinken", pl:"Napoje", ru:"Напитки"},
-    dialogues: {en:"Class posters", nl:"Klassenposters", pl:"Plakaty z lekcji", ru:"Плакаты с уроков"},
+    dialogues: {en:"Dialogues", nl:"Gesprekjes", pl:"Rozmówki", ru:"Диалоги"},
     words: {en:"Characters", nl:"Karakters", pl:"Znaki", ru:"Иероглифы"}, book2: {en:"Book 2", nl:"Boek 2", pl:"Podręcznik 2", ru:"Учебник 2"},
     pinyin: {en:"Pinyin", nl:"Pinyin", pl:"Pinyin", ru:"Пиньинь"}, countries: {en:"Countries", nl:"Landen", pl:"Kraje", ru:"Страны"}
   };
@@ -89,7 +89,7 @@
     food: {en:"words", nl:"woorden", pl:"słów", ru:"слов"}, drinks: {en:"drinks", nl:"drankjes", pl:"napojów", ru:"напитков"},
     words: {en:"characters", nl:"karakters", pl:"znaków", ru:"иероглифов"}, book2: {en:"words", nl:"woorden", pl:"słów", ru:"слов"},
     countries: {en:"countries", nl:"landen", pl:"krajów", ru:"стран"},
-    dialogues: {en:"the two posters with all dialogues", nl:"de twee posters met alle gesprekken", pl:"oba plakaty ze wszystkimi dialogami", ru:"оба плаката со всеми диалогами"},
+    dialogues: {en:"Have you eaten? Meals and times of day", nl:"Heb je al gegeten? Maaltijden en dagdelen", pl:"Jadłeś już? Posiłki i pory dnia", ru:"Ты уже поел? Еда и время дня"},
     pinyin: {en:"all sounds with their example words", nl:"alle klanken met voorbeeldwoorden", pl:"wszystkie dźwięki z przykładowymi słowami", ru:"все звуки с примерами слов"}
   };
   var BRIDGE = { en: "English", nl: "Dutch", pl: "Polish", ru: "Russian" };
@@ -225,7 +225,7 @@
   function gptHref(sc){ return ready() ? "https://chatgpt.com/?prompt=" + encodeURIComponent(text(sc || scope)) : "https://chatgpt.com/"; }
   var TOPIC = {
     all:{en:"everything",nl:"Alles",pl:"wszystko",ru:"Всё"}, food:{en:"food",nl:"Eten",pl:"jedzenie",ru:"Еда"},
-    drinks:{en:"drinks",nl:"Drinken",pl:"napoje",ru:"Напитки"}, dialogues:{en:"the class posters",nl:"Klassenposters",pl:"plakaty z lekcji",ru:"Плакаты с уроков"},
+    drinks:{en:"drinks",nl:"Drinken",pl:"napoje",ru:"Напитки"}, dialogues:{en:"dialogues",nl:"Gesprekjes",pl:"rozmówki",ru:"Диалоги"},
     words:{en:"characters",nl:"Karakters",pl:"znaki",ru:"Иероглифы"}, book2:{en:"book 2",nl:"Boek 2",pl:"podręcznik 2",ru:"Учебник 2"},
     pinyin:{en:"pinyin",nl:"Pinyin",pl:"pinyin",ru:"Пиньинь"}, countries:{en:"countries",nl:"Landen",pl:"kraje",ru:"Страны"}
   };

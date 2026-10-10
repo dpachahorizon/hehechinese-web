@@ -176,17 +176,17 @@
         },
         {
           "title": {
-            "en": "Class posters",
-            "nl": "Klassenposters",
-            "pl": "Plakaty z lekcji",
-            "ru": "Плакаты с уроков"
+            "en": "Dialogues",
+            "nl": "Gesprekjes",
+            "pl": "Rozmówki",
+            "ru": "Диалоги"
           },
           "zh": "你吃了吗？",
           "sub": {
-            "en": "The posters, with sound",
-            "nl": "De posters, met geluid",
-            "pl": "Plakaty z dźwiękiem",
-            "ru": "Плакаты со звуком"
+            "en": "Have you eaten? Meals and times of day",
+            "nl": "Heb je al gegeten? Maaltijden en dagdelen",
+            "pl": "Jadłeś już? Posiłki i pory dnia",
+            "ru": "Ты уже поел? Еда и время дня"
           },
           "href": "dialogues/",
           "icon": "",
