@@ -16,7 +16,7 @@
 (function(){
   "use strict";
   var HH = window.HH || (window.HH = {});
-  var TUTOR_V = 3;
+  var TUTOR_V = 4;
   var D = document;
 
   function T(v){ try { return HH.t ? HH.t(v) : v.en; } catch(e){ return v && v.en || ""; } }
@@ -185,7 +185,11 @@
       ".app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:16px;padding:12px 8px;font:inherit;cursor:pointer;color:#fff;" +
       "background:#16324F;box-shadow:0 3px 0 #0B1E31;text-decoration:none;text-align:center}" +
       ".app b{font-size:1.08rem;line-height:1.1}.app small{font-size:.76rem;font-weight:600;opacity:.8}.app.g{background:#2C6FD1;box-shadow:0 3px 0 #1C4E99}" +
-      ".apps.one{grid-template-columns:1fr}" +
+      ".dacts{display:flex;flex-direction:column;gap:10px;margin:0 0 12px}" +
+      ".dact{display:block;text-decoration:none;border-radius:16px;padding:13px 16px;background:#1E8E52;color:#fff;box-shadow:0 3px 0 #14683B}" +
+      ".dact:hover{background:#1A7D48}.dact b{display:block;font-size:1.1rem;line-height:1.15}.dact small{display:block;font-weight:600;font-size:.82rem;opacity:.85;margin-top:2px}" +
+      ".dact.alt{background:#fff;color:#16324F;border:2px solid #CFDEEA;box-shadow:0 3px 0 #CFDEEA}.dact.alt:hover{background:#F3F8FC}.dact.alt small{color:#5A748C;opacity:1}" +
+      ".dact[aria-disabled=true]{opacity:.5;pointer-events:none}" +
       ".app[aria-disabled=true]{opacity:.5;pointer-events:none}" +
       ".tsteps{margin:0 0 12px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}" +
       ".tsteps li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:.95rem;line-height:1.3}" +
@@ -218,19 +222,27 @@
     if(s === "dialogues" || s === "pinyin" || !n) return T(UNITS[s] || {en:""});
     return n + " " + T(UNITS[s]);
   }
-  function gptHref(){ return ready() ? "https://chatgpt.com/?prompt=" + encodeURIComponent(text(scope)) : "https://chatgpt.com/"; }
+  function gptHref(sc){ return ready() ? "https://chatgpt.com/?prompt=" + encodeURIComponent(text(sc || scope)) : "https://chatgpt.com/"; }
+  var TOPIC = {
+    all:{en:"everything",nl:"Alles",pl:"wszystko",ru:"Всё"}, food:{en:"food",nl:"Eten",pl:"jedzenie",ru:"Еда"},
+    drinks:{en:"drinks",nl:"Drinken",pl:"napoje",ru:"Напитки"}, dialogues:{en:"the class posters",nl:"Klassenposters",pl:"plakaty z lekcji",ru:"Плакаты с уроков"},
+    words:{en:"characters",nl:"Karakters",pl:"znaki",ru:"Иероглифы"}, book2:{en:"book 2",nl:"Boek 2",pl:"podręcznik 2",ru:"Учебник 2"},
+    pinyin:{en:"pinyin",nl:"Pinyin",pl:"pinyin",ru:"Пиньинь"}, countries:{en:"countries",nl:"Landen",pl:"kraje",ru:"Страны"}
+  };
+  var ACT = {en:"Practise {t} in ChatGPT", nl:"{t} oefenen in ChatGPT", pl:"Ćwicz {t} w ChatGPT", ru:"{t}: тренировка в ChatGPT"};
+  function actLabel(sc){ return T(ACT).split("{t}").join(T(TOPIC[sc] || TOPIC.all)); }
 
   function render(){
     if(!panel) return;
     var h = '<button type="button" class="tx" aria-label="' + esc(T(L.close)) + '">✕</button>' +
             '<h3>' + esc(T(L.title)) + '</h3><p class="lead">' + esc(T(L.lead)) + '</p>';
-    if(SCOPE){
+    if(touch && SCOPE){
       h += '<p class="lab">' + esc(T(L.what)) + '</p><div class="scopes">' +
         '<button type="button" class="scope' + (scope === SCOPE ? " on" : "") + '" data-s="' + SCOPE + '"><span class="dot"></span><span><b>' +
           esc(T(L.thisPage) + ": " + T(NAMES[SCOPE])) + '</b><small>' + esc(countLine(SCOPE)) + '</small></span></button>' +
         '<button type="button" class="scope' + (scope === "all" ? " on" : "") + '" data-s="all"><span class="dot"></span><span><b>' +
           esc(T(L.all)) + '</b><small>' + esc(T(L.allSub)) + '</small></span></button></div>';
-    } else {
+    } else if(touch){
       h += '<p class="homeall">' + esc(T(L.homeAll)) + '</p>';
     }
     if(touch){
@@ -248,10 +260,17 @@
           '<li><i>3</i><span>' + esc(T(L.step3)) + '</span></li></ol>';
       }
     } else {
+      // Desktop: ChatGPT only (Gemini has no voice mode in the browser — checked by Dave, Oct 2026).
+      // One button per scope; the button says what is practised. The link puts the text in ChatGPT's box.
       var dis = ready() ? "" : ' aria-disabled="true"';
-      // Gemini has no voice mode on desktop (checked by Dave, Oct 2026): ChatGPT only here; Gemini stays on phones
-      h += '<div class="apps one">' +
-        '<a class="app c" data-a="desk" data-app="chatgpt" href="' + esc(gptHref()) + '" target="_blank" rel="noopener"' + dis + '><b>ChatGPT</b><small>' + esc(T(L.open)) + '</small></a></div>';
+      var list = SCOPE ? [SCOPE, "all"] : ["all"];
+      h += '<div class="dacts">';
+      for(var i = 0; i < list.length; i++){
+        var sc = list[i];
+        h += '<a class="dact' + (i ? " alt" : "") + '" data-a="desk" data-app="chatgpt" data-s2="' + sc + '" href="' + esc(gptHref(sc)) + '" target="_blank" rel="noopener"' + dis + '>' +
+          '<b>' + esc(actLabel(sc)) + '</b><small>' + esc(sc === "all" ? T(L.allSub) : countLine(sc)) + '</small></a>';
+      }
+      h += '</div>';
       if(lastApp === "chatgpt")
         h += '<div class="tmsg"><b>' + esc(T(L.gptDone)) + '</b>' + esc(T(L.gptNext)) + '<small>' + esc(T(L.gptEmpty)) + key() + '.</small></div>';
       else if(lastApp === "gemini")
@@ -288,6 +307,7 @@
     } else if(a === "desk"){
       if(!ready()){ e.preventDefault(); return; }
       var app = el.getAttribute("data-app");
+      if(el.getAttribute("data-s2")) scope = el.getAttribute("data-s2");
       if(app === "chatgpt") el.href = gptHref();
       var ok2 = copyText(text(scope));     // ChatGPT: backup if the box stays empty; Gemini: the only way in
       lastApp = app; if(!ok2 && app === "gemini") state = "manual";
