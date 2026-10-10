@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@500;600;700&family=Nunito:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/theme.css?v=5">
-<link rel="stylesheet" href="/assets/book.css?v=1">
+<link rel="stylesheet" href="/assets/book.css?v=2">
 </head>
 <body class="lesson">
 <header>
@@ -51,6 +51,13 @@
 <main class="grid" id="grid"></main>
 <section class="game" id="game" hidden></section>
 
+<section class="lx write" id="write" data-lib="/assets/hanzi-writer-3.7.2.min.js">
+  <h2><span class="cjk">写一写</span> <span data-en="Write it" data-nl="Schrijf het" data-pl="Napisz to" data-ru="Напиши">Write it</span></h2>
+  <div class="wrow"><button type="button" class="wch cjk" data-c="孩">孩</button></div>
+  <div class="wbox"><div class="wstage" id="wstage"><span class="whint"><span data-en="Tap a character to see how it is written." data-nl="Tik op een teken om te zien hoe je het schrijft." data-pl="Dotknij znaku, żeby zobaczyć, jak się go pisze." data-ru="Нажми на иероглиф, чтобы увидеть, как он пишется.">Tap a character to see how it is written.</span></span></div>
+  <div class="wctl"><button type="button" class="pbtn run" id="wplay" disabled><span data-en="▶ Show the strokes" data-nl="▶ Laat de streken zien" data-pl="▶ Pokaż kreski" data-ru="▶ Показать черты">▶ Show the strokes</span></button><button type="button" class="pbtn" id="wtry" disabled><span data-en="✎ Now you: trace it" data-nl="✎ Nu jij: trek het over" data-pl="✎ Teraz ty: narysuj palcem" data-ru="✎ Теперь ты: обведи">✎ Now you: trace it</span></button><span class="wmsg" id="wmsg"></span></div></div>
+</section>
+
 <section class="lx sounds" id="sounds">
   <h2><span class="cjk">拼音</span> <span data-en="Sounds of this lesson" data-nl="Klanken van deze les" data-pl="Dźwięki z tej lekcji" data-ru="Звуки этого урока">Sounds of this lesson</span></h2>
   <div class="sndrow"><a class="snd" href="/pinyin/a/">a</a><a class="snd" href="/pinyin/o/">o</a><a class="snd" href="/pinyin/e/">e</a><a class="snd" href="/pinyin/i/">i</a><a class="snd" href="/pinyin/u/">u</a><a class="snd" href="/pinyin/v/">ü</a></div>
@@ -79,6 +86,6 @@ window.LESSON = {"book": "zhongwen-1", "id": "l4", "zh": "拼音复习1", "label
 window.PAGE = {"audio":true,"audioV":"1","audioBase":"/","imgBase":"/","rounds":10,"options":6,"kinds":["pics","chars"],"cats":[["w","词语","cí yǔ","Words","Woorden","Słowa","Слова"],["c","生字","shēng zì","Characters","Karakters","Znaki","Иероглифы"]],"words":[["pinyin/audio/hai2zi5","孩子",[["hái",2],["zi",5]],"child","kind","","w","img/e/children-crossing.svg","dziecko",null,"ребёнок"],["pinyin/audio/nv3hai2","女孩",[["nǚ",3],["hái",2]],"girl","meisje","","w","img/e/girl.svg","dziewczynka",null,"девочка"],["books/audio/hai2","孩",[["hái",2]],"child","kind","","c","img/e/child.svg","dziecko",null,"ребёнок"]],"sentences":[]};
 </script>
 <script src="/assets/theme.js?v=5"></script>
-<script src="/assets/book.js?v=1"></script>
+<script src="/assets/book.js?v=2"></script>
 </body>
 </html>

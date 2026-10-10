@@ -112,3 +112,7 @@
 
 /books/img/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Stroke order data (Arphic Public License, unmodified files) for 写一写
+/books/strokes/*
+  Cache-Control: public, max-age=31536000, immutable

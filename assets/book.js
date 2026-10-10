@@ -39,6 +39,64 @@
     if(/#game/.test(location.hash)) sync("game");
   } catch(e){}
 
+  /* ---------- 写一写: stroke order. Hanzi Writer (MIT) is loaded on the first tap; stroke data: /books/strokes/ (Arphic Public License) ---------- */
+  try {
+    var WS = document.getElementById("write"), stage = document.getElementById("wstage");
+    if(WS && stage){
+      var writer = null, wchar = "", libState = 0, waiting = [];
+      var wplay = document.getElementById("wplay"), wtry = document.getElementById("wtry"), wmsg = document.getElementById("wmsg");
+      var lib = function(cb){
+        if(window.HanziWriter) return cb();
+        waiting.push(cb);
+        if(libState) return;
+        libState = 1;
+        var sc = document.createElement("script");
+        sc.src = WS.getAttribute("data-lib");
+        sc.onload = function(){ var q = waiting; waiting = []; for(var i=0;i<q.length;i++){ try { q[i](); } catch(e){} } };
+        sc.onerror = function(){ libState = 0; waiting = []; };
+        document.head.appendChild(sc);
+      };
+      var loadChar = function(ch, done){
+        try {
+          var x = new XMLHttpRequest();
+          x.open("GET", "/books/strokes/u" + ch.charCodeAt(0).toString(16) + ".json");
+          x.onload = function(){ try { if(x.status === 200) done(JSON.parse(x.responseText)); } catch(e){} };
+          x.send();
+        } catch(e){}
+      };
+      var showChar = function(ch){
+        lib(function(){
+          try {
+            stage.innerHTML = ""; wmsg.textContent = "";
+            var size = Math.max(180, Math.min(256, (stage.clientWidth || 260) - 4));
+            wchar = ch;
+            writer = window.HanziWriter.create(stage, ch, {
+              width: size, height: size, padding: 14, showOutline: true, showCharacter: false,
+              strokeColor: "#16324F", outlineColor: "#D5E1EC", radicalColor: "#16324F", drawingColor: "#D6452F", highlightColor: "#1E8E52",
+              strokeAnimationSpeed: 0.9, delayBetweenStrokes: 280, drawingWidth: 22, showHintAfterMisses: 2, charDataLoader: loadChar
+            });
+            wplay.disabled = false; wtry.disabled = false;
+            writer.animateCharacter();
+          } catch(e){}
+        });
+      };
+      var chips = WS.querySelectorAll(".wch");
+      for(var w=0;w<chips.length;w++) chips[w].addEventListener("click", function(){
+        for(var k=0;k<chips.length;k++) chips[k].setAttribute("aria-pressed", String(chips[k] === this));
+        showChar(this.getAttribute("data-c"));
+      });
+      wplay.addEventListener("click", function(){ try { wmsg.textContent = ""; writer.cancelQuiz(); writer.hideCharacter({duration: 0}); writer.animateCharacter(); } catch(e){} });
+      wtry.addEventListener("click", function(){
+        try {
+          wmsg.textContent = "";
+          writer.hideCharacter({duration: 0});
+          writer.quiz({ onComplete: function(){ try { wmsg.textContent = "★ " + t({en:"Well done!", nl:"Goed zo!", pl:"Brawo!", ru:"Молодец!"}); } catch(e){} } });
+          try { if(window.HH && HH.track) HH.track("write_try", {ch: wchar}); } catch(e){}
+        } catch(e){}
+      });
+    }
+  } catch(e){}
+
   /* ---------- your books: last lesson of each book ---------- */
   function load(){ try { return JSON.parse(localStorage.getItem("hh-books") || "{}") || {}; } catch(e){ return {}; } }
   function save(o){ try { localStorage.setItem("hh-books", JSON.stringify(o)); } catch(e){} }

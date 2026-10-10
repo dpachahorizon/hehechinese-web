@@ -294,3 +294,8 @@ colour, layout and title like the book, our own illustration from `studio` (`boo
 number typeset by the page, no publisher logo. `/books/okladki/` is an unlinked preview of all covers.
 
 theme.js / runner.js: wrong answers never sound like the right one (他 她 它) and, in picture mode, never share its picture.
+
+写一写 (stroke order) on lesson pages: `assets/hanzi-writer-3.7.2.min.js` (Hanzi Writer, MIT, loaded on the first tap) draws the
+character from `books/strokes/u<code point>.json` — unmodified files of hanzi-writer-data 2.0.1 (Make Me a Hanzi; derived
+from Arphic fonts, Arphic Public License: `books/strokes/ARPHICPL.TXT` must stay next to the data). Only the characters we
+teach are copied, by build-books.py, from `../HeHeChinese/03-materialy/ksiazki/strokes/`. Credits: /credits/ "Stroke order".
