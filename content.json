@@ -400,6 +400,24 @@
     "pl": "Darmowa nauka chińskiego dla małych dzieci: każde słowo z dźwiękiem, gry do powtórek, wszystko sprawdza nauczycielka.",
     "ru": "Бесплатная практика китайского для малышей: каждое слово со звуком, игры для повторения, всё проверяет учительница."
   },
+  "messages": [
+    {
+      "id": "welcome-2026-10",
+      "date": "2026-10-10",
+      "title": {
+        "en": "Why this site exists",
+        "nl": "Waarom deze site bestaat",
+        "pl": "Po co jest ta strona",
+        "ru": "Зачем этот сайт"
+      },
+      "body": {
+        "en": "Hi! I'm a dad of two children who learn Chinese with 刘老师. A lesson is only once a week. We want children to arrive ready: knowing the words, hearing the tones. Then the lesson can be about playing, celebrating what they can already do, and learning from the teacher. Five minutes here every day is enough. Everything is free and checked by the teacher. 加油！ — a dad",
+        "nl": "Hoi! Ik ben de vader van twee kinderen die Chinees leren bij 刘老师. Er is maar één les per week. We willen dat kinderen voorbereid naar de les komen: ze kennen de woorden en horen de tonen. Dan kan de les gaan over spelen, vieren wat ze al kunnen en leren van de juf. Elke dag vijf minuten hier is genoeg. Alles is gratis en nagekeken door de juf. 加油！ — een vader",
+        "pl": "Cześć! Jestem tatą dwojga dzieci, które uczą się chińskiego u 刘老师. Lekcja jest tylko raz w tygodniu. Chcemy, żeby dzieci przychodziły na nią przygotowane: znały słowa i słyszały tony. Wtedy lekcja może być zabawą, świętowaniem tego, co już umieją, i nauką od nauczycielki. Wystarczy pięć minut tutaj każdego dnia. Wszystko jest za darmo i sprawdzone przez nauczycielkę. 加油！ — tata",
+        "ru": "Привет! Я папа двоих детей, которые учат китайский у 刘老师. Урок бывает только раз в неделю. Мы хотим, чтобы дети приходили на него готовыми: знали слова и слышали тоны. Тогда на уроке можно играть, радоваться тому, что уже получается, и учиться у учительницы. Пяти минут здесь каждый день достаточно. Всё бесплатно и проверено учительницей. 加油！ — папа"
+      }
+    }
+  ],
   "news": [
     {
       "date": "2026-10-10",

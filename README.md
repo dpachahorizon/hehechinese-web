@@ -314,3 +314,8 @@ date, title, sub, href, `new`) → 随时练 topics (`items`) → 玩一玩 (`ga
 - A new book appears on the home page by itself: build-books.py writes `books/shelf.js` from its `BOOKS` list.
 - Rybbit events: `book_pick` (book, from), `book_missing`, `print_pdf`, `write_try`.
 - Character tiles: `.ztile` (/words/) and `.zi` (生字 strip of a lesson) share one rule block in theme.css (`--tc` = tone colour).
+- Banner = a disclosure (`<button aria-expanded>`), the same on phones and computers. First visit: open, with the newest
+  **message from a dad** under the slogan. From the second visit (localStorage `hh-home-seen`): a low strip, faded at the bottom,
+  that opens on a tap. `content.json → messages` (`id`, `date`, `title`, `body`, four languages); a red badge counts unread ones
+  (localStorage `hh-msg-read`); `/#msg-<id>` opens one message — use it in push notifications. Messages are rare and only for
+  things that matter; small news goes to `news`.
