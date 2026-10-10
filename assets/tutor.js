@@ -16,7 +16,7 @@
 (function(){
   "use strict";
   var HH = window.HH || (window.HH = {});
-  var TUTOR_V = 5;
+  var TUTOR_V = 6;
   var D = document;
 
   function T(v){ try { return HH.t ? HH.t(v) : v.en; } catch(e){ return v && v.en || ""; } }
@@ -31,6 +31,10 @@
   try { touch = matchMedia("(hover: none) and (pointer: coarse)").matches; } catch(e){}
   var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "");
   var isWeChat = /MicroMessenger/i.test(navigator.userAgent || "");
+  // ChatGPT voice in the browser: reliable in Chrome / Edge (and other Chromium browsers); Safari and Firefox often have
+  // no voice or no sound (Dave's own Safari test + user reports, Oct 2026). Warn only those, on desktop.
+  var UA = navigator.userAgent || "";
+  var weakBrowser = /Firefox\//.test(UA) ? "Firefox" : (/Safari\//.test(UA) && !/Chrome|Chromium|CriOS|Edg|OPR|Brave|Vivaldi/.test(UA)) ? "Safari" : "";
 
   var L = {
     btn:     {en:"AI practice", nl:"Oefenen met AI", pl:"Trening z AI", ru:"Тренировка с AI"},
@@ -71,6 +75,10 @@
               ru:"Используйте аккаунт родителя и будьте рядом. AI может ошибаться в тонах: образец — записи на этом сайте."},
     manual:  {en:"Copying is blocked here. Select all the text below and copy it:", nl:"Kopiëren werkt hier niet. Selecteer alle tekst hieronder en kopieer hem:",
               pl:"Tu kopiowanie jest zablokowane. Zaznacz cały tekst poniżej i skopiuj go:", ru:"Здесь копирование заблокировано. Выделите весь текст ниже и скопируйте:"},
+    browser: {en:"In {b}, ChatGPT voice mode often doesn't work. Open this page in Chrome or Edge, or use the ChatGPT app for your computer.",
+              nl:"In {b} werkt de spraakmodus van ChatGPT vaak niet. Open deze pagina in Chrome of Edge, of gebruik de ChatGPT-app voor je computer.",
+              pl:"W przeglądarce {b} tryb głosowy ChatGPT często nie działa. Otwórz tę stronę w Chrome albo Edge lub użyj aplikacji ChatGPT na komputer.",
+              ru:"В {b} голосовой режим ChatGPT часто не работает. Откройте эту страницу в Chrome или Edge или используйте приложение ChatGPT для компьютера."},
     wechat:  {en:"In WeChat the apps won't open: tap ⋯ (top right) → Open in browser.", nl:"In WeChat openen de apps niet: tik op ⋯ (rechtsboven) → Openen in browser.",
               pl:"W WeChacie aplikacje się nie otworzą: stuknij ⋯ (prawy górny róg) → Otwórz w przeglądarce.", ru:"В WeChat приложения не откроются: нажмите ⋯ (справа вверху) → Открыть в браузере."},
     loading: {en:"Loading…", nl:"Laden…", pl:"Ładuję…", ru:"Загрузка…"},
@@ -264,6 +272,7 @@
       // One button per scope; the button says what is practised. The link puts the text in ChatGPT's box.
       var dis = ready() ? "" : ' aria-disabled="true"';
       var list = SCOPE ? [SCOPE, "all"] : ["all"];
+      if(weakBrowser) h += '<p class="twarn">' + esc(T(L.browser).split("{b}").join(weakBrowser)) + '</p>';
       h += '<div class="dacts">';
       for(var i = 0; i < list.length; i++){
         var sc = list[i];
