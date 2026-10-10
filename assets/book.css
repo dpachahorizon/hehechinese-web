@@ -155,3 +155,8 @@ body.gaming .lx{display:none}
 .covrow{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end}
 .covrow figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
 .covrow figcaption{font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.bookhead > div{min-width:0}
+@media (max-width:560px){ .bookhead{gap:14px} .bookhead .cover{font-size:9px} }
+.shelfrow{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.bcard.has-cover b{font-size:1.45rem;white-space:nowrap}
+.bcard.has-cover .bsub{white-space:nowrap}

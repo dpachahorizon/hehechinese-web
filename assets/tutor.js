@@ -24,7 +24,7 @@
 
   var path = location.pathname;
   var SCOPE = /^\/food\//.test(path) ? "food" : /^\/drinks\//.test(path) ? "drinks" : /^\/dialogues\//.test(path) ? "dialogues" :
-              /^\/words\//.test(path) ? "words" : /^\/book2\//.test(path) ? "book2" : /^\/pinyin\//.test(path) ? "pinyin" :
+              /^\/words\//.test(path) ? "words" : /^\/(book2|books\/youer-hanyu-2)\//.test(path) ? "book2" : /^\/pinyin\//.test(path) ? "pinyin" :
               /^\/countries\//.test(path) ? "countries" : "";
   var isHome = /^\/(index\.html)?$/.test(path);
   var touch = false;

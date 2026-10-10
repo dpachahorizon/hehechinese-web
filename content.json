@@ -96,7 +96,7 @@
         "ru": "Все слова из учебника, урок за уроком. Нажми, чтобы услышать."
       },
       "icon": "img/book2.png",
-      "href": "book2/",
+      "href": "books/youer-hanyu-2/",
       "status": "live",
       "emoji": "📗",
       "zh": "幼儿汉语 2"
@@ -201,7 +201,7 @@
           },
           "zh": "你吃什么 · 我喝牛奶",
           "sub": "幼儿汉语 2",
-          "href": "book2/#lesson-3",
+          "href": "books/youer-hanyu-2/l3/",
           "icon": "img/book2.png",
           "emoji": "📗"
         }

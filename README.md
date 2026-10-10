@@ -285,6 +285,12 @@ A lesson page IS a theme page: `window.PAGE` in the theme.js format with `audioB
 are site paths (`books/audio/shan1yang2`, `book2/audio/shan1`). Filters = Words / Characters / More from this lesson.
 Nothing from the books themselves is published — no pages, texts, rhymes or illustrations, only the word lists.
 Twinkl cut-outs stay on /pinyin/; book pages use other pictures for the same words.
-First book: 《中文》 小学·欧洲版 1 (`/books/zhongwen-1/`, units 1–2 and lessons 1–8).
+Books so far: 《中文》 小学·欧洲版 1 (`/books/zhongwen-1/`, units 1–2 and lessons 1–8) and 《幼儿汉语》 2 (`/books/youer-hanyu-2/`, ten lessons;
+its word table is still `youer-hanyu-2/skrypty/words_v2.py`). The old page `/book2/` is gone: `_redirects` sends it to the new
+book page (`/book2/#lesson-3` lands on lesson 3), while `/book2/audio/` and `/book2/img/` stay — many pages use those files.
+
+Covers (`.cover` in book.css, `cover()` in build-books.py) are our own interpretation of the real covers, never scans:
+colour, layout and title like the book, our own illustration from `studio` (`books/img/cover-*.webp`), title and volume
+number typeset by the page, no publisher logo. `/books/okladki/` is an unlinked preview of all covers.
 
 theme.js / runner.js: wrong answers never sound like the right one (他 她 它) and, in picture mode, never share its picture.

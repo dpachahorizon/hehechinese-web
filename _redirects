@@ -1,6 +1,12 @@
 # Old address of the countries page — keep working for anyone who saved it.
 /flagi/*   /countries/:splat   301
 
+# 《幼儿汉语》 2 moved to the book pages (Oct 2026). Only the page: /book2/audio/ and /book2/img/ stay where they are
+# (words on many pages use those clips). A link to /book2/#lesson-3 lands on lesson 3 (assets/book.js).
+/book2             /books/youer-hanyu-2/   301
+/book2/            /books/youer-hanyu-2/   301
+/book2/index.html  /books/youer-hanyu-2/   301
+
 # Push functions live in netlify/; the publish dir is the repo root, so hide build files.
 /node_modules/*      /404   404!
 /netlify/*           /404   404!

@@ -49,6 +49,11 @@
       save(o);
     }
   } catch(e){}
+  /* old deep links: /book2/#lesson-3 is redirected to this book page and lands on the lesson itself */
+  try {
+    var hm = /lesson-(\d+)/.exec(location.hash || "");
+    if(B && hm && B.lessons["l" + hm[1]]){ location.replace("/books/" + B.id + "/l" + hm[1] + "/" + location.search); return; }
+  } catch(e){}
   try {
     if(B && B.id){
       var st = load()[B.id], box = document.getElementById("resume");
