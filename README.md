@@ -338,8 +338,8 @@ teach are copied, by build-books.py, from `../HeHeChinese/03-materialy/ksiazki/s
 ## Home page (new layout, October 2026)
 
 `index.html` renders, in this order: hero + one-line pitch (`content.json → tagline`) → **找课本 · Which book?** (books that work,
-with covers, from `books/shelf.js`; a phone that already opened a lesson sees **Your books** with "Pick up where you stopped" —
-localStorage `hh-books`, written by assets/book.js) → this week's theme next to **新 · New on the site** (`content.json → news`:
+with covers, from `books/shelf.js`; a phone that already chose a book sees **我的课本 · Your books**, one card per book —
+localStorage `hh-books`, see below) → this week's theme next to **新 · New on the site** (`content.json → news`:
 date, title, sub, href, `new`) → 随时练 topics (`items`) → 玩一玩 (`games`) → **课本 · Lesson by lesson** (every lesson as a chip) →
 关于 About → 手机上 (assets/app.js) → **打印 · Print at home** (`content.json → print`; PDFs and thumbnails in `/print/`) → footer.
 
@@ -347,7 +347,20 @@ date, title, sub, href, `new`) → 随时练 topics (`items`) → 玩一玩 (`ga
   "Picked for this week" and hides the homework, until somebody sets a new `since`.
 - "Your book is not here? Tell us" posts to Netlify Forms `ksiazka` (hidden twin at the bottom of index.html).
 - A new book appears on the home page by itself: build-books.py writes `books/shelf.js` from its `BOOKS` list.
-- Rybbit events: `book_pick` (book, from), `book_missing`, `print_pdf`, `write_try`, `book_continue` (book, lesson, first).
+- Rybbit events: `book_pick` (book, from), `book_missing`, `print_pdf`, `write_try`, `book_continue` (book, lesson, first; from the
+  home page also `from: "home"`), `book_lesson_pick` (book, lesson: a circle of the lesson path on the home page).
+- **我的课本 · Your books on the home page** (script in index.html, data from `books/shelf.js`: `color`, `line`, `start`): one card
+  for every chosen book — two columns on a computer, one under the other on a phone — in the book's colour like the header of
+  its page. Card: cover turned −4°, title + volume circle, one grey line; a full-width button ("Back to your lesson / Lesson 3 ·
+  你吃什么", or "Start with lesson 1 / 这是电脑" when no lesson was opened yet); the lesson path — circles with the lesson
+  numbers: current = yellow with the book-colour ring, lessons already opened on this device = pale book colour, the rest = grey
+  ring (26 px in one row on a 375 px phone; they wrap below that). Heading: 我的课本 + the pill "Change" on the right. Under the
+  cards: "+ Add a book" (only while there is a book left to add), "Your book is not here? Tell us", the note about publishers.
+  One book on a computer: the second column is a dashed card "Add a second book — for a brother or sister".
+- `hh-books` in localStorage (written by assets/book.js and this page) = `{<book>: {l: last lesson, seen: [lessons opened], t,
+  off}}`. A book is **chosen** when its page or one of its lessons is opened. "Change" / "+ Add a book" show the tiles again:
+  a tile opens the book (= chooses it); a chosen book has "Remove from this page" (`off: 1`, its history is kept). This is a
+  feature of the page on the device, not statistics — nothing of it is sent anywhere.
 - **Book page header** (`/books/<book>/`, `build_book()` in build-books.py + `.bkbox` in book.css — never by hand in the HTML):
   a frame in the book's colour like the title of a lesson (`--bk`, darker `--bkd`, 16 % glow `--bkg` from `bk_vars()`).
   Left: kicker "课本 · Textbook · volume 2", the Chinese title with the volume in a yellow circle (no circle for a book without

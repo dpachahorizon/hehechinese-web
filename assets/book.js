@@ -176,13 +176,17 @@
     }
   } catch(e){}
 
-  /* ---------- your books: last lesson of each book ---------- */
+  /* ---------- your books: last lesson of each book ----------
+     localStorage hh-books = {<book id>: {l: last lesson, seen: [lessons opened on this device], t: time, off: 1 = taken off the
+     home page by the parent}}. Opening a book page or a lesson puts the book on the home page (我的课本); "seen" colours the
+     lesson path there. A feature of the page on this device, not statistics: nothing of it leaves the phone. */
   function load(){ try { return JSON.parse(localStorage.getItem("hh-books") || "{}") || {}; } catch(e){ return {}; } }
   function save(o){ try { localStorage.setItem("hh-books", JSON.stringify(o)); } catch(e){} }
   try {
     if(L && L.book){
-      var o = load();
-      o[L.book] = {l: L.id, zh: L.zh, label: L.label, book: L.bookZh, t: Date.now()};
+      var o = load(), was = o[L.book] || {}, seen = was.seen && was.seen.slice ? was.seen.slice(0) : (was.l ? [was.l] : []);
+      if(seen.indexOf(L.id) < 0) seen.push(L.id);
+      o[L.book] = {l: L.id, zh: L.zh, label: L.label, book: L.bookZh, t: Date.now(), seen: seen};
       save(o);
     }
   } catch(e){}
@@ -196,7 +200,11 @@
      "You are here" (a row of its own above the picture, so it never covers the title). Rybbit: book_continue. */
   try {
     if(B && B.id){
-      var st = load()[B.id], go = document.getElementById("bkgo");
+      var all = load(), mine = all[B.id];
+      if(!mine || mine.off){                      // opening the book page = choosing the book (a card on the home page)
+        mine = mine || {}; delete mine.off; mine.t = Date.now(); all[B.id] = mine; save(all);
+      }
+      var st = mine, go = document.getElementById("bkgo");
       var known = !!(st && B.lessons[st.l] && B.back && B.back[st.l]);
       if(go){
         if(known){
