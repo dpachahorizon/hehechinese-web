@@ -191,20 +191,39 @@
     var hm = /lesson-(\d+)/.exec(location.hash || "");
     if(B && hm && B.lessons["l" + hm[1]]){ location.replace("/books/" + B.id + "/l" + hm[1] + "/" + location.search); return; }
   } catch(e){}
+  /* book page: the main button of the header says "Start with lesson 1" (written by build-books.py); when the phone remembers a
+     lesson of this book it becomes "Back to lesson 3 你吃什么", and that lesson's card gets the book-colour frame and the badge
+     "You are here" (a row of its own above the picture, so it never covers the title). Rybbit: book_continue. */
   try {
     if(B && B.id){
-      var st = load()[B.id], box = document.getElementById("resume");
-      if(st && B.lessons[st.l] && box){
-        var info = B.lessons[st.l];
-        var draw = function(){
-          box.href = "/books/" + B.id + "/" + st.l + "/";
-          box.innerHTML = '<span><small>' + esc(t({en:"Pick up where you stopped", nl:"Ga verder waar je was", pl:"Wróć tam, gdzie skończyliście", ru:"Продолжить с того же места"})) +
-            ' · ' + esc(t({en:info[1], nl:info[2], pl:info[3], ru:info[4]})) + '</small><b>' + esc(info[0]) + '</b></span><span class="go">›</span>';
-          box.hidden = false;
-        };
-        draw();
-        if(window.HH && HH.on) HH.on(draw);
-        var c = document.querySelector('.lcard[data-lesson="' + st.l + '"]'); if(c) c.classList.add("last");
+      var st = load()[B.id], go = document.getElementById("bkgo");
+      var known = !!(st && B.lessons[st.l] && B.back && B.back[st.l]);
+      if(go){
+        if(known){
+          var bk = B.back[st.l], lab = go.querySelector(".bkgot"), zh = go.querySelector(".cjk");
+          var drawGo = function(){
+            go.href = "/books/" + B.id + "/" + st.l + "/";
+            go.setAttribute("data-lesson", st.l);
+            if(lab) lab.innerHTML = "▶ " + esc(t({en:bk[0], nl:bk[1], pl:bk[2], ru:bk[3]}));
+            if(zh) zh.textContent = B.lessons[st.l][0];
+          };
+          drawGo();
+          if(window.HH && HH.on) HH.on(drawGo);
+        }
+        go.addEventListener("click", function(){
+          try { if(window.HH && HH.track) HH.track("book_continue", {book: B.id, lesson: go.getAttribute("data-lesson"), first: !known}); } catch(e){}
+        });
+      }
+      if(known){
+        var c = document.querySelector('.lcard[data-lesson="' + st.l + '"]');
+        if(c){
+          c.classList.add("last");
+          var here = document.createElement("span"); here.className = "lhere";
+          var drawHere = function(){ here.textContent = t({en:"You are here", nl:"Hier zijn jullie", pl:"Tu jesteście", ru:"Вы здесь"}); };
+          drawHere();
+          c.insertBefore(here, c.firstChild);
+          if(window.HH && HH.on) HH.on(drawHere);
+        }
       }
     }
   } catch(e){}

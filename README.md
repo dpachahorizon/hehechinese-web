@@ -347,7 +347,17 @@ date, title, sub, href, `new`) → 随时练 topics (`items`) → 玩一玩 (`ga
   "Picked for this week" and hides the homework, until somebody sets a new `since`.
 - "Your book is not here? Tell us" posts to Netlify Forms `ksiazka` (hidden twin at the bottom of index.html).
 - A new book appears on the home page by itself: build-books.py writes `books/shelf.js` from its `BOOKS` list.
-- Rybbit events: `book_pick` (book, from), `book_missing`, `print_pdf`, `write_try`.
+- Rybbit events: `book_pick` (book, from), `book_missing`, `print_pdf`, `write_try`, `book_continue` (book, lesson, first).
+- **Book page header** (`/books/<book>/`, `build_book()` in build-books.py + `.bkbox` in book.css — never by hand in the HTML):
+  a frame in the book's colour like the title of a lesson (`--bk`, darker `--bkd`, 16 % glow `--bkg` from `bk_vars()`).
+  Left: kicker "课本 · Textbook · volume 2", the Chinese title with the volume in a yellow circle (no circle for a book without
+  volumes), one grey line (the book's name without the volume), three numbers — Lessons / Words / Characters (`n_words` per
+  book in `BOOKS`: the book's own word list) — and the main button. Right: the cover, turned 4°. Phone: small cover in the top
+  right corner, numbers and button full width, the button on one line (a very long title is cut with "…" under 360 px).
+  The button says "▶ Start with lesson 1 这是电脑"; when the phone remembers a lesson of this book (`hh-books`) assets/book.js
+  turns it into "▶ Back to lesson 3 你吃什么" (`BOOK.back`; Russian "К уроку 3", the long form does not fit a phone) and gives
+  that lesson's card the book-colour frame and the badge "You are here" — a row of its own above the picture, so it cannot
+  cover the title or the pinyin. There is no separate "pick up where you stopped" bar any more.
 - Character tiles: `.ztile` (/words/) and `.zi` (生字 strip of a lesson) share one rule block in theme.css (`--tc` = tone colour).
 - Banner = a disclosure (`<button aria-expanded>`), the same on phones and computers. First visit: open, with the newest
   **message from a dad** under the slogan. From the second visit (localStorage `hh-home-seen`): a low strip, faded at the bottom,
