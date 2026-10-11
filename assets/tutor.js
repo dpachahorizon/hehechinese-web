@@ -12,11 +12,16 @@
    - Phone: the ChatGPT / Gemini APPS ignore text in a link, and iOS drops the clipboard if copying and
      opening the app happen in one tap. So on phones: tap 1 copies (synchronously), tap 2 opens the app,
      the parent pastes. The paste step is the one we explain (with a small picture).
+   Parent gate (11 Oct 2026): AI practice is OFF on every device until a grown-up turns it on. Off = no button in the top bar;
+   the tile on the home page is grey with a lock ("For parents: turn on") and, like /#ai, opens the gate: a multiplication asked
+   in words (12–19 × 3–9), then three sentences to agree to. On = everything as before, with "turn off on this device" in the
+   panel and in the 手机上 section of the home page (assets/app.js asks HH.aiBlock for that block). localStorage hh-ai = "1";
+   no storage = always off. Rybbit: ai_gate, ai_on, ai_off.
    ES5 + every entry point in try/catch, like app.js: this must never break a page. */
 (function(){
   "use strict";
   var HH = window.HH || (window.HH = {});
-  var TUTOR_V = 6;
+  var TUTOR_V = 7;
   var D = document;
 
   function T(v){ try { return HH.t ? HH.t(v) : v.en; } catch(e){ return v && v.en || ""; } }
@@ -106,6 +111,59 @@
     page: "Practise only this list; mix the words up so every round feels new."
   };
 
+  // ---------------------------------------------------------------- parent gate
+  var G = {
+    title:   {en:"For grown-ups", nl:"Voor volwassenen", pl:"Dla dorosłych", ru:"Для взрослых"},
+    lead:    {en:"AI practice is turned on by a parent. First, a question for you:", nl:"Een ouder zet Oefenen met AI aan. Eerst een vraag voor jou:",
+              pl:"Trening z AI włącza rodzic. Najpierw pytanie do Ciebie:", ru:"Тренировку с AI включает родитель. Сначала вопрос для вас:"},
+    q:       {en:"What is {a} times {b}?", nl:"Hoeveel is {a} keer {b}?", pl:"Ile to jest {a} razy {b}?", ru:"Сколько будет {a} умножить на {b}?"},
+    answer:  {en:"Your answer (a number)", nl:"Jouw antwoord (een getal)", pl:"Twoja odpowiedź (liczba)", ru:"Ваш ответ (число)"},
+    next:    {en:"Next", nl:"Verder", pl:"Dalej", ru:"Дальше"},
+    wrong:   {en:"That is not it. Try again.", nl:"Dat klopt niet. Probeer het nog eens.", pl:"To nie to. Spróbuj jeszcze raz.", ru:"Неверно. Попробуйте ещё раз."},
+    locked:  {en:"Too many tries. Try again in {s} s.", nl:"Te veel pogingen. Probeer het over {s} s opnieuw.", pl:"Za dużo prób. Spróbuj ponownie za {s} s.", ru:"Слишком много попыток. Повторите через {s} с."},
+    cTitle:  {en:"Before you turn it on", nl:"Voordat je het aanzet", pl:"Zanim włączysz", ru:"Прежде чем включить"},
+    c1:      {en:"The conversation takes place in ChatGPT or Gemini, on your account.", nl:"Het gesprek vindt plaats in ChatGPT of Gemini, op jouw account.",
+              pl:"Rozmowa odbywa się w ChatGPT albo Gemini, na Twoim koncie.", ru:"Разговор идёт в ChatGPT или Gemini, в вашем аккаунте."},
+    c2:      {en:"The AI can make mistakes — stay next to your child.", nl:"De AI kan fouten maken — blijf bij je kind.",
+              pl:"AI może się pomylić – bądź obok dziecka.", ru:"AI может ошибаться — будьте рядом с ребёнком."},
+    c3:      {en:"These apps are meant for adults; this site only hands over a ready-made practice.", nl:"Deze apps zijn bedoeld voor volwassenen; deze site geeft alleen een kant-en-klare oefening.",
+              pl:"Te aplikacje są przeznaczone dla dorosłych; strona tylko podaje gotowy trening.", ru:"Эти приложения предназначены для взрослых; сайт только даёт готовую тренировку."},
+    check:   {en:"I am a parent or guardian and I will stay next to the child", nl:"Ik ben ouder of verzorger en ik blijf bij het kind",
+              pl:"Jestem rodzicem lub opiekunem i będę obok dziecka", ru:"Я родитель или опекун и буду рядом с ребёнком"},
+    enable:  {en:"Turn on on this device", nl:"Aanzetten op dit apparaat", pl:"Włącz na tym urządzeniu", ru:"Включить на этом устройстве"},
+    noStore: {en:"This browser cannot remember the setting (private mode?). Open the site in Safari or Chrome.", nl:"Deze browser kan de instelling niet onthouden (privémodus?). Open de site in Safari of Chrome.",
+              pl:"Ta przeglądarka nie zapamięta ustawienia (tryb prywatny?). Otwórz stronę w Safari albo Chrome.", ru:"Этот браузер не может запомнить настройку (приватный режим?). Откройте сайт в Safari или Chrome."},
+    off:     {en:"Turn off AI practice on this device", nl:"Oefenen met AI uitzetten op dit apparaat", pl:"Wyłącz Trening z AI na tym urządzeniu", ru:"Выключить тренировку с AI на этом устройстве"},
+    lockGo:  {en:"For parents: turn on", nl:"Voor ouders: aanzetten", pl:"Dla rodziców: włącz", ru:"Для родителей: включить"},
+    isOff:   {en:"AI practice is off on this device.", nl:"Oefenen met AI staat uit op dit apparaat.", pl:"Trening z AI jest wyłączony na tym urządzeniu.", ru:"Тренировка с AI выключена на этом устройстве."},
+    isOn:    {en:"AI practice is on", nl:"Oefenen met AI staat aan", pl:"Trening z AI jest włączony", ru:"Тренировка с AI включена"},
+    offShort:{en:"Turn off", nl:"Uitzetten", pl:"Wyłącz", ru:"Выключить"}
+  };
+  // numbers in words: the question must be read, not copied into a calculator at a glance
+  var NUM = {
+    en: {3:"three",4:"four",5:"five",6:"six",7:"seven",8:"eight",9:"nine",12:"twelve",13:"thirteen",14:"fourteen",15:"fifteen",16:"sixteen",17:"seventeen",18:"eighteen",19:"nineteen"},
+    nl: {3:"drie",4:"vier",5:"vijf",6:"zes",7:"zeven",8:"acht",9:"negen",12:"twaalf",13:"dertien",14:"veertien",15:"vijftien",16:"zestien",17:"zeventien",18:"achttien",19:"negentien"},
+    pl: {3:"trzy",4:"cztery",5:"pięć",6:"sześć",7:"siedem",8:"osiem",9:"dziewięć",12:"dwanaście",13:"trzynaście",14:"czternaście",15:"piętnaście",16:"szesnaście",17:"siedemnaście",18:"osiemnaście",19:"dziewiętnaście"},
+    ru: {3:"три",4:"четыре",5:"пять",6:"шесть",7:"семь",8:"восемь",9:"девять",12:"двенадцать",13:"тринадцать",14:"четырнадцать",15:"пятнадцать",16:"шестнадцать",17:"семнадцать",18:"восемнадцать",19:"девятнадцать"}
+  };
+  var AI_KEY = "hh-ai", LOCK_KEY = "hh-ai-lock", MISS_KEY = "hh-ai-miss";
+  function aiOn(){ try { return window.localStorage.getItem(AI_KEY) === "1"; } catch(e){ return false; } }      // no storage = always off
+  function aiSet(on){
+    try { if(on) window.localStorage.setItem(AI_KEY, "1"); else window.localStorage.removeItem(AI_KEY); return aiOn() === !!on; } catch(e){ return false; }
+  }
+  var view = "panel";                       // what the panel shows: "panel" (the practice), "gate" (the question), "consent"
+  var gate = { a: 0, b: 0, wrong: 0, miss: false, until: 0, timer: null, noStore: false };
+  function lockLeft(){
+    var u = gate.until;
+    try { u = Math.max(u, +window.localStorage.getItem(LOCK_KEY) || 0); } catch(e){}
+    return Math.max(0, Math.ceil((u - new Date().getTime()) / 1000));
+  }
+  // wrong answers so far: kept across reloads, so that reloading the page is not a way around the minute's wait
+  function missGet(){ try { var m = +window.localStorage.getItem(MISS_KEY) || 0; if(m > gate.wrong) gate.wrong = m; } catch(e){} return gate.wrong; }
+  function missSet(n){ gate.wrong = n; try { if(n) window.localStorage.setItem(MISS_KEY, String(n)); else window.localStorage.removeItem(MISS_KEY); } catch(e){} }
+  function newQuestion(){ gate.a = 12 + Math.floor(Math.random() * 8); gate.b = 3 + Math.floor(Math.random() * 7); gate.miss = false; }
+  function numWord(n){ var t = NUM[HH.lang] || NUM.en; return t[n] || NUM.en[n] || String(n); }
+
   // ---------------------------------------------------------------- data
   var DATA = { prompt: null, all: null, page: null, count: {} }, waiting = [];
   function get(url, cb){
@@ -166,7 +224,19 @@
   function css(){
     var s = D.createElement("style");
     s.textContent =
-      ".tsw{margin-left:auto;display:flex}.sitebar .lsw{margin-left:0}" +
+      ".tsw{margin-left:auto;display:flex}.sitebar .tsw + .lsw{margin-left:0}" +
+      ".gq{margin:0 0 12px;font-size:1.25rem;font-weight:700;line-height:1.3}" +
+      ".gin{display:block;width:100%;box-sizing:border-box;border:2px solid #9EBBD2;border-radius:14px;padding:12px 14px;margin:0 0 12px;font:700 1.3rem/1.2 'Baloo 2','Nunito',system-ui,sans-serif;color:#16324F;background:#fff}" +
+      ".gin:focus{outline:3px solid #FFD76B;outline-offset:1px}" +
+      ".glist{margin:0 0 14px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}" +
+      ".glist li{background:#F3F8FC;border-radius:12px;padding:9px 12px;font-weight:600;font-size:.98rem;line-height:1.35}" +
+      ".gchk{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;font-weight:700;font-size:1rem;line-height:1.3;cursor:pointer}" +
+      ".gchk input{flex:none;width:24px;height:24px;margin:0;accent-color:#1E8E52}" +
+      ".tbig[disabled].gen{cursor:default;opacity:.45}" +
+      ".toff{display:block;margin:10px 0 0;border:0;background:none;padding:6px 0;font:600 .85rem/1.2 'Baloo 2','Nunito',system-ui,sans-serif;color:#5A748C;text-decoration:underline;cursor:pointer;text-align:left}" +
+      ".gcard.ai.locked{filter:grayscale(1)}.gcard.ai.locked .gprev,.gcard.ai.locked .titles{opacity:.6}" +
+      ".gcard.ai.locked .gfoot{flex-wrap:wrap}.gcard.ai.locked .titles{flex:1 1 100%}" +
+      ".gcard.ai.locked .gplay{margin-left:0;background:#5A748C;display:inline-flex;align-items:center;gap:6px}" +
       ".tcur{display:inline-flex;align-items:center;gap:7px;font:700 .95rem/1 'Baloo 2','Nunito',system-ui,sans-serif;color:#fff;background:#1E8E52;" +
       "border:2px solid #1E8E52;border-radius:999px;padding:8px 13px 8px 10px;cursor:pointer;box-shadow:0 2px 0 #14683B;white-space:nowrap}" +
       ".tcur:hover{background:#1A7D48}.tcur:focus-visible{outline:3px solid #FFD76B;outline-offset:2px}.tcur .sc{opacity:.85;font-weight:600}" +
@@ -242,6 +312,7 @@
 
   function render(){
     if(!panel) return;
+    if(view !== "panel") return renderGate();
     var h = '<button type="button" class="tx" aria-label="' + esc(T(L.close)) + '">✕</button>' +
             '<h3>' + esc(T(L.title)) + '</h3><p class="lead">' + esc(T(L.lead)) + '</p>';
     if(touch && SCOPE){
@@ -286,15 +357,91 @@
         h += '<div class="tmsg"><b>' + esc(T(L.copied)) + '</b>' + esc(T(L.gemDesk)) + key() + esc(T(L.gemDesk2)) + '</div>';
       if(state === "manual") h += '<p class="twarn">' + esc(T(L.manual)) + '<textarea class="tman" readonly>' + esc(text(scope)) + '</textarea></p>';
     }
-    h += '<p class="tnote">' + esc(T(L.note)) + '</p>';
+    h += '<p class="tnote">' + esc(T(L.note)) + '</p>' +
+         '<button type="button" class="toff" data-a="ai-off">' + esc(T(G.off)) + '</button>';
     panel.innerHTML = h;
     var tm = panel.querySelector(".tman"); if(tm) try { tm.focus(); tm.select(); } catch(e){}
   }
 
+  var LOCK = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5" fill="currentColor" stroke="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  function renderGate(){
+    var h = '<button type="button" class="tx" aria-label="' + esc(T(L.close)) + '">✕</button>';
+    if(view === "consent"){
+      h += '<h3>' + esc(T(G.cTitle)) + '</h3><p class="lead"></p><ul class="glist"><li>' + esc(T(G.c1)) + '</li><li>' + esc(T(G.c2)) + '</li><li>' + esc(T(G.c3)) + '</li></ul>' +
+           '<label class="gchk"><input type="checkbox" id="gchk"><span>' + esc(T(G.check)) + '</span></label>' +
+           (gate.noStore ? '<p class="twarn">' + esc(T(G.noStore)) + '</p>' : '') +
+           '<button type="button" class="tbig gen" data-a="ai-enable" disabled>' + esc(T(G.enable)) + '</button>';
+    } else {
+      var left = lockLeft();
+      h += '<h3>' + esc(T(G.title)) + '</h3><p class="lead">' + esc(T(G.lead)) + '</p>';
+      if(left > 0){
+        h += '<p class="twarn" id="glock">' + esc(T(G.locked).split("{s}").join(left)) + '</p>';
+      } else {
+        h += '<p class="gq">' + esc(T(G.q).split("{a}").join(numWord(gate.a)).split("{b}").join(numWord(gate.b))) + '</p>' +
+             '<input class="gin" id="gin" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="4" aria-label="' + esc(T(G.answer)) + '">' +
+             (gate.miss ? '<p class="twarn">' + esc(T(G.wrong)) + '</p>' : '') +
+             '<button type="button" class="tbig" data-a="gate-ok">' + esc(T(G.next)) + '</button>';
+      }
+    }
+    panel.innerHTML = h;
+  }
+  function stopTimer(){ if(gate.timer){ clearInterval(gate.timer); gate.timer = null; } }
+  function startTimer(){
+    stopTimer();
+    gate.timer = setInterval(function(){
+      try {
+        if(view !== "gate" || !D.documentElement.classList.contains("t-open")) return stopTimer();
+        if(lockLeft() <= 0){ stopTimer(); missSet(0); newQuestion(); }
+        renderGate();
+      } catch(e){ stopTimer(); }
+    }, 1000);
+  }
+  function openGate(){
+    if(!panel) return;
+    view = "gate"; gate.noStore = false;
+    newQuestion();                               // a new question every time the gate opens
+    D.documentElement.classList.add("t-open");
+    if(lockLeft() > 0) startTimer();
+    else { if(gate.until || missGet() >= 3) missSet(0); gate.until = 0; }      // the minute has passed: three fresh tries
+    renderGate();
+    track("ai_gate", { device: touch ? "touch" : "desk" });
+  }
+  function gateAnswer(){
+    var inp = D.getElementById("gin"); if(!inp) return;
+    var v = String(inp.value || "").replace(/[^0-9]/g, "");
+    if(v === "") return;
+    if(+v === gate.a * gate.b){ missSet(0); view = "consent"; renderGate(); return; }
+    missSet(missGet() + 1); gate.miss = true;
+    if(gate.wrong >= 3){                          // three misses: closed for a minute, also after a reload
+      gate.until = new Date().getTime() + 60000;
+      try { window.localStorage.setItem(LOCK_KEY, String(gate.until)); } catch(e){}
+      renderGate(); startTimer(); return;
+    }
+    renderGate();
+    try { D.getElementById("gin").focus(); } catch(e){}
+  }
+  function refresh(){ try { syncBar(); } catch(e){} try { tile(true); } catch(e){} try { if(HH.appRedraw) HH.appRedraw(); } catch(e){} }
+  function aiEnable(){
+    var c = D.getElementById("gchk"); if(!c || !c.checked) return;
+    if(!aiSet(true)){ gate.noStore = true; renderGate(); try { D.getElementById("gchk").checked = true; panel.querySelector('[data-a="ai-enable"]').disabled = false; } catch(e){} return; }
+    track("ai_on", { device: touch ? "touch" : "desk" });
+    refresh();
+    setOpen(true);                               // straight on to the practice
+  }
+  function aiDisable(){
+    aiSet(false);
+    track("ai_off", { device: touch ? "touch" : "desk" });
+    setOpen(false);
+    refresh();
+  }
+  // every way in: the practice when a parent has turned it on, the gate otherwise
+  function openAI(){ if(aiOn()) setOpen(true); else openGate(); }
+
   function setOpen(on){
     var r = D.documentElement;
-    if(on){ r.classList.add("t-open"); state = "start"; lastApp = ""; render(); track("tutor_open", { scope: scope, device: touch ? "touch" : "desk" }); }
-    else r.classList.remove("t-open");
+    if(on && !aiOn()) return openGate();
+    if(on){ view = "panel"; r.classList.add("t-open"); state = "start"; lastApp = ""; render(); track("tutor_open", { scope: scope, device: touch ? "touch" : "desk" }); }
+    else { r.classList.remove("t-open"); stopTimer(); }
   }
 
   function onPanelClick(e){
@@ -302,6 +449,10 @@
     while(el && el !== panel && !(el.getAttribute && (el.getAttribute("data-a") || el.getAttribute("data-s") || el.className === "tx"))) el = el.parentNode;
     if(!el || el === panel) return;
     if(el.className === "tx"){ setOpen(false); return; }
+    var ga = el.getAttribute("data-a");
+    if(ga === "gate-ok"){ gateAnswer(); return; }
+    if(ga === "ai-enable"){ aiEnable(); return; }
+    if(ga === "ai-off"){ aiDisable(); return; }
     var s = el.getAttribute("data-s");
     if(s){ scope = s; state = "start"; lastApp = ""; render(); return; }
     var a = el.getAttribute("data-a");
@@ -325,26 +476,44 @@
     }
   }
 
+  var barBtn = null;
+  function label(){
+    if(!barBtn) return;
+    barBtn.innerHTML = MIC + '<span class="short">' + esc(T(L.btnShort)) + '</span><span class="long">' + esc(T(L.btn)) +
+      (SCOPE ? ' <span class="sc">· ' + esc(T(NAMES[SCOPE])) + '</span>' : '') + '</span>';
+    barBtn.setAttribute("aria-label", T(L.btn));
+  }
+  // the green button in the top bar exists only while AI practice is turned on on this device
+  function syncBar(){
+    var bar = D.querySelector(".sitebar");
+    if(!bar) return;
+    if(aiOn()){
+      if(sw) return;
+      sw = D.createElement("div"); sw.className = "tsw";
+      barBtn = D.createElement("button"); barBtn.type = "button"; barBtn.className = "tcur"; barBtn.setAttribute("aria-haspopup", "dialog");
+      sw.appendChild(barBtn);
+      bar.insertBefore(sw, bar.querySelector(".lsw"));
+      label();
+      barBtn.addEventListener("click", function(e){ e.stopPropagation(); setOpen(!D.documentElement.classList.contains("t-open")); });
+    } else if(sw){
+      if(sw.parentNode) sw.parentNode.removeChild(sw);
+      sw = null; barBtn = null;
+    }
+  }
   function build(){
     var bar = D.querySelector(".sitebar");
     if(!bar) return false;
-    if(D.querySelector(".tsw")) return true;
+    if(panel) return true;
     css();
-    sw = D.createElement("div"); sw.className = "tsw";
-    var b = D.createElement("button"); b.type = "button"; b.className = "tcur"; b.setAttribute("aria-haspopup", "dialog");
-    sw.appendChild(b);
-    bar.insertBefore(sw, bar.querySelector(".lsw"));
     back = D.createElement("div"); back.className = "tback";
     panel = D.createElement("div"); panel.className = "tpanel"; panel.setAttribute("role", "dialog");
     D.body.appendChild(back); D.body.appendChild(panel);
-    function label(){
-      b.innerHTML = MIC + '<span class="short">' + esc(T(L.btnShort)) + '</span><span class="long">' + esc(T(L.btn)) +
-        (SCOPE ? ' <span class="sc">· ' + esc(T(NAMES[SCOPE])) + '</span>' : '') + '</span>';
-      b.setAttribute("aria-label", T(L.btn));
-    }
-    label();
-    b.addEventListener("click", function(e){ e.stopPropagation(); setOpen(!D.documentElement.classList.contains("t-open")); });
+    syncBar();
     panel.addEventListener("click", function(e){ e.stopPropagation(); try { onPanelClick(e); } catch(x){} });
+    panel.addEventListener("change", function(e){            // the consent checkbox unlocks "turn on"
+      try { if(e.target && e.target.id === "gchk"){ var bt = panel.querySelector('[data-a="ai-enable"]'); if(bt) bt.disabled = !e.target.checked; } } catch(x){}
+    });
+    panel.addEventListener("keydown", function(e){ try { if((e.key === "Enter" || e.keyCode === 13) && e.target && e.target.id === "gin"){ e.preventDefault(); gateAnswer(); } } catch(x){} });
     back.addEventListener("click", function(){ setOpen(false); });
     D.addEventListener("click", function(){ if(D.documentElement.classList.contains("t-open")) setOpen(false); });
     D.addEventListener("keydown", function(e){ if((e.key === "Escape" || e.key === "Esc") && D.documentElement.classList.contains("t-open")) setOpen(false); });
@@ -361,14 +530,25 @@
     var old = g.querySelector(".gcard.ai");
     if(old && !redo) return;
     if(old) old.parentNode.removeChild(old);
-    var a = D.createElement("a"); a.className = "gcard ai"; a.href = "#ai";
+    var on = aiOn();
+    var a = D.createElement("a"); a.className = "gcard ai" + (on ? "" : " locked"); a.href = "#ai";
     a.innerHTML = '<span class="gprev" aria-hidden="true"><span class="gspk">' + MIC + '</span>' +
       '<span class="bub">你吃了吗？</span><span class="bub me">吃了！</span></span>' +
       '<span class="gfoot"><span class="titles"><span class="t">' + esc(T(L.tileT)) + '</span>' +
-      '<span class="s">' + esc(T(L.tileS)) + '</span></span><span class="gplay">' + esc(T(L.tileGo)) + '</span></span>';
-    a.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); setOpen(true); });
+      '<span class="s">' + esc(T(L.tileS)) + '</span></span><span class="gplay">' + (on ? esc(T(L.tileGo)) : LOCK + '<span>' + esc(T(G.lockGo)) + '</span>') + '</span></span>';
+    a.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); openAI(); });
     g.appendChild(a);
   }
+
+  // 手机上 on the home page (assets/app.js draws the section and calls these): the same switch as in the panel
+  HH.aiBlock = function(){
+    if(aiOn()) return '<div class="hh-row"><span class="hh-on">' + esc(T(G.isOn)) + '</span><button type="button" class="hh-btn alt" data-act="ai-off">' + esc(T(G.offShort)) + '</button></div>';
+    return '<p>' + esc(T(G.isOff)) + '</p><div class="hh-row"><button type="button" class="hh-btn alt" data-act="ai-on">' + esc(T(G.lockGo)) + '</button></div>';
+  };
+  HH.aiAct = function(act){
+    // after the click has finished travelling: the page-wide "click closes the panel" listener must not close what we open
+    setTimeout(function(){ try { if(act === "ai-off") aiDisable(); else openAI(); } catch(e){} }, 0);
+  };
 
   function boot(){
     try {
@@ -379,7 +559,8 @@
         var box = D.getElementById("games");
         if(box && window.MutationObserver) new MutationObserver(function(){ try { tile(); } catch(e){} }).observe(box, { childList: true });
       }
-      if(location.hash === "#ai") setTimeout(function(){ setOpen(true); }, 300);
+      if(location.hash === "#ai") setTimeout(function(){ openAI(); }, 300);     // the gate, not the panel, while AI practice is off
+      try { if(HH.appRedraw) HH.appRedraw(); } catch(e2){}
     } catch(e){}
   }
   if(D.readyState === "loading") D.addEventListener("DOMContentLoaded", boot); else boot();
