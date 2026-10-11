@@ -9,7 +9,10 @@
    Meanings and buttons follow the site language (assets/lang.js).
      rounds: 10, options: 6,
      overlay (optional, book lessons): true = the game runs in a full-screen layer over the page (#govl) instead of switching the page's mode.
-     hideLabel / showLabel (optional): texts of the #guess button instead of "Hide names" / "Show names".
+     gridCats (optional): only words of these categories are cards in the grid; the others are answers in the games only.
+     groupHeads (optional): {cat: {zh, en, nl, pl, ru}} — a heading inside the grid before the first card of that category.
+     Word fields 12 and 13 (optional): w[12] === false = the picture is not clear enough to be a QUESTION in the picture game
+       (verbs, ideas, parts of words — the card still shows it); w[13] = look-alike group: two words of one group never share a round.
      kinds (optional): game types offered, first = default. Default ["pics","chars"] (hear a word, find it).
        Pinyin pages: "tone"  = hear the word, pick the tone of the underlined syllable;
                      "spell" = hear the word, pick how the underlined syllable is written (bēi / pēi / mēi …),
@@ -126,9 +129,19 @@
   /* ---------- learn ---------- */
   function renderGrid(){
     var g = $("grid"); g.innerHTML = "";
+    var lastCat = null;
     pool().forEach(function(w){
+      if(P.gridCats && P.gridCats.indexOf(w[6]) < 0) return;
+      var gh = P.groupHeads && P.groupHeads[w[6]];
+      if(gh && lastCat !== w[6]){
+        var hd = document.createElement("h2");
+        hd.className = "sech ghead";
+        hd.innerHTML = '<span class="cjk" lang="zh-Hans">' + esc(gh.zh) + '</span><span class="sn">' + esc(t(gh)) + '</span>';
+        g.appendChild(hd);
+      }
+      lastCat = w[6];
       var b = document.createElement("button");
-      b.type = "button"; b.className = "tile";
+      b.type = "button"; b.className = "tile" + (w[12] === false ? " nq" : "");
       b.setAttribute("aria-label", meaning(w) + t(UI.tapHear));
       b.innerHTML = '<span class="pic">' + picHtml(w) + '</span>' +
         '<span class="hanzi" data-n="' + w[1].length + '">' + hanziHtml(w) + '</span>' +
@@ -257,10 +270,11 @@
   // game sounds: nothing plays after the full-screen layer of a lesson page has been closed
   function gsay(k){ if(P.overlay && mode !== "game") return; say(k); }
   function soundOf(w){ var k = ""; for(var i=0;i<w[2].length;i++) k += w[2][i][0] + w[2][i][1] + " "; return k; }
-  function picOf(w){ return w[7] || w[5] || w[0]; }
+  function picOf(w){ return w[13] || w[7] || w[5] || w[0]; }
   function nextRound(){
     if(P.overlay && mode !== "game") return;      // the layer was closed while a round was waiting
     var pl = pool(); if(pl.length < 2) pl = W.slice();
+    if(g.kind === "pics"){ var qp = pl.filter(function(w){ return w[12] !== false; }); if(qp.length >= 3) pl = qp; }   // only clear pictures are asked
     if(g.kind === "tone"){ var tp = tonePool(pl); if(tp.length) pl = tp; }
     if(g.kind === "spell"){ var sp = spellPool(pl); if(sp.length) pl = sp; }
     if(g.round >= ROUNDS) return finish();
@@ -360,8 +374,8 @@
   var ms = document.querySelectorAll("[data-mode]");
   for(var i=0;i<ms.length;i++) ms[i].addEventListener("click", function(){ setMode(this.getAttribute("data-mode")); });
   var hidden = false;
-  function labelGuess(){ $("guess").textContent = t(hidden ? (P.showLabel || UI.show) : (P.hideLabel || UI.hide)); }
-  $("guess").addEventListener("click", function(){
+  function labelGuess(){ var gb = $("guess"); if(gb) gb.textContent = t(hidden ? UI.show : UI.hide); }
+  if($("guess")) $("guess").addEventListener("click", function(){
     hidden = !hidden;
     if(hidden) document.body.classList.add("names-hidden"); else document.body.classList.remove("names-hidden");
     this.setAttribute("aria-pressed", String(hidden));

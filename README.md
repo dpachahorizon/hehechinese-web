@@ -327,3 +327,17 @@ lesson pages: with `PAGE.overlay` theme.js runs "Listen and find" in a full-scre
 in `#game`. Chapter pictures (`books/img/ch-<run>-<lesson>-<variant>.webp`, `-s` = small) are our own scenes from `studio`;
 `/books/ilustracje/` (unlinked) shows the variants, `CHAPTER_PICK` in build-books.py holds the choice, `CHAPTER_ZI` puts a
 typeset character in the corner where the picture stands for a character (units 1–2 of 《中文》 1).
+
+Lesson template, second pass (11 Oct 2026). Order: 词语 words → 说一说 → 生字 characters and writing → 拼音 sounds → 玩一玩 →
+其他课本 "also in another book" → one row of lesson navigation.
+- `.sech` (+ `.secnote`) in book.css is THE section heading of the site: lessons, book pages and the home page.
+- The word grid shows exactly the entries of the lesson's word list (+ a "more from this lesson" block); characters that are not
+  in the list are no cards (`PAGE.gridCats`) — they live in the character strip and in the "find the character" game.
+- "Test yourself" above the grid: "I read the characters" / "I say it in Chinese" (`body.wm-read` / `wm-speak`, localStorage
+  `hh-words-mode`).
+- Characters and writing are one section: a tap on a character plays it, shows meaning (or "part of the word …") and puts it in
+  the stroke box (`LESSON.chars`).
+- Pictures in games: `NO_PICTURE_QUIZ` and `_GROUPS` in slowa.py → word field 12 (false = never a picture question) and 13
+  (look-alike group) for theme.js, fields 9 and 10 for runner.js. Review list: `../HeHeChinese/03-materialy/ksiazki/obrazki-do-gry.md`.
+- AI practice on a lesson page uses `ai/<book>-<lesson>.txt` (written by build-books.py; tutor.js takes the scope from the path
+  and the name from `window.LESSON`); the third card in 玩一玩 opens the panel (`HH.tutorOpen`).

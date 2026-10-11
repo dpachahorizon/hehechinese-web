@@ -1,7 +1,8 @@
 /* 熊猫快跑 · Panda run (/play/). ES5 only, every risky call in try/catch.
    Data: window.RUN_DATA from play/data.js (build-runner.py):
      sets: [{id, names:[en,nl,pl,ru], zh, kinds:["pics","chars"], audio, page,
-             words: [[key, hz, [[syl,tone]…], [en,nl,pl,ru], picUrl, audioUrl, cat, practisedSyllable, [wrongSpellings]], …]}]
+             words: [[key, hz, [[syl,tone]…], [en,nl,pl,ru], picUrl, audioUrl, cat, practisedSyllable, [wrongSpellings],
+                      pictureQuestion (false = never asked in "pics"), lookAlikeGroup], …]}]
    Modes (kind): pics = pictures on the lanes, chars = characters, spell = how the practised syllable is written
    (bēi / pēi / mēi; wrong ones are real pinyin from the pinyin cards), tone = that syllable in three tones.
    In spell/tone a card at the top shows the picture and the word with the syllable hidden (?ēi / bei).
@@ -62,7 +63,7 @@
     var out = [];
     for(var i=0;i<set.words.length;i++){
       var w = set.words[i], sy = tsyl(w);
-      if(kind === "pics" ? w[4] : kind === "spell" ? (w[8] && w[8].length >= 2) : kind === "tone" ? (sy && sy[1] >= 1 && sy[1] <= 4) : true) out.push(w);
+      if(kind === "pics" ? (w[4] && w[9] !== false) : kind === "spell" ? (w[8] && w[8].length >= 2) : kind === "tone" ? (sy && sy[1] >= 1 && sy[1] <= 4) : true) out.push(w);
     }
     return out;
   }
@@ -182,6 +183,8 @@
   }
 
   function z2d(z){ return z - G.dist + PD; }      // world position → distance in front of the camera
+  // w[10] = look-alike group (apple: 苹果 果), else the picture itself; w[9] === false = the picture is never asked in "pics"
+  function lookOf(w){ return w[10] || w[4]; }
   function sameSound(a, b){
     if(a[2].length !== b[2].length) return false;
     for(var i=0;i<a[2].length;i++) if(a[2][i][0] !== b[2][i][0] || a[2][i][1] !== b[2][i][1]) return false;
@@ -193,14 +196,16 @@
     var others = [], same = [], p = G.pool, pSame = Math.min(0.8, 0.25 + 0.05 * G.firstOk);
     for(var i=0;i<p.length;i++){
       var o = p[i];
-      if(o[0] === w[0] || o[1] === w[1] || (G.kind === "pics" && o[4] === w[4]) || sameSound(o, w)) continue;   // 他 她 它 sound the same
+      if(o[0] === w[0] || o[1] === w[1] || (G.kind === "pics" && lookOf(o) === lookOf(w)) || sameSound(o, w)) continue;   // 他 她 它 sound the same
       (o[6] === w[6] ? same : others).push(o);
     }
     shuffle(same); shuffle(others);
     var picks = [];
     while(picks.length < 2 && (same.length || others.length)){
       var useSame = same.length && (Math.random() < pSame || !others.length);
-      picks.push(useSame ? same.shift() : others.shift());
+      var pk = useSame ? same.shift() : others.shift();
+      if(G.kind === "pics" && picks.length && lookOf(pk) === lookOf(picks[0])) continue;      // two look-alike pictures never share a row
+      picks.push(pk);
     }
     var tl = targetLane(), row = {type: "row", z: z, word: w, said: false, done: false, items: []}, k = 0;
     for(var l=-1;l<=1;l++) row.items.push({lane: l, w: l === tl ? w : (picks[k++] || null), target: l === tl, gone: false, knock: 0});

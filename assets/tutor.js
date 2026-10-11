@@ -16,7 +16,7 @@
 (function(){
   "use strict";
   var HH = window.HH || (window.HH = {});
-  var TUTOR_V = 6;
+  var TUTOR_V = 7;
   var D = document;
 
   function T(v){ try { return HH.t ? HH.t(v) : v.en; } catch(e){ return v && v.en || ""; } }
@@ -26,6 +26,9 @@
   var SCOPE = /^\/food\//.test(path) ? "food" : /^\/drinks\//.test(path) ? "drinks" : /^\/dialogues\//.test(path) ? "dialogues" :
               /^\/words\//.test(path) ? "words" : /^\/(book2|books\/youer-hanyu-2)\//.test(path) ? "book2" : /^\/pinyin\//.test(path) ? "pinyin" :
               /^\/countries\//.test(path) ? "countries" : "";
+  // a book lesson (/books/<book>/<lesson>/) practises its own list: ai/<book>-<lesson>.txt, written by build-books.py
+  var LM = /^\/books\/([a-z0-9-]+)\/([a-z]\d+)\/$/.exec(path);
+  if(LM) SCOPE = LM[1] + "-" + LM[2];
   var isHome = /^\/(index\.html)?$/.test(path);
   var touch = false;
   try { touch = matchMedia("(hover: none) and (pointer: coarse)").matches; } catch(e){}
@@ -100,6 +103,9 @@
     dialogues: {en:"Have you eaten? Meals and times of day", nl:"Heb je al gegeten? Maaltijden en dagdelen", pl:"Jadłeś już? Posiłki i pory dnia", ru:"Ты уже поел? Еда и время дня"},
     pinyin: {en:"all sounds with their example words", nl:"alle klanken met voorbeeldwoorden", pl:"wszystkie dźwięki z przykładowymi słowami", ru:"все звуки с примерами слов"}
   };
+  // names of a lesson scope come from the page itself (window.LESSON, set by the lesson page)
+  function lessonName(){ var Ls = window.LESSON; return Ls && Ls.label ? {en: Ls.label[0] + " · " + Ls.zh, nl: Ls.label[1] + " · " + Ls.zh, pl: Ls.label[2] + " · " + Ls.zh, ru: Ls.label[3] + " · " + Ls.zh} : null; }
+  function nameOf(sc){ return NAMES[sc] || (LM && lessonName()) || {en: ""}; }
   var BRIDGE = { en: "English", nl: "Dutch", pl: "Polish", ru: "Russian" };
   var FOCUS = {
     all: "Start with the CURRENT THEME OF THE WEEK, then mix in older words for review.",
@@ -227,6 +233,7 @@
   function key(){ return '<kbd>' + (isMac ? "Cmd" : "Ctrl") + '+V</kbd>'; }
   function countLine(s){
     var n = DATA.count[s];
+    if(LM && s === SCOPE){ try { n = window.LESSON.ai.n; } catch(e){} return n ? n + " " + T(UNITS.book2) : ""; }
     if(s === "dialogues" || s === "pinyin" || !n) return T(UNITS[s] || {en:""});
     return n + " " + T(UNITS[s]);
   }
@@ -238,7 +245,7 @@
     pinyin:{en:"pinyin",nl:"Pinyin",pl:"pinyin",ru:"Пиньинь"}, countries:{en:"countries",nl:"Landen",pl:"kraje",ru:"Страны"}
   };
   var ACT = {en:"Practise {t} in ChatGPT", nl:"{t} oefenen in ChatGPT", pl:"Ćwicz {t} w ChatGPT", ru:"{t}: тренировка в ChatGPT"};
-  function actLabel(sc){ return T(ACT).split("{t}").join(T(TOPIC[sc] || TOPIC.all)); }
+  function actLabel(sc){ return T(ACT).split("{t}").join(T(TOPIC[sc] || (sc !== "all" && LM && lessonName()) || TOPIC.all)); }
 
   function render(){
     if(!panel) return;
@@ -247,7 +254,7 @@
     if(touch && SCOPE){
       h += '<p class="lab">' + esc(T(L.what)) + '</p><div class="scopes">' +
         '<button type="button" class="scope' + (scope === SCOPE ? " on" : "") + '" data-s="' + SCOPE + '"><span class="dot"></span><span><b>' +
-          esc(T(L.thisPage) + ": " + T(NAMES[SCOPE])) + '</b><small>' + esc(countLine(SCOPE)) + '</small></span></button>' +
+          esc(T(L.thisPage) + ": " + T(nameOf(SCOPE))) + '</b><small>' + esc(countLine(SCOPE)) + '</small></span></button>' +
         '<button type="button" class="scope' + (scope === "all" ? " on" : "") + '" data-s="all"><span class="dot"></span><span><b>' +
           esc(T(L.all)) + '</b><small>' + esc(T(L.allSub)) + '</small></span></button></div>';
     } else if(touch){
@@ -339,7 +346,7 @@
     D.body.appendChild(back); D.body.appendChild(panel);
     function label(){
       b.innerHTML = MIC + '<span class="short">' + esc(T(L.btnShort)) + '</span><span class="long">' + esc(T(L.btn)) +
-        (SCOPE ? ' <span class="sc">· ' + esc(T(NAMES[SCOPE])) + '</span>' : '') + '</span>';
+        (SCOPE ? ' <span class="sc">· ' + esc(T(nameOf(SCOPE))) + '</span>' : '') + '</span>';
       b.setAttribute("aria-label", T(L.btn));
     }
     label();
@@ -369,6 +376,9 @@
     a.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); setOpen(true); });
     g.appendChild(a);
   }
+
+  // lesson pages open the panel from their own "AI practice" card (assets/book.js)
+  HH.tutorOpen = function(){ try { setOpen(true); } catch(e){} };
 
   function boot(){
     try {

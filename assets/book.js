@@ -23,7 +23,7 @@
     } catch(e){}
   }
   try {
-    var bs = document.querySelectorAll(".zi[data-k], .says .say[data-k]");
+    var bs = document.querySelectorAll(".says .say[data-k]");
     for(var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ say(this.getAttribute("data-k"), this); });
   } catch(e){}
 
@@ -43,25 +43,60 @@
     };
     var os = document.querySelectorAll('[data-open="game"]');
     for(var j=0;j<os.length;j++) os[j].addEventListener("click", openGame);
+    // the third card opens the site's AI practice panel (assets/tutor.js); on a lesson page its scope is this lesson
+    var as = document.querySelectorAll('[data-open="ai"]');
+    for(var q=0;q<as.length;q++) as[q].addEventListener("click", function(ev){
+      try { ev.stopPropagation(); if(window.HH && HH.tutorOpen) HH.tutorOpen(); } catch(e){}
+    });
     if(ov){
       document.getElementById("gclose").addEventListener("click", closeGame);
       document.addEventListener("keydown", function(ev){ if(ev.key === "Escape" || ev.keyCode === 27) closeGame(); });
     }
   } catch(e){}
 
-  /* ---------- 写一写: stroke order. Hanzi Writer (MIT) is loaded on the first tap; stroke data: /books/strokes/ (Arphic Public License) ---------- */
+  /* ---------- words: "test yourself" — two ways to look at the cards (remembered: localStorage hh-words-mode) ----------
+     read  = "I read the characters": a card shows only the character; a tap shows picture, meaning, pinyin and plays the clip
+     speak = "I say it in Chinese":   a card shows only the picture (or the meaning, when the picture is not clear enough to ask);
+                                      a tap shows character and pinyin and plays the clip.   The look is CSS: body.wm-read / body.wm-speak. */
   try {
-    var WS = document.getElementById("write"), stage = document.getElementById("wstage");
-    if(WS && stage){
-      var writer = null, wchar = "", libState = 0, waiting = [];
+    var wm = document.getElementById("wmodes");
+    if(wm){
+      var wbtns = wm.querySelectorAll("[data-wm]"), wcur = "";
+      var setWm = function(m, keep){
+        wcur = m;
+        document.body.classList.remove("wm-read"); document.body.classList.remove("wm-speak");
+        if(m) document.body.classList.add("wm-" + m);
+        for(var i=0;i<wbtns.length;i++) wbtns[i].setAttribute("aria-pressed", String(wbtns[i].getAttribute("data-wm") === m));
+        var on = document.querySelectorAll("#grid .tile.on");               // cards opened before the switch close again
+        for(var k=0;k<on.length;k++) on[k].classList.remove("on");
+        if(!keep){ try { localStorage.setItem("hh-words-mode", m); } catch(e){} }
+      };
+      for(var w0=0;w0<wbtns.length;w0++) wbtns[w0].addEventListener("click", function(){
+        var m = this.getAttribute("data-wm");
+        setWm(wcur === m ? "" : m);
+        try { if(window.HH && HH.track) HH.track("words_mode", {mode: wcur || "off"}); } catch(e){}
+      });
+      var saved = ""; try { saved = localStorage.getItem("hh-words-mode") || ""; } catch(e){}
+      if(saved === "read" || saved === "speak") setWm(saved, true);
+    }
+  } catch(e){}
+
+  /* ---------- characters and writing: one strip; a tap plays the character, shows what it means and puts it in the writing box.
+     Stroke order: Hanzi Writer (MIT), loaded when the section comes near the screen; data /books/strokes/ (Arphic Public License). ---------- */
+  try {
+    var row = document.getElementById("zirow"), CH = (L && L.chars) || [];
+    if(row && CH.length){
+      var stage = document.getElementById("wstage"), info = document.getElementById("winfo");
       var wplay = document.getElementById("wplay"), wtry = document.getElementById("wtry"), wmsg = document.getElementById("wmsg");
+      var tiles = row.querySelectorAll(".zi"), cur = 0, writer = null, libState = 0, waiting = [];
+      var sec = row.parentNode;
       var lib = function(cb){
         if(window.HanziWriter) return cb();
         waiting.push(cb);
         if(libState) return;
         libState = 1;
         var sc = document.createElement("script");
-        sc.src = WS.getAttribute("data-lib");
+        sc.src = sec.getAttribute("data-lib");
         sc.onload = function(){ var q = waiting; waiting = []; for(var i=0;i<q.length;i++){ try { q[i](); } catch(e){} } };
         sc.onerror = function(){ libState = 0; waiting = []; };
         document.head.appendChild(sc);
@@ -74,36 +109,69 @@
           x.send();
         } catch(e){}
       };
-      var showChar = function(ch){
+      var m4 = function(a){ return t({en: a[0], nl: a[1] || a[0], pl: a[2] || a[0], ru: a[3] || a[0]}); };
+      var drawInfo = function(){
+        var d = CH[cur], h = "";
+        if(d.pic) h += '<img class="wpic" src="' + esc(d.pic) + '" alt="" width="64" height="64">';
+        h += '<div class="wtxt"><span class="wzi"><b class="cjk">' + esc(d.c) + '</b><span class="wpy t' + d.t + '">' + esc(d.py) + '</span></span>' +
+             '<span class="wmean">' + esc(m4(d.m)) + '</span>';
+        if(d.part) h += '<button type="button" class="wpart" data-k="' + esc(d.part.k) + '">' + esc(t({en:"part of the word", nl:"deel van het woord", pl:"część słowa", ru:"часть слова"})) +
+                        ' <b class="cjk">' + esc(d.part.hz) + '</b> <span class="wppy">' + esc(d.part.py) + '</span> · ' + esc(m4(d.part.m)) + '</button>';
+        info.innerHTML = h + '</div>';
+        var pb = info.querySelector(".wpart");
+        if(pb) pb.addEventListener("click", function(){ say(this.getAttribute("data-k"), this); });
+      };
+      var draw = function(animate, then){
+        var d = CH[cur];
+        if(!stage || !d.w){ if(stage) stage.innerHTML = '<span class="wbig cjk">' + esc(d.c) + '</span>'; writer = null; return; }
         lib(function(){
           try {
-            stage.innerHTML = ""; wmsg.textContent = "";
+            if(CH[cur] !== d) return;                    // another character was tapped while the library was loading
+            stage.innerHTML = ""; if(wmsg) wmsg.textContent = "";
             var size = Math.max(180, Math.min(256, (stage.clientWidth || 260) - 4));
-            wchar = ch;
-            writer = window.HanziWriter.create(stage, ch, {
-              width: size, height: size, padding: 14, showOutline: true, showCharacter: false,
+            writer = window.HanziWriter.create(stage, d.c, {
+              width: size, height: size, padding: 14, showOutline: true, showCharacter: !animate,
               strokeColor: "#16324F", outlineColor: "#D5E1EC", radicalColor: "#16324F", drawingColor: "#D6452F", highlightColor: "#1E8E52",
               strokeAnimationSpeed: 0.9, delayBetweenStrokes: 280, drawingWidth: 22, showHintAfterMisses: 2, charDataLoader: loadChar
             });
-            wplay.disabled = false; wtry.disabled = false;
-            writer.animateCharacter();
+            if(animate) writer.animateCharacter();
+            if(then) then();
           } catch(e){}
         });
       };
-      var chips = WS.querySelectorAll(".wch");
-      for(var w=0;w<chips.length;w++) chips[w].addEventListener("click", function(){
-        for(var k=0;k<chips.length;k++) chips[k].setAttribute("aria-pressed", String(chips[k] === this));
-        showChar(this.getAttribute("data-c"));
+      var pick = function(i, byTap){
+        cur = i;
+        for(var k=0;k<tiles.length;k++) tiles[k].setAttribute("aria-pressed", String(k === i));
+        drawInfo();
+        if(byTap){ say(CH[i].k, tiles[i]); draw(true); }
+      };
+      for(var z=0;z<tiles.length;z++) tiles[z].addEventListener("click", function(){ pick(+this.getAttribute("data-i"), true); });
+      if(wplay) wplay.addEventListener("click", function(){
+        if(!writer) return draw(true);
+        try { if(wmsg) wmsg.textContent = ""; writer.cancelQuiz(); writer.hideCharacter({duration: 0}); writer.animateCharacter(); } catch(e){}
       });
-      wplay.addEventListener("click", function(){ try { wmsg.textContent = ""; writer.cancelQuiz(); writer.hideCharacter({duration: 0}); writer.animateCharacter(); } catch(e){} });
-      wtry.addEventListener("click", function(){
-        try {
-          wmsg.textContent = "";
-          writer.hideCharacter({duration: 0});
-          writer.quiz({ onComplete: function(){ try { wmsg.textContent = "★ " + t({en:"Well done!", nl:"Goed zo!", pl:"Brawo!", ru:"Молодец!"}); } catch(e){} } });
-          try { if(window.HH && HH.track) HH.track("write_try", {ch: wchar}); } catch(e){}
-        } catch(e){}
+      if(wtry) wtry.addEventListener("click", function(){
+        var go = function(){
+          try {
+            if(wmsg) wmsg.textContent = "";
+            writer.hideCharacter({duration: 0});
+            writer.quiz({ onComplete: function(){ try { wmsg.textContent = "★ " + t({en:"Well done!", nl:"Goed zo!", pl:"Brawo!", ru:"Молодец!"}); } catch(e){} } });
+            try { if(window.HH && HH.track) HH.track("write_try", {ch: CH[cur].c}); } catch(e){}
+          } catch(e){}
+        };
+        if(writer) go(); else draw(false, go);
       });
+      // the box starts with the first character: the big character at once, the stroke data as soon as the section is near the screen
+      pick(0, false);
+      if(stage){
+        stage.innerHTML = '<span class="wbig cjk">' + esc(CH[0].c) + '</span>';
+        var first = function(){ if(cur === 0 && !writer) draw(false); };
+        if(window.IntersectionObserver){
+          var io = new IntersectionObserver(function(es){ for(var i=0;i<es.length;i++) if(es[i].isIntersecting){ io.disconnect(); first(); } }, {rootMargin: "600px"});
+          io.observe(sec);
+        } else setTimeout(first, 1200);
+      }
+      if(window.HH && HH.on) HH.on(drawInfo);
     }
   } catch(e){}
 
