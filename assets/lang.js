@@ -217,6 +217,8 @@
 
 /* Visitor statistics — Rybbit (no cookies, no IP stored; site "héhéChinese", id 17724).
    Loaded from here because every page already loads lang.js. Only on the real domain, never in previews.
+   Through our own domain since Oct 2026: /stats/script.js is proxied to Rybbit (_redirects), and the script sends its events
+   to /stats/track because it takes its base from its own src. What we measure is written down for parents on /privacy/.
    Card changes on /pinyin/ (history.pushState) count as page views — "SPA navigation" is on in Rybbit.
    HH.track(name, props) sends a custom event; it silently does nothing if Rybbit is blocked. */
 (function(){
@@ -226,7 +228,8 @@
   try {
     if(!/(^|\.)hehechinese\.com$/.test(location.hostname)) return;
     var s = document.createElement("script");
-    s.src = "https://app.rybbit.io/api/script.js?siteId=17724";
+    s.src = "/stats/script.js";
+    s.setAttribute("data-site-id", "17724");
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   } catch(e){}

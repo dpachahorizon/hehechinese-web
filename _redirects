@@ -13,6 +13,11 @@
 /package.json        /404   404!
 /package-lock.json   /404   404!
 
-# TEMPORARY TEST (12 Oct 2026): which headers does a 200 proxy send? Removed again in the next commit.
-/stats/echo1   https://httpbin.org/anything   200
-/stats/echo2   https://ifconfig.me/all.json   200
+# Visitor statistics (Rybbit) through our own domain, so that ad blockers do not cut them out. assets/lang.js loads
+# /stats/script.js; the script takes its base from its own src (everything before "/script.js"), so its other calls come
+# here too. Only what the site uses is proxied: the script, events, and the site's settings (session replay is off and its
+# paths are deliberately NOT proxied). Netlify sends the visitor's IP on as the first entry of X-Forwarded-For (checked on
+# the preview with an echo service, 12 Oct 2026) — Rybbit reads exactly that entry when "First-Party Proxy" is on for the site.
+/stats/script.js                https://app.rybbit.io/api/script.js                     200
+/stats/track                    https://app.rybbit.io/api/track                         200
+/stats/site/tracking-config/*   https://app.rybbit.io/api/site/tracking-config/:splat   200
