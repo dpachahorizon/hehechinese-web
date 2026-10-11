@@ -1,0 +1,14 @@
+chi1-1 gemini-3.1-flash-image-preview: ok
+chi1-2 gemini-3.1-flash-image-preview: ok
+he1-1 gemini-3.1-flash-image-preview: ok
+he1-2 gemini-3.1-flash-image-preview: ok
+zuo4-1 gemini-3.1-flash-image-preview: ok
+zuo4-2 gemini-3.1-flash-image-preview: ok
+jiao4-1 gemini-3.1-flash-image-preview: ok
+jiao4-2 gemini-3.1-flash-image-preview: ok
+qu4-1 gemini-3.1-flash-image-preview: ok
+qu4-2 gemini-3.1-flash-image-preview: ok
+zuo4-do-1 gemini-3.1-flash-image-preview: ok
+zuo4-do-2 gemini-3.1-flash-image-preview: ok
+chi1fan4-1 gemini-3.1-flash-image-preview: ok
+chi1fan4-2 gemini-3.1-flash-image-preview: ok
