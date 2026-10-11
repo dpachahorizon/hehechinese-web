@@ -1,0 +1,46 @@
+{
+ "items": [
+  {
+   "id": "chi1",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Eating: a happy child sitting at a table, lifting a spoonful of food from a bowl to the open mouth. Flat vector illustration in the style of Microsoft Fluent Emoji Flat: simple bold rounded shapes, smooth flat colours with a little soft shading, no black outlines. One young child doing one clear action, friendly, for a children's vocabulary card. Centred, filling about 80% of the square frame, on a plain pure white background. No text, no letters, no numbers, no shadow on the background, no border."
+  },
+  {
+   "id": "he1",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Drinking: a child holding a cup with both hands and drinking from it, head tilted slightly back. The cup is a plain mug, the drink is not visible. Flat vector illustration in the style of Microsoft Fluent Emoji Flat: simple bold rounded shapes, smooth flat colours with a little soft shading, no black outlines. One young child doing one clear action, friendly, for a children's vocabulary card. Centred, filling about 80% of the square frame, on a plain pure white background. No text, no letters, no numbers, no shadow on the background, no border."
+  },
+  {
+   "id": "zuo4",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Sitting: a child sitting calmly on a small wooden chair, hands on the knees, seen from the side. Flat vector illustration in the style of Microsoft Fluent Emoji Flat: simple bold rounded shapes, smooth flat colours with a little soft shading, no black outlines. One young child doing one clear action, friendly, for a children's vocabulary card. Centred, filling about 80% of the square frame, on a plain pure white background. No text, no letters, no numbers, no shadow on the background, no border."
+  },
+  {
+   "id": "jiao4",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Calling out: a child with both hands cupped around the open mouth, shouting cheerfully to someone far away; two small curved sound lines next to the mouth. Flat vector illustration in the style of Microsoft Fluent Emoji Flat: simple bold rounded shapes, smooth flat colours with a little soft shading, no black outlines. One young child doing one clear action, friendly, for a children's vocabulary card. Centred, filling about 80% of the square frame, on a plain pure white background. No text, no letters, no numbers, no shadow on the background, no border."
+  },
+  {
+   "id": "qu4",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Going somewhere: a child with a small backpack walking away along a path, seen from behind and slightly from the side, one arm raised in a wave. Flat vector illustration in the style of Microsoft Fluent Emoji Flat: simple bold rounded shapes, smooth flat colours with a little soft shading, no black outlines. One young child doing one clear action, friendly, for a children's vocabulary card. Centred, filling about 80% of the square frame, on a plain pure white background. No text, no letters, no numbers, no shadow on the background, no border."
+  },
+  {
+   "id": "zuo4-do",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Making something: a child at a table busy with crafts, cutting coloured paper with safety scissors, a glue stick and paper shapes on the table. Flat vector illustration in the style of Microsoft Fluent Emoji Flat: simple bold rounded shapes, smooth flat colours with a little soft shading, no black outlines. One young child doing one clear action, friendly, for a children's vocabulary card. Centred, filling about 80% of the square frame, on a plain pure white background. No text, no letters, no numbers, no shadow on the background, no border."
+  },
+  {
+   "id": "chi1fan4",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Having a meal: a child at a table eating rice from a bowl with chopsticks; next to the bowl a small plate of vegetables. Flat vector illustration in the style of Microsoft Fluent Emoji Flat: simple bold rounded shapes, smooth flat colours with a little soft shading, no black outlines. One young child doing one clear action, friendly, for a children's vocabulary card. Centred, filling about 80% of the square frame, on a plain pure white background. No text, no letters, no numbers, no shadow on the background, no border."
+  }
+ ]
+}
