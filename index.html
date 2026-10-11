@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Baloo+2:wght@500;600;700&family=Nunito:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E4%B8%AD%E6%96%87&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/book.css?v=5">
+<link rel="stylesheet" href="assets/book.css?v=6">
 <style>
   :root{
     --sky:#E9F1F8;
@@ -243,6 +243,16 @@
   .cover.cv-mini{font-size:4.4px}
   .btile .cover,.ybook .cover,.other .cover{flex:none}
   .cards{margin-bottom:0}
+  .card{position:relative}
+  .pchip{position:absolute;right:10px;top:10px;display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;color:var(--ink-soft);background:var(--sky);border-radius:999px;padding:3px 8px}
+  .card .titles{padding-right:3.4em}
+  .pubnote{margin:10px 0 0;font-size:.84rem;font-weight:600;color:var(--ink-soft);line-height:1.45}
+  .gcard.multi{justify-content:space-between}
+  .gcard.multi .gfoot{align-items:flex-start}
+  .gpicks{display:flex;flex-wrap:wrap;gap:8px}
+  .gpick{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:#1E8E52;color:#fff;font-weight:700;font-size:.92rem;text-decoration:none}
+  .gpick:hover{filter:brightness(1.08)}
+  .gpick:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
   /* shelf */
   .brow{display:flex;gap:16px;padding:16px 0;border-bottom:1px dashed var(--line)}
   .brow:first-child{padding-top:0}
@@ -314,16 +324,9 @@
   <h2 class="sech" id="h-books" hidden></h2>
   <section class="box pick" id="books" hidden></section>
 
-  <div class="row2" id="theme">
-    <div class="col c1">
-      <h2 class="sech" id="h-theme" hidden></h2>
-      <section class="theme" id="themebox" hidden></section>
-    </div>
-    <div class="col c2">
-      <h2 class="sech" id="h-news" hidden><span class="cjk" lang="zh-Hans">新</span><span class="sn" data-en="New on the site" data-nl="Nieuw op de site" data-pl="Nowe na stronie" data-ru="Новое на сайте">New on the site</span></h2>
-      <section class="box news" id="news" hidden></section>
-    </div>
-  </div>
+  <!-- (the week frame and "New on the site" left the home page on 11 Oct 2026; #theme stays as an address for old links and as the
+       place where assets/app.js puts its iPhone tip) -->
+  <div id="theme"></div>
 
   <h2 class="sech" id="topics" hidden><span class="cjk" lang="zh-Hans">随时练</span><span class="sn" data-en="Topics, any time" data-nl="Onderwerpen, wanneer je wilt" data-pl="Tematy, kiedy chcesz" data-ru="Темы — в любое время">Topics, any time</span></h2>
   <main class="cards" id="cards"></main>
@@ -331,10 +334,6 @@
   <h2 class="sech" id="h-games" hidden></h2>
   <p class="secnote" id="n-games" hidden></p>
   <section class="games" id="games" hidden></section>
-
-  <h2 class="sech" id="shelf" hidden><span class="cjk" lang="zh-Hans">课本</span><span class="sn" data-en="Lesson by lesson" data-nl="Les voor les" data-pl="Lekcja po lekcji" data-ru="Урок за уроком">Lesson by lesson</span></h2>
-  <p class="secnote" id="n-shelf" hidden data-en="Pick your lesson: every word with sound, pictures and a game." data-nl="Kies je les: elk woord met geluid, plaatjes en een spel." data-pl="Wybierz lekcję: każde słowo z dźwiękiem, obrazkiem i grą." data-ru="Выберите урок: каждое слово со звуком, картинкой и игрой.">Pick your lesson: every word with sound, pictures and a game.</p>
-  <section class="box shelf" id="shelfbox" hidden></section>
 
   <h2 class="sech" id="about"><span class="cjk" lang="zh-Hans">关于</span><span class="sn" data-en="About this site" data-nl="Over deze site" data-pl="O tej stronie" data-ru="Об этом сайте">About this site</span></h2>
   <section class="box about">
@@ -352,10 +351,6 @@
 
   <!-- 手机上 · On your phone: install + notifications, filled by assets/app.js (hidden when there is nothing to show) -->
   <section class="hh-app" id="hh-app" hidden></section>
-
-  <h2 class="sech" id="print" hidden><span class="cjk" lang="zh-Hans">打印</span><span class="sn" data-en="Print at home" data-nl="Thuis printen" data-pl="Wydruki do domu" data-ru="Печатаем дома">Print at home</span></h2>
-  <p class="secnote" id="n-print" hidden data-en="One A4 sheet per topic for the fridge or the folder: pictures, characters, pinyin in tone colours and the theme's sentences. Scan the QR code to hear every word." data-nl="Eén A4 per onderwerp voor op de koelkast of in de map: plaatjes, karakters, pinyin in toonkleuren en de zinnen van het thema. Scan de QR-code om elk woord te horen." data-pl="Jedna kartka A4 na temat, na lodówkę albo do segregatora: obrazki, znaki, pinyin w kolorach tonów i zdania z tematu. Zeskanuj kod QR, żeby usłyszeć każde słowo." data-ru="Один лист A4 на тему — на холодильник или в папку: картинки, иероглифы, пиньинь в цветах тонов и фразы темы. Отсканируйте QR-код, чтобы услышать каждое слово.">One A4 sheet per topic for the fridge or the folder: pictures, characters, pinyin in tone colours and the theme's sentences. Scan the QR code to hear every word.</p>
-  <section class="box print" id="printbox" hidden></section>
 
   <footer id="foot"></footer>
 </div>
@@ -424,7 +419,7 @@ function drawMsgs(){
          (isNew ? '<span class="dot" aria-hidden="true"></span>' : '') +
          '<span><span class="mlab">' + esc(T({en:"Message from a dad", nl:"Bericht van een vader", pl:"Wiadomość od taty", ru:"Сообщение от папы"})) + '</span>' +
          '<span class="mt">' + esc(T(m.title)) + '</span></span><span class="mdate">' + esc(shortDate(m.date)) + '</span></button>' +
-         '<p class="mbody">' + esc(T(m.body)).replace(/(刘老师|加油！)/g, '<span class="cjk" lang="zh-Hans">$1</span>') + '</p></article>';
+         '<p class="mbody">' + esc(T(m.body)).replace(/(刘老师|王老师|加油！)/g, '<span class="cjk" lang="zh-Hans">$1</span>') + '</p></article>';
   });
   box.innerHTML = h;
   const bs = box.querySelectorAll("button[data-m]");
@@ -500,7 +495,7 @@ function renderPick(){
          '<button type="button" class="linkbtn" id="pchange">' + esc(T({en:"Change", nl:"Wijzig", pl:"Zmień", ru:"Изменить"})) + '</button></div>' +
          '<div class="ybook">' + m.book.cover.xs + '<span class="titles"><span class="t cjk">' + esc(m.book.name) + '</span><span class="s">' + esc(L4(m.book.meta)) + '</span></span></div>' +
          '<a class="pickup" href="books/' + m.book.id + '/' + m.lesson.id + '/" data-book="' + m.book.id + '"><span><small>' +
-         esc(T({en:"Pick up where you stopped", nl:"Ga verder waar je was", pl:"Wróć tam, gdzie skończyliście", ru:"Продолжить с того же места"})) + '</small><b>' +
+         esc(T({en:"Back to your lesson", nl:"Terug naar je les", pl:"Wróć do lekcji", ru:"Вернуться к уроку"})) + '</small><b>' +
          esc(L4(m.lesson.label)) + ' · <span class="cjk">' + esc(m.lesson.zh) + '</span></b></span><span class="go" aria-hidden="true">→</span></a>';
     mine.slice(1).forEach(function(o){
       h += '<a class="other" href="books/' + o.book.id + '/' + o.lesson.id + '/" data-book="' + o.book.id + '">' + o.book.cover.xs.replace("cv-xs", "cv-xs cv-mini") +
@@ -529,6 +524,10 @@ function renderPick(){
        '<form class="bform" id="bform"><input id="bname" maxlength="120" autocomplete="off" aria-label="' + esc(T({en:"Name of the book", nl:"Naam van het boek", pl:"Tytuł książki", ru:"Название учебника"})) +
        '" placeholder="' + esc(T({en:"Name of the book, volume", nl:"Naam van het boek, deel", pl:"Tytuł książki, tom", ru:"Название учебника, том"})) + '">' +
        '<button type="submit">' + esc(T({en:"Send", nl:"Verstuur", pl:"Wyślij", ru:"Отправить"})) + '</button><span class="ok" id="bok" hidden></span></form>';
+  h += '<p class="pubnote">' + esc(T({en:"We show the lesson words, not pages from the books, and we are not connected to the publishers. More books are on the way.",
+        nl:"We tonen de woorden uit de lessen, geen pagina's uit de boeken, en we zijn niet verbonden aan de uitgevers. Er komen meer boeken bij.",
+        pl:"Pokazujemy słowa z lekcji, nie strony z książek, i nie jesteśmy związani z wydawcami. Kolejne książki są w drodze.",
+        ru:"Мы показываем слова уроков, а не страницы учебников, и не связаны с издательствами. Скоро появятся другие учебники."})) + '</p>';
   box.innerHTML = h;
   box.hidden = false;
   const ch = document.getElementById("pchange");
@@ -549,49 +548,6 @@ function renderPick(){
   });
 }
 
-/* ---------- this week ---------- */
-function homeworkHtml(hw){
-  if(!hw || !hw.href) return "";
-  return '<a class="hw" href="' + esc(hw.href) + '"><span class="hw-ico">' + esc(hw.emoji || "📝") + '</span>' +
-    '<span class="titles"><span class="hw-lab"><span class="cjk">' + esc(hw.zh || "作业") + '</span> · ' + esc(T(hw.label)) + '</span>' +
-    '<span class="t"><span class="cjk">' + esc(T(hw.title)) + '</span></span>' +
-    (hw.sub ? '<span class="s">' + esc(T(hw.sub)) + '</span>' : '') + '</span><span class="hw-go" aria-hidden="true">→</span></a>';
-}
-// The teacher's theme stays for 14 days after "since". After that the frame picks a theme by itself (one per week, in turn),
-// says "Picked for this week" and drops the homework — nobody has to remember to change it every week.
-function pickTheme(themes){
-  const list = (themes || []).filter(function(x){ return x && x.links; });
-  const cur = list.filter(function(x){ return x.current; })[0] || list[0];
-  if(!cur) return null;
-  let days = 0;
-  try { days = (Date.now() - new Date(cur.since + "T00:00:00").getTime()) / 864e5; } catch(e){}
-  if(!cur.since || !(days > 14)) return {t: cur, auto: false};
-  const week = Math.floor(Date.now() / (7 * 864e5));
-  return {t: list[week % list.length], auto: true};
-}
-function renderTheme(themes, print){
-  const pk = pickTheme(themes);
-  if(!pk) return;
-  const t = pk.t;
-  const box = document.getElementById("themebox");
-  setHead("h-theme", t.zh, T(t.title) + " · " + (pk.auto ? T({en:"picked for this week", nl:"gekozen voor deze week", pl:"wybrane na ten tydzień", ru:"выбрано на эту неделю"}) : T(t.label)));
-  let h = (pk.auto ? "" : homeworkHtml(t.homework)) + '<div class="tlinks">';
-  (t.links || []).forEach(function(l){
-    h += '<a class="tlink" href="' + esc(l.href) + '"><span class="icon">' + iconHtml(l) + '</span>' +
-         '<span class="titles"><span class="t">' + esc(T(l.title)) + '</span>' +
-         (l.zh ? '<span class="zh">' + esc(l.zh) + '</span>' : '') +
-         (l.sub ? '<span class="s">' + esc(T(l.sub)) + '</span>' : '') + '</span></a>';
-  });
-  h += '</div>';
-  if(t.print && print && print.sheets && print.sheets.length){
-    h += '<a class="tprint" href="' + esc(t.print.href || "#print") + '"><img src="' + esc(print.sheets[0].img) + '" alt="" width="34" height="48" decoding="async">' +
-         '<span class="titles"><span class="t"><span class="cjk">打印</span> ' + esc(T({en:"Print at home", nl:"Thuis printen", pl:"Wydruki do domu", ru:"Печатаем дома"})) + '</span>' +
-         (t.print.sub ? '<span class="s">' + esc(T(t.print.sub)) + '</span>' : '') + '</span><span class="pdf">PDF ↓</span></a>';
-  }
-  box.innerHTML = h;
-  box.hidden = false;
-}
-
 /* ---------- 新 · New on the site ---------- */
 const MONTHS = {en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], nl:["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"],
                 pl:["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"], ru:["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"]};
@@ -599,25 +555,6 @@ function shortDate(iso){
   const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || ""); if(!m) return "";
   return (+m[3]) + " " + T({en:MONTHS.en[m[2]-1], nl:MONTHS.nl[m[2]-1], pl:MONTHS.pl[m[2]-1], ru:MONTHS.ru[m[2]-1]});
 }
-function renderNews(news){
-  const box = document.getElementById("news");
-  if(!news || !news.length){ box.hidden = true; return; }
-  document.getElementById("h-news").hidden = false;
-  const SHOW = 5;
-  let h = "";
-  news.forEach(function(n, i){
-    h += '<a class="nrow' + (i >= SHOW ? ' extra' : '') + '" href="' + esc(n.href) + '"><span class="date">' + esc(shortDate(n.date)) + '</span>' +
-         '<span class="titles"><span class="t">' + esc(T(n.title)) + (n.zh ? '<span class="cjk">' + esc(n.zh) + '</span>' : '') +
-         (n["new"] ? '<span class="new">' + esc(T({en:"NEW", nl:"NIEUW", pl:"NOWE", ru:"НОВОЕ"})) + '</span>' : '') + '</span>' +
-         (n.sub ? '<span class="s">' + esc(T(n.sub)) + '</span>' : '') + '</span></a>';
-  });
-  if(news.length > SHOW) h += '<button type="button" class="linkbtn more" id="nmore">' + esc(T({en:"All updates →", nl:"Alle updates →", pl:"Wszystkie nowości →", ru:"Все обновления →"})) + '</button>';
-  box.innerHTML = h;
-  box.hidden = false;
-  const m = document.getElementById("nmore");
-  if(m) m.addEventListener("click", function(){ box.classList.add("all"); });
-}
-
 function renderGames(gm){
   if(!gm || !gm.links || !gm.links.length) return;
   const box = document.getElementById("games");
@@ -627,6 +564,14 @@ function renderGames(gm){
   gn.textContent = gm.sub ? T(gm.sub) : ""; gn.hidden = !gm.sub;
   let h = '<div class="gcards">';
   gm.links.forEach(function(l){
+    if(l.choices){            // one card, several word sets: "Listen and find" with Characters / Food / Drinks
+      h += '<div class="gcard multi"><span class="gfoot"><span class="gspk"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span>' +
+           '<span class="titles"><span class="t">' + esc(T(l.title)) + (l.zh ? '<span class="zh">' + esc(l.zh) + '</span>' : '') + '</span>' +
+           (l.sub ? '<span class="s">' + esc(T(l.sub)) + '</span>' : '') + '</span></span><span class="gpicks">';
+      l.choices.forEach(function(c){ h += '<a class="gpick" href="' + esc(c.href) + '">▶ ' + esc(T(c.title)) + '</a>'; });
+      h += '</span></div>';
+      return;
+    }
     const pv = (l.preview || []).slice(0, 3);
     let p = '<span class="gprev" aria-hidden="true"><span class="gspk"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span>';
     pv.forEach(function(src, i){
@@ -650,49 +595,6 @@ function renderGames(gm){
   box.hidden = false;
 }
 
-/* ---------- 课本 · Lesson by lesson ---------- */
-function renderShelf(){
-  const box = document.getElementById("shelfbox");
-  if(!BOOKS.length){ box.hidden = true; return; }
-  document.getElementById("shelf").hidden = false; document.getElementById("n-shelf").hidden = false;
-  let h = "";
-  BOOKS.forEach(function(b){
-    h += '<div class="brow"><a href="books/' + b.id + '/" data-book="' + b.id + '" aria-label="' + esc(b.name) + '" style="line-height:0;flex:none">' + b.cover.s + '</a><div>' +
-         '<div class="bname"><a class="cjk" href="books/' + b.id + '/" data-book="' + b.id + '">' + esc(b.name) + '</a><span class="s">' + esc(L4(b.meta)) + '</span></div><div class="chips">';
-    b.lessons.forEach(function(l){
-      h += '<a class="chip" href="books/' + b.id + '/' + l.id + '/"><span class="num cjk">' + esc(l.no) + '</span><span class="cjk">' + esc(l.zh) + '</span></a>';
-    });
-    h += '</div></div></div>';
-  });
-  h += '<p class="note">' + esc(T({en:"We show the lesson words, not pages from the books, and we are not connected to the publishers. More books are on the way.",
-        nl:"We tonen de woorden uit de lessen, geen pagina's uit de boeken, en we zijn niet verbonden aan de uitgevers. Er komen meer boeken bij.",
-        pl:"Pokazujemy słowa z lekcji, nie strony z książek, i nie jesteśmy związani z wydawcami. Kolejne książki są w drodze.",
-        ru:"Мы показываем слова уроков, а не страницы учебников, и не связаны с издательствами. Скоро появятся другие учебники."})) + '</p>';
-  box.innerHTML = h;
-  box.hidden = false;
-  const links = box.querySelectorAll("[data-book]");
-  for(let i = 0; i < links.length; i++) links[i].addEventListener("click", function(){ track("book_pick", {book: this.getAttribute("data-book"), from: "shelf"}); });
-}
-
-/* ---------- 打印 · Print at home ---------- */
-function renderPrint(pr){
-  const box = document.getElementById("printbox");
-  if(!pr || !pr.sheets || !pr.sheets.length){ box.hidden = true; return; }
-  document.getElementById("print").hidden = false; document.getElementById("n-print").hidden = false;
-  let h = '<div class="phead">';
-  if(pr.all) h += '<a class="pall" href="' + esc(pr.all) + '" download>' + esc(T({en:"All 4 in one PDF ↓", nl:"Alle 4 in één PDF ↓", pl:"Wszystkie 4 w jednym PDF ↓", ru:"Все 4 в одном PDF ↓"})) + '</a>';
-  h += '</div><div class="psheets">';
-  pr.sheets.forEach(function(sh){
-    h += '<a class="psheet" href="' + esc(sh.href) + '" download><img src="' + esc(sh.img) + '" alt="" width="331" height="468" loading="lazy" decoding="async">' +
-         '<span class="cap"><span class="titles"><span class="t">' + esc(T(sh.title)) + '</span><span class="s">A4 · PDF</span></span><span class="dl" aria-hidden="true">↓</span></span></a>';
-  });
-  h += '</div><p class="next">' + esc(T({en:"Next: one sheet for every book lesson on this site.", nl:"Binnenkort: één blad voor elke boekles op deze site.", pl:"Wkrótce: jedna kartka do każdej lekcji z książek na tej stronie.", ru:"Скоро: по листу на каждый урок из учебников на этом сайте."})) + '</p>';
-  box.innerHTML = h;
-  box.hidden = false;
-  const links = box.querySelectorAll("a[download]");
-  for(let i = 0; i < links.length; i++) links[i].addEventListener("click", function(){ track("print_pdf", {file: this.getAttribute("href")}); });
-}
-
 const FOOT = {
   en: 'Made by a dad with help from their teacher <span class="cjk" lang="zh-Hans">刘老师</span>, for Helena, Henryk and all the children learning Chinese with them. · <a href="credits/">Credits</a>',
   nl: 'Gemaakt door een vader, met hulp van hun juf <span class="cjk" lang="zh-Hans">刘老师</span>, voor Helena, Henryk en alle kinderen die samen met hen Chinees leren. · <a href="credits/">Verantwoording</a>',
@@ -706,11 +608,7 @@ function render(data){
   try { document.getElementById("pitch").textContent = data.tagline ? T(data.tagline) : ""; } catch(e){}
   try { renderMsgs(data.messages); } catch(e){}
   try { renderPick(); } catch(e){}
-  try { renderTheme(data.themes, data.print); } catch(e){}
-  try { renderNews(data.news); } catch(e){}
   try { renderGames(data.games); } catch(e){}
-  try { renderShelf(); } catch(e){}
-  try { renderPrint(data.print); } catch(e){}
 
   const items = (data.items || []).filter(function(it){ return !it.hidden; });
   document.getElementById("topics").hidden = !items.length;
@@ -730,7 +628,9 @@ function render(data){
         (it.zh ? '<span class="zh">' + esc(it.zh) + '</span>' : '') +
         (it.subtitle ? '<span class="s">' + esc(T(it.subtitle)) + '</span>' : '') +
         (it.description ? '<span class="d">' + esc(T(it.description)) + '</span>' : '') +
-      '</span>';
+      '</span>' +
+      (it.print ? '<span class="pchip" title="' + esc(T({en:"Sheets to print on this page", nl:"Printbladen op deze pagina", pl:"Na tej stronie są kartki do druku", ru:"На этой странице есть листы для печати"})) + '">' +
+        '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>PDF</span>' : '');
 
     CARDS.appendChild(el);
   });
@@ -743,7 +643,7 @@ function fallback(msg){
   CARDS.innerHTML =
     '<a class="card" href="countries/"><span class="icon">🌍</span><span class="titles">' +
     '<span class="t">Countries in Chinese</span><span class="s">59 countries with audio</span></span></a>';
-  try { renderPick(); renderShelf(); } catch(e){}
+  try { renderPick(); } catch(e){}
   document.getElementById("foot").textContent = msg;
 }
 

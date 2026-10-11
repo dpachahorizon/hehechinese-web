@@ -237,3 +237,13 @@ details.whole[open] > summary{margin-bottom:12px;background:var(--ink);border-co
 .pcard.flash{animation:pflash 1.6s ease-out}
 @keyframes pflash{0%,35%{box-shadow:0 0 0 5px var(--glow),0 6px 18px rgba(22,50,79,.07)}100%{box-shadow:0 2px 0 var(--line),0 6px 18px rgba(22,50,79,.07)}}
 @media (max-width:600px){.ztile{width:40px;height:40px;font-size:1.3rem}.ztoc{gap:5px}}
+
+/* cards that show something else than a plain picture (word field 14, book lessons):
+   "as in 生菜" — a character that only lives in a word of the lesson: that word's small picture and the word;
+   a function word — no picture at all, the character in its tone colour */
+.asin{display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--ui);font-size:.78rem;font-weight:600;color:var(--ink-soft);line-height:1.15;text-align:left}
+.pic .asin img{width:2.2rem;height:2.2rem;flex:none}
+.asin b{display:block;font-family:var(--cjk);font-size:1.05rem;font-weight:700;color:var(--ink);white-space:nowrap}
+.tile.fn .pic{display:none}
+.tile.fn .hanzi{font-size:2.7rem;margin-top:auto}
+.tile.fn .hanzi .t1{color:var(--t1)}.tile.fn .hanzi .t2{color:var(--t2)}.tile.fn .hanzi .t3{color:var(--t3)}.tile.fn .hanzi .t4{color:var(--t4)}.tile.fn .hanzi .t0{color:var(--t0)}

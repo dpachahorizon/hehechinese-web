@@ -341,3 +341,20 @@ Lesson template, second pass (11 Oct 2026). Order: 词语 words → 说一说 �
   (look-alike group) for theme.js, fields 9 and 10 for runner.js. Review list: `../HeHeChinese/03-materialy/ksiazki/obrazki-do-gry.md`.
 - AI practice on a lesson page uses `ai/<book>-<lesson>.txt` (written by build-books.py; tutor.js takes the scope from the path
   and the name from `window.LESSON`); the third card in 玩一玩 opens the panel (`HH.tutorOpen`).
+
+## Home page and topics after 11 Oct 2026 (replaces the layout notes above where they differ)
+
+Home: banner (message from a dad) → 找课本 / 我的课本 (books that work; "back to your lesson") → 随时练 topics (`content.json → items`,
+in order: food, drinks, review, characters, pinyin, countries; `print: true` adds the small "PDF" mark) → 玩一玩 (`games.links`;
+a link with `choices` is one card with several buttons — "Listen and find": characters / food / drinks) → 关于 → 手机上 → footer.
+There is no week frame, no "New on the site", no shelf and no print section on the home page any more (`themes`, `news`, `print`
+in content.json are unused). `#theme` is kept as an empty anchor for old links and for the iPhone tip of app.js.
+
+- `/dialogues/` is the **review** page (复习): what the class did, newest first, posters grouped under their class theme
+  (`REVIEW_ORDER`, `REVIEW_THEME` in build-theme-pages.py; posters.js draws the theme as a `.sech` heading).
+- Print sheets live only on the topic pages: section 打印 at the bottom of `/food/` and `/drinks/` (`PRINTS` in
+  build-theme-pages.py copies PDFs and thumbnails to `/print/`; Rybbit `print_pdf`). Topic pages load `assets/book.css` too.
+- Cards and pictures: see `../HeHeChinese/03-materialy/ksiazki/skrypty/slowa.py` (thing / action / part of a word / function word /
+  idea). Word field 14 tells theme.js what a card shows instead of a plain picture; `PAGE.moreOptions` (lesson pages) and `set.more`
+  (Panda run) are clear pictures from earlier lessons, used only as wrong answers when a lesson has few picture questions.
+- AI practice "everything" is a plain review (no theme of the week).

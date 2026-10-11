@@ -288,8 +288,21 @@ body.game-open{overflow:hidden}
 .wmean{font-size:1.05rem;font-weight:700;color:var(--ink)}
 .wpart{appearance:none;font:inherit;text-align:left;cursor:pointer;margin-top:4px;font-size:.92rem;font-weight:600;color:var(--ink-soft);background:var(--sky);border:0;border-radius:12px;padding:6px 10px;line-height:1.35}
 .wpart b{color:var(--ink);font-size:1.15em}
+.wpart img{width:30px;height:30px;object-fit:contain;vertical-align:middle;margin-right:6px}
 .wppy{font-family:var(--py);font-weight:700}
 .wpart.playing{box-shadow:0 0 0 3px var(--glow)}
 .wctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .wmsg{font-weight:700;color:var(--ok);min-height:1.4em}
 @media (max-width:560px){ .wbox{padding:12px} .wstage{width:100%;height:auto;aspect-ratio:1/1;max-width:300px;margin:0 auto} .wside{flex-basis:100%} .wctl .pbtn{flex:1 1 100%;justify-content:center} }
+
+/* 打印 · print sheets at the bottom of a topic page (food, drinks) */
+.psheets{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,170px));gap:16px;background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:16px}
+.psheet{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink)}
+.psheet img{display:block;width:100%;height:auto;aspect-ratio:210/297;object-fit:cover;border:2px solid var(--line);border-radius:8px;background:#fff}
+.psheet:hover img{border-color:#9EBBD2}
+.psheet .cap{display:flex;align-items:center;gap:8px}
+.psheet .titles{display:flex;flex-direction:column}
+.psheet .t{font-weight:700;font-size:1rem}
+.psheet .s{font-size:.8rem;font-weight:600;color:var(--ink-soft)}
+.psheet .dl{margin-left:auto;font-weight:700;font-size:1.1rem}
+.psheet:focus-visible{outline:3px solid var(--glow);outline-offset:3px}

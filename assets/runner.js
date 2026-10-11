@@ -180,11 +180,24 @@
          trip: 0, hop: 0, runT: 0, current: null, finished: false, paused: false, tipRows: 2, fly: []};
     for(var i=0;i<q.length;i++) loadClip(q[i][5]);
     for(var j=0;j<p.length;j++) img(p[j][4]);
+    if(kind === "pics" && s.more) for(var mj=0;mj<s.more.length;mj++) img(s.more[mj][4]);
   }
 
   function z2d(z){ return z - G.dist + PD; }      // world position → distance in front of the camera
-  // w[10] = look-alike group (apple: 苹果 果), else the picture itself; w[9] === false = the picture is never asked in "pics"
-  function lookOf(w){ return w[10] || w[4]; }
+  // w[9] === false = the picture is never asked in "pics". Do two answers look alike? the same picture, or look-alike tags that clash
+  // (w[10]: "water #drink", "drinking !drink" — a shared plain tag, or !x against #x or x; the same rule as assets/theme.js)
+  function alike(a, b){
+    if(a[4] && a[4] === b[4]) return true;
+    if(!a[10] || !b[10]) return false;
+    var A = String(a[10]).split(" "), B = String(b[10]).split(" ");
+    for(var i = 0; i < A.length; i++) for(var j = 0; j < B.length; j++){
+      var x = A[i], y = B[j], cx = x.charAt(0), cy = y.charAt(0);
+      if(x === y && cx !== "#" && cx !== "!") return true;
+      if(cx === "!" && (y === "#" + x.slice(1) || y === x.slice(1))) return true;
+      if(cy === "!" && (x === "#" + y.slice(1) || x === y.slice(1))) return true;
+    }
+    return false;
+  }
   function sameSound(a, b){
     if(a[2].length !== b[2].length) return false;
     for(var i=0;i<a[2].length;i++) if(a[2][i][0] !== b[2][i][0] || a[2][i][1] !== b[2][i][1]) return false;
@@ -196,15 +209,21 @@
     var others = [], same = [], p = G.pool, pSame = Math.min(0.8, 0.25 + 0.05 * G.firstOk);
     for(var i=0;i<p.length;i++){
       var o = p[i];
-      if(o[0] === w[0] || o[1] === w[1] || (G.kind === "pics" && lookOf(o) === lookOf(w)) || sameSound(o, w)) continue;   // 他 她 它 sound the same
+      if(o[0] === w[0] || o[1] === w[1] || (G.kind === "pics" && alike(o, w)) || sameSound(o, w)) continue;   // 他 她 它 sound the same
       (o[6] === w[6] ? same : others).push(o);
+    }
+    // a lesson with too few clear pictures of its own: wrong answers also come from earlier lessons of the book (set.more)
+    var mo = G.kind === "pics" && G.set && G.set.more ? G.set.more : [];
+    if(same.length + others.length < 4) for(var m = 0; m < mo.length; m++){
+      var e = mo[m];
+      if(e[1] !== w[1] && e[4] && !alike(e, w) && !sameSound(e, w)) others.push(e);
     }
     shuffle(same); shuffle(others);
     var picks = [];
     while(picks.length < 2 && (same.length || others.length)){
       var useSame = same.length && (Math.random() < pSame || !others.length);
       var pk = useSame ? same.shift() : others.shift();
-      if(G.kind === "pics" && picks.length && lookOf(pk) === lookOf(picks[0])) continue;      // two look-alike pictures never share a row
+      if(G.kind === "pics" && picks.length && alike(pk, picks[0])) continue;      // two look-alike pictures never share a row
       picks.push(pk);
     }
     var tl = targetLane(), row = {type: "row", z: z, word: w, said: false, done: false, items: []}, k = 0;

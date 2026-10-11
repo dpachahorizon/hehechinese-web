@@ -18,12 +18,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@500;600;700&family=Nunito:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/theme.css?v=4">
+<link rel="stylesheet" href="../assets/theme.css?v=9">
+<link rel="stylesheet" href="../assets/book.css?v=6">
 </head>
 <body>
 <header>
   <div>
-    <a class="crumb" href="../">&larr; <img src="../img/logo-mark.png" alt="" width="18" height="18" style="width:1.15em;height:1.15em;vertical-align:-.22em;margin:0 .2em 0 .25em"><b>héhé</b>Chinese</a><a class="crumb" href="../#theme">吃和喝 · <span data-en="This week&#x27;s theme" data-nl="Thema van deze week" data-pl="Temat tygodnia" data-ru="Тема недели">This week&#x27;s theme</span></a>
+    <a class="crumb" href="../">&larr; <img src="../img/logo-mark.png" alt="" width="18" height="18" style="width:1.15em;height:1.15em;vertical-align:-.22em;margin:0 .2em 0 .25em"><b>héhé</b>Chinese</a><a class="crumb" href="../#topics">随时练 · <span data-en="Topics" data-nl="Onderwerpen" data-pl="Tematy" data-ru="Темы">Topics</span></a>
     <h1><span data-en="Food" data-nl="Eten" data-pl="Jedzenie" data-ru="Еда">Food</span><span class="cjk">吃的</span></h1>
     <p class="lede" data-en="Look at the picture, say it in Chinese, then tap to hear it. In the game, listen and find the right one." data-nl="Kijk naar het plaatje, zeg het in het Chinees en tik om het te horen. In het spel luister je en zoek je het goede." data-pl="Popatrz na obrazek, powiedz to po chińsku i dotknij, żeby usłyszeć. W grze posłuchaj i znajdź właściwy." data-ru="Посмотри на картинку, скажи это по-китайски и нажми, чтобы услышать. В игре послушай и найди нужное.">Look at the picture, say it in Chinese, then tap to hear it. In the game, listen and find the right one.</p>
   </div>
@@ -41,6 +42,14 @@
 <main class="grid" id="grid"></main>
 <section class="game" id="game" hidden></section>
 
+<h2 class="sech" id="print"><span class="cjk" lang="zh-Hans">打印</span><span class="sn" data-en="Print at home" data-nl="Thuis printen" data-pl="Wydruki do domu" data-ru="Печатаем дома">Print at home</span></h2>
+<p class="secnote" id="printnote" data-en="One A4 sheet for the fridge or the folder: pictures, characters, pinyin in tone colours and the sentences. Scan the QR code to hear every word." data-nl="Eén A4 voor op de koelkast of in de map: plaatjes, karakters, pinyin in toonkleuren en de zinnen. Scan de QR-code om elk woord te horen." data-pl="Kartka A4 na lodówkę albo do segregatora: obrazki, znaki, pinyin w kolorach tonów i zdania. Zeskanuj kod QR, żeby usłyszeć każde słowo." data-ru="Лист A4 на холодильник или в папку: картинки, иероглифы, пиньинь в цветах тонов и фразы. Отсканируйте QR-код, чтобы услышать каждое слово.">One A4 sheet for the fridge or the folder: pictures, characters, pinyin in tone colours and the sentences. Scan the QR code to hear every word.</p>
+<section class="psheets" id="printbox">
+  <a class="psheet" href="../print/hehechinese-1-groenten-vegetables.pdf" download><img src="../print/hehechinese-1-groenten-vegetables.webp" alt="" width="331" height="468" loading="lazy" decoding="async"><span class="cap"><span class="titles"><span class="t" data-en="Vegetables" data-nl="Groenten" data-pl="Warzywa" data-ru="Овощи">Vegetables</span><span class="s">A4 · PDF</span></span><span class="dl" aria-hidden="true">↓</span></span></a>
+  <a class="psheet" href="../print/hehechinese-2-fruit.pdf" download><img src="../print/hehechinese-2-fruit.webp" alt="" width="331" height="468" loading="lazy" decoding="async"><span class="cap"><span class="titles"><span class="t" data-en="Fruit" data-nl="Fruit" data-pl="Owoce" data-ru="Фрукты">Fruit</span><span class="s">A4 · PDF</span></span><span class="dl" aria-hidden="true">↓</span></span></a>
+  <a class="psheet" href="../print/hehechinese-3-eten-food.pdf" download><img src="../print/hehechinese-3-eten-food.webp" alt="" width="331" height="468" loading="lazy" decoding="async"><span class="cap"><span class="titles"><span class="t" data-en="Food" data-nl="Eten" data-pl="Jedzenie" data-ru="Еда">Food</span><span class="s">A4 · PDF</span></span><span class="dl" aria-hidden="true">↓</span></span></a>
+</section>
+<script>try{var pl=document.querySelectorAll("#printbox a[download]");for(var i=0;i<pl.length;i++)pl[i].addEventListener("click",function(){try{if(window.HH&&HH.track)HH.track("print_pdf",{file:this.getAttribute("href").split("/").pop(),page:location.pathname});}catch(e){}});}catch(e){}</script>
 <div class="legend">
   <span data-en="Pinyin colours show the tone:" data-nl="De kleur van de pinyin laat de toon zien:" data-pl="Kolor pinyinu pokazuje ton:" data-ru="Цвет пиньиня показывает тон:">Pinyin colours show the tone:</span>
   <span class="t1"><b>mā</b> <span data-en="1st" data-nl="1e" data-pl="1." data-ru="1-й">1st</span></span><span class="t2"><b>má</b> <span data-en="2nd" data-nl="2e" data-pl="2." data-ru="2-й">2nd</span></span>
@@ -182,6 +191,6 @@ window.PAGE = {"audio":true,"audioV":"1","rounds":10,"options":6,"cats":[["v","�
 ["f5","你喜欢吃什么蔬菜？","Which vegetables do you like?","Welke groenten eet je graag?","Jakie warzywa lubisz?","Какие овощи ты любишь?"],
 ["f6","我喜欢吃西红柿。","I like tomatoes.","Ik eet graag tomaten.","Lubię pomidory.","Я люблю помидоры."]]};
 </script>
-<script src="../assets/theme.js?v=4"></script>
+<script src="../assets/theme.js?v=9"></script>
 </body>
 </html>

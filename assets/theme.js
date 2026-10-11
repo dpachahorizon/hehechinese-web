@@ -11,8 +11,14 @@
      overlay (optional, book lessons): true = the game runs in a full-screen layer over the page (#govl) instead of switching the page's mode.
      gridCats (optional): only words of these categories are cards in the grid; the others are answers in the games only.
      groupHeads (optional): {cat: {zh, en, nl, pl, ru}} — a heading inside the grid before the first card of that category.
-     Word fields 12 and 13 (optional): w[12] === false = the picture is not clear enough to be a QUESTION in the picture game
-       (verbs, ideas, parts of words — the card still shows it); w[13] = look-alike group: two words of one group never share a round.
+     Word fields 12–14 (optional): w[12] === false = the picture is not clear enough to be a QUESTION in the picture game
+       (ideas, parts of words, most verbs — the card still shows it);
+       w[13] = look-alike tags ("water #drink", "drinking !drink"): two words clash, and never share a round, when they share a plain
+       tag or when one has !x and the other #x or x — see clash();
+       w[14] = what the card shows instead of the plain picture: {fn:1} a function word (no picture, the character in its tone colour),
+       {as:"生菜", img:"food/img/…"} a character that only lives in a word of the lesson ("as in 生菜" with that word's small picture).
+     moreOptions (optional): words of earlier lessons, used only as WRONG answers in the picture game when the page has too few
+       picture questions of its own (the right answer always comes from the page).
      kinds (optional): game types offered, first = default. Default ["pics","chars"] (hear a word, find it).
        Pinyin pages: "tone"  = hear the word, pick the tone of the underlined syllable;
                      "spell" = hear the word, pick how the underlined syllable is written (bēi / pēi / mēi …),
@@ -28,6 +34,7 @@
   function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   var UI = {
     all:     {en:"All", nl:"Alle", pl:"Wszystkie", ru:"Все"},
+    asIn:    {en:"as in", nl:"zoals in", pl:"jak w", ru:"как в"},
     tapHear: {en:" — tap to hear it in Chinese", nl:" — tik om het in het Chinees te horen", pl:" — dotknij, żeby usłyszeć po chińsku", ru:" — нажми, чтобы услышать по-китайски"},
     sentence:{en:"Say it in a sentence", nl:"Zeg het in een zin", pl:"Powiedz to w zdaniu", ru:"Скажи это в предложении"},
     play:    {en:"▶ Play", nl:"▶ Luister", pl:"▶ Posłuchaj", ru:"▶ Слушать"},
@@ -84,6 +91,11 @@
   }
   function hanziHtml(w){
     var hz = w[1], tgt = w[9];
+    if(w[14] && w[14].fn){            // a function word: no picture, so the character itself carries the tone colour
+      var f = "";
+      for(var c = 0; c < hz.length; c++){ var sy = w[2][c] || w[2][w[2].length - 1]; f += '<span class="t' + (sy[1] === 5 ? 0 : sy[1]) + '">' + esc(hz.charAt(c)) + '</span>'; }
+      return f;
+    }
     if(tgt == null) return esc(hz);
     var h = "";
     for(var i = 0; i < hz.length; i++) h += '<span class="' + (i === tgt ? "hl" : "dim") + '">' + esc(hz.charAt(i)) + '</span>';
@@ -92,7 +104,10 @@
   // Emoji are drawn as Fluent Emoji SVGs (Microsoft, MIT, /img/e/): school computers have no emoji font.
   var EMO = {"✔":"check-mark-button","🚶":"person-walking","🙋":"person-raising-hand","🎯":"bullseye","🗺":"world-map","🧑":"person","🫵":"index-pointing-at-the-viewer","🙋‍♂":"man-raising-hand","👦":"boy","👧":"girl","🐱":"cat-face","🕛":"twelve-oclock","🌅":"sunrise","👨":"man","👩":"woman","👭":"woman-raising-hand","☝":"index-pointing-up","🐥":"front-facing-baby-chick","🚗":"automobile","🍊":"tangerine","🐞":"lady-beetle","⭐":"star","🐟":"fish","❤":"red-heart","🍃":"leaf-fluttering-in-wind","🐘":"elephant","🐭":"mouse-face","🍎":"red-apple","⬅":"left-arrow","➡":"right-arrow","⬆":"up-arrow","⬇":"down-arrow","🔓":"unlocked","🔒":"locked","🐑":"ewe","✋":"raised-hand","🌱":"seedling","🐔":"chicken","👍":"thumbs-up","🧒":"child","❓":"red-question-mark","👶":"baby","✅":"check-mark","🤱":"woman-feeding-baby","🍚":"cooked-rice","🌸":"cherry-blossom","🐦":"bird","🔁":"repeat-button","🕊":"dove","🍽":"fork-and-knife-with-plate","❔":"white-question-mark","🎒":"backpack","🐣":"hatching-chick","☕":"hot-beverage","🌭":"hot-dog","🌿":"herb","🍄":"mushroom","🍅":"tomato","🍇":"grapes","🍈":"melon","🍋":"lemon","🍍":"pineapple","🍑":"peach","🍒":"cherries","🍓":"strawberry","🍔":"hamburger","🍜":"steaming-bowl","🍝":"spaghetti","🍟":"french-fries","🍠":"roasted-sweet-potato","🍦":"soft-ice-cream","🍯":"honey-pot","👁":"eye","🥒":"cucumber","🥔":"potato","🥕":"carrot","🥗":"green-salad","🥛":"glass-of-milk","🥟":"dumpling","🥣":"bowl-with-spoon","🥤":"cup-with-straw","🥦":"broccoli","🥪":"sandwich","🥬":"leafy-green","🥭":"mango","🧃":"beverage-box","🧄":"garlic","🧅":"onion","🧈":"butter","🧋":"bubble-tea","🫐":"blueberries","🫑":"bell-pepper","🫛":"pea-pod","0⃣":"keycap-0","2⃣":"keycap-2","3⃣":"keycap-3","5⃣":"keycap-5","6⃣":"keycap-6","9⃣":"keycap-9","🍆":"eggplant","🍕":"pizza","🥝":"kiwi-fruit"};
   function picHtml(w){
-    var emoji = w[5], img = w[7];
+    var emoji = w[5], img = w[7], card = w[14];
+    if(card && card.fn) return "";
+    if(card && card.as) return '<span class="asin"><img src="' + esc(P.imgBase || "img/") + esc(card.img) + '" alt="" width="34" height="34" decoding="async" loading="lazy">' +
+                               '<span>' + esc(t(UI.asIn)) + ' <b>' + esc(card.as) + '</b></span></span>';
     if(!img){
       var n = EMO[String(emoji || "").replace(/\uFE0F/g, "")];
       if(!n) return esc(emoji);
@@ -141,7 +156,7 @@
       }
       lastCat = w[6];
       var b = document.createElement("button");
-      b.type = "button"; b.className = "tile" + (w[12] === false ? " nq" : "");
+      b.type = "button"; b.className = "tile" + (w[12] === false ? " nq" : "") + (w[14] && w[14].fn ? " fn" : "") + (w[14] && w[14].as ? " as" : "");
       b.setAttribute("aria-label", meaning(w) + t(UI.tapHear));
       b.innerHTML = '<span class="pic">' + picHtml(w) + '</span>' +
         '<span class="hanzi" data-n="' + w[1].length + '">' + hanziHtml(w) + '</span>' +
@@ -270,11 +285,24 @@
   // game sounds: nothing plays after the full-screen layer of a lesson page has been closed
   function gsay(k){ if(P.overlay && mode !== "game") return; say(k); }
   function soundOf(w){ var k = ""; for(var i=0;i<w[2].length;i++) k += w[2][i][0] + w[2][i][1] + " "; return k; }
-  function picOf(w){ return w[13] || w[7] || w[5] || w[0]; }
+  function picOf(w){ return w[7] || w[5] || w[0]; }
+  // do two answers look alike? the same picture, or look-alike tags that clash (w[13])
+  function clash(a, b){
+    if(picOf(a) === picOf(b)) return true;
+    if(!a[13] || !b[13]) return false;
+    var A = String(a[13]).split(" "), B = String(b[13]).split(" ");
+    for(var i = 0; i < A.length; i++) for(var j = 0; j < B.length; j++){
+      var x = A[i], y = B[j], cx = x.charAt(0), cy = y.charAt(0);
+      if(x === y && cx !== "#" && cx !== "!") return true;
+      if(cx === "!" && (y === "#" + x.slice(1) || y === x.slice(1))) return true;
+      if(cy === "!" && (x === "#" + y.slice(1) || x === y.slice(1))) return true;
+    }
+    return false;
+  }
   function nextRound(){
     if(P.overlay && mode !== "game") return;      // the layer was closed while a round was waiting
     var pl = pool(); if(pl.length < 2) pl = W.slice();
-    if(g.kind === "pics"){ var qp = pl.filter(function(w){ return w[12] !== false; }); if(qp.length >= 3) pl = qp; }   // only clear pictures are asked
+    if(g.kind === "pics"){ var qp = pl.filter(function(w){ return w[12] !== false; }); if(qp.length >= (P.moreOptions ? 1 : 3)) pl = qp; }   // only clear pictures are asked
     if(g.kind === "tone"){ var tp = tonePool(pl); if(tp.length) pl = tp; }
     if(g.kind === "spell"){ var sp = spellPool(pl); if(sp.length) pl = sp; }
     if(g.round >= ROUNDS) return finish();
@@ -289,11 +317,13 @@
     g.target = choices[Math.floor(Math.random()*choices.length)];
     g.recent.push(g.target[0]); if(g.recent.length > Math.min(5, pl.length - 1)) g.recent.shift();
     // never offer two answers that sound the same (他 她 它) or, with pictures, look the same (哥 and 哥哥 share one drawing)
-    var tSound = soundOf(g.target), seenPic = {}; seenPic[picOf(g.target)] = 1;
-    var others = [], want = Math.min(OPTS, pl.length) - 1;
-    shuffle(pl.slice()).forEach(function(w){
-      if(others.length >= want || w[0] === g.target[0] || soundOf(w) === tSound) return;
-      if(g.kind === "pics"){ var pk = picOf(w); if(seenPic[pk]) return; seenPic[pk] = 1; }
+    var tSound = soundOf(g.target), shown = [g.target];
+    var more = g.kind === "pics" && P.moreOptions ? P.moreOptions : [];
+    var others = [], want = Math.min(OPTS, pl.length + more.length) - 1;
+    // wrong answers: the page's own words first, then (picture game only) clear pictures from earlier lessons
+    shuffle(pl.slice()).concat(shuffle(more.slice())).forEach(function(w){
+      if(others.length >= want || w[0] === g.target[0] || w[1] === g.target[1] || soundOf(w) === tSound) return;
+      if(g.kind === "pics"){ for(var q = 0; q < shown.length; q++) if(clash(shown[q], w)) return; shown.push(w); }
       others.push(w);
     });
     var opts = shuffle(others.concat([g.target]));
@@ -360,6 +390,8 @@
     $("pattern").hidden = m !== "learn" || !S.length;
     gameBox().hidden = m !== "game";
     $("guess").hidden = m !== "learn";
+    var pr = ["print", "printnote", "printbox"];           // 打印 at the bottom of a topic page
+    for(var pi = 0; pi < pr.length; pi++){ var pe = $(pr[pi]); if(pe) pe.hidden = m !== "learn"; }
     if(m === "game") showStart();
     try { history.replaceState(null, "", m === "game" ? "#game" : location.pathname); } catch(e){}
   }

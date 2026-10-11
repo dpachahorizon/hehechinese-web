@@ -3,6 +3,71 @@
   "items": [
     {
       "title": {
+        "en": "Food",
+        "nl": "Eten",
+        "pl": "Jedzenie",
+        "ru": "Еда"
+      },
+      "zh": "吃的",
+      "subtitle": {
+        "en": "60 words",
+        "nl": "60 woorden",
+        "pl": "60 słów",
+        "ru": "60 слов"
+      },
+      "icon": "food/img/ping2guo3.png",
+      "emoji": "🍎",
+      "href": "food/",
+      "status": "live",
+      "print": true
+    },
+    {
+      "title": {
+        "en": "Drinks",
+        "nl": "Drinken",
+        "pl": "Napoje",
+        "ru": "Напитки"
+      },
+      "zh": "喝的",
+      "subtitle": {
+        "en": "13 drinks",
+        "nl": "13 drankjes",
+        "pl": "13 napojów",
+        "ru": "13 напитков"
+      },
+      "icon": "drinks/img/niu2nai3.png",
+      "emoji": "🥛",
+      "href": "drinks/",
+      "status": "live",
+      "print": true
+    },
+    {
+      "title": {
+        "en": "Review",
+        "nl": "Herhaling",
+        "pl": "Powtórka",
+        "ru": "Повторение"
+      },
+      "zh": "复习",
+      "subtitle": {
+        "en": "What we did in class, newest first",
+        "nl": "Wat we in de klas deden, het nieuwste eerst",
+        "pl": "To, co robiliśmy w klasie, od najnowszych",
+        "ru": "Что мы делали в классе, начиная с нового"
+      },
+      "description": {
+        "en": "The teacher's posters, dialogues and homework, with sound.",
+        "nl": "De posters van de juf, gesprekjes en huiswerk, met geluid.",
+        "pl": "Plakaty nauczycielki, rozmowy i zadanie domowe, z dźwiękiem.",
+        "ru": "Плакаты учительницы, диалоги и домашнее задание, со звуком."
+      },
+      "icon": "img/e/speech-balloon.svg",
+      "emoji": "",
+      "href": "dialogues/",
+      "status": "live"
+    },
+    {
+      "title": {
         "en": "Our characters",
         "nl": "Onze karakters",
         "pl": "Nasze znaki",
@@ -75,44 +140,6 @@
       "status": "live",
       "emoji": "🌍",
       "zh": "国家"
-    },
-    {
-      "title": {
-        "en": "Food",
-        "nl": "Eten",
-        "pl": "Jedzenie",
-        "ru": "Еда"
-      },
-      "zh": "吃的",
-      "subtitle": {
-        "en": "60 words",
-        "nl": "60 woorden",
-        "pl": "60 słów",
-        "ru": "60 слов"
-      },
-      "icon": "food/img/ping2guo3.png",
-      "emoji": "🍎",
-      "href": "food/",
-      "status": "live"
-    },
-    {
-      "title": {
-        "en": "Drinks",
-        "nl": "Drinken",
-        "pl": "Napoje",
-        "ru": "Напитки"
-      },
-      "zh": "喝的",
-      "subtitle": {
-        "en": "13 drinks",
-        "nl": "13 drankjes",
-        "pl": "13 napojów",
-        "ru": "13 напитков"
-      },
-      "icon": "drinks/img/niu2nai3.png",
-      "emoji": "🥛",
-      "href": "drinks/",
-      "status": "live"
     },
     {
       "title": "Guess-along videos",
@@ -258,10 +285,10 @@
       "ru": "Проверь себя"
     },
     "sub": {
-      "en": "A running game, listening quizzes and talking practice with AI — always with words from class.",
-      "nl": "Een renspel, luisterquizzen en spreekoefening met AI — altijd met woorden uit de les.",
-      "pl": "Gra w bieganie, quizy ze słuchu i rozmowa z AI — zawsze słowami z lekcji.",
-      "ru": "Игра-бег, викторины на слух и разговор с ИИ — всегда со словами с уроков."
+      "en": "A running game, listening quizzes and talking practice with AI — always with the words on this site.",
+      "nl": "Een renspel, luisterquizzen en spreekoefening met AI — altijd met de woorden van deze site.",
+      "pl": "Gra w bieganie, quizy ze słuchu i rozmowa z AI — zawsze słowami z tej strony.",
+      "ru": "Игра-бег, викторины на слух и разговор с ИИ — всегда со словами с этого сайта."
     },
     "links": [
       {
@@ -288,76 +315,51 @@
       },
       {
         "title": {
-          "en": "Characters",
-          "nl": "Karakters",
-          "pl": "Znaki",
-          "ru": "Иероглифы"
+          "en": "Listen and find",
+          "nl": "Luister en zoek",
+          "pl": "Posłuchaj i znajdź",
+          "ru": "Послушай и найди"
         },
-        "zh": "学过的字",
+        "zh": "听一听",
         "sub": {
-          "en": "All 61 from class",
-          "nl": "Alle 61 uit de les",
-          "pl": "Wszystkie 61 z lekcji",
-          "ru": "Все 61 с уроков"
+          "en": "Hear a word, tap the right one. Pick what to play with:",
+          "nl": "Hoor een woord, tik op het goede. Kies waarmee je speelt:",
+          "pl": "Usłysz słowo, dotknij właściwego. Wybierz, czym gramy:",
+          "ru": "Услышь слово и нажми на нужное. Выбери, с чем играем:"
         },
-        "href": "words/game/#game",
-        "emoji": "字",
-        "preview": [
-          {
-            "zh": "他"
-          },
-          {
-            "zh": "你"
-          },
-          {
-            "zh": "我"
-          }
-        ]
-      },
-      {
-        "title": {
-          "en": "Food",
-          "nl": "Eten",
-          "pl": "Jedzenie",
-          "ru": "Еда"
-        },
-        "zh": "吃的",
-        "sub": {
-          "en": "60 words",
-          "nl": "60 woorden",
-          "pl": "60 słów",
-          "ru": "60 слов"
-        },
-        "href": "food/#game",
-        "icon": "food/img/ping2guo3.png",
-        "emoji": "🍎",
         "preview": [
           "food/img/mi3fan4.png",
           "food/img/ping2guo3.png",
           "food/img/xiang1jiao1.png"
-        ]
-      },
-      {
-        "title": {
-          "en": "Drinks",
-          "nl": "Drinken",
-          "pl": "Napoje",
-          "ru": "Напитки"
-        },
-        "zh": "喝的",
-        "sub": {
-          "en": "13 drinks",
-          "nl": "13 drankjes",
-          "pl": "13 napojów",
-          "ru": "13 напитков"
-        },
-        "href": "drinks/#game",
-        "icon": "drinks/img/niu2nai3.png",
-        "emoji": "🥛",
-        "preview": [
-          "drinks/img/cha2.png",
-          "drinks/img/niu2nai3.png",
-          "drinks/img/shui3.png"
+        ],
+        "choices": [
+          {
+            "title": {
+              "en": "Characters",
+              "nl": "Karakters",
+              "pl": "Znaki",
+              "ru": "Иероглифы"
+            },
+            "href": "words/game/#game"
+          },
+          {
+            "title": {
+              "en": "Food",
+              "nl": "Eten",
+              "pl": "Jedzenie",
+              "ru": "Еда"
+            },
+            "href": "food/#game"
+          },
+          {
+            "title": {
+              "en": "Drinks",
+              "nl": "Drinken",
+              "pl": "Napoje",
+              "ru": "Напитки"
+            },
+            "href": "drinks/#game"
+          }
         ]
       },
       {
@@ -411,10 +413,10 @@
         "ru": "Зачем этот сайт"
       },
       "body": {
-        "en": "Hi! I'm a dad of two children who learn Chinese with 刘老师. A lesson is only once a week. We want children to arrive ready: knowing the words, hearing the tones. Then the lesson can be about playing, celebrating what they can already do, and learning from the teacher. Five minutes here every day is enough. Everything is free and checked by the teacher. 加油！ — a dad",
-        "nl": "Hoi! Ik ben de vader van twee kinderen die Chinees leren bij 刘老师. Er is maar één les per week. We willen dat kinderen voorbereid naar de les komen: ze kennen de woorden en horen de tonen. Dan kan de les gaan over spelen, vieren wat ze al kunnen en leren van de juf. Elke dag vijf minuten hier is genoeg. Alles is gratis en nagekeken door de juf. 加油！ — een vader",
-        "pl": "Cześć! Jestem tatą dwojga dzieci, które uczą się chińskiego u 刘老师. Lekcja jest tylko raz w tygodniu. Chcemy, żeby dzieci przychodziły na nią przygotowane: znały słowa i słyszały tony. Wtedy lekcja może być zabawą, świętowaniem tego, co już umieją, i nauką od nauczycielki. Wystarczy pięć minut tutaj każdego dnia. Wszystko jest za darmo i sprawdzone przez nauczycielkę. 加油！ — tata",
-        "ru": "Привет! Я папа двоих детей, которые учат китайский у 刘老师. Урок бывает только раз в неделю. Мы хотим, чтобы дети приходили на него готовыми: знали слова и слышали тоны. Тогда на уроке можно играть, радоваться тому, что уже получается, и учиться у учительницы. Пяти минут здесь каждый день достаточно. Всё бесплатно и проверено учительницей. 加油！ — папа"
+        "en": "Hi! I'm a dad of two children who learn Chinese with 刘老师 and 王老师. A lesson is only once a week. We want children to arrive ready: knowing the words, hearing the tones. Then the lesson can be about playing, celebrating what they can already do, and learning from the teacher. Five minutes here every day is enough. Everything is free and checked by the teacher. 加油！ — a dad",
+        "nl": "Hoi! Ik ben de vader van twee kinderen die Chinees leren bij 刘老师 en 王老师. Er is maar één les per week. We willen dat kinderen voorbereid naar de les komen: ze kennen de woorden en horen de tonen. Dan kan de les gaan over spelen, vieren wat ze al kunnen en leren van de juf. Elke dag vijf minuten hier is genoeg. Alles is gratis en nagekeken door de juf. 加油！ — een vader",
+        "pl": "Cześć! Jestem tatą dwojga dzieci, które uczą się chińskiego u 刘老师 i 王老师. Lekcja jest tylko raz w tygodniu. Chcemy, żeby dzieci przychodziły na nią przygotowane: znały słowa i słyszały tony. Wtedy lekcja może być zabawą, świętowaniem tego, co już umieją, i nauką od nauczycielki. Wystarczy pięć minut tutaj każdego dnia. Wszystko jest za darmo i sprawdzone przez nauczycielkę. 加油！ — tata",
+        "ru": "Привет! Я папа двоих детей, которые учат китайский у 刘老师 и 王老师. Урок бывает только раз в неделю. Мы хотим, чтобы дети приходили на него готовыми: знали слова и слышали тоны. Тогда на уроке можно играть, радоваться тому, что уже получается, и учиться у учительницы. Пяти минут здесь каждый день достаточно. Всё бесплатно и проверено учительницей. 加油！ — папа"
       }
     }
   ],
@@ -598,5 +600,6 @@
         }
       }
     ]
-  }
+  },
+  "_unused": "themes, news and print are not shown on the home page since 11 Oct 2026 (the week frame, 'New on the site' and the print section were removed); kept for reference."
 }

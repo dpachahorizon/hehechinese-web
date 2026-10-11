@@ -16,7 +16,7 @@
 (function(){
   "use strict";
   var HH = window.HH || (window.HH = {});
-  var TUTOR_V = 7;
+  var TUTOR_V = 8;
   var D = document;
 
   function T(v){ try { return HH.t ? HH.t(v) : v.en; } catch(e){ return v && v.en || ""; } }
@@ -50,10 +50,10 @@
     what:    {en:"What do we practise?", nl:"Wat oefenen we?", pl:"Co ćwiczymy?", ru:"Что тренируем?"},
     thisPage:{en:"This page", nl:"Deze pagina", pl:"Ta strona", ru:"Эта страница"},
     all:     {en:"Everything", nl:"Alles", pl:"Wszystko", ru:"Всё"},
-    allSub:  {en:"Theme of the week first, then a review of everything", nl:"Eerst het thema van de week, dan alles herhalen",
-              pl:"Najpierw temat tygodnia, potem powtórka ze wszystkiego", ru:"Сначала тема недели, потом повторение всего"},
-    homeAll: {en:"We practise: theme of the week + a review of everything", nl:"We oefenen: thema van de week + alles herhalen",
-              pl:"Ćwiczymy: temat tygodnia + powtórka ze wszystkiego", ru:"Тренируем: тема недели + повторение всего"},
+    allSub:  {en:"A review of everything on the site", nl:"Alles van de site herhalen",
+              pl:"Powtórka ze wszystkiego, co jest na stronie", ru:"Повторение всего, что есть на сайте"},
+    homeAll: {en:"We practise: a review of everything on the site", nl:"We oefenen: alles van de site herhalen",
+              pl:"Ćwiczymy: powtórka ze wszystkiego, co jest na stronie", ru:"Тренируем: повторение всего, что есть на сайте"},
     copy:    {en:"Choose your AI app", nl:"Kies je AI-app", pl:"Wybierz aplikację AI", ru:"Выберите AI-приложение"},
     copied:  {en:"Copied ✓", nl:"Gekopieerd ✓", pl:"Skopiowane ✓", ru:"Скопировано ✓"},
     ready:   {en:"The practice is copied ✓", nl:"De oefening is gekopieerd ✓", pl:"Trening jest skopiowany ✓", ru:"Тренировка скопирована ✓"},
@@ -92,7 +92,7 @@
   };
   var NAMES = {
     food: {en:"Food", nl:"Eten", pl:"Jedzenie", ru:"Еда"}, drinks: {en:"Drinks", nl:"Drinken", pl:"Napoje", ru:"Напитки"},
-    dialogues: {en:"Dialogues", nl:"Gesprekjes", pl:"Rozmówki", ru:"Диалоги"},
+    dialogues: {en:"Review", nl:"Herhaling", pl:"Powtórka", ru:"Повторение"},
     words: {en:"Characters", nl:"Karakters", pl:"Znaki", ru:"Иероглифы"}, book2: {en:"Book 2", nl:"Boek 2", pl:"Podręcznik 2", ru:"Учебник 2"},
     pinyin: {en:"Pinyin", nl:"Pinyin", pl:"Pinyin", ru:"Пиньинь"}, countries: {en:"Countries", nl:"Landen", pl:"Kraje", ru:"Страны"}
   };
@@ -108,7 +108,7 @@
   function nameOf(sc){ return NAMES[sc] || (LM && lessonName()) || {en: ""}; }
   var BRIDGE = { en: "English", nl: "Dutch", pl: "Polish", ru: "Russian" };
   var FOCUS = {
-    all: "Start with the CURRENT THEME OF THE WEEK, then mix in older words for review.",
+    all: "Review everything: mix words from all the lists, a few from each, so every round feels new.",
     page: "Practise only this list; mix the words up so every round feels new."
   };
 
@@ -240,7 +240,7 @@
   function gptHref(sc){ return ready() ? "https://chatgpt.com/?prompt=" + encodeURIComponent(text(sc || scope)) : "https://chatgpt.com/"; }
   var TOPIC = {
     all:{en:"everything",nl:"Alles",pl:"wszystko",ru:"Всё"}, food:{en:"food",nl:"Eten",pl:"jedzenie",ru:"Еда"},
-    drinks:{en:"drinks",nl:"Drinken",pl:"napoje",ru:"Напитки"}, dialogues:{en:"dialogues",nl:"Gesprekjes",pl:"rozmówki",ru:"Диалоги"},
+    drinks:{en:"drinks",nl:"Drinken",pl:"napoje",ru:"Напитки"}, dialogues:{en:"the review",nl:"Herhaling",pl:"powtórkę",ru:"Повторение"},
     words:{en:"characters",nl:"Karakters",pl:"znaki",ru:"Иероглифы"}, book2:{en:"book 2",nl:"Boek 2",pl:"podręcznik 2",ru:"Учебник 2"},
     pinyin:{en:"pinyin",nl:"Pinyin",pl:"pinyin",ru:"Пиньинь"}, countries:{en:"countries",nl:"Landen",pl:"kraje",ru:"Страны"}
   };
