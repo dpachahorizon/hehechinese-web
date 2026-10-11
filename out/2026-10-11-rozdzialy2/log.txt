@@ -1,0 +1,6 @@
+zw1-u1-1 gemini-3.1-flash-image-preview: ok
+zw1-u1-2 gemini-3.1-flash-image-preview: ok
+zw1-u2-1 gemini-3.1-flash-image-preview: ok
+zw1-u2-2 gemini-3.1-flash-image-preview: ok
+zw1-u2m-1 gemini-3.1-flash-image-preview: ok
+zw1-u2m-2 gemini-3.1-flash-image-preview: ok
