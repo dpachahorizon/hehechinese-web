@@ -1,0 +1,22 @@
+{
+ "items": [
+  {
+   "id": "zw1-u1",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "A big round orange-red sun rising directly above three simple green mountain peaks, the middle peak the tallest. Nothing else in the picture. Flat vector illustration in the style of Microsoft Fluent Emoji Flat: simple bold rounded shapes, smooth flat colours with a little soft shading, no black outlines. A small square picture that fills the whole frame edge to edge, with a simple flat pastel background (no white border), very few large elements so it reads at thumbnail size. Absolutely no text, no letters, no Chinese characters, no numbers, no symbols, no logos."
+  },
+  {
+   "id": "zw1-u2",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Two simple round-crowned green trees with brown trunks standing side by side, close together, the same size, on a small strip of grass. Nothing else in the picture. Flat vector illustration in the style of Microsoft Fluent Emoji Flat: simple bold rounded shapes, smooth flat colours with a little soft shading, no black outlines. A small square picture that fills the whole frame edge to edge, with a simple flat pastel background (no white border), very few large elements so it reads at thumbnail size. Absolutely no text, no letters, no Chinese characters, no numbers, no symbols, no logos."
+  },
+  {
+   "id": "zw1-u2m",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "A bright yellow sun on the left and a pale yellow crescent moon on the right, side by side in the same sky, close together and the same size. Nothing else in the picture. Flat vector illustration in the style of Microsoft Fluent Emoji Flat: simple bold rounded shapes, smooth flat colours with a little soft shading, no black outlines. A small square picture that fills the whole frame edge to edge, with a simple flat pastel background (no white border), very few large elements so it reads at thumbnail size. Absolutely no text, no letters, no Chinese characters, no numbers, no symbols, no logos."
+  }
+ ]
+}
