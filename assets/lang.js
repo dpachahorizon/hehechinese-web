@@ -289,7 +289,9 @@
     cancel: {en:"Cancel", nl:"Annuleren", pl:"Anuluj", ru:"Отмена"},
     thanks: {en:"Thank you! We'll fix it soon.", nl:"Dank je! We passen het snel aan.", pl:"Dziękujemy! Wkrótce poprawimy.", ru:"Спасибо! Скоро исправим."},
     fail:   {en:"Could not send. Please try again later.", nl:"Versturen lukte niet. Probeer het later opnieuw.", pl:"Nie udało się wysłać. Spróbuj później.", ru:"Не удалось отправить. Попробуйте позже."},
-    close:  {en:"Close", nl:"Sluiten", pl:"Zamknij", ru:"Закрыть"}
+    close:  {en:"Close", nl:"Sluiten", pl:"Zamknij", ru:"Закрыть"},
+    // the second link of the same line: /privacy/ — what the site counts and what stays on the phone
+    measure:{en:"What we measure", nl:"Wat we meten", pl:"Co mierzymy", ru:"Что мы измеряем"}
   };
   function t(v){ return HH.t ? HH.t(v) : v.en; }
   function txt(el){ return el ? String(el.textContent || "").replace(/\s+/g, " ").trim() : ""; }
@@ -324,7 +326,9 @@
 
   var css = ".hh-fix{max-width:1080px;margin:28px auto 0;text-align:center;font:600 .85rem/1.4 \"Baloo 2\",\"Nunito\",system-ui,sans-serif}" +
     ".hh-fix button{appearance:none;border:0;background:none;color:#5A748C;cursor:pointer;font:inherit;text-decoration:underline;text-underline-offset:3px;padding:6px 10px}" +
-    ".hh-fix button:hover{color:#16324F}" +
+    ".hh-fix button:hover,.hh-fix a:hover{color:#16324F}" +
+    ".hh-fix a{color:#5A748C;text-decoration:underline;text-underline-offset:3px;padding:6px 10px;display:inline-block}" +
+    ".hh-fix a:focus-visible,.hh-fix button:focus-visible{outline:3px solid #FFD76B;outline-offset:2px;border-radius:8px}" +
     ".hh-fixbg{position:fixed;inset:0;z-index:60;background:rgba(22,50,79,.45);display:flex;align-items:center;justify-content:center;padding:16px}" +
     ".hh-fixbox{background:#fff;color:#16324F;border-radius:20px;max-width:440px;width:100%;max-height:92vh;overflow:auto;padding:20px;box-shadow:0 12px 40px rgba(22,50,79,.3);" +
     "font:500 1rem/1.4 \"Baloo 2\",\"Nunito\",system-ui,sans-serif}" +
@@ -421,7 +425,14 @@
       for(var k in T.link) b.setAttribute("data-" + k, T.link[k]);
       b.textContent = t(T.link);
       b.addEventListener("click", function(){ try { open(); } catch(e){} });
-      p.appendChild(b); document.body.appendChild(p);
+      p.appendChild(b);
+      if(!/^\/privacy\//.test(location.pathname)){          // "What we measure", on every page but its own
+        var a = document.createElement("a"); a.href = "/privacy/";
+        for(var k2 in T.measure) a.setAttribute("data-" + k2, T.measure[k2]);
+        a.textContent = t(T.measure);
+        p.appendChild(document.createTextNode(" · ")); p.appendChild(a);
+      }
+      document.body.appendChild(p);
     } catch(e){}
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

@@ -186,11 +186,39 @@ itself happens in the parent's own account in those apps, not on this site.
 - Test: `HeHeChinese/05-serwis-www/push/testy/test-ai-bramka.mjs` (clean device in 4 languages, gate, lock, consent, on / off,
   no storage, WeChat user agent; `LESSON=/books/zhongwen-1/l6/` adds the lesson card, `PAGES=…` sets the pages).
 
-## Statistics (Rybbit)
+## Statistics (Rybbit) — through our own domain since October 2026
 
-Rybbit (cookieless, no IP stored), site "héhéChinese", id 17724 — app.rybbit.io. The script is added by
-`assets/lang.js` on every page, only on hehechinese.com (not in previews). Pinyin card changes count as page
-views (SPA navigation). Custom events: `game_start`, `game_done` (score) from `assets/theme.js`, via `HH.track()`.
+Rybbit (cookieless, no IP stored), site "héhéChinese", id 17724 — app.rybbit.io. `assets/lang.js` adds the script on every
+page, only on hehechinese.com (not in previews): `<script src="/stats/script.js" data-site-id="17724">`.
+
+- **Proxy** (`_redirects`, status 200): `/stats/script.js` → `app.rybbit.io/api/script.js`, `/stats/track` → `/api/track`,
+  `/stats/site/tracking-config/*` → `/api/site/tracking-config/*`. The script takes its base from its own `src` (everything
+  before `/script.js`), so its calls come to `/stats/` by themselves. Nothing else is proxied — session replay is off in Rybbit
+  and its paths (`replay.js`, `session-replay/…`) deliberately answer 404 here. The folder name is neutral on purpose (ad
+  blockers match "analytics", "track…" in folder names).
+- **The visitor's IP must reach Rybbit** (user = hash of IP + browser; country). Checked on the preview with an echo service
+  (12 Oct 2026): a Netlify 200 proxy sends `X-Forwarded-For: <visitor IP>, <Netlify internal>` and passes the browser's
+  headers on (User-Agent, Accept-Language, Sec-Fetch-*, Sec-CH-UA, Referer, Content-Type). Rybbit reads the **first** entry of
+  X-Forwarded-For when **First-Party Proxy** is on for the site (Site Settings → Privacy & Security) — that switch must be ON
+  while the site uses the proxy. No Edge Function is needed. (A header a visitor sends himself would come first; browsers
+  never send one.)
+- `_headers`: `/stats/script.js` max-age=3600, `/stats/track` no-store (Rybbit answers with the same values).
+- Cost on Netlify (credit plan: 20 credits per GB, 2 credits per 10,000 requests): one session ≈ 20 requests and 10–50 KB,
+  so 1,000 sessions ≈ 4–5 credits. October 2026 traffic (about 115 sessions a month) ≈ half a credit a month.
+- Pinyin card changes count as page views (SPA navigation). Custom events go through `HH.track()`: `game_start`, `game_done`,
+  `book_pick`, `book_continue`, `book_lesson_pick`, `book_missing`, `print_pdf`, `write_try`, `words_mode`, `tutor_open`,
+  `tutor_copy`, `tutor_app`, `ai_gate`, `ai_on`, `ai_off`, `translation_fix`, `app_install`, banner and push events.
+- What we measure is written down for parents on **/privacy/** — keep that page true when an event or a setting is added.
+
+## What we measure (/privacy/)
+
+`privacy/index.html` is written by `HeHeChinese/05-serwis-www/build-privacy.py` (texts in EN / NL / PL / RU live there, with
+the date of the last change — change the date with the text). Plain language: no cookies, no ads, no accounts; visit
+statistics (Rybbit: visits and events, no IP stored, device = hash of address and browser, no screen recording, page errors,
+servers in Germany per rybbit.com/security); what stays on the phone (language, chosen books and opened lessons, read
+messages, the AI practice switch); notifications (only a link to /credits/#push); forms; AI practice; fonts from Google
+Fonts; contact through the form at the bottom of every page. The link "What we measure" stands at the bottom of every page,
+next to "Spot a translation mistake?" — both are added by `assets/lang.js`.
 
 ## Hub header and hero (8 October 2026)
 
