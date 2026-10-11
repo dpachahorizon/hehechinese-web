@@ -12,3 +12,7 @@
 /netlify/*           /404   404!
 /package.json        /404   404!
 /package-lock.json   /404   404!
+
+# TEMPORARY TEST (12 Oct 2026): which headers does a 200 proxy send? Removed again in the next commit.
+/stats/echo1   https://httpbin.org/anything   200
+/stats/echo2   https://ifconfig.me/all.json   200
