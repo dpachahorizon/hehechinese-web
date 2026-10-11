@@ -103,6 +103,7 @@
 
   /* ---------- 4. Install (Android / Chromium) ---------- */
   HH._onbip = function(){ redraw(); };
+  HH.appRedraw = function(){ redraw(); };       // assets/tutor.js: AI practice was turned on or off
   try {
     window.addEventListener("appinstalled", function(){
       HH._bip = null; lsSet(K.installed, "1"); track("app_install", {platform: E.platform}); redraw();
@@ -423,10 +424,12 @@
       pushState().then(function(state){
         if(my !== drawing) return;
         if(state === "off" && !vapidKey) loadKey().catch(function(){});     // ready before the tap
-        var a = installBlock(), b = pushBlock(state);
-        if(!a && !b){ sec.hidden = true; return; }
+        var a = installBlock(), b = pushBlock(state), c = "";
+        try { c = HH.aiBlock ? HH.aiBlock() : ""; } catch(e3){}      // AI practice on / off for this device (assets/tutor.js)
+        if(!a && !b && !c){ sec.hidden = true; return; }
         sec.innerHTML = '<h2 class="sec"><span class="cjk" lang="zh-Hans">手机上</span>' + esc(t(X.sec)) + "</h2>" +
-          '<div class="hh-appbox">' + (a ? '<div class="hh-blk">' + a + "</div>" : "") + (b ? '<div class="hh-blk">' + b + "</div>" : "") + "</div>";
+          '<div class="hh-appbox">' + (a ? '<div class="hh-blk">' + a + "</div>" : "") + (b ? '<div class="hh-blk">' + b + "</div>" : "") +
+          (c ? '<div class="hh-blk">' + c + "</div>" : "") + "</div>";
         sec.hidden = false;
       });
       drawTip();
@@ -441,6 +444,7 @@
     else if(act === "copy"){ e.preventDefault(); copyLink(el); }
     else if(act === "push-on"){ e.preventDefault(); enablePush(); }
     else if(act === "push-off"){ e.preventDefault(); disablePush(); }
+    else if(act === "ai-on" || act === "ai-off"){ e.preventDefault(); try { if(HH.aiAct) HH.aiAct(act); } catch(e3){} }
     else if(act === "tip-off"){ e.preventDefault(); lsSet(K.tipOff, Date.now()); drawTip(); }
     else if(act === "tip-how"){
       e.preventDefault();
