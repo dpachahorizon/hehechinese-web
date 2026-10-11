@@ -5,15 +5,40 @@
 .lx h2,.unit{font-size:1rem;font-weight:700;color:var(--ink-soft);margin:0 0 10px;display:flex;align-items:baseline;gap:.5em;flex-wrap:wrap}
 .lx h2 .cjk,.unit .cjk{color:var(--ink);font-size:1.15em}
 .lx h2 small{font-weight:700;color:#8CA3B6}
-body.gaming .lx{display:none}
 
-/* lesson header */
-.lkick{margin:0 0 2px;font-size:.92rem;font-weight:700;color:var(--ink-soft)}
-.ltitle{display:flex;align-items:baseline;gap:.45em;flex-wrap:wrap}
-.ltitle .lzh{font-family:var(--cjk);font-size:1.25em;line-height:1.15}
-.ltitle .lpy{font-size:.52em;font-weight:700;display:inline-flex;gap:.3em;opacity:1;transform:none;min-height:0}
-.lmean{font-size:1.1rem;font-weight:600}
-.lhint{margin:0 auto 12px;color:var(--ink-soft);font-size:.95rem}
+/* lesson header: back button + book, then the title in a frame in the book's colour with the chapter picture */
+.lhdr{display:block;margin-bottom:18px}
+.lrow1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lbook{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.95rem;min-height:44px;border-radius:10px;padding-right:6px}
+.lbook:hover span.cjk{text-decoration:underline}
+.cover.cv-xxs{font-size:3.2px;box-shadow:0 1px 2px rgba(22,50,79,.3)}
+.ltbox{--bk:var(--ink);display:flex;align-items:center;gap:16px;background:var(--paper);border:3px solid var(--bk);border-radius:22px;padding:14px 18px}
+.lttxt{flex:1;min-width:0}
+.lkick{margin:0 0 2px;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bk)}
+.ltitle{margin:0;font-size:2.3rem;line-height:1.15}
+.ltitle .lzh{font-family:var(--cjk)}
+.lpy{margin:4px 0 0;font-size:1.15rem;font-weight:700;display:flex;flex-wrap:wrap;gap:.3em;justify-content:flex-start;opacity:1;transform:none;min-height:0}
+.lmean{margin:2px 0 0;font-size:1.05rem;font-weight:600;color:var(--ink-soft)}
+.chap{position:relative;display:block;overflow:hidden;background:var(--sky)}
+.chap img{width:100%;height:100%;object-fit:cover;display:block}
+.chzi{position:absolute;right:4%;bottom:4%;width:38%;height:38%;border-radius:22%;background:rgba(255,255,255,.92);color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:1.6rem;line-height:1;box-shadow:0 1px 3px rgba(22,50,79,.25)}
+.lpic .chzi{font-size:1.05rem}
+.ltbox .chap{flex:none;width:112px;height:112px;border-radius:18px}
+.ltabs{display:flex;gap:8px;margin-top:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.ltabs::-webkit-scrollbar{display:none}
+.ltab{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-weight:700;font-size:.98rem;text-decoration:none;white-space:nowrap}
+.ltab:hover{border-color:#9EBBD2}
+.ltab.play{background:var(--ok);border-color:var(--ok);color:#fff}
+.ltab.play:hover{filter:brightness(1.08)}
+.ltab:focus-visible,.playcard:focus-visible,.hideopt:focus-visible,.gclose:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.lx{scroll-margin-top:76px}
+
+/* words: heading, filter and the small "test yourself" option */
+.words{margin-bottom:12px}
+.wbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.wbar .filters{flex:1 1 auto;margin:0;max-width:none;border-top:0;padding-top:0}
+.hideopt{appearance:none;border:0;background:none;font:inherit;font-size:.9rem;font-weight:700;color:var(--ink-soft);text-decoration:underline;cursor:pointer;padding:10px 4px;min-height:44px}
+.hideopt[aria-pressed="true"]{color:var(--ink)}
 
 /* 生字 strip: tiles in the tone colour — colours, border, hover and focus are the shared .ztile/.zi rules in theme.css */
 .zis{margin-bottom:18px}
@@ -23,16 +48,6 @@ body.gaming .lx{display:none}
 .zi .zip{font-family:var(--py);font-size:.86rem;font-weight:700;line-height:1.25;color:var(--tc)}
 .zi.playing{border-color:var(--tc);box-shadow:0 0 0 3px var(--glow)}
 .pbtn:focus-visible,.snd:focus-visible,.lcard:focus-visible,.bcard:focus-visible,.lnav a:focus-visible,.resume:focus-visible,.lbook:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
-
-/* lesson header: small cover + book name and lesson number, both lead to the book page */
-.lhead{display:flex;gap:14px;align-items:flex-start}
-.lhead > div{min-width:0}
-.lcover{flex:none;line-height:0;border-radius:4px;transition:transform .12s ease}
-.lcover:hover{transform:translateY(-2px)}
-.cover.cv-xs{font-size:6.4px}
-a.lkick{display:inline-block;text-decoration:none;color:var(--ink-soft)}
-a.lkick:hover{color:var(--ink);text-decoration:underline}
-a.lkick .cjk{color:var(--ink)}
 
 /* "also in …": words this lesson shares with a lesson of another book */
 .also{margin:0 auto 14px;display:flex;flex-direction:column;gap:6px}
@@ -49,11 +64,32 @@ a.lkick .cjk{color:var(--ink)}
 .sndrow{display:flex;flex-wrap:wrap;gap:8px}
 .snd{font-family:var(--py);font-weight:700;font-size:1.25rem;min-width:3rem;text-align:center;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:6px 14px}
 .snd:hover{border-color:#9EBBD2}
-.playrow{display:flex;flex-wrap:wrap;gap:12px}
-.pbtn{appearance:none;font-family:var(--ui);font-size:1.05rem;font-weight:700;color:#fff;background:var(--ok);border:0;border-radius:18px;padding:12px 22px;cursor:pointer;text-decoration:none;display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;line-height:1.25}
-.pbtn .cjk{font-size:.8rem;opacity:.85}
+.pbtn{appearance:none;font-family:var(--ui);font-size:1rem;font-weight:700;color:#fff;background:var(--ok);border:0;border-radius:999px;padding:11px 20px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.4em;min-height:44px;text-decoration:none}
 .pbtn.run{background:var(--ink)}
 .pbtn:hover{filter:brightness(1.08)}
+.playrow{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.playcard{appearance:none;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:18px;padding:12px 14px;background:#F3FAF6;
+  color:var(--ink);text-decoration:none;min-height:72px;transition:border-color .15s,transform .15s,box-shadow .15s}
+.playcard:hover{border-color:var(--ok);transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,50,79,.08)}
+.pico{flex:none;width:44px;height:44px;object-fit:contain}
+.pico.spk{border-radius:50%;background:var(--ok);display:flex;align-items:center;justify-content:center}
+.ptxt{flex:1;min-width:0;display:flex;flex-direction:column}
+.ptxt b{font-size:1.08rem;line-height:1.2}
+.ptxt b .cjk{font-size:.85rem;color:var(--ink-soft);margin-left:.2em;white-space:nowrap}
+.ptxt small{font-size:.84rem;font-weight:600;color:var(--ink-soft)}
+.playcard .gplay{flex:none;background:var(--ok);color:#fff;font-weight:700;border-radius:999px;padding:5px 14px;font-size:.95rem;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.playcard{transition:none}.playcard:hover{transform:none}}
+
+/* "Listen and find": full-screen layer */
+body.game-open{overflow:hidden}
+.govl{position:fixed;inset:0;z-index:80;background:var(--sky);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px 32px}
+.gotop{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;max-width:1080px;margin:0 auto;padding:10px 0;background:var(--sky)}
+.gotitle{flex:1;min-width:0;font-weight:700;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gotitle .cjk{color:var(--ink);font-size:1.1rem}
+.gclose{appearance:none;flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-size:1.3rem;font-weight:700;cursor:pointer;line-height:1}
+.gclose:hover{border-color:#9EBBD2}
+.govl .game{margin-top:6px}
 
 /* previous / next */
 .lnav{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -69,22 +105,51 @@ a.lkick .cjk{color:var(--ink)}
 .bmore{margin-top:18px;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
 .bmore a{color:var(--ink)}
 
-/* book page: list of lessons */
+/* book page: title, edition and counts on the left, cover on the right; then the lessons */
+.bhdr{display:block}
+.bookhead{display:grid;grid-template-columns:1fr auto;gap:6px 28px;align-items:start}
+.bhtitle{grid-column:1;min-width:0}
+.bookhead > .cover{grid-column:2;grid-row:1 / span 2;font-size:17px}
+.bhlede{grid-column:1;margin-top:0}
 .bzh{font-size:1.15em;margin-left:0!important;color:var(--ink)!important}
 .bsub{margin:2px 0 0;font-weight:700;color:var(--ink-soft)}
+.bname{margin:6px 0 0;color:var(--ink-soft);font-weight:600;line-height:1.4}
+.bcount{margin:8px 0 0;font-weight:700;font-size:.95rem;color:var(--ink)}
+@media (max-width:640px){
+  .bookhead{gap:10px 14px}
+  .bookhead > .cover{grid-row:1;font-size:9.5px}
+  .bhlede{grid-column:1 / -1}
+  .bhtitle h1{font-size:1.75rem}
+  .bname{font-size:.9rem}
+}
 .unit{margin:22px 0 10px}
-.lessons{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.lcard{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:14px 16px}
-.lcard:hover{border-color:#9EBBD2}
+.lessons{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.lcard{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:12px 14px;
+  transition:border-color .15s,transform .15s,box-shadow .15s}
+.lcard:hover{border-color:#9EBBD2;transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,50,79,.08)}
 .lcard.last{border-color:var(--ink);background:#FFFDF6}
-.lno{grid-row:1 / span 2;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--sky);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.2rem}
+.lpic{grid-row:1 / span 2;position:relative;width:72px;height:72px;border-radius:16px;background:var(--sky);display:block}
+.lpic .chap{width:100%;height:100%;border-radius:16px}
+.lno{position:absolute;left:-6px;top:-6px;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--ink);color:#fff;font-weight:700;font-size:.85rem;line-height:26px;text-align:center;box-shadow:0 0 0 2px var(--paper)}
+.lcard.nopic .lpic{width:52px;height:52px;border-radius:50%}
+.lcard.nopic .lno{position:static;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:none;color:var(--ink);font-size:1.2rem;box-shadow:none;padding:0}
 .lt{display:flex;align-items:baseline;gap:.5em;flex-wrap:wrap}
-.lt b{font-size:1.45rem;line-height:1.2}
+.lt b{font-size:1.4rem;line-height:1.2}
 .lt .pinyin{font-size:.9rem;opacity:1;transform:none;min-height:0}
-.lm{font-size:.92rem;font-weight:600;color:var(--ink-soft)}
+.lm{font-size:.92rem;font-weight:600;color:var(--ink-soft);align-self:start}
 .lprev{grid-column:1 / -1;margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;font-weight:700;font-size:1.05rem;color:var(--ink-soft)}
 .lprev i{font-style:normal}
 .lcount{grid-column:1 / -1;font-size:.8rem;font-weight:700;color:#8CA3B6}
+@media (prefers-reduced-motion:reduce){.lcard{transition:none}.lcard:hover{transform:none}}
+/* preview page of the chapter pictures */
+.chprev{display:flex;flex-direction:column;gap:14px}
+.chrow{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:4px 16px;align-items:center}
+.chrow > span{grid-column:1;font-size:.85rem;color:var(--ink-soft);font-weight:600}
+.chrow > div{grid-column:2;grid-row:1 / span 2;display:flex;gap:18px;flex-wrap:wrap}
+.chrow figure{margin:0;display:flex;align-items:flex-end;gap:8px}
+.chrow figure .chap{border-radius:18px;width:112px;height:112px}
+.chrow figure .chap + .chap{width:72px;height:72px;border-radius:16px}
+.chrow figcaption{font-weight:700;color:var(--ink-soft)}
 .resume{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;background:var(--ink);border-radius:20px;padding:12px 18px;margin-bottom:6px;font-weight:700}
 .resume small{display:block;font-size:.8rem;opacity:.8}
 .resume b{font-family:var(--cjk);font-size:1.3rem}
@@ -103,7 +168,11 @@ a.lkick .cjk{color:var(--ink)}
 @media (max-width:560px){
   .zi{min-width:3.1rem;padding:5px 6px 4px}.zi .zih{font-size:1.5rem}
   .lnav b{font-size:1.05rem}
-  .pbtn{flex:1 1 100%}
+  .ltbox{padding:12px 14px;gap:12px}
+  .ltitle{font-size:1.8rem}
+  .ltbox .chap{width:84px;height:84px;border-radius:16px}
+  .ltbox .chzi{font-size:1.2rem}
+  .lbook{font-size:.88rem}
 }
 
 /* ---------- book covers, our own interpretation (not scans): colour, layout and title like the real book so a parent
@@ -159,15 +228,12 @@ a.lkick .cjk{color:var(--ink)}
 /* covers on the shelf and on a book page */
 .bcard.has-cover{flex-direction:row;gap:14px;align-items:flex-start;border-left-width:2px;border-radius:20px;min-height:0}
 .bcard.has-cover .binfo{display:flex;flex-direction:column;gap:2px;min-height:168px;flex:1}
-.bookhead{display:flex;gap:18px;align-items:flex-start}
 .covpick{max-width:1080px;margin:0 auto 26px;background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
 .covpick h2{margin:0 0 4px;font-size:1.2rem}
 .covpick p{margin:0 0 12px;color:var(--ink-soft);font-size:.92rem}
 .covrow{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end}
 .covrow figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
 .covrow figcaption{font-size:.8rem;font-weight:700;color:var(--ink-soft)}
-.bookhead > div{min-width:0}
-@media (max-width:560px){ .bookhead{gap:14px} .bookhead .cover{font-size:9px} }
 .shelfrow{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .bcard.has-cover b{font-size:1.45rem;white-space:nowrap}
 .bcard.has-cover .bsub{white-space:nowrap}

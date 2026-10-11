@@ -1,5 +1,6 @@
 /* Book pages (/books/…): the parts a lesson adds to the shared word engine (theme.js).
    - 生字 strip and sentence lines play their clips through theme.js (window.HHsay), or on their own when a page has no word grid
+   - "Listen and find" as a full-screen layer (the page has no Learn / Game switch)
    - "your book": the phone remembers the last lesson of every book (localStorage hh-books) for the book page and the home page
    ES5, every entry point in try/catch: nothing here may stop the tiles (theme.js draws them first). */
 (function(){
@@ -26,17 +27,26 @@
     for(var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ say(this.getAttribute("data-k"), this); });
   } catch(e){}
 
-  /* ---------- game mode hides the lesson parts (they would give the answers away) ---------- */
+  /* ---------- "Listen and find" opens as a full-screen layer over the lesson (theme.js, PAGE.overlay); ✕, Esc or the dark edge close it ---------- */
   try {
-    var ms = document.querySelectorAll("[data-mode]");
-    var sync = function(m){
-      if(m === "game") document.body.classList.add("gaming"); else document.body.classList.remove("gaming");
+    var ov = document.getElementById("govl"), lastFocus = null;
+    var openGame = function(){
+      if(!window.HHmode || !ov) return;
+      lastFocus = document.activeElement;
+      window.HHmode("game");
+      try { document.getElementById("gclose").focus(); } catch(e){}
     };
-    for(var j=0;j<ms.length;j++) ms[j].addEventListener("click", function(){
-      var m = this.getAttribute("data-mode"); sync(m);
-      if(m === "game"){ try { window.scrollTo(0, 0); } catch(e){} }
-    });
-    if(/#game/.test(location.hash)) sync("game");
+    var closeGame = function(){
+      if(!window.HHmode || !ov || ov.hidden) return;
+      window.HHmode("learn");
+      try { if(lastFocus && lastFocus.focus) lastFocus.focus(); } catch(e){}
+    };
+    var os = document.querySelectorAll('[data-open="game"]');
+    for(var j=0;j<os.length;j++) os[j].addEventListener("click", openGame);
+    if(ov){
+      document.getElementById("gclose").addEventListener("click", closeGame);
+      document.addEventListener("keydown", function(ev){ if(ev.key === "Escape" || ev.keyCode === 27) closeGame(); });
+    }
   } catch(e){}
 
   /* ---------- 写一写: stroke order. Hanzi Writer (MIT) is loaded on the first tap; stroke data: /books/strokes/ (Arphic Public License) ---------- */

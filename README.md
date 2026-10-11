@@ -319,3 +319,11 @@ date, title, sub, href, `new`) → 随时练 topics (`items`) → 玩一玩 (`ga
   that opens on a tap. `content.json → messages` (`id`, `date`, `title`, `body`, four languages); a red badge counts unread ones
   (localStorage `hh-msg-read`); `/#msg-<id>` opens one message — use it in push notifications. Messages are rare and only for
   things that matter; small news goes to `news`.
+
+Lesson template (11 Oct 2026): back button + small cover and book name → title in a frame in the book's colour (`color` in `BOOKS`)
+with the chapter picture → shortcut row (Characters · Say it · Write · ▶ Play) → 生字 → words (filter + "Test yourself: hide the
+meanings") → 说一说 → 写一写 → sounds → 玩一玩 (Panda run and Listen and find as equal cards). There is no Learn / Game switch on
+lesson pages: with `PAGE.overlay` theme.js runs "Listen and find" in a full-screen layer (`#govl`, ✕ / Esc), also for links ending
+in `#game`. Chapter pictures (`books/img/ch-<run>-<lesson>-<variant>.webp`, `-s` = small) are our own scenes from `studio`;
+`/books/ilustracje/` (unlinked) shows the variants, `CHAPTER_PICK` in build-books.py holds the choice, `CHAPTER_ZI` puts a
+typeset character in the corner where the picture stands for a character (units 1–2 of 《中文》 1).

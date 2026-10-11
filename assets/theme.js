@@ -8,6 +8,8 @@
      sentences: [[key, zh, en, nl, pl, ru], …],
    Meanings and buttons follow the site language (assets/lang.js).
      rounds: 10, options: 6,
+     overlay (optional, book lessons): true = the game runs in a full-screen layer over the page (#govl) instead of switching the page's mode.
+     hideLabel / showLabel (optional): texts of the #guess button instead of "Hide names" / "Show names".
      kinds (optional): game types offered, first = default. Default ["pics","chars"] (hear a word, find it).
        Pinyin pages: "tone"  = hear the word, pick the tone of the underlined syllable;
                      "spell" = hear the word, pick how the underlined syllable is written (bēi / pēi / mēi …),
@@ -231,7 +233,7 @@
     $("again").addEventListener("click", function(){ say(w[0]); });
     var bs = gameBox().querySelectorAll(".opt");
     for(var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ pickAsk(this, this.getAttribute("data-ans")); });
-    setTimeout(function(){ say(w[0]); }, 250);
+    setTimeout(function(){ gsay(w[0]); }, 250);
   }
   function pickAsk(el, ans){
     if(g.busy) return;
@@ -248,13 +250,16 @@
     } else {
       g.first = false;
       el.classList.remove("wrong"); void el.offsetWidth; el.classList.add("wrong");
-      setTimeout(function(){ say(w[0]); }, 380);
+      setTimeout(function(){ gsay(w[0]); }, 380);
     }
   }
 
+  // game sounds: nothing plays after the full-screen layer of a lesson page has been closed
+  function gsay(k){ if(P.overlay && mode !== "game") return; say(k); }
   function soundOf(w){ var k = ""; for(var i=0;i<w[2].length;i++) k += w[2][i][0] + w[2][i][1] + " "; return k; }
   function picOf(w){ return w[7] || w[5] || w[0]; }
   function nextRound(){
+    if(P.overlay && mode !== "game") return;      // the layer was closed while a round was waiting
     var pl = pool(); if(pl.length < 2) pl = W.slice();
     if(g.kind === "tone"){ var tp = tonePool(pl); if(tp.length) pl = tp; }
     if(g.kind === "spell"){ var sp = spellPool(pl); if(sp.length) pl = sp; }
@@ -291,7 +296,7 @@
     $("again").addEventListener("click", function(){ say(g.target[0]); });
     var bs = box.querySelectorAll(".opt");
     for(var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ pick(this, opts[+this.getAttribute("data-i")]); });
-    setTimeout(function(){ say(g.target[0]); }, 250);
+    setTimeout(function(){ gsay(g.target[0]); }, 250);
   }
   function pick(el, w){
     if(g.busy) return;
@@ -306,7 +311,7 @@
     } else {
       g.first = false;
       el.classList.remove("wrong"); void el.offsetWidth; el.classList.add("wrong");
-      setTimeout(function(){ say(g.target[0]); }, 380);
+      setTimeout(function(){ gsay(g.target[0]); }, 380);
     }
   }
   function finish(){
@@ -324,6 +329,17 @@
   var mode = "learn";
   function setMode(m){
     mode = m;
+    if(P.overlay){
+      // Book lessons (PAGE.overlay): the page itself never changes mode. The game opens in a full-screen layer (#govl around #game)
+      // and closes back to the same scroll position. Opened by window.HHmode("game") (assets/book.js) or a link ending in #game.
+      var ov = $("govl"), on = m === "game";
+      if(ov) ov.hidden = !on;
+      gameBox().hidden = !on;
+      if(on){ document.body.classList.add("game-open"); showStart(); }
+      else { document.body.classList.remove("game-open"); for(var ck in clips){ try { clips[ck].pause(); } catch(e){} } }
+      try { history.replaceState(null, "", on ? "#game" : location.pathname + location.search); } catch(e){}
+      return;
+    }
     var ms = document.querySelectorAll("[data-mode]");
     for(var i=0;i<ms.length;i++) ms[i].setAttribute("aria-pressed", String(ms[i].getAttribute("data-mode") === m));
     $("grid").hidden = m !== "learn";
@@ -335,6 +351,7 @@
   }
 
   window.HHsay = say;   // pinyin cards play their big letter through the same player
+  window.HHmode = setMode;
 
   /* ---------- boot: tiles first, so nothing else can stop them ---------- */
   renderGrid();
@@ -343,7 +360,7 @@
   var ms = document.querySelectorAll("[data-mode]");
   for(var i=0;i<ms.length;i++) ms[i].addEventListener("click", function(){ setMode(this.getAttribute("data-mode")); });
   var hidden = false;
-  function labelGuess(){ $("guess").textContent = t(hidden ? UI.show : UI.hide); }
+  function labelGuess(){ $("guess").textContent = t(hidden ? (P.showLabel || UI.show) : (P.hideLabel || UI.hide)); }
   $("guess").addEventListener("click", function(){
     hidden = !hidden;
     if(hidden) document.body.classList.add("names-hidden"); else document.body.classList.remove("names-hidden");
