@@ -114,7 +114,7 @@
   // ---------------------------------------------------------------- parent gate
   var G = {
     title:   {en:"For grown-ups", nl:"Voor volwassenen", pl:"Dla dorosłych", ru:"Для взрослых"},
-    lead:    {en:"AI practice is turned on by a parent. First, a question for you:", nl:"Oefenen met AI zet een ouder aan. Eerst een vraag voor jou:",
+    lead:    {en:"AI practice is turned on by a parent. First, a question for you:", nl:"Een ouder zet Oefenen met AI aan. Eerst een vraag voor jou:",
               pl:"Trening z AI włącza rodzic. Najpierw pytanie do Ciebie:", ru:"Тренировку с AI включает родитель. Сначала вопрос для вас:"},
     q:       {en:"What is {a} times {b}?", nl:"Hoeveel is {a} keer {b}?", pl:"Ile to jest {a} razy {b}?", ru:"Сколько будет {a} умножить на {b}?"},
     answer:  {en:"Your answer (a number)", nl:"Jouw antwoord (een getal)", pl:"Twoja odpowiedź (liczba)", ru:"Ваш ответ (число)"},
