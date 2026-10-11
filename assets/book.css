@@ -109,6 +109,14 @@ body.wm-speak .tile.nq:not(.on) .en{order:-1;margin-top:0;min-height:3.4rem;disp
 .ptxt b .cjk{font-size:.85rem;color:var(--ink-soft);margin-left:.2em;white-space:nowrap}
 .ptxt small{font-size:.84rem;font-weight:600;color:var(--ink-soft)}
 .playcard .gplay{flex:none;background:var(--ok);color:#fff;font-weight:700;border-radius:999px;padding:5px 14px;font-size:.95rem;white-space:nowrap}
+/* AI practice card: locked until a parent turns AI practice on — assets/tutor.js puts "ai-on" on <html>; without it (also
+   when the script has not loaded) the card is grey with a lock, and a tap opens the parent gate, not the practice */
+.playcard .gplay.lock{display:none;align-items:center;gap:6px;background:#5A748C}
+html:not(.ai-on) .playcard[data-open="ai"]{filter:grayscale(1);flex-wrap:wrap;background:#F6F8FA}
+html:not(.ai-on) .playcard[data-open="ai"] .pico,html:not(.ai-on) .playcard[data-open="ai"] .ptxt{opacity:.6}
+html:not(.ai-on) .playcard[data-open="ai"] .ptxt{flex:1 1 60%}
+html:not(.ai-on) .playcard[data-open="ai"] .gplay.go{display:none}
+html:not(.ai-on) .playcard[data-open="ai"] .gplay.lock{display:inline-flex}
 @media (prefers-reduced-motion:reduce){.playcard{transition:none}.playcard:hover{transform:none}}
 
 /* "Listen and find": full-screen layer */
