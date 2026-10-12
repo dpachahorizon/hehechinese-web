@@ -1,6 +1,6 @@
 Fluent Emoji (Flat) — Microsoft Corporation, https://github.com/microsoft/fluentui-emoji
 SVG files taken from @iconify-json/fluent-emoji-flat 1.2.6.
-panda.svg: taken straight from the repository (assets/Panda/Flat/panda_flat.svg), 12 October 2026.
+panda.svg, gear.svg, envelope.svg, pencil.svg, books.svg: taken straight from the repository (assets/<Name>/Flat/<name>_flat.svg), 12 October 2026.
 
 MIT License
 
