@@ -1,0 +1,16 @@
+
+== 2026-10-12 13:29:23 zw1-l6-hook-j-1 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a1304d-bed1-7003-81c1-0230f3f9ed97", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a1304d-bed1-7003-81c1-0230f3f9ed97", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a1304d-bed1-7003-81c1-0230f3f9ed97/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a1304d-bed1-7003-81c1-0230f3f9ed97/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae1681/tGw1WRhaBfOoZ0jr59E_b_6JYQGsp5.wav", "content_type": "audio/wav", "file_name": "tGw1WRhaBfOoZ0jr59E_b_6JYQGsp5.wav", "file_size": null}, "seed": 510754400, "duration": 43.25}
+
+== 2026-10-12 13:30:56 zw1-l6-hook-new-1 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a1304f-2910-7bf1-a31c-d1d2ed6ba74f", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a1304f-2910-7bf1-a31c-d1d2ed6ba74f", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a1304f-2910-7bf1-a31c-d1d2ed6ba74f/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a1304f-2910-7bf1-a31c-d1d2ed6ba74f/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae168c/90xTjfZTRTSK8W_gbilCl_YBDIulen.wav", "content_type": "audio/wav", "file_name": "90xTjfZTRTSK8W_gbilCl_YBDIulen.wav", "file_size": null}, "seed": 916260699, "duration": 53.02}
+
+== 2026-10-12 13:32:44 zw1-l6-hook-new-2 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a13050-ce03-7df0-9c00-060d0d2f77d1", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a13050-ce03-7df0-9c00-060d0d2f77d1", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a13050-ce03-7df0-9c00-060d0d2f77d1/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a13050-ce03-7df0-9c00-060d0d2f77d1/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae1694/ylSvMGeq_rr1EGUxiQMuV_iw862iJS.wav", "content_type": "audio/wav", "file_name": "ylSvMGeq_rr1EGUxiQMuV_iw862iJS.wav", "file_size": null}, "seed": 1577481790, "duration": 43.56}
+
+== 2026-10-12 13:34:11 zw1-l6-ref-a-1 model=fal:fal-ai/minimax-music
+{"status": "IN_QUEUE", "request_id": "01a13052-208c-7512-a3ec-b2ee048d425e", "response_url": "https://queue.fal.run/fal-ai/minimax-music/requests/01a13052-208c-7512-a3ec-b2ee048d425e", "status_url": "https://queue.fal.run/fal-ai/minimax-music/requests/01a13052-208c-7512-a3ec-b2ee048d425e/status", "cancel_url": "https://queue.fal.run/fal-ai/minimax-music/requests/01a13052-208c-7512-a3ec-b2ee048d425e/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+HTTP 422: {"detail":[{"loc":["body","reference_audio_url"],"msg":"Failed to download the file. Please check if the URL is accessible and try again.","type":"file_download_error","url":"https://docs.fal.ai/errors#file_download_error","input":"https://raw.githubusercontent.com/dpachahorizon/hehechinese-web/studio/songs/out/2026-10-12-zw1-l6/zw1-l6-1.mp3"}]}
