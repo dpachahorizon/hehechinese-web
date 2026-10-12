@@ -1,0 +1,36 @@
+
+== 2026-10-12 16:45:02 r4-rodzina-m-1 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a13100-de40-74f3-bfb4-7cfcfc521c2f", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a13100-de40-74f3-bfb4-7cfcfc521c2f", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a13100-de40-74f3-bfb4-7cfcfc521c2f/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a13100-de40-74f3-bfb4-7cfcfc521c2f/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae1b21/2om0YskpJuX0OsmucHjFa_mQ8Fgo0Z.wav", "content_type": "audio/wav", "file_name": "2om0YskpJuX0OsmucHjFa_mQ8Fgo0Z.wav", "file_size": null}, "seed": 1577481790, "duration": 50.21}
+
+== 2026-10-12 16:48:25 r4-rodzina-1 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a13103-f60b-7702-961f-0eff38f7b7ad", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a13103-f60b-7702-961f-0eff38f7b7ad", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a13103-f60b-7702-961f-0eff38f7b7ad/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a13103-f60b-7702-961f-0eff38f7b7ad/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae1b2b/U_cWMcL0FwSsYsU_HtlsU_XvQRj9Nz.wav", "content_type": "audio/wav", "file_name": "U_cWMcL0FwSsYsU_HtlsU_XvQRj9Nz.wav", "file_size": null}, "seed": 26097283, "duration": 40.73}
+
+== 2026-10-12 16:50:03 r4-rodzina-2 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a13105-73ff-7d63-a608-1ea6b9680517", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a13105-73ff-7d63-a608-1ea6b9680517", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a13105-73ff-7d63-a608-1ea6b9680517/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a13105-73ff-7d63-a608-1ea6b9680517/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae1b30/RARY78OJty_qdnC_7vlrR_PvJI7ZJy.wav", "content_type": "audio/wav", "file_name": "RARY78OJty_qdnC_7vlrR_PvJI7ZJy.wav", "file_size": null}, "seed": 93052741, "duration": 36.07}
+
+== 2026-10-12 16:50:50 r4-zwierzeta-m-1 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a13106-2c32-7881-b06f-de946ad4d792", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a13106-2c32-7881-b06f-de946ad4d792", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a13106-2c32-7881-b06f-de946ad4d792/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a13106-2c32-7881-b06f-de946ad4d792/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae1b37/YTq8J2SMFX8mwTUsjLuT__hhPwSfPw.wav", "content_type": "audio/wav", "file_name": "YTq8J2SMFX8mwTUsjLuT__hhPwSfPw.wav", "file_size": null}, "seed": 1577481790, "duration": 60.07}
+
+== 2026-10-12 16:51:58 r4-zwierzeta-1 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a13107-3467-7c51-bc31-81df6e133d9d", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a13107-3467-7c51-bc31-81df6e133d9d", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a13107-3467-7c51-bc31-81df6e133d9d/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a13107-3467-7c51-bc31-81df6e133d9d/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae1b40/ApR-BJNk-Ta2Eo5cZnZSr_vqeVAR6J.wav", "content_type": "audio/wav", "file_name": "ApR-BJNk-Ta2Eo5cZnZSr_vqeVAR6J.wav", "file_size": null}, "seed": 2077016955, "duration": 29.74}
+
+== 2026-10-12 16:53:31 r4-zwierzeta-2 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a13108-a0f8-7cb3-917e-92f64312afa6", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a13108-a0f8-7cb3-917e-92f64312afa6", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a13108-a0f8-7cb3-917e-92f64312afa6/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a13108-a0f8-7cb3-917e-92f64312afa6/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae1b48/S8Yj1zaq76KXCDUs_zmyC_DptsduVU.wav", "content_type": "audio/wav", "file_name": "S8Yj1zaq76KXCDUs_zmyC_DptsduVU.wav", "file_size": null}, "seed": 1400739446, "duration": 41.89}
+
+== 2026-10-12 16:54:53 r4-nihao-m-1 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a13109-e355-7923-8885-083a1f7a1425", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a13109-e355-7923-8885-083a1f7a1425", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a13109-e355-7923-8885-083a1f7a1425/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a13109-e355-7923-8885-083a1f7a1425/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae1b50/QmVFsDtdwHDwy0G3aPZ6t_MoQk8G54.wav", "content_type": "audio/wav", "file_name": "QmVFsDtdwHDwy0G3aPZ6t_MoQk8G54.wav", "file_size": null}, "seed": 1577481790, "duration": 38.67}
+
+== 2026-10-12 16:56:13 r4-nihao-1 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a1310b-1a28-7340-91ab-96933d332679", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a1310b-1a28-7340-91ab-96933d332679", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a1310b-1a28-7340-91ab-96933d332679/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a1310b-1a28-7340-91ab-96933d332679/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae1b59/MPtK-0SmvaktsqDor57mK_bz46yQbJ.wav", "content_type": "audio/wav", "file_name": "MPtK-0SmvaktsqDor57mK_bz46yQbJ.wav", "file_size": null}, "seed": 1246040928, "duration": 38.64}
+
+== 2026-10-12 16:57:41 r4-nihao-2 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a1310c-714a-71b0-9839-c5149cc6a087", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a1310c-714a-71b0-9839-c5149cc6a087", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a1310c-714a-71b0-9839-c5149cc6a087/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a1310c-714a-71b0-9839-c5149cc6a087/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae1b66/VwmngyFBMilKFNKnvAo_P_liYaSYg5.wav", "content_type": "audio/wav", "file_name": "VwmngyFBMilKFNKnvAo_P_liYaSYg5.wav", "file_size": null}, "seed": 1668704846, "duration": 50.82}
