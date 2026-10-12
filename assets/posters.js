@@ -244,7 +244,18 @@
     var open = {}, ds = root.querySelectorAll("details.whole");
     for(var i=0;i<ds.length;i++) if(ds[i].open) open[ds[i].parentNode.id] = true;   // keep "whole poster" open across a language switch
     root.innerHTML = "";
+    var lastTheme = null;
     (P.posters || []).forEach(function(p){
+      try {
+        // review page (/dialogues/): posters are grouped by the class theme they belong to — its name and date are the section heading
+        if(p.theme && p.theme.id !== lastTheme){
+          lastTheme = p.theme.id;
+          var th = document.createElement("h2");
+          th.className = "sech";
+          th.innerHTML = '<span class="cjk" lang="zh-Hans">' + esc(p.theme.zh) + '</span><span class="sn">' + esc(t(p.theme.name)) + '</span><small>' + esc(t(p.theme.when)) + '</small>';
+          root.appendChild(th);
+        }
+      } catch(e){}
       try { var s = root.appendChild(render(p)); if(open[p.id]){ var d = s.querySelector("details.whole"); if(d) d.open = true; } } catch(e){}
     });
   }

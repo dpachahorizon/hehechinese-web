@@ -40,6 +40,9 @@
 /credits/
   Cache-Control: public, max-age=0, must-revalidate
 
+/privacy/
+  Cache-Control: public, max-age=0, must-revalidate
+
 # Theme pages (吃和喝 and later themes)
 /food/audio/*
   Cache-Control: public, max-age=31536000, immutable
@@ -105,3 +108,27 @@
 # Netlify merges headers of all matching rules.
 /ai/*
   Cache-Control: public, max-age=0, must-revalidate
+
+# Book pages (/books/…): clips and pictures of words that the books added. Pages keep Netlify's default for HTML.
+/books/audio/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/books/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Stroke order data (Arphic Public License, unmodified files) for 写一写
+/books/strokes/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Statistics through our own domain (_redirects: /stats/* -> Rybbit). The script may be kept for an hour; an event never.
+# Rybbit already answers with these values (script: max-age=3600, track: no-store); the rules below say the same for our side.
+/stats/script.js
+  Cache-Control: public, max-age=3600
+
+/stats/track
+  Cache-Control: no-store
+
+# Fonts on our own server (assets/fonts.css, written by HeHeChinese/05-serwis-www/build-fonts.py). A font file never changes:
+# a new version of a font gets new file names (FILE_TAG in build-fonts.py).
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -13,11 +13,10 @@
 <meta name="apple-mobile-web-app-title" content="héhéChinese">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>héhéChinese · 和合中文</title>
-<meta name="description" content="Things we are making to learn Mandarin.">
+<meta name="description" content="Free Mandarin practice for young children: every word with sound, games to review, book lessons with pictures — checked by a teacher.">
 <script src="assets/lang.js?v=1"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Baloo+2:wght@500;600;700&family=Nunito:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="assets/book.css?v=6">
 <style>
   :root{
     --sky:#E9F1F8;
@@ -46,21 +45,56 @@
 
   .wrap{max-width:1080px;margin:0 auto}
 
-  header{margin-bottom:26px}
+  header{margin-bottom:0}
   /* the logo lives in the top bar (assets/lang.js); the h1 stays for search engines and screen readers */
   .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  /* hero banner: the slogan over the empty sky of the picture; banner colour = the picture's sky, so the edge never shows */
-  .banner{--hero-sky:#D6EAF7;position:relative;background:var(--hero-sky);border:2px solid var(--line);border-radius:24px;overflow:hidden}
-  .says{position:relative;z-index:1;margin:0;padding:18px 18px 0;text-align:center;color:var(--ink);
-    font-size:1.05rem;font-weight:600;line-height:1.35;text-wrap:balance;
-    text-shadow:0 0 6px var(--hero-sky),0 0 14px var(--hero-sky),0 0 22px var(--hero-sky)}
+  /* hero banner = a disclosure, the same on a phone and on a computer.
+     First visit: open — slogan, the message from a dad, the picture. From the second visit: a low strip (the top of the banner,
+     faded out at the bottom, with an arrow) that opens on a tap. A red badge counts unread messages (content.json → messages). */
+  .banner{--hero-sky:#D6EAF7;position:relative;background:var(--hero-sky);border:2px solid var(--line);border-radius:24px;overflow:hidden;
+    transition:transform .15s,box-shadow .15s,border-color .15s}
+  .bhead{appearance:none;display:block;width:100%;position:relative;border:0;background:none;margin:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:center}
+  .bhead:focus-visible{outline:3px solid var(--glow);outline-offset:-3px;border-radius:22px}
+  .says{display:block;margin:0;padding:18px 44px 14px;color:var(--ink);font-size:1.05rem;font-weight:600;line-height:1.35;text-wrap:balance}
   .says .cjk{display:block;font-family:var(--cjk);font-weight:700;font-size:1.7rem;line-height:1.2;letter-spacing:.06em;margin-bottom:2px}
-  .kids{display:block;width:100%;height:auto;margin-top:-18%}
+  .says .pitch{display:block;font-size:.86em;color:#34506B;margin-top:4px;font-weight:600}
+  .chev{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 1px 3px rgba(22,50,79,.18);transition:transform .2s}
+  .banner:not(.min) .chev{transform:rotate(180deg)}
+  .mbadge{position:absolute;right:6px;top:6px;z-index:2;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#FF3B30;color:#fff;
+    font:700 12.5px/20px system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;box-shadow:0 0 0 2px var(--hero-sky)}
+  .kids{display:block;width:100%;height:auto;aspect-ratio:2.4/1;object-fit:cover;object-position:50% 100%}
+  .msgs{max-width:660px;margin:0 auto;padding:0 14px 6px;display:flex;flex-direction:column;gap:8px}
+  .msg{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:0;text-align:left;scroll-margin-top:90px}
+  .msg > button{appearance:none;width:100%;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-align:left;padding:12px 16px;display:flex;align-items:center;gap:10px;border-radius:16px}
+  .msg > button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+  .msg .mlab{display:block;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#C0392B}
+  .msg .mt{display:block;font-size:1.12rem;font-weight:700;line-height:1.25}
+  .msg .mdate{margin-left:auto;flex:none;font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+  .msg .dot{flex:none;width:10px;height:10px;border-radius:50%;background:#FF3B30}
+  .msg .mbody{margin:0;padding:0 16px 14px;font-size:1rem;font-weight:500;line-height:1.55;color:var(--ink)}
+  .msg .mbody .cjk{font-weight:700;white-space:nowrap}
+  .msg:not(.open) .mbody{display:none}
+  .banner.min{cursor:pointer}
+  .banner.min .bbody{display:none}
+  .banner.min .bhead{max-height:70px;overflow:hidden}
+  .banner.min .says{padding-top:12px}
+  .banner.min .bhead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(rgba(214,234,247,0),var(--hero-sky) 62%);pointer-events:none}
+  .banner.min .chev{top:auto;bottom:6px;right:50%;margin-right:-15px;z-index:1;width:30px;height:22px;border-radius:999px}
+  .banner.min:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,50,79,.10);border-color:#9EBBD2}
+  .banner:not(.min) .bbody{animation:bopen .25s ease}
+  @keyframes bopen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
   @media (min-width:700px){
-    .says{position:absolute;top:0;left:0;right:0;padding:24px 28px 0;font-size:1.2rem}
+    .says{font-size:1.2rem;padding:22px 60px 16px}
     .says .cjk{font-size:2.2rem}
-    /* wide screens: crop the empty sky from the top, never the children at the sides */
-    .kids{aspect-ratio:2.15/1;height:auto;object-fit:cover;object-position:50% 100%;margin-top:0}
+    .kids{aspect-ratio:3/1}
+    .banner.min .bhead{max-height:84px}
+    .banner.min .says{padding-top:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .banner,.chev{transition:none}
+    .banner.min:hover{transform:none}
+    .banner:not(.min) .bbody{animation:none}
   }
   .tagline{margin:8px 0 0;color:var(--ink-soft);font-size:1.05rem;max-width:46ch;line-height:1.45}
 
@@ -75,11 +109,9 @@
   .t{font-size:1.08rem;font-weight:700;line-height:1.2}
   .s{font-size:.82rem;color:var(--ink-soft);font-weight:600;margin-top:1px}
   .zh{font-family:var(--cjk);font-weight:700;color:var(--ink-soft);font-size:.9rem}
-  footer a{color:inherit}
-  footer .cjk{font-family:var(--cjk)}
 
   /* current theme */
-  .theme{background:var(--paper);border:3px solid var(--glow);border-radius:24px;padding:20px 22px 22px;margin-bottom:30px}
+  .theme{background:var(--paper);border:3px solid var(--glow);border-radius:24px;padding:20px 22px 22px;margin-bottom:0}
   .theme .lab{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--building)}
   .theme h2{margin:2px 0 2px;font-size:1.9rem;line-height:1.1}
   .theme h2 .cjk{font-family:var(--cjk);margin-right:.35em}
@@ -100,39 +132,230 @@
   .hw .cjk{font-family:var(--cjk)}
   .hw .t .cjk{font-size:1.15rem}
   .hw-go{margin-left:auto;font-size:1.4rem;font-weight:700;color:#9A6A00;flex:none}
-  /* games: every listening game in one place (content.json → games) */
-  .games{background:var(--paper);border:3px solid #1E8E52;border-radius:24px;padding:20px 22px 22px;margin-bottom:30px}
-  .games .lab{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1E8E52}
-  .games h2{margin:2px 0 2px;font-size:1.9rem;line-height:1.1}
-  .games h2 .cjk{font-family:var(--cjk);margin-right:.35em}
-  .games .gsub{margin:4px 0 0;color:var(--ink-soft);font-weight:600;line-height:1.4}
-  .gcards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:14px}
-  .gcard{display:flex;flex-direction:column;gap:10px;border:2px solid var(--line);border-radius:16px;padding:12px;
-    text-decoration:none;color:inherit;background:#F3FAF6;transition:border-color .15s,transform .15s,box-shadow .15s}
-  a.gcard:hover{border-color:#1E8E52;transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,50,79,.08)}
-  a.gcard:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
-  /* mini game screen: speaker + three answers, one ticked */
-  .gprev{display:flex;align-items:center;gap:8px;background:var(--paper);border-radius:12px;padding:10px;border:1px solid #D7EBDF}
-  .gspk{width:2.3rem;height:2.3rem;border-radius:50%;background:#1E8E52;color:#fff;display:flex;align-items:center;justify-content:center;
-    font-size:1.05rem;flex:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
-  .gopt{flex:1;aspect-ratio:1;max-width:3.6rem;border:2px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;
-    position:relative;background:#FBFDFF}
-  .gopt img{width:72%;height:72%;object-fit:contain}
-  .gopt.ok{border-color:#1E8E52;background:#E6F5EC}
-  .gopt.gtxt{font-family:"Andika","Baloo 2",system-ui,sans-serif;font-weight:700;font-size:1.2rem;line-height:1}
-  .gtxt.t1{color:#E8871E} .gtxt.t2{color:#1E8E52} .gtxt.t3{color:#2C6FD1} .gtxt.t4{color:#D6452F}
-  .gopt.gzh{font-family:"Noto Sans SC","PingFang SC",sans-serif;font-size:1.45rem;color:#16324F}
-  .gopt.ok::after{content:"✓";position:absolute;top:-8px;right:-8px;width:18px;height:18px;border-radius:50%;background:#1E8E52;color:#fff;
-    font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center}
-  .gfoot{display:flex;align-items:center;gap:10px}
-  .gfoot .titles .t .zh{margin-left:.35em;white-space:nowrap}
-  .gplay{margin-left:auto;flex:none;background:#1E8E52;color:#fff;font-weight:700;border-radius:999px;padding:5px 14px;font-size:.95rem}
-  @media (prefers-reduced-motion:reduce){.gcard{transition:none}a.gcard:hover{transform:none}}
-  .sec{margin:0 0 12px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
-  .sec .cjk{font-family:var(--cjk);letter-spacing:0;margin-right:.5em;font-size:.95rem}
+  /* 玩一玩: three game cards — picture on a coloured ground, title, Chinese title on a line of its own, one sentence, an age
+     badge and "Play". The whole card is the link. Computer: 2fr 1fr 1fr; phone: the panda across, the other two side by side.
+     AI practice is not a game: assets/tutor.js adds a thin strip under the cards. */
+  .ggrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+  .gc{appearance:none;font:inherit;text-align:left;color:inherit;text-decoration:none;cursor:pointer;display:flex;flex-direction:column;min-width:0;margin:0;padding:0;
+    background:var(--paper);border:2px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .15s,transform .15s,box-shadow .15s}
+  .gc:hover{border-color:#9EBBD2;transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,50,79,.08)}
+  .gc:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+  .gc.wide{flex-direction:row}
+  .gart{flex:none;display:flex;align-items:center;justify-content:center;min-height:120px}
+  .gc.wide .gart{flex:0 0 45%;min-height:0}
+  .gart.run{background:linear-gradient(90deg,#8FD3A4 0 32%,#D3EFDB 32% 34%,#8FD3A4 34% 66%,#D3EFDB 66% 68%,#8FD3A4 68%)}      /* three lanes */
+  .gart.run img{width:44%;max-width:150px;height:auto}
+  .gart.ear{background:#FFF1D6}
+  .gart.ear img{width:68px;height:68px}
+  .gart.pin{background:#E6EEFF;gap:.45em;font-family:"Andika","Baloo 2",system-ui,sans-serif;font-weight:700;font-size:1.7rem;line-height:1;white-space:nowrap}
+  .gart .t1{color:#E8871E} .gart .t2{color:#1E8E52} .gart .t3{color:#2C6FD1}
+  .gbody{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;padding:12px 14px 14px}
+  .gt{font-size:1.15rem;font-weight:700;line-height:1.2}
+  .gz{font-family:var(--cjk);font-size:.9rem;font-weight:700;color:var(--ink-soft);margin-top:2px}
+  .gd{font-size:.9rem;font-weight:600;color:var(--ink-soft);line-height:1.4;margin-top:6px}
+  .gend{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px}
+  .gage{flex:none;background:#E6F5EC;color:#1E8E52;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;white-space:nowrap}
+  .gbtn{flex:none;background:#1E8E52;color:#fff;font-weight:700;border-radius:999px;padding:6px 16px;font-size:.98rem;white-space:nowrap;text-align:center}
+  @media (max-width:760px){
+    .ggrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+    .gc.wide{grid-column:1 / -1}
+    .gc.wide .gart{flex-basis:36%}
+    .gart{min-height:92px}
+    .gart.ear img{width:54px;height:54px}
+    .gart.pin{font-size:1.2rem;gap:.3em}
+    .gt{font-size:1.02rem}
+    .gbody{padding:10px 11px 12px}
+    .gend{flex-direction:column;align-items:flex-start;gap:8px}      /* the badge above the button, the button across the card */
+    .gbtn{align-self:stretch}
+  }
+  /* "Listen and find": which words? — a small sheet with three picture tiles like the set choice of Panda run */
+  .gsbg{position:fixed;inset:0;z-index:55;background:rgba(22,50,79,.45);display:flex;align-items:flex-end;justify-content:center}
+  .gsheet{position:relative;box-sizing:border-box;width:100%;max-width:520px;background:#fff;border-radius:22px 22px 0 0;padding:18px 16px 22px;box-shadow:0 -8px 30px rgba(22,50,79,.25)}
+  .gsheet h3{margin:0 44px 2px 0;font-size:1.15rem;line-height:1.25}
+  .gsheet h3 .cjk{font-family:var(--cjk);color:var(--ink-soft);font-size:.9em;margin-left:.35em}
+  .gsheet p{margin:0 0 12px;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
+  .gsx{position:absolute;right:12px;top:12px;appearance:none;border:0;width:36px;height:36px;border-radius:50%;background:var(--sky);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+  .gsets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .gset{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;border:3px solid var(--line);border-radius:18px;padding:12px 6px 10px;background:#fff;text-decoration:none;color:var(--ink)}
+  .gset:hover{border-color:#9EBBD2}
+  .gset[aria-current="true"]{border-color:#1E8E52;background:#EFF9F2;box-shadow:0 0 0 3px #CDEBD8}
+  .gset .pv{display:flex;gap:3px;height:40px;align-items:center}
+  .gset .pv img{width:32px;height:32px;object-fit:contain}
+  .gset .pv .hz{font-family:var(--cjk);font-weight:700;font-size:1.35rem;width:28px;text-align:center}
+  .gset .zh{font-family:var(--cjk);font-weight:700;font-size:1rem}
+  .gset .nm{font-weight:600;font-size:.9rem;color:var(--ink-soft);line-height:1.15;text-align:center}
+  .gset:focus-visible,.gsx:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+  @media (min-width:641px){ .gsbg{align-items:center} .gsheet{border-radius:22px} }
+  @media (prefers-reduced-motion:reduce){.gc{transition:none}.gc:hover{transform:none}}
+  .wrap > .sech,.wrap .col > .sech,.wrap > .secnote{max-width:none}
+  .psheets:first-child{margin-top:0}
   @media (prefers-reduced-motion:reduce){.tlink,.card{transition:none}a.tlink:hover,a.card:hover{transform:none}}
-  footer{margin-top:40px;border-top:2px dashed var(--line);padding-top:16px;
-    font-size:.85rem;color:var(--ink-soft);line-height:1.5}
+  .loaderr{margin-top:20px;font-weight:600;color:var(--ink-soft)}
+
+  /* ---------- new home page (Oct 2026): which book → this week + news → topics → games → shelf → about → phone → print ---------- */
+  .cjk{font-family:var(--cjk)}
+  .lab2{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  .lab2 .cjk{letter-spacing:0;margin-right:.4em;font-size:.95rem}
+  .box{background:var(--paper);border:2px solid var(--line);border-radius:24px;padding:20px 22px 22px;margin-bottom:0}
+  .box h2{margin:2px 0 4px;font-size:1.9rem;line-height:1.12}
+  .box h2 .cjk{margin-right:.35em}
+  .box .lead{margin:0 0 6px;color:var(--ink-soft);font-weight:600;line-height:1.4}
+  .pick{border:3px solid #2C6FD1}
+  .pick .lab2{color:#2C6FD1}
+  .btiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:0}
+  .btile{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none;color:inherit;background:#FBFDFF;
+    transition:border-color .15s,transform .15s,box-shadow .15s;min-height:112px}
+  a.btile:hover{border-color:#2C6FD1;transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,50,79,.08)}
+  .btile:focus-visible,.psheet:focus-visible,.pall:focus-visible,.nrow:focus-visible,.linkbtn:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+  .btile .t{font-size:1.2rem}
+  .btile.nobook{border-style:dashed}
+  .btile .noico{width:60px;height:60px;border-radius:14px;background:var(--sky);display:flex;align-items:center;justify-content:center;flex:none}
+  .pick .missing{margin:12px 0 0;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
+  .linkbtn{appearance:none;border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;cursor:pointer}
+  /* 我的课本 · your books: one low row for every chosen book, in the book's colour like the header of its page (.bkbox in
+     book.css). --bk / --bkd (darker) / --bkg (12 % glow) are set per row by the script below. */
+  .sechrow{display:flex;align-items:flex-end;gap:12px}
+  .sechrow .sech{flex:1 1 auto;min-width:0;margin-left:0;margin-right:0}
+  .pillbtn{flex:none;appearance:none;border:2px solid var(--line);background:var(--paper);border-radius:999px;min-height:36px;padding:4px 16px;margin-bottom:5px;
+    font:inherit;font-weight:700;font-size:.92rem;color:var(--ink);cursor:pointer}
+  .pillbtn:hover,.addbtn:hover{border-color:#9EBBD2}
+  .mybooks{padding-bottom:8px}
+  .mygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  /* one low row per book: small cover | title + volume ... "All lessons ›" / the main button + "next" */
+  .myrow{--bk:var(--ink);--bkd:var(--ink);--bkg:rgba(22,50,79,.1);display:flex;align-items:center;gap:14px;min-width:0;box-sizing:border-box;
+    background:radial-gradient(circle at 100% 0,var(--bkg),rgba(255,255,255,0) 60%),#fff;border:3px solid var(--bk);border-radius:20px;padding:10px 14px 11px 12px}
+  .mrcover{flex:none;display:block;line-height:0}
+  .myrow .cover{font-size:5.8px;margin:3px 4px 3px 3px;transform:rotate(-4deg);box-shadow:0 5px 12px rgba(22,50,79,.28)}
+  .mrmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:8px}
+  .mrtop{display:flex;align-items:center;gap:10px;min-width:0}
+  .mrt{display:flex;align-items:center;gap:.25em;min-width:0;font-size:1.35rem;font-weight:700;line-height:1.15;white-space:nowrap;text-decoration:none;color:inherit}
+  .mrt .cjk{margin-left:-.3em}
+  .mrall{flex:none;margin-left:auto;font-size:.86rem;font-weight:700;color:var(--bk);white-space:nowrap;text-decoration:none;padding:4px 0}
+  .mrall:hover{text-decoration:underline}
+  .mrbtns{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;min-width:0}
+  /* the Chinese title is never cut: when the line is too narrow, "next" first drops to a line of its own, then only the Latin
+     part of the label (.lat) is shortened with an ellipsis */
+  .mrgo{flex:1 1 auto;min-width:0;max-width:100%;box-sizing:border-box;display:flex;align-items:center;gap:.45em;min-height:44px;padding:6px 16px 6px 8px;border-radius:999px;
+    background:var(--bk);color:#fff;font-weight:700;font-size:1.06rem;line-height:1.2;white-space:nowrap;text-decoration:none;box-shadow:0 3px 0 var(--bkd);transition:transform .1s,box-shadow .1s}
+  .mrgo:hover{filter:brightness(1.06)}
+  .mrgo:active{transform:translateY(2px);box-shadow:0 1px 0 var(--bkd)}
+  .mrplay{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;font-size:.78rem;padding-left:2px;box-sizing:border-box}
+  .mrgo .lat{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .mrgo .fix{flex:none}
+  .mrnext{flex:none;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;min-height:44px;padding:2px 12px;
+    border:2px solid var(--bk);border-radius:16px;background:#fff;color:var(--ink);font-weight:700;line-height:1.1;text-decoration:none;white-space:nowrap}
+  .mrnext:hover{background:#FFFBE6}
+  .mrnext small{font-size:.7rem;color:var(--ink-soft)}
+  .mrnext b{font-size:.98rem}
+  .myrow .short{display:none}
+  .myline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
+  .addbtn{appearance:none;font:inherit;font-weight:700;font-size:.95rem;color:var(--ink);background:none;border:2px dashed #9EBBD2;border-radius:999px;min-height:40px;padding:4px 16px;cursor:pointer}
+  .myline .missing{margin:0;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
+  .mymore{margin:10px 0 0;font-size:.92rem;font-weight:600}
+  .mrgo:focus-visible,.mrnext:focus-visible,.mrt:focus-visible,.mrall:focus-visible,.mrcover:focus-visible,.pillbtn:focus-visible,.addbtn:focus-visible,.brem:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+  @media (max-width:640px){
+    .mygrid{grid-template-columns:minmax(0,1fr);gap:10px}
+    /* phone: small cover beside the title, the buttons under them across the whole row (room for the Chinese title) */
+    .myrow{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 10px;padding:9px 11px 11px 10px}
+    .mrmain{display:contents}
+    .mrbtns{grid-column:1 / -1}
+    .myrow .cover{font-size:3.8px;margin:2px 3px}
+    .mrt{font-size:1.25rem}
+    .myrow .full{display:none}
+    .myrow .short{display:inline}
+    .mrgo{font-size:1rem;padding:6px 13px 6px 7px;gap:.4em}
+    .mrplay{width:26px;height:26px;font-size:.7rem}
+    .mrnext{min-width:50px;padding:2px 9px}
+  }
+  @media (prefers-reduced-motion:reduce){ .mrgo{transition:none} }
+  /* choosing books (first visit, "Change", "+ Add a book"): a chosen book can be taken off the home page */
+  .btwrap{position:relative;display:flex}
+  .btwrap .btile{flex:1;min-width:0}
+  .btwrap.on .btile{border-color:#1E8E52;background:#F3FAF6;padding-bottom:40px}
+  .brem{position:absolute;left:14px;bottom:10px;appearance:none;font:inherit;font-weight:700;font-size:.82rem;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;min-height:28px;padding:1px 12px;cursor:pointer}
+  .bon{position:absolute;right:12px;top:10px;font-size:.75rem;font-weight:700;color:#1E8E52}
+  /* this week + news side by side */
+  .row2{display:flex;flex-wrap:wrap;gap:0 20px;align-items:flex-start;scroll-margin-top:80px}
+  .row2 > .c1{flex:999 1 560px;min-width:0}
+  .row2 > .c2{flex:1 1 300px;min-width:0}
+  .hh-tip{margin-top:26px}
+  .tlinks:first-child{margin-top:0}
+  .hw:first-child{margin-top:0}
+  .nrow:first-child{padding-top:0}
+  .tprint{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 14px;border-radius:16px;border:2px dashed var(--line);text-decoration:none;color:inherit}
+  .tprint:hover{border-color:#9EBBD2}
+  .tprint img{width:34px;height:48px;object-fit:cover;border:1px solid var(--line);border-radius:4px;flex:none}
+  .pdf{flex:none;margin-left:auto;background:var(--ink);color:#fff;font-weight:700;border-radius:999px;padding:5px 14px;font-size:.9rem;white-space:nowrap}
+  .nrow{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);text-decoration:none;color:inherit}
+  .nrow:hover .t{text-decoration:underline}
+  .nrow .date{flex:none;width:3.5rem;font-size:.8rem;font-weight:700;color:var(--ink-soft);padding-top:3px}
+  .nrow .t{font-size:1rem}
+  .nrow .t .cjk{color:var(--ink-soft);font-size:.9rem;margin-left:.3em}
+  .nrow .new{background:#1E8E52;color:#fff;border-radius:999px;padding:1px 7px;font-size:.68rem;margin-left:.4em;vertical-align:2px;font-weight:700}
+  .news .more{margin-top:8px;font-size:.9rem}
+  .news .nrow.extra{display:none}
+  .news.all .nrow.extra{display:flex}
+  .news.all .more{display:none}
+  .cover.cv-mini{font-size:4.4px}
+  .btile .cover{flex:none}
+  .cards{margin-bottom:0}
+  .card{position:relative}
+  .pchip{position:absolute;right:10px;top:10px;display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;color:var(--ink-soft);background:var(--sky);border-radius:999px;padding:3px 8px}
+  .card.hasprint .t{display:block;padding-right:3.6em}      /* room for the PDF chip beside the title only; the description uses the full width */
+  /* shelf */
+  .brow{display:flex;gap:16px;padding:16px 0;border-bottom:1px dashed var(--line)}
+  .brow:first-child{padding-top:0}
+  .brow:last-of-type{border-bottom:0}
+  .brow > div{flex:1;min-width:0}
+  .brow .bname{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .brow .bname a{font-size:1.25rem;font-weight:700;text-decoration:none;color:inherit}
+  .brow .bname a:hover{text-decoration:underline}
+  .brow .cover{font-size:6.4px}
+  .shelf .note{margin:10px 0 0;font-size:.88rem;font-weight:600;color:var(--ink-soft);line-height:1.45}
+  /* about */
+  /* 家长 · For parents: lead + three white cards (1.1fr 1fr 1fr; one under the other on a phone) */
+  .plead{margin-bottom:12px}                  /* size, weight and colour: .secnote, like the note under every other heading */
+  .plead b{color:var(--ink);font-weight:700}
+  .plead a{color:inherit;font-weight:700}
+  .pcols{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px;align-items:stretch}
+  .pbox{display:flex;flex-direction:column;gap:10px;min-width:0;background:#fff;border:2px solid #D5DFEA;border-radius:22px;padding:16px 18px}
+  .pbox h3{margin:0;font-size:1.1rem;line-height:1.2;display:flex;align-items:center;gap:9px}
+  .pbox h3 .pic{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px}
+  .pic.s{background:#E6EEFF} .pic.m{background:#FFF1D6} .pic.p{background:#E3F5EA}
+  .pmsgs{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:8px}   /* the three tiles share the height of the card; past 84px each they stay centred */
+  .pmsgs .pmsg{flex:1 1 auto;max-height:84px}
+  .pmsg{appearance:none;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px;color:var(--ink);background:#FFF8EA;border:2px solid #F6E2B8;border-radius:16px;padding:10px 12px;
+    transition:border-color .15s,transform .15s,box-shadow .15s}
+  .pmsg:hover{border-color:#E9C56B;transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,50,79,.08)}
+  .pmsg .pe{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#fff}
+  .pmsg .pt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+  .pmsg .pt b{font-weight:700;font-size:.98rem}
+  .pmsg .pt small{font-size:.78rem;font-weight:600;color:#7A8794}
+  .pmsg .pgo{flex:none;color:#C08A1E;font-size:1.25rem;font-weight:700}
+  .pprom{list-style:none;margin:0;padding:0}
+  .pprom li{box-sizing:content-box;display:flex;gap:10px;align-items:center;min-height:34px;padding:9px 0;border-top:1px solid #E8EEF4;line-height:1.25}
+  .pprom li:first-child{border-top:0;padding-top:2px}
+  .pprom li b{display:block;font-weight:700;font-size:.95rem}
+  .pprom li small{display:block;font-size:.78rem;font-weight:600;color:#7A8794}
+  .pck{flex:none;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#E3F5EA;color:#1E8E52}
+  .pmore{margin-top:auto;padding-top:6px;font-weight:700;font-size:.94rem;color:#1E8E52;text-decoration:none}
+  .pmore:hover{text-decoration:underline}
+  .pmsg:focus-visible,.pmore:focus-visible,.plead a:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+  #ustawienia{scroll-margin-top:80px}
+  @media (max-width:820px){ .pcols{grid-template-columns:minmax(0,1fr)} }
+  @media (prefers-reduced-motion:reduce){ .pmsg{transition:none} .pmsg:hover{transform:none} }
+  /* print at home */
+  .phead{display:flex;justify-content:flex-end}
+  .pall{flex:none;display:inline-flex;align-items:center;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 20px;min-height:44px}
+  .psheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:16px;margin-top:16px}
+  .psheet{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+  .psheet img{display:block;width:100%;aspect-ratio:210/297;object-fit:cover;border:2px solid var(--line);border-radius:8px;background:#fff}
+  .psheet:hover img{border-color:#9EBBD2}
+  .psheet .cap{display:flex;align-items:center;gap:8px}
+  .psheet .dl{margin-left:auto;font-weight:700;font-size:1.1rem}
+  .print .next{margin:12px 0 0;font-size:.88rem;font-weight:600;color:var(--ink-soft)}
+  .box[id],.theme,#games{scroll-margin-top:80px}
+  @media (max-width:640px){ .box,.theme{padding:16px 16px 18px;border-radius:20px} .btile{min-height:0} }
 </style>
 </head>
 <body>
@@ -140,39 +363,122 @@
 <div class="wrap">
   <header class="hero">
     <h1 class="vh" id="title">héhéChinese · 和合中文</h1>
-    <div class="banner">
-      <p class="says"><span class="cjk" lang="zh-Hans" title="hé hé zhōng wén">和合中文</span><span data-en="We learn Chinese together, and in tune." data-nl="We leren samen Chinees, in harmonie." data-pl="Uczymy się chińskiego razem i w zgodzie." data-ru="Учим китайский вместе и в ладу.">We learn Chinese together, and in tune.</span></p>
-      <img class="kids" src="img/hero-kids-1.webp" srcset="img/hero-kids-1-800.webp 800w, img/hero-kids-1.webp 1600w" sizes="(max-width:1120px) 100vw, 1080px" width="1600" height="893" alt="">
+    <div class="banner" id="banner">
+      <button type="button" class="bhead" id="bhead" aria-expanded="true" aria-controls="bbody">
+        <span class="says"><span class="cjk" lang="zh-Hans" title="hé hé zhōng wén">和合中文</span><span data-en="We learn Chinese together, and in tune." data-nl="We leren samen Chinees, in harmonie." data-pl="Uczymy się chińskiego razem i w zgodzie." data-ru="Учим китайский вместе и в ладу.">We learn Chinese together, and in tune.</span><span class="pitch" id="pitch"></span></span>
+        <span class="mbadge" id="mbadge" hidden></span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#16324F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      </button>
+      <div class="bbody" id="bbody">
+        <div class="msgs" id="msgs"></div>
+        <img class="kids" src="img/hero-kids-1.webp" srcset="img/hero-kids-1-800.webp 800w, img/hero-kids-1.webp 1600w" sizes="(max-width:1120px) 100vw, 1080px" width="1600" height="893" alt="">
+      </div>
     </div>
+    <script>
+    /* From the second visit the banner starts as a low strip. Decided here, before anything is drawn, so the page does not jump.
+       A link to a message (/#msg-<id>, used by push notifications) always opens the banner. */
+    (function(){
+      try {
+        var seen = false;
+        try { seen = localStorage.getItem("hh-home-seen") === "1"; localStorage.setItem("hh-home-seen", "1"); } catch(e){}
+        window.HH_BANNER_MIN = seen && !/^#msg-/.test(location.hash || "");
+        if(window.HH_BANNER_MIN){
+          document.getElementById("banner").className = "banner min";
+          document.getElementById("bhead").setAttribute("aria-expanded", "false");
+        }
+      } catch(e){}
+    })();
+    </script>
   </header>
 
-  <section class="theme" id="theme" hidden></section>
-  <section class="games" id="games" hidden></section>
-  <h2 class="sec" id="always" hidden><span class="cjk" lang="zh-Hans">随时练</span><span data-en="Practise any time" data-nl="Oefen wanneer je wilt" data-pl="Ćwicz, kiedy chcesz" data-ru="Занимайся, когда хочешь">Practise any time</span></h2>
+  <!-- Every section: its heading (.sech, assets/book.css) on the page background, then the content in its own form. -->
+  <!-- 找课本 · Which book? — or, for a phone that already opened a lesson, "Your books" (localStorage hh-books, written by assets/book.js) -->
+  <div class="sechrow"><h2 class="sech" id="h-books" hidden></h2><button type="button" class="pillbtn" id="pchange" hidden></button></div>
+  <section class="box pick" id="books" hidden></section>
+
+  <!-- (the week frame and "New on the site" left the home page on 11 Oct 2026; #theme stays as an address for old links and as the
+       place where assets/app.js puts its iPhone tip) -->
+  <div id="theme"></div>
+
+  <h2 class="sech" id="topics" hidden><span class="cjk" lang="zh-Hans">随时练</span><span class="sn" data-en="Topics, any time" data-nl="Onderwerpen, wanneer je wilt" data-pl="Tematy, kiedy chcesz" data-ru="Темы — в любое время">Topics, any time</span></h2>
   <main class="cards" id="cards"></main>
 
-  <!-- 手机上 · On your phone: install + notifications, filled by assets/app.js (hidden when there is nothing to show) -->
-  <section class="hh-app" id="hh-app" hidden></section>
+  <h2 class="sech" id="h-games" hidden></h2>
+  <p class="secnote" id="n-games" hidden></p>
+  <section id="games" hidden></section>
 
-  <footer id="foot"></footer>
+  <!-- 家长 · For parents: the last section before the foot. It replaces 关于 (About) and 手机上 (On your phone) since 12 Oct 2026.
+       Card 1 "On this phone": the list #hh-set is drawn by assets/app.js (language, icon on the screen, notifications, AI practice);
+       app.js also renames the card and the line "Settings stay on your phone" for a tablet or a computer (#hh-dev, #hh-stay).
+       Card 2 "Write to us": three tiles that open the box "Report a problem or idea" (assets/lang.js) on the right kind.
+       Card 3 "Privacy": four promises + a link to /privacy/. Icons are Fluent Emoji SVGs from img/e/ (no text emoji). -->
+  <h2 class="sech" id="ustawienia"><span class="cjk" lang="zh-Hans">家长</span><span class="sn" data-en="For parents" data-nl="Voor ouders" data-pl="Dla rodziców" data-ru="Для родителей">For parents</span></h2>
+  <p class="secnote plead" data-html data-en="&lt;b&gt;Teachers and parents shape this site.&lt;/b&gt; A teacher&#x27;s note got the &lt;a href=&quot;food/#w-bo1cai4&quot;&gt;spinach&lt;/a&gt; picture replaced; a parent&#x27;s message made AI practice parent-only. Tell us what to fix – we read every message." data-nl="&lt;b&gt;Leerkrachten en ouders veranderen deze site.&lt;/b&gt; Na een opmerking van een juf vervingen we het plaatje van de &lt;a href=&quot;food/#w-bo1cai4&quot;&gt;spinazie&lt;/a&gt;; na een bericht van een ouder gaat Oefenen met AI alleen aan met toestemming van een volwassene. Schrijf wat beter kan – we lezen elk bericht." data-pl="&lt;b&gt;Tę stronę zmieniają nauczyciele i rodzice.&lt;/b&gt; Po uwadze nauczycielki wymieniliśmy obrazek &lt;a href=&quot;food/#w-bo1cai4&quot;&gt;szpinaku&lt;/a&gt;, a po wiadomości od rodzica Trening z AI włącza się tylko za zgodą dorosłego. Napisz, co poprawić – czytamy każdą wiadomość." data-ru="&lt;b&gt;Этот сайт меняют учителя и родители.&lt;/b&gt; После замечания учительницы мы заменили картинку &lt;a href=&quot;food/#w-bo1cai4&quot;&gt;шпината&lt;/a&gt;, а после сообщения от родителя тренировка с AI включается только с согласия взрослого. Напишите, что исправить, — мы читаем каждое сообщение."><b>Teachers and parents shape this site.</b> A teacher's note got the <a href="food/#w-bo1cai4">spinach</a> picture replaced; a parent's message made AI practice parent-only. Tell us what to fix – we read every message.</p>
+  <div class="pcols">
+    <section class="pbox" id="hh-app" aria-labelledby="p-h1">
+      <h3 id="p-h1"><span class="pic s" aria-hidden="true"><img src="img/e/gear.svg" alt="" width="20" height="20" decoding="async"></span><span id="hh-dev" data-en="On this phone" data-nl="Op deze telefoon" data-pl="Na tym telefonie" data-ru="На этом телефоне">On this phone</span></h3>
+      <ul class="hh-list" id="hh-set"></ul>
+    </section>
+    <section class="pbox" aria-labelledby="p-h2">
+      <h3 id="p-h2"><span class="pic m" aria-hidden="true"><img src="img/e/envelope.svg" alt="" width="20" height="20" decoding="async"></span><span data-en="Write to us" data-nl="Schrijf ons" data-pl="Napisz do nas" data-ru="Напишите нам">Write to us</span></h3>
+      <div class="pmsgs">
+      <button type="button" class="pmsg" data-fb="tlumaczenie"><span class="pe" aria-hidden="true"><img src="img/e/pencil.svg" alt="" width="22" height="22" decoding="async"></span><span class="pt"><b data-en="Translation mistake" data-nl="Fout in de vertaling" data-pl="Błąd w tłumaczeniu" data-ru="Ошибка в переводе">Translation mistake</b><small data-en="we fix it fast" data-nl="we passen het snel aan" data-pl="poprawimy szybko" data-ru="быстро исправим">we fix it fast</small></span><span class="pgo" aria-hidden="true">›</span></button>
+      <button type="button" class="pmsg" data-fb="ksiazka"><span class="pe" aria-hidden="true"><img src="img/e/books.svg" alt="" width="22" height="22" decoding="async"></span><span class="pt"><b data-en="My book is missing" data-nl="Mijn boek ontbreekt" data-pl="Brakuje mojej książki" data-ru="Нет моего учебника">My book is missing</b><small data-en="tell us which one – we add it" data-nl="laat weten welk boek – we voegen het toe" data-pl="napisz którą – dodamy" data-ru="напишите какого — добавим">tell us which one – we add it</small></span><span class="pgo" aria-hidden="true">›</span></button>
+      <button type="button" class="pmsg" data-fb="wiadomosc"><span class="pe" aria-hidden="true"><img src="img/e/light-bulb.svg" alt="" width="22" height="22" decoding="async"></span><span class="pt"><b data-en="An idea or a problem" data-nl="Een idee of een probleem" data-pl="Pomysł albo problem" data-ru="Идея или проблема">An idea or a problem</b><small data-en="we read every message" data-nl="we lezen elk bericht" data-pl="czytamy każdą wiadomość" data-ru="читаем каждое сообщение">we read every message</small></span><span class="pgo" aria-hidden="true">›</span></button>
+      </div>
+    </section>
+    <section class="pbox" aria-labelledby="p-h3">
+      <h3 id="p-h3"><span class="pic p" aria-hidden="true"><img src="img/e/check-mark-button.svg" alt="" width="20" height="20" decoding="async"></span><span data-en="Privacy" data-nl="Privacy" data-pl="Prywatność" data-ru="Конфиденциальность">Privacy</span></h3>
+      <ul class="pprom">
+      <li><span class="pck" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b data-en="No cookies, no ads, no accounts" data-nl="Geen cookies, reclame of accounts" data-pl="Bez ciasteczek, reklam i kont" data-ru="Без cookie, рекламы и регистрации">No cookies, no ads, no accounts</b></span></li>
+      <li><span class="pck" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b data-en="We do not store your IP address" data-nl="We bewaren geen IP-adres" data-pl="Nie zapisujemy adresu IP" data-ru="IP-адрес не сохраняем">We do not store your IP address</b><small data-en="we count visits, games and taps, such as picking a book" data-nl="we tellen bezoeken, spellen en tikken, zoals het kiezen van een boek" data-pl="liczymy wejścia, gry i kliknięcia, np. wybór książki" data-ru="считаем посещения, игры и нажатия, например выбор учебника">we count visits, games and taps, such as picking a book</small></span></li>
+      <li><span class="pck" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b id="hh-stay" data-en="Settings stay on your phone" data-nl="Instellingen blijven op je telefoon" data-pl="Ustawienia zostają na telefonie" data-ru="Настройки остаются на телефоне">Settings stay on your phone</b></span></li>
+      <li><span class="pck" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b data-en="AI only if a parent turns it on" data-nl="AI alleen als een ouder het aanzet" data-pl="AI tylko za zgodą rodzica" data-ru="ИИ — только с согласия родителя">AI only if a parent turns it on</b></span></li>
+      </ul>
+      <a class="pmore" href="privacy/"><span data-en="All about privacy" data-nl="Alles over privacy" data-pl="Wszystko o prywatności" data-ru="Всё о конфиденциальности">All about privacy</span> ›</a>
+    </section>
+  </div>
+  <p id="foot" class="loaderr" hidden></p>      <!-- only when content.json cannot be read -->
 </div>
 
-<!-- Netlify Forms finds forms only in static HTML at deploy time. This hidden twin registers the
-     "translation mistake" form that assets/lang.js opens on every page. Keep the field names in sync. -->
+<!-- Netlify Forms finds forms only in static HTML at deploy time. These hidden twins register the "translation mistake" form
+     that assets/lang.js opens on every page, and the "missing book" form of this page. Keep the field names in sync. -->
+<!-- Netlify Forms: the hidden twin of the "Report a problem or idea" box (assets/lang.js) — keep the field names in sync.
+     rodzaj = tlumaczenie | ksiazka | wiadomosc. -->
 <form name="tlumaczenie" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input type="hidden" name="form-name" value="tlumaczenie">
-  <input name="page"><input name="lang"><input name="item"><input name="current">
-  <textarea name="suggestion"></textarea><input name="who"><input name="bot-field">
+  <input name="rodzaj"><input name="page"><input name="lang"><input name="item"><input name="current">
+  <textarea name="suggestion"></textarea><input name="who">
+  <input name="book"><textarea name="message"></textarea><input name="email"><input name="bot-field">
+</form>
+<!-- "ksiazka" is no longer used (missing books go to the form above, rodzaj = ksiazka, since Oct 2026). The definition stays
+     so that the old submissions remain visible in Netlify. -->
+<form name="ksiazka" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="ksiazka">
+  <input name="book"><input name="lang"><input name="bot-field">
 </form>
 
+<script src="books/shelf.js?v=1"></script>
 <script>
 const CARDS = document.getElementById("cards");
+const BOOKS = window.HH_BOOKS || [];
+
+// 家长 · "Write to us": the three tiles open the box "Report a problem or idea" (assets/lang.js) on their kind
+document.addEventListener("click", function(e){
+  try {
+    const b = e.target && e.target.closest ? e.target.closest("[data-fb]") : null;
+    if(b && window.HH && HH.feedback) HH.feedback(b.getAttribute("data-fb"), "home");
+  } catch(x){}
+});
 
 function esc(s){
   return String(s == null ? "" : s)
     .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
     .replace(/"/g,"&quot;");
 }
+function T(v){ return window.HH ? HH.t(v) : (v && typeof v === "object" ? v.en : v); }
+function L4(a){ return T({en:a[0], nl:a[1], pl:a[2], ru:a[3]}); }
+function track(name, props){ try { if(window.HH && HH.track) HH.track(name, props); } catch(e){} }
 
 // "icon" is either an emoji or a path to a picture (e.g. "img/countries.svg");
 // "emoji" is the fallback if the picture fails to load.
@@ -183,85 +489,289 @@ function iconHtml(it){
          ' data-e="' + esc(it.emoji || "📄") + '" onerror="this.parentNode.textContent=this.getAttribute(\'data-e\')">';
 }
 
-function homeworkHtml(hw){
-  if(!hw || !hw.href) return "";
-  return '<a class="hw" href="' + esc(hw.href) + '"><span class="hw-ico">' + esc(hw.emoji || "📝") + '</span>' +
-    '<span class="titles"><span class="hw-lab"><span class="cjk">' + esc(hw.zh || "作业") + '</span> · ' + esc(T(hw.label)) + '</span>' +
-    '<span class="t"><span class="cjk">' + esc(T(hw.title)) + '</span></span>' +
-    (hw.sub ? '<span class="s">' + esc(T(hw.sub)) + '</span>' : '') + '</span><span class="hw-go" aria-hidden="true">→</span></a>';
+/* ---------- banner: message from a dad (content.json → messages, newest first) ---------- */
+// Messages are rare and come from Dave: only things that matter. Small news goes to "New on the site".
+let MSGS = [], msgOpen = null;
+function readIds(){ try { return JSON.parse(localStorage.getItem("hh-msg-read") || "[]") || []; } catch(e){ return []; } }
+function markRead(id){
+  try { const r = readIds(); if(r.indexOf(id) < 0){ r.push(id); localStorage.setItem("hh-msg-read", JSON.stringify(r)); } } catch(e){}
 }
-
-function renderTheme(themes){
-  const t = (themes || []).filter(function(x){ return x.current; })[0];
-  if(!t) return;
-  const box = document.getElementById("theme");
-  let h = '<div class="lab">' + esc(T(t.label)) + '</div>' +
-          '<h2><span class="cjk">' + esc(t.zh) + '</span>' + esc(T(t.title)) + '</h2>' +
-          homeworkHtml(t.homework) + '<div class="tlinks">';
-  (t.links || []).forEach(function(l){
-    h += '<a class="tlink" href="' + esc(l.href) + '"><span class="icon">' + iconHtml(l) + '</span>' +
-         '<span class="titles"><span class="t">' + esc(T(l.title)) + '</span>' +
-         (l.zh ? '<span class="zh">' + esc(l.zh) + '</span>' : '') +
-         (l.sub ? '<span class="s">' + esc(T(l.sub)) + '</span>' : '') + '</span></a>';
+function unread(){ const r = readIds(); return MSGS.filter(function(m){ return r.indexOf(m.id) < 0; }); }
+function bannerMin(){ return document.getElementById("banner").className.indexOf("min") >= 0; }
+function drawBadge(){
+  const b = document.getElementById("mbadge"), n = unread().length;
+  b.hidden = !n;
+  b.textContent = n ? String(n) : "";
+  const head = document.getElementById("bhead");
+  head.setAttribute("aria-label", "和合中文 · " + T({en:"We learn Chinese together, and in tune.", nl:"We leren samen Chinees, in harmonie.", pl:"Uczymy się chińskiego razem i w zgodzie.", ru:"Учим китайский вместе и в ладу."}) +
+    " · " + T({en:"Message from a dad", nl:"Bericht van een vader", pl:"Wiadomość od taty", ru:"Сообщение от папы"}) +
+    (n ? " · " + T({en:"unread: ", nl:"ongelezen: ", pl:"nieprzeczytane: ", ru:"непрочитанных: "}) + n : ""));
+}
+function drawMsgs(){
+  const box = document.getElementById("msgs");
+  if(!MSGS.length){ box.innerHTML = ""; return; }
+  const r = readIds();
+  let h = "";
+  MSGS.forEach(function(m){
+    const open = m.id === msgOpen, isNew = r.indexOf(m.id) < 0 && !open;
+    h += '<article class="msg' + (open ? ' open' : '') + '" id="msg-' + esc(m.id) + '"><button type="button" aria-expanded="' + open + '" data-m="' + esc(m.id) + '">' +
+         (isNew ? '<span class="dot" aria-hidden="true"></span>' : '') +
+         '<span><span class="mlab">' + esc(T({en:"Message from a dad", nl:"Bericht van een vader", pl:"Wiadomość od taty", ru:"Сообщение от папы"})) + '</span>' +
+         '<span class="mt">' + esc(T(m.title)) + '</span></span><span class="mdate">' + esc(shortDate(m.date)) + '</span></button>' +
+         '<p class="mbody">' + esc(T(m.body)).replace(/(刘老师|王老师|加油！)/g, '<span class="cjk" lang="zh-Hans">$1</span>') + '</p></article>';
   });
-  box.innerHTML = h + '</div>';
-  box.hidden = false;
-  document.getElementById("always").hidden = false;
+  box.innerHTML = h;
+  const bs = box.querySelectorAll("button[data-m]");
+  for(let i = 0; i < bs.length; i++) bs[i].addEventListener("click", function(){
+    const id = this.getAttribute("data-m");
+    msgOpen = msgOpen === id ? null : id;
+    if(msgOpen) markRead(msgOpen);
+    drawMsgs(); drawBadge();
+  });
 }
+function setBanner(open){
+  const b = document.getElementById("banner");
+  b.className = open ? "banner" : "banner min";
+  document.getElementById("bhead").setAttribute("aria-expanded", String(open));
+  if(open){
+    if(!msgOpen && MSGS.length) msgOpen = (unread()[0] || MSGS[0]).id;     // the newest unread one, else the newest
+    if(msgOpen) markRead(msgOpen);
+  }
+  drawMsgs(); drawBadge();
+}
+function openFromHash(){
+  const m = /^#msg-(.+)$/.exec(location.hash || "");
+  if(!m) return false;
+  const id = decodeURIComponent(m[1]);
+  if(!MSGS.some(function(x){ return x.id === id; })) return false;
+  msgOpen = id;
+  setBanner(true);
+  try { document.getElementById("msg-" + id).scrollIntoView({block: "center"}); } catch(e){}
+  return true;
+}
+function renderMsgs(list){
+  MSGS = (list || []).slice().sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+  if(openFromHash()) return;
+  setBanner(!bannerMin());
+}
+try {
+  document.getElementById("bhead").addEventListener("click", function(){
+    const willOpen = bannerMin();
+    setBanner(willOpen);
+    track(willOpen ? "banner_open" : "banner_close", {});
+  });
+  window.addEventListener("hashchange", function(){ try { openFromHash(); } catch(e){} });
+} catch(e){}
 
-function renderGames(gm){
-  if(!gm || !gm.links || !gm.links.length) return;
-  const box = document.getElementById("games");
-  const PLAY = {en:"▶ Play", nl:"▶ Speel", pl:"▶ Graj", ru:"▶ Играть"};
-  let h = '<div class="lab">' + esc(T({en:"Play", nl:"Spelen", pl:"Zagraj", ru:"Играем"})) + '</div>' +
-          '<h2><span class="cjk">' + esc(gm.zh) + '</span>' + esc(T(gm.title)) + '</h2>' +
-          (gm.sub ? '<p class="gsub">' + esc(T(gm.sub)) + '</p>' : '') + '<div class="gcards">';
-  gm.links.forEach(function(l){
-    const pv = (l.preview || []).slice(0, 3);
-    let p = '<span class="gprev" aria-hidden="true"><span class="gspk"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span>';
-    pv.forEach(function(src, i){
-      const ok = i === 1 ? ' ok' : '';
-      if(src && typeof src === "object" && src.zh)   // character answer, e.g. {"zh":"你"} for the character game
-        p += '<span class="gopt gtxt gzh' + ok + '">' + esc(src.zh) + '</span>';
-      else if(src && typeof src === "object")   // text answer, e.g. {"py":"má","t":2} for the pinyin game
-        p += '<span class="gopt gtxt t' + (+src.t || 0) + ok + '">' + esc(src.py) + '</span>';
-      else
-        p += '<span class="gopt' + ok + '"><img src="' + esc(src) + '" alt="" width="40" height="40" decoding="async"' +
-             ' onerror="this.parentNode.removeChild(this)"></span>';
+/* ---------- 找课本 · Which book? / 我的课本 · Your books ----------
+   localStorage hh-books (shared with assets/book.js): {<book id>: {l: last lesson, seen: [lessons opened on this device], t: time,
+   off: 1 = taken off this page}}. A book is "chosen" once its page or one of its lessons was opened. */
+function loadBooks(){ try { return JSON.parse(localStorage.getItem("hh-books") || "{}") || {}; } catch(e){ return {}; } }
+function saveBooks(o){ try { localStorage.setItem("hh-books", JSON.stringify(o)); } catch(e){} }
+function myBooks(){
+  const o = loadBooks(), out = [];
+  BOOKS.forEach(function(b){
+    const st = o[b.id];
+    if(!st || st.off) return;
+    const les = b.lessons.filter(function(l){ return l.id === st.l; })[0] || null;
+    out.push({book: b, lesson: les, seen: st.seen && st.seen.indexOf ? st.seen : (les ? [les.id] : []), t: st.t || 0});
+  });
+  out.sort(function(a, c){ return c.t - a.t; });
+  return out;
+}
+function chooseBook(id, on){
+  const o = loadBooks(), st = o[id] || {};
+  if(on){ delete st.off; if(!st.t) st.t = Date.now(); } else st.off = 1;
+  o[id] = st; saveBooks(o);
+}
+// the book's colour for its row: --bk, a darker --bkd (button shadow) and a 12 % glow
+function bkVars(c){
+  const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c || "");
+  if(!m) return "";
+  const r = parseInt(m[1], 16), g = parseInt(m[2], 16), b = parseInt(m[3], 16);
+  return "--bk:" + c + ";--bkd:rgb(" + Math.round(r * .74) + "," + Math.round(g * .74) + "," + Math.round(b * .74) + ");--bkg:rgba(" + r + "," + g + "," + b + ",.12)";
+}
+// one low row per chosen book (compact 我的课本): cover, title + volume, "All lessons ›"; the main button goes to the lesson the
+// phone remembers (or says "Start" with the first one), the small one next to it to the lesson after that
+function rowHtml(m){
+  const b = m.book, first = b.lessons[0], go = m.lesson || first;
+  const i = b.lessons.indexOf(go), next = m.lesson && i >= 0 ? b.lessons[i + 1] : null;
+  const url = "books/" + b.id + "/";
+  let h = '<div class="myrow" style="' + bkVars(b.color) + '">' +
+    '<a class="mrcover" href="' + url + '" data-book="' + b.id + '" tabindex="-1" aria-hidden="true">' + b.cover.xs + '</a>' +
+    '<div class="mrmain"><div class="mrtop"><a class="mrt" href="' + url + '" data-book="' + b.id + '"><span class="cjk" lang="zh-Hans">' + esc(b.zh) + '</span>' +
+      (b.vol ? '<span class="bkvol">' + esc(b.vol) + '</span>' : '') + '</a>' +
+    '<a class="mrall" href="' + url + '" data-book="' + b.id + '"><span class="full">' + esc(T({en:"All lessons", nl:"Alle lessen", pl:"Wszystkie lekcje", ru:"Все уроки"})) +
+      '</span><span class="short">' + esc(T({en:"lessons", nl:"lessen", pl:"lekcje", ru:"уроки"})) + '</span> ›</a></div>' +
+    '<div class="mrbtns"><a class="mrgo" href="' + url + go.id + '/" data-go="' + b.id + '" data-lesson="' + go.id + '" data-first="' + (m.lesson ? "" : "1") + '"><span class="mrplay" aria-hidden="true">▶</span>';
+  // a unit is named in words ("Unit 1"): the numeral 一 looks like a dash in the site's font; a lesson keeps its number
+  const num = '<span class="cjk">' + esc(go.no) + '</span>', zh = '<span class="cjk" lang="zh-Hans">' + esc(go.zh) + '</span>';
+  const startW = esc(T({en:"Start", nl:"Begin", pl:"Zacznij", ru:"Начать"}));
+  if(m.lesson) h += '<span class="lat">' + (go.unit ? esc(L4(go.label)) : '<span class="full">' + esc(L4(go.label)) + '</span><span class="short">' + num + '</span>') + '</span><span class="fix">· ' + zh + '</span>';
+  else if(go.unit) h += '<span class="lat">' + startW + ' · ' + esc(L4(go.label)) + '</span><span class="fix">· ' + zh + '</span>';
+  else h += '<span class="lat">' + startW + '</span><span class="fix">· ' + num + ' ' + zh + '</span>';
+  h += '</a>';
+  if(next) h += '<a class="mrnext" href="' + url + next.id + '/" data-next="' + b.id + '" data-lesson="' + next.id + '" title="' + esc(L4(next.label) + " · " + next.zh) + '" aria-label="' + esc(T({en:"Next", nl:"Verder", pl:"Dalej", ru:"Дальше"}) + ": " + L4(next.label) + " · " + next.zh) +
+            '"><small>' + esc(T({en:"next", nl:"verder", pl:"dalej", ru:"дальше"})) + '</small><b>' + (next.unit ? esc(L4(next.label)) : '<span class="cjk">' + esc(next.no) + '</span>') + ' ›</b></a>';
+  return h + '</div></div></div>';
+}
+let pickMode = "";          // "" = decide from localStorage, "choose" = show the tiles although a book is chosen
+function sechHtml(zh, text, count){
+  return '<span class="cjk" lang="zh-Hans">' + esc(zh) + '</span><span class="sn">' + esc(text) + '</span>' + (count ? '<small>' + count + '</small>' : '');
+}
+function setHead(id, zh, text, count){ const h = document.getElementById(id); h.innerHTML = sechHtml(zh, text, count); h.hidden = false; }
+function renderPick(){
+  const box = document.getElementById("books"), pill = document.getElementById("pchange");
+  if(!BOOKS.length){ box.hidden = true; document.getElementById("h-books").hidden = true; pill.hidden = true; return; }
+  const chosen = myBooks(), mine = pickMode === "choose" ? [] : chosen;
+  const missing = '<span class="missing">' + esc(T({en:"Your book is not here?", nl:"Staat je boek er niet bij?", pl:"Nie ma Twojej książki?", ru:"Нет вашего учебника?"})) +
+       ' <button type="button" class="linkbtn" id="btell">' + esc(T({en:"Tell us which one", nl:"Laat weten welk boek", pl:"Napisz, której", ru:"Напишите, какого"})) + '</button> ' +
+       esc(T({en:"and we will add it.", nl:"en we voegen het toe.", pl:"— dodamy ją.", ru:"— мы его добавим."})) + '</span>';
+  let h = "";
+  if(mine.length){
+    // one low row for every chosen book, the last used first; at most three, the rest behind "and N more"
+    const more = BOOKS.length > mine.length, shown = mine.slice(0, 3), rest = mine.length - shown.length;
+    setHead("h-books", "我的课本", T({en:"Your books", nl:"Jouw boeken", pl:"Twoje książki", ru:"Ваши учебники"}));
+    pill.textContent = T({en:"Change", nl:"Wijzig", pl:"Zmień", ru:"Изменить"}); pill.hidden = false;
+    box.className = "mybooks";
+    h += '<div class="mygrid">' + shown.map(rowHtml).join("") + '</div>';
+    if(rest > 0) h += '<p class="mymore"><button type="button" class="linkbtn" data-add="1">' + esc(T({en:"and " + rest + " more", nl:"en nog " + rest, pl:"i jeszcze " + rest, ru:"и ещё " + rest})) + '</button></p>';
+    h += '<div class="myline">' + (more ? '<button type="button" class="addbtn" data-add="1">+ ' + esc(T({en:"Add a book", nl:"Boek toevoegen", pl:"Dodaj książkę", ru:"Добавить учебник"})) + '</button>' : '') + missing + '</div>';
+  } else {
+    setHead("h-books", "找课本", T({en:"Which book is your child learning from?", nl:"Uit welk boek leert je kind?", pl:"Z której książki uczy się Twoje dziecko?", ru:"По какому учебнику занимается ребёнок?"}));
+    pill.textContent = chosen.length ? T({en:"Done", nl:"Klaar", pl:"Gotowe", ru:"Готово"}) : ""; pill.hidden = !chosen.length;
+    box.className = "box pick";
+    const on = {}; chosen.forEach(function(m){ on[m.book.id] = 1; });
+    h += '<div class="btiles">';
+    BOOKS.forEach(function(b){
+      h += '<div class="btwrap' + (on[b.id] ? ' on' : '') + '"><a class="btile" href="books/' + b.id + '/" data-book="' + b.id + '">' + b.cover.xs + '<span class="titles"><span class="t cjk">' + esc(b.name) + '</span>' +
+           '<span class="s">' + esc(L4(b.meta)) + '</span></span></a>' +
+           (on[b.id] ? '<span class="bon" aria-hidden="true">✓</span><button type="button" class="brem" data-rem="' + b.id + '">' + esc(T({en:"Remove from this page", nl:"Van deze pagina halen", pl:"Usuń ze strony głównej", ru:"Убрать с этой страницы"})) + '</button>' : '') + '</div>';
     });
-    p += '</span>';
-    h += '<a class="gcard" href="' + esc(l.href) + '">' + (pv.length ? p : '') +
-         '<span class="gfoot"><span class="titles"><span class="t">' + esc(T(l.title)) +
-         (l.zh ? '<span class="zh">' + esc(l.zh) + '</span>' : '') + '</span>' +
-         (l.sub ? '<span class="s">' + esc(T(l.sub)) + '</span>' : '') + '</span>' +
-         '<span class="gplay">' + esc(T(PLAY)) + '</span></span></a>';
-  });
-  box.innerHTML = h + '</div>';
+    h += '<a class="btile nobook" href="#topics" data-book="none"><span class="noico" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#16324F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.5c-.8.4-1.1 1-1.1 1.8M12 17h.01"/></svg></span>' +
+         '<span class="titles"><span class="t">' + esc(T({en:"No book", nl:"Geen boek", pl:"Bez książki", ru:"Без учебника"})) + '</span><span class="s">' +
+         esc(T({en:"Topics and games", nl:"Onderwerpen en spelletjes", pl:"Tematy i gry", ru:"Темы и игры"})) + '</span></span></a></div>' +
+         '<p class="missing">' + missing.replace(/^<span class="missing">/, "").replace(/<\/span>$/, "") + '</p>';
+  }
+  box.innerHTML = h;
   box.hidden = false;
+  pill.onclick = function(){ pickMode = pickMode === "choose" ? "" : "choose"; renderPick(); };
+  const each = function(sel, fn){ const els = box.querySelectorAll(sel); for(let i = 0; i < els.length; i++) els[i].addEventListener("click", fn); };
+  each("[data-book]", function(){
+    const id = this.getAttribute("data-book");
+    if(id !== "none") chooseBook(id, true);                  // opening a book = choosing it
+    track("book_pick", {book: id, from: "home"});
+  });
+  each("[data-add]", function(){ pickMode = "choose"; renderPick(); try { document.getElementById("h-books").scrollIntoView({block: "start"}); } catch(e){} });
+  each("[data-rem]", function(){ chooseBook(this.getAttribute("data-rem"), false); if(!myBooks().length) pickMode = ""; renderPick(); });
+  each("[data-go]", function(){ track("book_continue", {book: this.getAttribute("data-go"), lesson: this.getAttribute("data-lesson"), from: "home", first: !!this.getAttribute("data-first")}); });
+  each("[data-next]", function(){ track("book_next", {book: this.getAttribute("data-next"), lesson: this.getAttribute("data-lesson")}); });
+  // "Your book is not here? Tell us which one" opens the shared box of assets/lang.js on "missing book"
+  document.getElementById("btell").addEventListener("click", function(){ try { if(window.HH && HH.feedback) HH.feedback("ksiazka", "home"); } catch(e){} });
 }
 
-function T(v){ return window.HH ? HH.t(v) : (v && typeof v === "object" ? v.en : v); }
-const FOOT = {
-  en: 'Made by a dad with help from their teacher <span class="cjk" lang="zh-Hans">刘老师</span>, for Helena, Henryk and all the children learning Chinese with them. · <a href="credits/">Credits</a>',
-  nl: 'Gemaakt door een vader, met hulp van hun juf <span class="cjk" lang="zh-Hans">刘老师</span>, voor Helena, Henryk en alle kinderen die samen met hen Chinees leren. · <a href="credits/">Verantwoording</a>',
-  pl: 'Zrobione przez tatę z pomocą ich nauczycielki <span class="cjk" lang="zh-Hans">刘老师</span> dla Heleny, Henryka i wszystkich dzieci, które uczą się z nimi chińskiego. · <a href="credits/">Źródła</a>',
-  ru: 'Сделано папой с помощью их учительницы <span class="cjk" lang="zh-Hans">刘老师</span> для Хелены, Хенрика и всех детей, которые учат вместе с ними китайский. · <a href="credits/">Источники</a>'
-};
+/* ---------- 新 · New on the site ---------- */
+const MONTHS = {en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], nl:["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"],
+                pl:["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"], ru:["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"]};
+function shortDate(iso){
+  const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || ""); if(!m) return "";
+  return (+m[3]) + " " + T({en:MONTHS.en[m[2]-1], nl:MONTHS.nl[m[2]-1], pl:MONTHS.pl[m[2]-1], ru:MONTHS.ru[m[2]-1]});
+}
+// 玩一玩: three cards, each one link (or, for "Listen and find", one button that asks which words). Heading and lead come from
+// content.json → games; AI practice is the strip that assets/tutor.js adds under the cards.
+const GAMES = [
+  {id:"run", wide:true, href:"play/", zh:"熊猫快跑", age:4,
+   title:{en:"Panda run", nl:"Pandarun", pl:"Biegnij, panda!", ru:"Беги, панда!"},
+   text:{en:"You hear a word and run to the right picture. Food, drinks, countries, characters, pinyin.",
+         nl:"Je hoort een woord en rent naar het goede plaatje. Eten, drinken, landen, karakters, pinyin.",
+         pl:"Słyszysz słowo – biegniesz do właściwego obrazka. Jedzenie, napoje, kraje, znaki, pinyin.",
+         ru:"Слышишь слово — бежишь к нужной картинке. Еда, напитки, страны, иероглифы, пиньинь."},
+   art:'<span class="gart run" aria-hidden="true"><img src="img/e/panda.svg" alt="" width="120" height="120" decoding="async"></span>'},
+  {id:"listen", zh:"听一听", age:4,
+   title:{en:"Listen and find", nl:"Luister en zoek", pl:"Posłuchaj i znajdź", ru:"Послушай и найди"},
+   text:{en:"Hear a word, tap the picture.", nl:"Hoor een woord, tik op het plaatje.", pl:"Usłysz słowo, dotknij obrazka.", ru:"Услышь слово, нажми на картинку."},
+   art:'<span class="gart ear" aria-hidden="true"><img src="img/e/ear.svg" alt="" width="68" height="68" decoding="async"></span>'},
+  {id:"pinyin", href:"pinyin/game/#game", zh:"拼音", age:6,
+   title:{en:"Pinyin", nl:"Pinyin", pl:"Pinyin", ru:"Пиньинь"},
+   text:{en:"Which tone? Which syllable?", nl:"Welke toon? Welke lettergreep?", pl:"Który ton? Jaka sylaba?", ru:"Какой тон? Какой слог?"},
+   art:'<span class="gart pin" aria-hidden="true"><span class="t1">mā</span><span class="t2">má</span><span class="t3">mǎ</span></span>'}
+];
+// the word sets of "Listen and find" (the sheet): the last one played is marked (localStorage hh-listen-set)
+const LISTEN_SETS = [
+  {id:"food", href:"food/#game", zh:"吃的", name:{en:"Food", nl:"Eten", pl:"Jedzenie", ru:"Еда"}, pics:["food/img/mi3fan4.png", "food/img/ping2guo3.png", "food/img/xiang1jiao1.png"]},
+  {id:"drinks", href:"drinks/#game", zh:"喝的", name:{en:"Drinks", nl:"Drinken", pl:"Napoje", ru:"Напитки"}, pics:["drinks/img/cha2.png", "drinks/img/niu2nai3.png", "drinks/img/cheng2zhi1.png"]},
+  {id:"words", href:"words/game/#game", zh:"学过的字", name:{en:"Characters", nl:"Karakters", pl:"Znaki", ru:"Иероглифы"}, hz:["你", "好", "我"]}
+];
+function ageText(n){ return T({en:"age " + n + "+", nl:"vanaf " + n + " jaar", pl:"od " + n + " lat", ru:"от " + n + " лет"}); }
+function renderGames(gm){
+  const box = document.getElementById("games");
+  if(!gm) gm = {};
+  setHead("h-games", gm.zh || "玩一玩", T(gm.title || {en:"Games", nl:"Spelletjes", pl:"Gry", ru:"Игры"}));
+  const gn = document.getElementById("n-games");
+  gn.textContent = gm.sub ? T(gm.sub) : ""; gn.hidden = !gm.sub;
+  const PLAY = T({en:"▶ Play", nl:"▶ Speel", pl:"▶ Graj", ru:"▶ Играть"});
+  let h = '<div class="ggrid">';
+  GAMES.forEach(function(g){
+    const inner = g.art + '<span class="gbody"><span class="gt">' + esc(T(g.title)) + '</span><span class="gz" lang="zh-Hans">' + esc(g.zh) + '</span>' +
+      '<span class="gd">' + esc(T(g.text)) + '</span><span class="gend"><span class="gage">' + esc(ageText(g.age)) + '</span><span class="gbtn">' + esc(PLAY) + '</span></span></span>';
+    h += g.href ? '<a class="gc' + (g.wide ? ' wide' : '') + '" href="' + g.href + '" data-game="' + g.id + '">' + inner + '</a>'
+                : '<button type="button" class="gc" data-game="' + g.id + '" data-sheet="1" aria-haspopup="dialog">' + inner + '</button>';
+  });
+  const keep = box.querySelector(".aistrip");          // the AI strip of assets/tutor.js survives a redraw (language switch)
+  box.innerHTML = h + '</div>';
+  if(keep) box.appendChild(keep);
+  box.hidden = false;
+  const sh = box.querySelector("[data-sheet]");
+  if(sh) sh.addEventListener("click", function(){ try { listenSheet(sh); } catch(e){} });
+}
+function listenSheet(opener){
+  if(document.querySelector(".gsbg")) return;
+  let last = ""; try { last = localStorage.getItem("hh-listen-set") || ""; } catch(e){}
+  const g = GAMES[1], bg = document.createElement("div");
+  bg.className = "gsbg";
+  let h = '<div class="gsheet" role="dialog" aria-modal="true" aria-labelledby="gs-h"><button type="button" class="gsx" aria-label="' +
+          esc(T({en:"Close", nl:"Sluiten", pl:"Zamknij", ru:"Закрыть"})) + '">✕</button><h3 id="gs-h">' + esc(T(g.title)) + '<span class="cjk" lang="zh-Hans">' + esc(g.zh) + '</span></h3><p>' +
+          esc(T({en:"Pick what to play with:", nl:"Kies waarmee je speelt:", pl:"Wybierz, czym gramy:", ru:"Выбери, с чем играем:"})) + '</p><div class="gsets">';
+  LISTEN_SETS.forEach(function(st){
+    const pv = st.pics ? st.pics.map(function(p){ return '<img src="' + p + '" alt="" width="32" height="32" decoding="async">'; }).join("")
+                       : st.hz.map(function(c){ return '<span class="hz">' + esc(c) + '</span>'; }).join("");
+    h += '<a class="gset" href="' + st.href + '" data-set="' + st.id + '"' + (st.id === last ? ' aria-current="true"' : '') + '><span class="pv" aria-hidden="true">' + pv + '</span>' +
+         '<span class="zh" lang="zh-Hans">' + esc(st.zh) + '</span><span class="nm">' + esc(T(st.name)) + '</span></a>';
+  });
+  bg.innerHTML = h + '</div></div>';
+  document.body.appendChild(bg);
+  const shut = function(){ try { document.removeEventListener("keydown", onKey); bg.parentNode.removeChild(bg); if(opener && opener.focus) opener.focus(); } catch(e){} };
+  const onKey = function(e){ if(e.key === "Escape") shut(); };
+  document.addEventListener("keydown", onKey);
+  bg.addEventListener("click", function(e){ if(e.target === bg) shut(); });
+  bg.querySelector(".gsx").addEventListener("click", shut);
+  const tiles = bg.querySelectorAll(".gset");
+  for(let i = 0; i < tiles.length; i++) tiles[i].addEventListener("click", function(){
+    const id = this.getAttribute("data-set");
+    try { localStorage.setItem("hh-listen-set", id); } catch(e){}
+    track("game_pick", {game: "listen", set: id});
+  });
+  try { (bg.querySelector('.gset[aria-current="true"]') || tiles[0]).focus(); } catch(e){}
+}
+
 let DATA = null;
 function render(data){
   DATA = data;
   CARDS.innerHTML = "";
-  try { renderTheme(data.themes); } catch(e){}
+  try { document.getElementById("pitch").textContent = data.tagline ? T(data.tagline) : ""; } catch(e){}
+  try { renderMsgs(data.messages); } catch(e){}
+  try { renderPick(); } catch(e){}
   try { renderGames(data.games); } catch(e){}
 
   const items = (data.items || []).filter(function(it){ return !it.hidden; });
+  document.getElementById("topics").hidden = !items.length;
 
   items.forEach(function(it){
     const status = it.status || "idea";
     const linked = !!it.href && status === "live";
 
     const el = document.createElement(linked ? "a" : "div");
-    el.className = "card" + (linked ? "" : " soon");
+    el.className = "card" + (linked ? "" : " soon") + (it.print ? " hasprint" : "");
     if(linked) el.setAttribute("href", it.href);
 
     el.innerHTML =
@@ -271,12 +781,13 @@ function render(data){
         (it.zh ? '<span class="zh">' + esc(it.zh) + '</span>' : '') +
         (it.subtitle ? '<span class="s">' + esc(T(it.subtitle)) + '</span>' : '') +
         (it.description ? '<span class="d">' + esc(T(it.description)) + '</span>' : '') +
-      '</span>';
+      '</span>' +
+      (it.print ? '<span class="pchip" title="' + esc(T({en:"Sheets to print on this page", nl:"Printbladen op deze pagina", pl:"Na tej stronie są kartki do druku", ru:"На этой странице есть листы для печати"})) + '">' +
+        '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>PDF</span>' : '');
 
     CARDS.appendChild(el);
   });
 
-  document.getElementById("foot").innerHTML = T(FOOT);
 }
 if(window.HH) HH.on(function(){ if(DATA) render(DATA); });
 
@@ -284,7 +795,8 @@ function fallback(msg){
   CARDS.innerHTML =
     '<a class="card" href="countries/"><span class="icon">🌍</span><span class="titles">' +
     '<span class="t">Countries in Chinese</span><span class="s">59 countries with audio</span></span></a>';
-  document.getElementById("foot").textContent = msg;
+  try { renderPick(); } catch(e){}
+  const fe = document.getElementById("foot"); fe.textContent = msg; fe.hidden = false;
 }
 
 // Cache-bust so an edited content.json shows up straight away.

@@ -73,8 +73,8 @@ Volume 1 (Henryk) will be the same page with its own table, at /book1/.
 
 Pictures: emoji by default. When no emoji fits, put an SVG/PNG in
 `book2/img/` and map it in `IMAGES` in words_v2.py, then regenerate DATA.
-Flaticon's free licence requires the credit line; the page shows it
-automatically as soon as any image is in use.
+Flaticon's free licence requires an attribution: it stands in the foot line of every
+page ("Icons: Magnific (Flaticon)", drawn by `assets/lang.js`) and on `/credits/`.
 
 ## Pictures
 
@@ -82,7 +82,7 @@ automatically as soon as any image is in use.
   4:3 SVG, renamed to the audio keys. Licence text: `countries/img/LICENSE-flag-icons.txt`.
   Emoji stay in DATA as a fallback if an SVG fails to load (Windows Chrome has no emoji flags).
 - `book2/img/`, `img/` — Flaticon icons by Freepik (free licence, attribution required:
-  credit line on the page + `/credits/`). Downloaded by hand — Flaticon's terms forbid
+  the "Icons: Magnific (Flaticon)" link in the foot of every page + `/credits/`). Downloaded by hand — Flaticon's terms forbid
   automated downloading.
 
 ## Themes (hub top block) — first one: 吃和喝 (October 2026)
@@ -113,19 +113,56 @@ Order: `?lang=nl` in the link → the visitor's last choice → phone language �
 - Word data carries all four meanings; Polish lives in `tlumaczenia_pl.py` and Russian in `tlumaczenia_ru.py`
   next to each data table (countries: last two columns of DATA in `countries/index.html`). The generators print
   a warning for every word without Russian.
-- Fonts: Baloo 2 has no Cyrillic, so `--ui` is `"Baloo 2","Nunito",…` and every page loads Nunito from Google Fonts —
+- Fonts: Baloo 2 has no Cyrillic, so `--ui` is `"Baloo 2","Nunito",…` and every page loads Nunito too —
   the browser takes Cyrillic letters from Nunito and everything else from Baloo 2. Pinyin stays in Andika.
+  The fonts are served from this site, see "Fonts" below.
 - Share a link in one language: `https://hehechinese.com/food/?lang=nl`.
 
-## Translation mistakes (form)
+## Report a problem or idea (form) — and fonts
 
-Every page gets a small "✏️ Spot a translation mistake?" link at the bottom (added by `assets/lang.js`,
-not on the tiles). It opens a box with the words and texts of that page in the current language; a parent
-picks one and types the fix. Page and language are added automatically; no e-mail, no personal data.
-Submissions go to **Netlify Forms**, form `tlumaczenie` (fields: page, lang, item, current, suggestion, who).
-Netlify only registers forms it finds in static HTML, so a hidden twin of the form sits at the bottom of
-`index.html` — keep its field names in sync with lang.js. Needs, once, in the Netlify panel:
-Forms → enable form detection, and Forms → notifications → e-mail. Rybbit event: `translation_fix`.
+**The foot of every page** is drawn by `assets/lang.js` (`.hh-foot`):
+
+- every page but the home page: a centred row of three pills — **"Report a problem or idea"** (dark, with an envelope; the
+  one that stands out), "Privacy" (/privacy/) and "Settings" (`/#ustawienia`) — and under it one small grey line: "We show the
+  lesson words, not pages from the books, and we are not connected to the publishers. · Icons: Magnific (Flaticon) ·
+  Credits". "Icons: Magnific (Flaticon)" links to https://www.magnific.com (new tab) — the attribution the free Flaticon
+  licence asks for, in the footer of every page (EN Icons / NL Iconen / PL Ikony / RU Иконки). On a phone the first pill
+  has a row of its own. Icons are small inline SVGs, no emoji.
+- the home page: only the thin line, "**héhéChinese** · We show the lesson words … · Icons: Magnific (Flaticon) · Credits", under the section
+  家长 · For parents (which already holds the settings, "Write to us" and privacy).
+
+The old "Made by a dad … · Credits" line of the home page is gone (the dad's message lives in the banner). Book, lesson, topic
+and game pages no longer end with a note of their own ("Only the word list of the book is here…") or with the icon credit line
+("Icons made by Magnific from www.flaticon.com · Fluent Emoji © Microsoft (MIT) · …"): both repeated the foot (12 Oct 2026).
+The Flaticon attribution is now the "Icons: Magnific (Flaticon)" link in the foot line of every page, plus the full list on
+/credits/. /words/ and /words/game/ lost their "Pictures: Fluent Emoji © Microsoft" line too (MIT: /credits/ is enough). The
+pinyin cards keep their Twinkl line.
+
+"Report a problem or idea" opens one box with three kinds (three pills at the top; field `rodzaj`):
+
+- `tlumaczenie` — a better translation: the words and texts of that page in the current language; a parent picks one and
+  types the fix (the old "Translation mistake?" flow, unchanged);
+- `ksiazka` — a missing book. "Your book is not here? Tell us which one" on the home page opens the box on this kind
+  (`HH.feedback("ksiazka")`);
+- `wiadomosc` — a message, a problem or an idea, with an optional "E-mail, if you want a reply".
+
+Page and language are added automatically. Everything goes to **Netlify Forms**, form `tlumaczenie` (fields: rodzaj, page,
+lang, item, current, suggestion, who, book, message, email) — one form, so the history stays together. Netlify only registers
+forms it finds in static HTML, so a hidden twin of the form sits at the bottom of `index.html` — keep its field names in sync
+with lang.js. Rybbit: `feedback_open {rodzaj, from}` when the box opens (`from` = "home" for the tiles of "Write to us" and
+"Your book is not here?", "footer" for the pill). The old form `ksiazka` is no longer used; its hidden definition stays in `index.html` so that old submissions
+remain visible in Netlify. Needs, once, in the Netlify panel: Forms → enable form detection, and Forms → notifications →
+e-mail. Rybbit: `feedback_send {rodzaj}` for every submission, and `translation_fix` as before for a translation.
+
+**Fonts** are on our own server (GDPR: no request to Google; and pages open fast inside WeChat, where Google is blocked).
+`HeHeChinese/05-serwis-www/build-fonts.py` takes the woff2 files of the npm packages `@fontsource/*` (SIL Open Font
+License 1.1) and writes `/fonts/*.woff2` + `/fonts/LICENSE-<family>.txt` and `assets/fonts.css` (`@font-face` with
+`unicode-range` and `font-display: swap`): Baloo 2 500/600/700, Nunito 500/600/700 (with Cyrillic), Andika 400/700,
+Noto Sans SC 500/700 in the same ~100 slices per weight as @fontsource (a browser fetches only the slices whose characters
+are on the page), and Ma Shan Zheng cut down to 中 and 文 for the 《中文》 cover. Every page has one line,
+`<link rel="stylesheet" href="/assets/fonts.css?v=1">` — in the generators' templates too. No page may link to
+fonts.googleapis.com or fonts.gstatic.com. `/fonts/*` is cached for a year as immutable: never overwrite a font file — a new
+version gets new file names (`FILE_TAG` in build-fonts.py) and a new `?v=` of fonts.css. Credits: /credits/ "Fonts".
 
 ## Pinyin — permanent section (/pinyin/)
 
@@ -141,12 +178,26 @@ Generated from `../HeHeChinese/03-materialy/声母韵母/skrypty/` (`pinyin_data
 (Twinkl, credited on each card; whole posters and logo are not published) — `pinyin/img/<card>_<key>.webp`. theme.js accepts `audioBase`, `imgBase` and a 10th word field
 (practised syllable index) for these pages; other pages are unaffected.
 
-## Games section on the hub (玩一玩)
+## Games section on the hub (玩一玩) — layout of 12 October 2026
 
-Parents scrolled past the "Game" switch on each page, so the hub has a green **玩一玩 · Games** block
-right under the current theme. It is rendered from `content.json → games` (`zh`, `title`, `sub`, `links[]` —
-same link shape as a theme, plus `preview`: three picture paths shown as a mini game screen — speaker + 3 answers, the middle one ticked; no separate icon, so the cards do not repeat the theme tiles). Links open the game straight away with `#game` (theme.js reads it):
-`food/#game`, `drinks/#game`, `pinyin/game/#game`. When the theme changes, swap the theme links here too.
+Heading and lead ("Games with the words from this site. Tap and play.") come from `content.json → games` (`zh`, `title`,
+`sub`); the three cards are a constant in `index.html` (`GAMES`), because each has its own illustration.
+
+- Grid: computer `2fr 1fr 1fr`; phone: the panda across the screen, the other two side by side under it.
+- One build for every card: a picture on a coloured ground (an illustration, not a mini game), the title, the Chinese title on
+  a line of its own (grey, smaller), one sentence, an age badge (small green pill: "age 4+" / "vanaf 4 jaar" / "od 4 lat" /
+  "от 4 лет") and "▶ Play". **The whole card is the link** (hover like `.ztile`). On a phone the badge stands above the
+  button and the button runs across the card.
+- **Panda run 熊猫快跑** (wide, picture on the left): the panda of Fluent Emoji Flat (`img/e/panda.svg`, MIT, straight from
+  microsoft/fluentui-emoji; also in the `EMO` map of theme.js) on green with light lane stripes → `/play/`. Age 4+.
+- **Listen and find 听一听**: `img/e/ear.svg` on #FFF1D6. The card is a button: it opens a small sheet (from the bottom on a
+  phone) with three picture tiles like the set choice of Panda run — Food / Drinks / Characters → `food/#game`,
+  `drinks/#game`, `words/game/#game`; the set played last is marked (localStorage `hh-listen-set`). Age 4+.
+  Rybbit: `game_pick {game: "listen", set}`.
+- **Pinyin 拼音**: "mā má mǎ" in the tone colours (Andika) on #E6EEFF → `pinyin/game/#game`. Age 6+.
+- **AI practice is not in the grid**: `assets/tutor.js` adds a thin strip under the cards (grey ground, dashed border):
+  microphone icon (SVG) + "AI practice · a voice conversation in ChatGPT or Gemini, with a parent next to the child" + a button
+  on the right — with a lock, "For parents: turn on" (opens the parent gate), or a green "▶ Start" when AI practice is on.
 
 `pinyin/game/` = one game with every word of all live pinyin cards (deduplicated, 10 rounds × 6 options),
 generated by `build_game()` in `build-pinyin-pages.py`; the pinyin board links to it too.
@@ -161,8 +212,9 @@ itself happens in the parent's own account in those apps, not on this site.
 (read and written in try/catch; when storage is not available it is always off and cannot be turned on).
 
 - **Off:** no green "AI practice" button in the top bar on any page (this replaces the 10 Oct rule "a green button on every
-  page"). The tile in 玩一玩 on the home page is grey with a lock and says "For parents: turn on" (NL Voor ouders: aanzetten,
-  PL Dla rodziców: włącz, RU Для родителей: включить). The tile, `/#ai` and the switch in 手机上 all open the gate, never the panel.
+  page"). The strip under the game cards on the home page has a button with a lock, "For parents: turn on" (NL Voor ouders:
+  aanzetten, PL Dla rodziców: włącz, RU Для родителей: включить). That button, `/#ai` and the switch in "On this phone" (家长 · For parents) all open the gate,
+  never the panel.
 - **Gate:** "For grown-ups" + a multiplication asked in words in the page language — "What is thirteen times seven?"
   (random 12–19 × 3–9; EN times, NL keer, PL razy, RU умножить на; number words in `NUM`). The field has `inputmode="numeric"`.
   No hints. Three wrong answers close the gate for 60 s (`hh-ai-lock` = end time, `hh-ai-miss` = misses so far, so a reload is
@@ -170,21 +222,54 @@ itself happens in the parent's own account in those apps, not on this site.
 - **Consent:** after the right answer, three sentences (the conversation is in ChatGPT or Gemini on your account; the AI can
   make mistakes — stay next to your child; those apps are meant for adults, the site only hands over a practice), a checkbox
   "I am a parent or guardian and I will stay next to the child", and "Turn on on this device", enabled only when the box is ticked.
-- **On:** the bar button and the tile work as before, with no gate on later visits. The panel ends with "Turn off AI practice
-  on this device"; the same switch is the last block of 手机上 on the home page (`assets/app.js` draws the section and asks
+- **On:** the bar button and the strip (green "▶ Start") work as before, with no gate on later visits. The panel ends with "Turn off AI practice
+  on this device"; the same switch is the last row of "On this phone" on the home page (`assets/app.js` draws the list and asks
   `HH.aiBlock()` for the block, `HH.aiAct()` handles its buttons, `HH.appRedraw()` redraws after a change — that section is
   therefore shown on every device now, also where there is nothing to install).
 - Every way into the panel goes through `openAI()` / `setOpen(true)`, and `setOpen` itself sends a device that is off to the
   gate — a new entry point (a card on a lesson page, a link) cannot skip it.
+- **Lesson pages:** the "AI practice" card in 玩一玩 (`data-open="ai"` → `HH.tutorOpen` → `openAI()`) behaves like the home
+  tile. The card carries both labels (`.gplay.go` = ▶ Start, `.gplay.lock` = lock + "For parents: turn on", written by
+  `build-books.py`); `assets/book.css` shows one of them depending on the class `ai-on` that tutor.js keeps on `<html>`.
+  Without that class (also when tutor.js has not loaded) the card is locked.
+- **家长 · For parents on the home page** says it once more in its Privacy card: "AI only if a parent turns it on".
 - Rybbit: `ai_gate` (gate shown), `ai_on`, `ai_off`; `tutor_open`, `tutor_copy`, `tutor_app` as before.
 - Test: `HeHeChinese/05-serwis-www/push/testy/test-ai-bramka.mjs` (clean device in 4 languages, gate, lock, consent, on / off,
-  no storage, WeChat user agent).
+  no storage, WeChat user agent; `LESSON=/books/zhongwen-1/l6/` adds the lesson card, `PAGES=…` sets the pages).
 
-## Statistics (Rybbit)
+## Statistics (Rybbit) — through our own domain since October 2026
 
-Rybbit (cookieless, no IP stored), site "héhéChinese", id 17724 — app.rybbit.io. The script is added by
-`assets/lang.js` on every page, only on hehechinese.com (not in previews). Pinyin card changes count as page
-views (SPA navigation). Custom events: `game_start`, `game_done` (score) from `assets/theme.js`, via `HH.track()`.
+Rybbit (cookieless, no IP stored), site "héhéChinese", id 17724 — app.rybbit.io. `assets/lang.js` adds the script on every
+page, only on hehechinese.com (not in previews): `<script src="/stats/script.js" data-site-id="17724">`.
+
+- **Proxy** (`_redirects`, status 200): `/stats/script.js` → `app.rybbit.io/api/script.js`, `/stats/track` → `/api/track`,
+  `/stats/site/tracking-config/*` → `/api/site/tracking-config/*`. The script takes its base from its own `src` (everything
+  before `/script.js`), so its calls come to `/stats/` by themselves. Nothing else is proxied — session replay is off in Rybbit
+  and its paths (`replay.js`, `session-replay/…`) deliberately answer 404 here. The folder name is neutral on purpose (ad
+  blockers match "analytics", "track…" in folder names).
+- **The visitor's IP must reach Rybbit** (user = hash of IP + browser; country). Checked on the preview with an echo service
+  (12 Oct 2026): a Netlify 200 proxy sends `X-Forwarded-For: <visitor IP>, <Netlify internal>` and passes the browser's
+  headers on (User-Agent, Accept-Language, Sec-Fetch-*, Sec-CH-UA, Referer, Content-Type). Rybbit reads the **first** entry of
+  X-Forwarded-For when **First-Party Proxy** is on for the site (Site Settings → Privacy & Security) — that switch must be ON
+  while the site uses the proxy. No Edge Function is needed. (A header a visitor sends himself would come first; browsers
+  never send one.)
+- `_headers`: `/stats/script.js` max-age=3600, `/stats/track` no-store (Rybbit answers with the same values).
+- Cost on Netlify (credit plan: 20 credits per GB, 2 credits per 10,000 requests): one session ≈ 20 requests and 10–50 KB,
+  so 1,000 sessions ≈ 4–5 credits. October 2026 traffic (about 115 sessions a month) ≈ half a credit a month.
+- Pinyin card changes count as page views (SPA navigation). Custom events go through `HH.track()`: `game_start`, `game_done`,
+  `book_pick`, `book_continue`, `book_next`, `game_pick`, `feedback_open`, `feedback_send`, `settings_toggle`, `print_pdf`, `write_try`, `words_mode`, `tutor_open`,
+  `tutor_copy`, `tutor_app`, `ai_gate`, `ai_on`, `ai_off`, `translation_fix`, `app_install`, banner and push events.
+- What the site measures is written down for parents on **/privacy/** — keep that page true when an event or a setting is added.
+
+## Privacy (/privacy/) — until 12 Oct 2026 the page was called "What we measure"
+
+`privacy/index.html` is written by `HeHeChinese/05-serwis-www/build-privacy.py` (texts in EN / NL / PL / RU live there, with
+the date of the last change — change the date with the text). Plain language: no cookies, no ads, no accounts; visit
+statistics (Rybbit: visits and events, no IP stored, device = hash of address and browser, no screen recording, page errors,
+servers in Germany per rybbit.com/security); what stays on the phone (language, chosen books and opened lessons, read
+messages, the AI practice switch); notifications (only a link to /credits/#push); the form; AI practice; fonts from our own
+server; contact through the form at the bottom of every page. The pill "Privacy" stands at the foot of every page, next to "Report a problem or idea" and "Settings"; the home page links to
+it from the Privacy card of 家长 · For parents.
 
 ## Hub header and hero (8 October 2026)
 
@@ -197,6 +282,40 @@ on top of the picture, sky cropped from the top (`aspect-ratio:2.15/1`, `object-
 Picture: NightCafe, Nano Banana 2, 16:9 — source JPG and `make-hero.py` in
 `../HeHeChinese/05-serwis-www/hero/`. A new picture = new number (`hero-kids-2`), never overwrite.
 
+## 家长 · For parents (home page) — settings, "Write to us", privacy (12 October 2026)
+
+The last section of the home page before the foot, `id="ustawienia"` (the "Settings" pill of every other page lands here).
+It replaces 关于 (About) and 手机上 (On your phone); the About tiles are gone.
+
+- **Lead**: the same small note as under every other section heading (`.secnote`), across the full width, first sentence
+  bold — "Teachers and parents shape this site. A teacher's note got the spinach picture replaced; a parent's message made AI
+  practice parent-only. Tell us what to fix – we read every message." "spinach" links to the spinach card of the Food page (`food/#w-bo1cai4`: theme.js brings the tile of a word into
+  view and marks it for `#w-<key>`).
+- **Three white cards** (computer `1.1fr 1fr 1fr`, phone one under the other), each with a small Fluent Emoji icon in a
+  coloured square (`img/e/gear.svg`, `envelope.svg`, `check-mark-button.svg`; the tiles use `pencil`, `books`, `light-bulb`).
+  1. **On this phone** — "On this tablet" / "On this computer" where that is the device (app.js renames `#hh-dev` and the
+     Privacy line `#hh-stay`) — `#hh-app`, list `#hh-set` drawn by `assets/app.js`: rows like a phone's settings, name + grey
+     note on the left, the state on the right. A computer gets the same four rows.
+     - Language of the site — the current one + "Change" (opens the switch in the top bar: `HH.langOpen`).
+     - Icon on the screen ("opens like an app") — "Add" (Chromium: the install prompt; otherwise the instruction opens under
+       the row: iPhone Share steps, the browser menu on Android, "open in Safari / Chrome" inside another app, and on a
+       computer the install icon of Chrome / Edge or Safari's File → Add to Dock — menu names as Apple writes them in each
+       language) or "✓ added".
+     - Notifications ("rarely, before a lesson") — a switch; the push logic is unchanged. iPhone without the icon: switch
+       disabled, "add the icon first"; inside WeChat or another app: "open in the browser"; blocked: "blocked on this device"
+       + "How to unblock" (opens the instruction); old iOS or a browser without web push: disabled with the reason. "More"
+       (what we keep for notifications, /credits/#push) stands under the row wherever notifications can work.
+     - AI practice ("only if a parent turns it on") — lock + switch; on = the parent gate, off = at once.
+     No new data: every state comes from the existing logic of app.js / tutor.js (`HH.aiState`, `HH.aiAct`).
+  2. **Write to us** — three large warm tiles: "Translation mistake", "My book is missing", "An idea or a problem"; each opens
+     the box "Report a problem or idea" on its kind (`HH.feedback(kind, "home")`).
+  3. **Privacy** — four rows with green ticks, in the same row rhythm as the settings list (no cookies, ads or accounts ·
+     we do not store your IP address — "we count visits, games and taps, such as picking a book" · settings stay on your
+     phone · AI only if a parent turns it on) and the link "All about privacy ›" to /privacy/.
+- Rybbit: `settings_toggle {what: "push" | "ai", on}` on the switches, `feedback_open {rodzaj, from}`.
+- The iPhone tip (from the second visit) is unchanged; "Show me how" now opens the instruction in the list.
+- Test: `HeHeChinese/05-serwis-www/push/testy/test-app.mjs` (every phone / browser / state of the list).
+
 ## On the phone: home-screen app + notifications (PWA, October 2026)
 
 ```
@@ -205,7 +324,7 @@ icons/                 hh-192/512 (any), hh-maskable-192/512, hh-badge-96 — fr
 sw.js                  service worker at the root: offline page for navigations only (audio/pictures untouched,
                        Safari plays audio with Range requests), push, notificationclick, pushsubscriptionchange
 assets/app.js          loaded by lang.js on every page: environment detection, SW, install flows, push;
-                       the visible part only on the home page (#hh-app "手机上 · On your phone" + iPhone tip)
+                       the visible part only on the home page (#hh-app = "On this phone" in 家长 · For parents + iPhone tip)
 netlify/functions/     push.mjs  GET /api/push/key · POST/DELETE /api/push/subscribe
                        push-send.mjs  POST /api/push/send (Bearer PUSH_ADMIN_TOKEN)
 netlify/lib/           push-store.mjs: Netlify Blobs store, endpoint allow-list, validation
@@ -289,3 +408,128 @@ alternatives from the pinyin cards), `tone` that syllable in three tones. In spe
 picture and the word with the syllable hidden. Countries come from the hand-written DATA in `countries/index.html`
 (flags 4:3). Pictures mode uses only words with a picture. Link straight to a set: `play/?set=pinyin&kind=tone`.
 Rybbit: `game_start` / `game_done` with `page: "/play/"`, `set`, `kind`.
+
+## Books, lesson by lesson (/books/) — October 2026
+
+```
+books/index.html             shelf: the books that work
+books/<book>/index.html      one book: its lessons, "pick up where you stopped"
+books/<book>/<lesson>/       one lesson: 生字 strip, words with picture and sound, sentence patterns,
+                             sounds (links to /pinyin/ cards), listening game, Panda run with this lesson
+books/<book>/run.js          GENERATED word sets of the lessons for /play/?book=<book>&set=<id>
+books/audio/  books/img/     clips and pictures of words that the BOOKS added (shared by every book)
+assets/book.css  book.js     look of these pages; lesson parts on top of theme.js; last lesson per book (localStorage hh-books)
+```
+
+Generated by `../HeHeChinese/03-materialy/ksiazki/skrypty/build-books.py` (`HEHE_WEB=<worktree>` builds into a worktree).
+Source of truth next to it: `slowa.py` = the shared word base (a word that is already on the site keeps its clip and
+picture from food/, drinks/, book2/, countries/, words/ … — nothing is recorded or drawn twice; new words are listed in
+`NEW` with meanings in four languages and a picture), `data_<book>.py` = lessons as lists of words, read from the page
+images of the book. Audio: `make-audio-books.py` (Azure, as everywhere). Pictures: Fluent Emoji Flat, our own drawings
+from the `studio` branch (`wytnij.py` cuts the background), and numbers / calendar sheets / several icons side by side
+composed into `books/img/c<N>-<key>.svg` by the generator.
+
+A lesson page IS a theme page: `window.PAGE` in the theme.js format with `audioBase` and `imgBase` = "/" and keys that
+are site paths (`books/audio/shan1yang2`, `book2/audio/shan1`). Filters = Words / Characters / More from this lesson.
+Nothing from the books themselves is published — no pages, texts, rhymes or illustrations, only the word lists.
+Twinkl cut-outs stay on /pinyin/; book pages use other pictures for the same words.
+Books so far: 《中文》 小学·欧洲版 1 (`/books/zhongwen-1/`, units 1–2 and lessons 1–8) and 《幼儿汉语》 2 (`/books/youer-hanyu-2/`, ten lessons;
+its word table is still `youer-hanyu-2/skrypty/words_v2.py`). The old page `/book2/` is gone: `_redirects` sends it to the new
+book page (`/book2/#lesson-3` lands on lesson 3), while `/book2/audio/` and `/book2/img/` stay — many pages use those files.
+
+Covers (`.cover` in book.css, `cover()` in build-books.py) are our own interpretation of the real covers, never scans:
+colour, layout and title like the book, our own illustration from `studio` (`books/img/cover-*.webp`), title and volume
+number typeset by the page, no publisher logo. `/books/okladki/` is an unlinked preview of all covers.
+
+theme.js / runner.js: wrong answers never sound like the right one (他 她 它) and, in picture mode, never share its picture.
+
+写一写 (stroke order) on lesson pages: `assets/hanzi-writer-3.7.2.min.js` (Hanzi Writer, MIT, loaded on the first tap) draws the
+character from `books/strokes/u<code point>.json` — unmodified files of hanzi-writer-data 2.0.1 (Make Me a Hanzi; derived
+from Arphic fonts, Arphic Public License: `books/strokes/ARPHICPL.TXT` must stay next to the data). Only the characters we
+teach are copied, by build-books.py, from `../HeHeChinese/03-materialy/ksiazki/strokes/`. Credits: /credits/ "Stroke order".
+
+## Home page (new layout, October 2026)
+
+`index.html` renders, in this order: hero + one-line pitch (`content.json → tagline`) → **找课本 · Which book?** (books that work,
+with covers, from `books/shelf.js`; a phone that already chose a book sees **我的课本 · Your books**, one card per book —
+localStorage `hh-books`, see below) → this week's theme next to **新 · New on the site** (`content.json → news`:
+date, title, sub, href, `new`) → 随时练 topics (`items`) → 玩一玩 (`games`) → **课本 · Lesson by lesson** (every lesson as a chip) →
+家长 · For parents (settings, "Write to us", privacy; replaced 关于 and 手机上 on 12 Oct) → **打印 · Print at home** (`content.json → print`; PDFs and thumbnails in `/print/`) → footer.
+
+- Theme of the week: `themes[].since` = the day the teacher picked it. 14 days later the frame takes a theme by rotation, says
+  "Picked for this week" and hides the homework, until somebody sets a new `since`.
+- "Your book is not here? Tell us" posts to Netlify Forms `ksiazka` (hidden twin at the bottom of index.html).
+- A new book appears on the home page by itself: build-books.py writes `books/shelf.js` from its `BOOKS` list.
+- Rybbit events: `book_pick` (book, from), `print_pdf`, `write_try`, `book_continue` (book, lesson, first; from the home page
+  also `from: "home"`), `book_next` (book, lesson: the small "next" button of a book's row on the home page).
+- **我的课本 · Your books on the home page** (script in index.html, data from `books/shelf.js`): one low row for every chosen
+  book, the last used first — two columns on a computer, one under the other on a phone; at most three rows, more go behind
+  "and N more" (opens the choice of books). A row has the book's colour (3 px frame + glow, like the header of its page):
+  small cover turned −4°, the title + volume circle, "All lessons ›" ("lessons ›" on a phone) to the book page; under the
+  title the main button "▶ Lesson 3 · 你吃什么" (phone: "3 · 你吃什么"; no lesson opened yet: "Start · 1 这是电脑") and a
+  small outlined "next / 4 ›" to the lesson after it (not on the last lesson). The Chinese title is never cut: when a line
+  is too narrow, "next" drops to a line of its own first, then only the Latin part of the label is shortened. There are no
+  lesson circles here (they are on the book page). Heading: 我的课本 + the pill "Change". Under the rows: "+ Add a book"
+  (only while there is a book left to add) and "Your book is not here? Tell us which one" (opens the report box).
+  A **unit** (《中文》 1 starts with two) is named in words on the buttons — "Start · Unit 1 · 有趣的象形字", "next / Unit 2 ›"
+  (NL Eenheid, PL Jednostka, RU Раздел) — because the numeral 一 looks like a dash in the site's font; the unit cards on the
+  book page keep 一 / 二. `books/shelf.js` marks such lessons with `unit: 1`.
+- `hh-books` in localStorage (written by assets/book.js and this page) = `{<book>: {l: last lesson, seen: [lessons opened], t,
+  off}}`. A book is **chosen** when its page or one of its lessons is opened. "Change" / "+ Add a book" show the tiles again:
+  a tile opens the book (= chooses it); a chosen book has "Remove from this page" (`off: 1`, its history is kept). This is a
+  feature of the page on the device, not statistics — nothing of it is sent anywhere.
+- **Book page header** (`/books/<book>/`, `build_book()` in build-books.py + `.bkbox` in book.css — never by hand in the HTML):
+  a frame in the book's colour like the title of a lesson (`--bk`, darker `--bkd`, 16 % glow `--bkg` from `bk_vars()`).
+  Left: kicker "课本 · Textbook · volume 2", the Chinese title with the volume in a yellow circle (no circle for a book without
+  volumes), one grey line (the book's name without the volume), three numbers — Lessons / Words / Characters (`n_words` per
+  book in `BOOKS`: the book's own word list) — and the main button. Right: the cover, turned 4°. Phone: small cover in the top
+  right corner, numbers and button full width, the button on one line (a very long title is cut with "…" under 360 px).
+  The button says "▶ Start with lesson 1 这是电脑"; when the phone remembers a lesson of this book (`hh-books`) assets/book.js
+  turns it into "▶ Back to lesson 3 你吃什么" (`BOOK.back`; Russian "К уроку 3", the long form does not fit a phone) and gives
+  that lesson's card the book-colour frame and the badge "You are here" — a row of its own above the picture, so it cannot
+  cover the title or the pinyin. There is no separate "pick up where you stopped" bar any more.
+- Character tiles: `.ztile` (/words/) and `.zi` (生字 strip of a lesson) share one rule block in theme.css (`--tc` = tone colour).
+- Banner = a disclosure (`<button aria-expanded>`), the same on phones and computers. First visit: open, with the newest
+  **message from a dad** under the slogan. From the second visit (localStorage `hh-home-seen`): a low strip, faded at the bottom,
+  that opens on a tap. `content.json → messages` (`id`, `date`, `title`, `body`, four languages); a red badge counts unread ones
+  (localStorage `hh-msg-read`); `/#msg-<id>` opens one message — use it in push notifications. Messages are rare and only for
+  things that matter; small news goes to `news`.
+
+Lesson template (11 Oct 2026): back button + small cover and book name → title in a frame in the book's colour (`color` in `BOOKS`)
+with the chapter picture → shortcut row (Characters · Say it · Write · ▶ Play) → 生字 → words (filter + "Test yourself: hide the
+meanings") → 说一说 → 写一写 → sounds → 玩一玩 (Panda run and Listen and find as equal cards). There is no Learn / Game switch on
+lesson pages: with `PAGE.overlay` theme.js runs "Listen and find" in a full-screen layer (`#govl`, ✕ / Esc), also for links ending
+in `#game`. Chapter pictures (`books/img/ch-<run>-<lesson>-<variant>.webp`, `-s` = small) are our own scenes from `studio`;
+`/books/ilustracje/` (unlinked) shows the variants, `CHAPTER_PICK` in build-books.py holds the choice, `CHAPTER_ZI` puts a
+typeset character in the corner where the picture stands for a character (units 1–2 of 《中文》 1).
+
+Lesson template, second pass (11 Oct 2026). Order: 词语 words → 说一说 → 生字 characters and writing → 拼音 sounds → 玩一玩 →
+其他课本 "also in another book" → one row of lesson navigation.
+- `.sech` (+ `.secnote`) in book.css is THE section heading of the site: lessons, book pages and the home page.
+- The word grid shows exactly the entries of the lesson's word list (+ a "more from this lesson" block); characters that are not
+  in the list are no cards (`PAGE.gridCats`) — they live in the character strip and in the "find the character" game.
+- "Test yourself" above the grid: "I read the characters" / "I say it in Chinese" (`body.wm-read` / `wm-speak`, localStorage
+  `hh-words-mode`).
+- Characters and writing are one section: a tap on a character plays it, shows meaning (or "part of the word …") and puts it in
+  the stroke box (`LESSON.chars`).
+- Pictures in games: `NO_PICTURE_QUIZ` and `_GROUPS` in slowa.py → word field 12 (false = never a picture question) and 13
+  (look-alike group) for theme.js, fields 9 and 10 for runner.js. Review list: `../HeHeChinese/03-materialy/ksiazki/obrazki-do-gry.md`.
+- AI practice on a lesson page uses `ai/<book>-<lesson>.txt` (written by build-books.py; tutor.js takes the scope from the path
+  and the name from `window.LESSON`); the third card in 玩一玩 opens the panel (`HH.tutorOpen`).
+
+## Home page and topics after 11 Oct 2026 (replaces the layout notes above where they differ)
+
+Home: banner (message from a dad) → 找课本 / 我的课本 (books that work; "back to your lesson") → 随时练 topics (`content.json → items`,
+in order: food, drinks, review, characters, pinyin, countries; `print: true` adds the small "PDF" mark) → 玩一玩 (`games.links`;
+a link with `choices` is one card with several buttons — "Listen and find": characters / food / drinks) → 家长 · For parents → the foot.
+There is no week frame, no "New on the site", no shelf and no print section on the home page any more (`themes`, `news`, `print`
+in content.json are unused). `#theme` is kept as an empty anchor for old links and for the iPhone tip of app.js.
+
+- `/dialogues/` is the **review** page (复习): what the class did, newest first, posters grouped under their class theme
+  (`REVIEW_ORDER`, `REVIEW_THEME` in build-theme-pages.py; posters.js draws the theme as a `.sech` heading).
+- Print sheets live only on the topic pages: section 打印 at the bottom of `/food/` and `/drinks/` (`PRINTS` in
+  build-theme-pages.py copies PDFs and thumbnails to `/print/`; Rybbit `print_pdf`). Topic pages load `assets/book.css` too.
+- Cards and pictures: see `../HeHeChinese/03-materialy/ksiazki/skrypty/slowa.py` (thing / action / part of a word / function word /
+  idea). Word field 14 tells theme.js what a card shows instead of a plain picture; `PAGE.moreOptions` (lesson pages) and `set.more`
+  (Panda run) are clear pictures from earlier lessons, used only as wrong answers when a lesson has few picture questions.
+- AI practice "everything" is a plain review (no theme of the week).

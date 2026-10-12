@@ -60,6 +60,7 @@
     if(cur) cur.textContent = NAMES[HH.lang];
   }
 
+  HH.langName = function(){ return NAMES[HH.lang] || ""; };
   HH.set = function(l){
     l = valid(l); if(!l || l === HH.lang) return;
     HH.lang = l; store(l);
@@ -186,6 +187,7 @@
     });
     sw.appendChild(nav);
     cur.addEventListener("click", function(e){ e.stopPropagation(); setOpen(!sw.classList.contains("open")); });
+    HH.langOpen = function(){ try { setOpen(true); } catch(e){} };      // "Language of the site → Change" on the home page (assets/app.js)
     nav.addEventListener("click", function(e){ e.stopPropagation(); });
     document.addEventListener("click", function(){ if(sw.classList.contains("open")) setOpen(false); });
     document.addEventListener("keydown", function(e){ if((e.key === "Escape" || e.key === "Esc") && sw.classList.contains("open")){ setOpen(false); cur.focus(); } });
@@ -217,6 +219,8 @@
 
 /* Visitor statistics — Rybbit (no cookies, no IP stored; site "héhéChinese", id 17724).
    Loaded from here because every page already loads lang.js. Only on the real domain, never in previews.
+   Through our own domain since Oct 2026: /stats/script.js is proxied to Rybbit (_redirects), and the script sends its events
+   to /stats/track because it takes its base from its own src. What we measure is written down for parents on /privacy/.
    Card changes on /pinyin/ (history.pushState) count as page views — "SPA navigation" is on in Rybbit.
    HH.track(name, props) sends a custom event; it silently does nothing if Rybbit is blocked. */
 (function(){
@@ -226,7 +230,8 @@
   try {
     if(!/(^|\.)hehechinese\.com$/.test(location.hostname)) return;
     var s = document.createElement("script");
-    s.src = "https://app.rybbit.io/api/script.js?siteId=17724";
+    s.src = "/stats/script.js";
+    s.setAttribute("data-site-id", "17724");
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   } catch(e){}
@@ -247,7 +252,7 @@
   } catch(e){}
   try {
     var s = document.createElement("script");
-    s.src = "/assets/app.js?v=2";
+    s.src = "/assets/app.js?v=3";
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   } catch(e){}
@@ -259,34 +264,58 @@
   "use strict";
   try {
     var s = document.createElement("script");
-    s.src = "/assets/tutor.js?v=7";
+    s.src = "/assets/tutor.js?v=11";
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   } catch(e){}
 })();
 
-/* "✏️ Translation mistake?" — a small link at the bottom of every page (not on the tiles, so children
-   don't tap it). It opens a box listing the words and texts of THIS page in the current language; a parent
-   picks one and types how it should be. Page + language are added by themselves. No e-mail, no personal data.
-   Sent to Netlify Forms (form "tlumaczenie"). Netlify only accepts forms it found in static HTML at deploy:
-   the hidden twin of this form lives at the bottom of /index.html — keep the field names in sync. */
+/* "Report a problem or idea" — a pill at the foot of every page (not on the tiles, so children don't tap it); on the home
+   page the three tiles of "Write to us" in the section 家长 · For parents open the same box.
+   One box, three kinds (the field "rodzaj" of the form):
+     tlumaczenie — a better translation: lists the words and texts of THIS page in the current language; a parent picks one
+                   and types how it should be (the flow that used to be "Translation mistake?");
+     ksiazka     — a book that is missing from the site (the home page opens the box on this kind: HH.feedback("ksiazka"));
+     wiadomosc   — any message, a problem or an idea, with an optional e-mail address for the answer.
+   Page + language are added by themselves. Sent to Netlify Forms, all three to the form "tlumaczenie" (so the history stays
+   in one place). Netlify only accepts forms it found in static HTML at deploy: the hidden twin of this form lives at the
+   bottom of /index.html — keep the field names in sync. Rybbit: feedback_send {rodzaj} (+ translation_fix as before). */
 (function(){
   "use strict";
   var HH = window.HH || {};
   var T = {
-    link:   {en:"✎ Spot a translation mistake?", nl:"✎ Fout in de vertaling?", pl:"✎ Błąd w tłumaczeniu?", ru:"✎ Ошибка в переводе?"},
-    title:  {en:"Suggest a better translation", nl:"Stel een betere vertaling voor", pl:"Zaproponuj lepsze tłumaczenie", ru:"Предложите лучший перевод"},
+    link:   {en:"Report a problem or idea", nl:"Meld een probleem of idee", pl:"Zgłoś problem lub pomysł", ru:"Сообщить о проблеме или идее"},
+    title:  {en:"Report a problem or idea", nl:"Meld een probleem of idee", pl:"Zgłoś problem lub pomysł", ru:"Сообщить о проблеме или идее"},
+    kinds:  {en:"What is it about?", nl:"Waar gaat het over?", pl:"Czego dotyczy?", ru:"О чём сообщение?"},
+    kFix:   {en:"Translation fix", nl:"Vertaling verbeteren", pl:"Poprawka w tłumaczeniu", ru:"Правка перевода"},
+    kBook:  {en:"Missing book", nl:"Ontbrekend boek", pl:"Brakująca książka", ru:"Нет учебника"},
+    kMsg:   {en:"Message – a problem or an idea", nl:"Bericht – een probleem of idee", pl:"Wiadomość – problem albo pomysł", ru:"Сообщение — проблема или идея"},
     which:  {en:"Which word or text?", nl:"Welk woord of welke tekst?", pl:"Które słowo lub tekst?", ru:"Какое слово или текст?"},
     other:  {en:"Other text on this page", nl:"Andere tekst op deze pagina", pl:"Inny tekst na tej stronie", ru:"Другой текст на этой странице"},
     now:    {en:"Now it says:", nl:"Nu staat er:", pl:"Teraz jest:", ru:"Сейчас написано:"},
     should: {en:"How should it be?", nl:"Hoe moet het zijn?", pl:"Jak powinno być?", ru:"Как должно быть?"},
     who:    {en:"Your name (optional)", nl:"Je naam (niet verplicht)", pl:"Twoje imię (opcjonalnie)", ru:"Ваше имя (необязательно)"},
-    note:   {en:"No e-mail needed. Please don't write personal details.", nl:"Geen e-mail nodig. Schrijf geen persoonlijke gegevens.", pl:"Nie trzeba e-maila. Nie wpisuj danych osobowych.", ru:"Почта не нужна. Пожалуйста, не пишите личные данные."},
+    book:   {en:"Which book? (title, volume)", nl:"Welk boek? (titel, deel)", pl:"Która książka? (tytuł, tom)", ru:"Какой учебник? (название, том)"},
+    message:{en:"Your message", nl:"Je bericht", pl:"Twoja wiadomość", ru:"Ваше сообщение"},
+    email:  {en:"E-mail, if you want a reply", nl:"E-mail, als je een antwoord wilt", pl:"E-mail, jeśli chcesz odpowiedź", ru:"E-mail, если хотите получить ответ"},
+    note:   {en:"No e-mail needed. Please don't write personal details.", nl:"Geen e-mail nodig. Schrijf geen persoonlijke gegevens.", pl:"Nie trzeba e-maila. Nie wpisuj danych osobowych.", ru:"Почта не нужна. Пожалуйста, не указывайте личные данные."},
+    noteMsg:{en:"We use the e-mail address only to answer you.", nl:"We gebruiken het e-mailadres alleen om je te antwoorden.", pl:"Adresu e-mail użyjemy tylko do odpowiedzi.", ru:"Адрес почты используем только для ответа."},
     send:   {en:"Send", nl:"Versturen", pl:"Wyślij", ru:"Отправить"},
     cancel: {en:"Cancel", nl:"Annuleren", pl:"Anuluj", ru:"Отмена"},
     thanks: {en:"Thank you! We'll fix it soon.", nl:"Dank je! We passen het snel aan.", pl:"Dziękujemy! Wkrótce poprawimy.", ru:"Спасибо! Скоро исправим."},
+    thanks2:{en:"Thank you! We read every message.", nl:"Dank je! We lezen elk bericht.", pl:"Dziękujemy! Czytamy każdą wiadomość.", ru:"Спасибо! Мы читаем каждое сообщение."},
     fail:   {en:"Could not send. Please try again later.", nl:"Versturen lukte niet. Probeer het later opnieuw.", pl:"Nie udało się wysłać. Spróbuj później.", ru:"Не удалось отправить. Попробуйте позже."},
-    close:  {en:"Close", nl:"Sluiten", pl:"Zamknij", ru:"Закрыть"}
+    close:  {en:"Close", nl:"Sluiten", pl:"Zamknij", ru:"Закрыть"},
+    // the foot of every page: /privacy/ (what the site counts and what stays on the phone), the settings on the home page, credits
+    privacy:{en:"Privacy", nl:"Privacy", pl:"Prywatność", ru:"Конфиденциальность"},
+    settings:{en:"Settings", nl:"Instellingen", pl:"Ustawienia", ru:"Настройки"},
+    credits:{en:"Credits", nl:"Verantwoording", pl:"Źródła", ru:"Источники"},
+    icons:  {en:"Icons: Magnific (Flaticon)", nl:"Iconen: Magnific (Flaticon)", pl:"Ikony: Magnific (Flaticon)", ru:"Иконки: Magnific (Flaticon)"},   // the attribution Magnific asks for: in the footer of the page, with a link
+    // one small grey line on every page
+    pub:    {en:"We show the lesson words, not pages from the books, and we are not connected to the publishers.",
+             nl:"We tonen de woorden uit de lessen, geen pagina's uit de boeken, en we zijn niet verbonden aan de uitgevers.",
+             pl:"Pokazujemy słowa z lekcji, nie strony z książek, i nie jesteśmy związani z wydawcami.",
+             ru:"Мы показываем слова уроков, а не страницы учебников, и не связаны с издательствами."}
   };
   function t(v){ return HH.t ? HH.t(v) : v.en; }
   function txt(el){ return el ? String(el.textContent || "").replace(/\s+/g, " ").trim() : ""; }
@@ -315,13 +344,22 @@
     n = document.querySelectorAll(".filt, .poster-block h3");
     for(i = 0; i < n.length; i++) add(txt(n[i].querySelector(".cjk")), txt(n[i]).replace(txt(n[i].querySelector(".cjk")), ""));
     n = document.querySelectorAll("[data-en]");
-    for(i = 0; i < n.length; i++) if(!n[i].closest(".hh-fixbox, .hh-fix")) add("", txt(n[i]));
+    for(i = 0; i < n.length; i++) if(!n[i].closest(".hh-fixbox, .hh-fp")) add("", txt(n[i]));      // the footer line (.hh-pub) can be corrected too
     return out;
   }
 
-  var css = ".hh-fix{max-width:1080px;margin:28px auto 0;text-align:center;font:600 .85rem/1.4 \"Baloo 2\",\"Nunito\",system-ui,sans-serif}" +
-    ".hh-fix button{appearance:none;border:0;background:none;color:#5A748C;cursor:pointer;font:inherit;text-decoration:underline;text-underline-offset:3px;padding:6px 10px}" +
-    ".hh-fix button:hover{color:#16324F}" +
+  var css = ".hh-foot{max-width:1080px;margin:34px auto 0;padding:16px 4px 0;border-top:2px dashed #CFDEEA;font:600 .8rem/1.45 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;color:#7A8794;text-align:center}" +
+    ".hh-foot.home{text-align:left}" +
+    ".hh-pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 10px}" +
+    ".hh-fp{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;box-sizing:border-box;padding:6px 15px;border:2px solid #D5DFEA;border-radius:999px;background:#fff;color:#16324F;" +
+    "font:700 .9rem/1.2 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;text-decoration:none;white-space:nowrap}" +
+    ".hh-fp:hover{border-color:#9EBBD2}" +
+    ".hh-fp.dark{background:#16324F;border-color:#16324F;color:#fff}.hh-fp.dark:hover{filter:brightness(1.15)}" +
+    ".hh-fp svg{flex:none}" +
+    ".hh-fp:focus-visible,.hh-foot a:focus-visible{outline:3px solid #FFD76B;outline-offset:2px}" +
+    ".hh-br{display:none;flex-basis:100%;height:0}" +
+    "@media (max-width:640px){.hh-br{display:block}}" +
+    ".hh-pub{margin:0}.hh-pub b{color:#16324F}.hh-pub a{color:#5A748C;font-weight:700}" +
     ".hh-fixbg{position:fixed;inset:0;z-index:60;background:rgba(22,50,79,.45);display:flex;align-items:center;justify-content:center;padding:16px}" +
     ".hh-fixbox{background:#fff;color:#16324F;border-radius:20px;max-width:440px;width:100%;max-height:92vh;overflow:auto;padding:20px;box-shadow:0 12px 40px rgba(22,50,79,.3);" +
     "font:500 1rem/1.4 \"Baloo 2\",\"Nunito\",system-ui,sans-serif}" +
@@ -336,10 +374,20 @@
     ".hh-fixbox .row button{font:700 .95rem/1 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;border-radius:999px;padding:11px 18px;cursor:pointer;border:2px solid #CFDEEA;background:#fff;color:#16324F}" +
     ".hh-fixbox .row .go{background:#16324F;border-color:#16324F;color:#fff}" +
     ".hh-fixbox .row .go[disabled]{opacity:.5;cursor:default}" +
-    ".hh-fixbox .msg{margin:14px 0 0;font-weight:700}" +
-    ".hh-fixbox .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}";
+    ".hh-fixbox .fxmsg{margin:14px 0 0;font-weight:700}" +
+    ".hh-fixbox .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}" +
+    ".hh-kinds{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}" +
+    ".hh-kinds button{font:700 .9rem/1.2 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;border:2px solid #CFDEEA;border-radius:999px;padding:8px 13px;background:#fff;color:#16324F;cursor:pointer;text-align:left}" +
+    ".hh-kinds button.on{background:#16324F;border-color:#16324F;color:#fff}" +
+    ".hh-fixbox .klab{font-weight:700;font-size:.9rem;margin:0 0 2px}" +
+    ".hh-fixbox button:focus-visible,.hh-fixbox select:focus-visible,.hh-fixbox textarea:focus-visible,.hh-fixbox input:focus-visible{outline:3px solid #FFD76B;outline-offset:2px}";
 
-  function open(){
+  var KINDS = ["tlumaczenie", "ksiazka", "wiadomosc"];
+  function open(kind, from){
+    if(KINDS.indexOf(kind) < 0) kind = "tlumaczenie";
+    if(document.querySelector(".hh-fixbg")) return;
+    try { if(HH.track) HH.track("feedback_open", {rodzaj: kind, from: from || "footer"}); } catch(e){}
+    try { if(!document.getElementById("hh-fix-css")){ var st = document.createElement("style"); st.id = "hh-fix-css"; st.textContent = css; document.head.appendChild(st); } } catch(e){}
     var list = items();
     var bg = document.createElement("div");
     bg.className = "hh-fixbg";
@@ -348,24 +396,40 @@
       if(lab.length > 70) lab = lab.slice(0, 68) + "…";
       return '<option value="' + i + '">' + esc(lab) + '</option>';
     }).join("");
-    bg.innerHTML = '<form class="hh-fixbox" role="dialog" aria-modal="true" aria-labelledby="hh-fix-h">' +
+    function pill(k, lab){ return '<button type="button" data-kind="' + k + '" aria-pressed="false">' + esc(t(lab)) + '</button>'; }
+    bg.innerHTML = '<form class="hh-fixbox" role="dialog" aria-modal="true" aria-labelledby="hh-fix-h" novalidate>' +
       '<h2 id="hh-fix-h">' + esc(t(T.title)) + '</h2>' +
-      '<label for="hh-fix-item">' + esc(t(T.which)) + '</label>' +
-      '<select id="hh-fix-item">' + opts + '<option value="other">' + esc(t(T.other)) + '</option></select>' +
-      '<p class="now"></p>' +
-      '<label for="hh-fix-new">' + esc(t(T.should)) + '</label>' +
-      '<textarea id="hh-fix-new" required></textarea>' +
-      '<label for="hh-fix-who">' + esc(t(T.who)) + '</label>' +
-      '<input id="hh-fix-who" type="text" maxlength="60" autocomplete="off">' +
+      '<p class="klab" id="hh-fix-k">' + esc(t(T.kinds)) + '</p>' +
+      '<div class="hh-kinds" role="group" aria-labelledby="hh-fix-k">' + pill("tlumaczenie", T.kFix) + pill("ksiazka", T.kBook) + pill("wiadomosc", T.kMsg) + '</div>' +
+      '<div data-for="tlumaczenie">' +
+        '<label for="hh-fix-item">' + esc(t(T.which)) + '</label>' +
+        '<select id="hh-fix-item">' + opts + '<option value="other">' + esc(t(T.other)) + '</option></select>' +
+        '<p class="now"></p>' +
+        '<label for="hh-fix-new">' + esc(t(T.should)) + '</label>' +
+        '<textarea id="hh-fix-new"></textarea>' +
+        '<label for="hh-fix-who">' + esc(t(T.who)) + '</label>' +
+        '<input id="hh-fix-who" type="text" maxlength="60" autocomplete="off">' +
+      '</div>' +
+      '<div data-for="ksiazka">' +
+        '<label for="hh-fix-book">' + esc(t(T.book)) + '</label>' +
+        '<input id="hh-fix-book" type="text" maxlength="120" autocomplete="off">' +
+      '</div>' +
+      '<div data-for="wiadomosc">' +
+        '<label for="hh-fix-msg">' + esc(t(T.message)) + '</label>' +
+        '<textarea id="hh-fix-msg" maxlength="2000"></textarea>' +
+        '<label for="hh-fix-mail">' + esc(t(T.email)) + '</label>' +
+        '<input id="hh-fix-mail" type="email" maxlength="120" autocomplete="email" inputmode="email">' +
+      '</div>' +
       '<p class="hp"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>' +
-      '<p class="note">' + esc(t(T.note)) + '</p>' +
+      '<p class="note"></p>' +
       '<div class="row"><button type="button" class="no">' + esc(t(T.cancel)) + '</button>' +
       '<button type="submit" class="go">' + esc(t(T.send)) + '</button></div>' +
-      '<p class="msg" role="status"></p></form>';
+      '<p class="fxmsg" role="status"></p></form>';
     document.body.appendChild(bg);
     var f = bg.querySelector("form"), sel = f.querySelector("select"), now = f.querySelector(".now"),
-        ta = f.querySelector("textarea"), who = f.querySelector("#hh-fix-who"), go = f.querySelector(".go"),
-        no = f.querySelector(".no"), msg = f.querySelector(".msg");
+        ta = f.querySelector("#hh-fix-new"), who = f.querySelector("#hh-fix-who"), book = f.querySelector("#hh-fix-book"),
+        mtxt = f.querySelector("#hh-fix-msg"), mail = f.querySelector("#hh-fix-mail"), note = f.querySelector(".note"),
+        go = f.querySelector(".go"), no = f.querySelector(".no"), msg = f.querySelector(".fxmsg");
     function shut(){ try { document.removeEventListener("keydown", onKey); bg.parentNode.removeChild(bg); } catch(e){} }
     function onKey(e){ if(e.key === "Escape") shut(); }
     function showNow(){
@@ -373,24 +437,37 @@
       now.textContent = it ? t(T.now) + " " + it.tr : "";
       now.style.display = it ? "" : "none";
     }
+    function setKind(k, focus){
+      kind = k;
+      var ps = f.querySelectorAll("[data-kind]"), ds = f.querySelectorAll("[data-for]"), i;
+      for(i = 0; i < ps.length; i++){ var on = ps[i].getAttribute("data-kind") === k; ps[i].className = on ? "on" : ""; ps[i].setAttribute("aria-pressed", on ? "true" : "false"); }
+      for(i = 0; i < ds.length; i++) ds[i].hidden = ds[i].getAttribute("data-for") !== k;
+      note.textContent = t(k === "wiadomosc" ? T.noteMsg : T.note);
+      msg.textContent = "";
+      if(focus) try { (k === "tlumaczenie" ? sel : k === "ksiazka" ? book : mtxt).focus(); } catch(e){}
+    }
+    var pills = f.querySelectorAll("[data-kind]");
+    for(var pi = 0; pi < pills.length; pi++) pills[pi].addEventListener("click", function(){ setKind(this.getAttribute("data-kind"), true); });
     sel.addEventListener("change", showNow); showNow();
     no.addEventListener("click", shut);
     bg.addEventListener("click", function(e){ if(e.target === bg) shut(); });
     document.addEventListener("keydown", onKey);
     f.addEventListener("submit", function(e){
       e.preventDefault();
-      var fix = ta.value.trim(); if(!fix){ ta.focus(); return; }
-      var it = list[+sel.value] || {zh: "", tr: "(" + t(T.other) + ")"};
-      var data = {
-        "form-name": "tlumaczenie",
-        "page": location.pathname + location.hash,
-        "lang": HH.lang || "",
-        "item": it.zh,
-        "current": it.tr,
-        "suggestion": fix,
-        "who": who.value.trim(),
-        "bot-field": f.querySelector('[name="bot-field"]').value
-      };
+      var data = {"form-name": "tlumaczenie", "rodzaj": kind, "page": location.pathname + location.hash, "lang": HH.lang || ""};
+      if(kind === "tlumaczenie"){
+        var fix = ta.value.trim(); if(!fix){ ta.focus(); return; }
+        var it = list[+sel.value] || {zh: "", tr: "(" + t(T.other) + ")"};
+        data.item = it.zh; data.current = it.tr; data.suggestion = fix; data.who = who.value.trim();
+      } else if(kind === "ksiazka"){
+        var bk = book.value.trim(); if(!bk){ book.focus(); return; }
+        data.book = bk;
+      } else {
+        var m = mtxt.value.trim(); if(!m){ mtxt.focus(); return; }
+        data.message = m; data.email = mail.value.trim();
+      }
+      data["bot-field"] = f.querySelector('[name="bot-field"]').value;
+      var sent = kind;
       var body = Object.keys(data).map(function(k){ return encodeURIComponent(k) + "=" + encodeURIComponent(data[k]); }).join("&");
       go.disabled = true; msg.textContent = "";
       function failed(){ go.disabled = false; msg.textContent = t(T.fail); }
@@ -398,27 +475,68 @@
         fetch("/", {method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: body})
           .then(function(r){
             if(!r.ok) return failed();
-            try { if(HH.track) HH.track("translation_fix", {lang: data.lang, page: location.pathname}); } catch(e2){}
-            f.innerHTML = '<h2>' + esc(t(T.thanks)) + '</h2><div class="row"><button type="button" class="go">' + esc(t(T.close)) + '</button></div>';
+            try {
+              if(HH.track){
+                HH.track("feedback_send", {rodzaj: sent, lang: data.lang});
+                if(sent === "tlumaczenie") HH.track("translation_fix", {lang: data.lang, page: location.pathname});
+              }
+            } catch(e2){}
+            f.innerHTML = '<h2>' + esc(t(sent === "tlumaczenie" ? T.thanks : T.thanks2)) + '</h2><div class="row"><button type="button" class="go">' + esc(t(T.close)) + '</button></div>';
             f.querySelector(".go").addEventListener("click", shut);
           })
           .catch(failed);
       } catch(e3){ failed(); }
     });
-    try { sel.focus(); } catch(e){}
+    setKind(kind, true);
   }
+  // other scripts open the same box: HH.feedback("ksiazka", "home") — the home page's "Your book is not here?" and the three
+  // tiles of "Write to us"; from = "home" | "footer" goes into the Rybbit event feedback_open
+  try { window.HH = HH; HH.feedback = function(kind, from){ try { open(kind, from); } catch(e){} }; } catch(e){}
 
+  /* The foot of every page.
+     Home page: the section 家长 · For parents already holds settings, "Write to us" and privacy, so only one thin line follows it:
+       "héhéChinese · We show the lesson words, not pages from the books … · Credits".
+     Every other page: a centred row of three pills — "Report a problem or idea" (dark, the one that stands out), "Privacy",
+       "Settings" (-> /#ustawienia) — and the same line under it. Icons are small inline SVGs, no emoji. */
+  var ICO = {
+    mail: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 8l8 6 8-6"/></svg>',
+    check: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    gear: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="5.4" stroke-width="2.4"/><circle cx="12" cy="12" r="1.3" stroke-width="2"/><path stroke-width="3.2" d="M12 2.4v3M12 18.6v3M2.4 12h3M18.6 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg>'
+  };
+  function lab(el, v){ for(var k in v) el.setAttribute("data-" + k, v[k]); el.textContent = t(v); return el; }   // data-en/-nl/-pl/-ru: relabelled by applyStatic on every switch
   function boot(){
     try {
-      if(document.querySelector(".hh-fix")) return;
-      var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-      var p = document.createElement("p"); p.className = "hh-fix";
-      var b = document.createElement("button"); b.type = "button";
-      // data-en/-nl/-pl/-ru: relabelled by applyStatic on every switch (survives HH.reset on pinyin cards)
-      for(var k in T.link) b.setAttribute("data-" + k, T.link[k]);
-      b.textContent = t(T.link);
-      b.addEventListener("click", function(){ try { open(); } catch(e){} });
-      p.appendChild(b); document.body.appendChild(p);
+      if(document.querySelector(".hh-foot")) return;
+      var st = document.createElement("style"); st.id = "hh-fix-css"; st.textContent = css; document.head.appendChild(st);
+      var home = /^\/(index\.html)?$/.test(location.pathname);
+      var foot = document.createElement("div"); foot.className = "hh-foot" + (home ? " home" : "");
+      if(!home){
+        var row = document.createElement("div"); row.className = "hh-pills";
+        var b = document.createElement("button"); b.type = "button"; b.className = "hh-fp dark";
+        b.innerHTML = ICO.mail; b.appendChild(lab(document.createElement("span"), T.link));
+        b.addEventListener("click", function(){ try { open("", "footer"); } catch(e){} });
+        row.appendChild(b);
+        var br = document.createElement("span"); br.className = "hh-br"; br.setAttribute("aria-hidden", "true"); row.appendChild(br);   // phone: the first pill on a row of its own
+        var a1 = document.createElement("a"); a1.className = "hh-fp"; a1.href = "/privacy/";
+        if(/^\/privacy\//.test(location.pathname)) a1.setAttribute("aria-current", "page");
+        a1.innerHTML = ICO.check; a1.appendChild(lab(document.createElement("span"), T.privacy));
+        row.appendChild(a1);
+        var a2 = document.createElement("a"); a2.className = "hh-fp"; a2.href = "/#ustawienia";
+        a2.innerHTML = ICO.gear; a2.appendChild(lab(document.createElement("span"), T.settings));
+        row.appendChild(a2);
+        foot.appendChild(row);
+      }
+      var p = document.createElement("p"); p.className = "hh-pub";
+      if(home){ var brand = document.createElement("b"); brand.textContent = "héhéChinese"; p.appendChild(brand); p.appendChild(document.createTextNode(" · ")); }
+      p.appendChild(lab(document.createElement("span"), T.pub));
+      p.appendChild(document.createTextNode(" · "));
+      var ic = lab(document.createElement("a"), T.icons); ic.href = "https://www.magnific.com"; ic.target = "_blank"; ic.rel = "noopener";
+      p.appendChild(ic);
+      p.appendChild(document.createTextNode(" · "));
+      var c = lab(document.createElement("a"), T.credits); c.href = "/credits/";
+      p.appendChild(c);
+      foot.appendChild(p);
+      document.body.appendChild(foot);
     } catch(e){}
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

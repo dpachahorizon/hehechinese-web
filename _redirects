@@ -1,8 +1,23 @@
 # Old address of the countries page — keep working for anyone who saved it.
 /flagi/*   /countries/:splat   301
 
+# 《幼儿汉语》 2 moved to the book pages (Oct 2026). Only the page: /book2/audio/ and /book2/img/ stay where they are
+# (words on many pages use those clips). A link to /book2/#lesson-3 lands on lesson 3 (assets/book.js).
+/book2             /books/youer-hanyu-2/   301
+/book2/            /books/youer-hanyu-2/   301
+/book2/index.html  /books/youer-hanyu-2/   301
+
 # Push functions live in netlify/; the publish dir is the repo root, so hide build files.
 /node_modules/*      /404   404!
 /netlify/*           /404   404!
 /package.json        /404   404!
 /package-lock.json   /404   404!
+
+# Visitor statistics (Rybbit) through our own domain, so that ad blockers do not cut them out. assets/lang.js loads
+# /stats/script.js; the script takes its base from its own src (everything before "/script.js"), so its other calls come
+# here too. Only what the site uses is proxied: the script, events, and the site's settings (session replay is off and its
+# paths are deliberately NOT proxied). Netlify sends the visitor's IP on as the first entry of X-Forwarded-For (checked on
+# the preview with an echo service, 12 Oct 2026) — Rybbit reads exactly that entry when "First-Party Proxy" is on for the site.
+/stats/script.js                https://app.rybbit.io/api/script.js                     200
+/stats/track                    https://app.rybbit.io/api/track                         200
+/stats/site/tracking-config/*   https://app.rybbit.io/api/site/tracking-config/:splat   200

@@ -223,14 +223,29 @@ details.whole[open] > summary{margin-bottom:12px;background:var(--ink);border-co
 /* /words/: the characters of a group as tiles (tone colour) linking to their cards — instead of one long string as the heading */
 .poster-block h2.ztitle{margin-bottom:8px}
 .ztoc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
-.ztile{--tc:#7A8794;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;
-  font-family:var(--cjk);font-size:1.45rem;font-weight:700;line-height:1;text-decoration:none;color:var(--ink);
+/* character tiles in the tone colour: the index tiles of /words/ (.ztile) and the 生字 strip of a book lesson (.zi, assets/book.css adds
+   only its size and the pinyin line). One set of rules, so the two never drift apart. --tc = tone colour, grey = neutral tone. */
+.ztile,.zi{--tc:#7A8794;font-family:var(--cjk);font-weight:700;line-height:1;text-decoration:none;color:var(--ink);
   background:#F1F3F5;background:color-mix(in srgb,var(--tc) 14%,#fff);border:2px solid #CDD3D9;border-color:color-mix(in srgb,var(--tc) 45%,#fff);
   transition:transform .12s ease,border-color .12s ease}
-.ztile:hover{transform:translateY(-2px);border-color:var(--tc)}
-.ztile:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
-.ztile.t1{--tc:#E8871E}.ztile.t2{--tc:#1E8E52}.ztile.t3{--tc:#2C6FD1}.ztile.t4{--tc:#D6452F}
+.ztile{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;font-size:1.45rem}
+.ztile:hover,.zi:hover{transform:translateY(-2px);border-color:var(--tc)}
+.ztile:focus-visible,.zi:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.ztile.t1,.zi.z1{--tc:#E8871E}.ztile.t2,.zi.z2{--tc:#1E8E52}.ztile.t3,.zi.z3{--tc:#2C6FD1}.ztile.t4,.zi.z4{--tc:#D6452F}
+@media (prefers-reduced-motion:reduce){.ztile,.zi{transition:none}.ztile:hover,.zi:hover{transform:none}}
 .pcard{scroll-margin-top:80px}
 .pcard.flash{animation:pflash 1.6s ease-out}
 @keyframes pflash{0%,35%{box-shadow:0 0 0 5px var(--glow),0 6px 18px rgba(22,50,79,.07)}100%{box-shadow:0 2px 0 var(--line),0 6px 18px rgba(22,50,79,.07)}}
 @media (max-width:600px){.ztile{width:40px;height:40px;font-size:1.3rem}.ztoc{gap:5px}}
+
+/* cards that show something else than a plain picture (word field 14, book lessons):
+   "as in 生菜" — a character that only lives in a word of the lesson: that word's small picture and the word;
+   a function word — no picture at all, the character in its tone colour */
+.asin{display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--ui);font-size:.78rem;font-weight:600;color:var(--ink-soft);line-height:1.15;text-align:left}
+.pic .asin img{width:2.2rem;height:2.2rem;flex:none}
+.asin b{display:block;font-family:var(--cjk);font-size:1.05rem;font-weight:700;color:var(--ink);white-space:nowrap}
+.tile.fn .pic{display:none}
+.tile.fn .hanzi{font-size:2.7rem;margin-top:auto}
+.tile.fn .hanzi .t1{color:var(--t1)}.tile.fn .hanzi .t2{color:var(--t2)}.tile.fn .hanzi .t3{color:var(--t3)}.tile.fn .hanzi .t4{color:var(--t4)}.tile.fn .hanzi .t0{color:var(--t0)}
+/* a tile reached by a link to one word (#w-<key>, theme.js) */
+.tile.hl{outline:3px solid var(--glow);outline-offset:3px}
