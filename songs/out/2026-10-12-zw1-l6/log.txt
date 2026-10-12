@@ -10,3 +10,11 @@ FAL_KEY secret is missing
 
 == 2026-10-12 10:40:17 zw1-l6-minimax-2 model=fal:minimax/music-3
 FAL_KEY secret is missing
+
+== 2026-10-12 10:58:33 zw1-l6-minimax-1 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a12fc3-a735-75d1-9c52-dee8a49059fd", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a12fc3-a735-75d1-9c52-dee8a49059fd", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a12fc3-a735-75d1-9c52-dee8a49059fd/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a12fc3-a735-75d1-9c52-dee8a49059fd/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae1303/tiTUuW9G8Sfc8sqdHXZoE_GuB2JqU6.wav", "content_type": "audio/wav", "file_name": "tiTUuW9G8Sfc8sqdHXZoE_GuB2JqU6.wav", "file_size": null}, "seed": 215944257, "duration": 58.83}
+
+== 2026-10-12 11:02:10 zw1-l6-minimax-2 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a12fc6-f79d-7ce0-94fa-cef427d1b5dd", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a12fc6-f79d-7ce0-94fa-cef427d1b5dd", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a12fc6-f79d-7ce0-94fa-cef427d1b5dd/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a12fc6-f79d-7ce0-94fa-cef427d1b5dd/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae130b/CZqWEUZMeOHud0EWyMfLd_5ykd7IPm.wav", "content_type": "audio/wav", "file_name": "CZqWEUZMeOHud0EWyMfLd_5ykd7IPm.wav", "file_size": null}, "seed": 1946893360, "duration": 69.32}

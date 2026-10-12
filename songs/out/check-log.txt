@@ -1,1 +1,3 @@
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+songs/out/2026-10-12-zw1-l6/zw1-l6-minimax-1.wav: CER 0.087  你吃什么,你吃什么,我吃苹果,我吃苹果你吃什么,你吃什么,我吃西瓜,我吃西瓜吃吃吃苹果西瓜包子吃吃吃生菜包子苹果你吃什么,我吃包子你吃什么,我吃生菜吃吃吃苹果西瓜包子吃吃吃生菜包子苹果你吃什么,我吃苹果你吃什么,我吃苹果
+songs/out/2026-10-12-zw1-l6/zw1-l6-minimax-2.wav: CER 0.522  吃 吃 吃 生菜包子蘋果你吃什麼 我吃包子你吃什麼 我吃生菜吃 吃 吃 蘋果西瓜包子吃 吃 吃 生菜包子蘋果你吃什麼 我吃蘋果
