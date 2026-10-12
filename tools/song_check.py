@@ -2,7 +2,7 @@
 """Transcribes every take in songs/out/ that has no <take>.asr.json yet (faster-whisper, Mandarin, no lyrics hint)
 and compares the transcript with the job's lyrics: character error rate on Chinese characters only.
 A sieve against garbled takes, not a judge of tones."""
-import glob, json, os, re, sys
+import glob, json, os, re, subprocess, sys
 
 HAN = re.compile(r"[一-鿿]")
 
@@ -20,6 +20,14 @@ def cer(ref, hyp):
     return d[len(hyp)] / max(1, len(ref))
 
 
+def load(path):
+    """16 kHz mono float32 via ffmpeg (PyAV versions clash with faster-whisper)."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                         check=True, capture_output=True).stdout
+    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+
+
 def main():
     from faster_whisper import WhisperModel
     model = WhisperModel(os.environ.get("WHISPER_MODEL", "medium"), device="cpu", compute_type="int8")
@@ -32,7 +40,7 @@ def main():
                 dst = os.path.splitext(audio)[0] + ".asr.json"
                 if os.path.exists(dst):
                     continue
-                segs, info = model.transcribe(audio, language="zh", word_timestamps=True, vad_filter=False)
+                segs, info = model.transcribe(load(audio), language="zh", word_timestamps=True, vad_filter=False)
                 segs = list(segs)
                 words = [{"w": w.word, "s": round(w.start, 2), "e": round(w.end, 2)} for s in segs for w in (s.words or [])]
                 text = "".join(s.text for s in segs)
