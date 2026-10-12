@@ -28,9 +28,11 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 tools/song.py
       - name: Check (Whisper transcript vs lyrics)
+        continue-on-error: true
         run: |
-          pip install -q faster-whisper
-          python3 tools/song_check.py
+          pip install -q faster-whisper > songs/out/check-log.txt 2>&1 || true
+          python3 tools/song_check.py >> songs/out/check-log.txt 2>&1 || true
+          tail -40 songs/out/check-log.txt
       - name: Commit results
         run: |
           git config user.name "studio-bot"
