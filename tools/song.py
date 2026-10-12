@@ -91,6 +91,8 @@ def fal_generate(app, it, log):
     for k in ("guidance_scale", "num_inference_steps", "seed"):   # optional model knobs, passed through as given
         if k in it:
             body[k] = it[k]
+    if "fal_body" in it:                      # endpoint with its own input shape (e.g. fal-ai/minimax-music): sent as given
+        body = it["fal_body"]
     sub = fal_req("POST", f"{FAL}/{app}", body)
     log.write(json.dumps(shrink(sub), ensure_ascii=False)[:2000] + "\n")
     t0 = time.time()
