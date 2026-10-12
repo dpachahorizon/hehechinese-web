@@ -268,26 +268,39 @@
   } catch(e){}
 })();
 
-/* "✏️ Translation mistake?" — a small link at the bottom of every page (not on the tiles, so children
-   don't tap it). It opens a box listing the words and texts of THIS page in the current language; a parent
-   picks one and types how it should be. Page + language are added by themselves. No e-mail, no personal data.
-   Sent to Netlify Forms (form "tlumaczenie"). Netlify only accepts forms it found in static HTML at deploy:
-   the hidden twin of this form lives at the bottom of /index.html — keep the field names in sync. */
+/* "Report a problem or idea" — a small link at the bottom of every page (not on the tiles, so children don't tap it).
+   One box, three kinds (the field "rodzaj" of the form):
+     tlumaczenie — a better translation: lists the words and texts of THIS page in the current language; a parent picks one
+                   and types how it should be (the flow that used to be "Translation mistake?");
+     ksiazka     — a book that is missing from the site (the home page opens the box on this kind: HH.feedback("ksiazka"));
+     wiadomosc   — any message, a problem or an idea, with an optional e-mail address for the answer.
+   Page + language are added by themselves. Sent to Netlify Forms, all three to the form "tlumaczenie" (so the history stays
+   in one place). Netlify only accepts forms it found in static HTML at deploy: the hidden twin of this form lives at the
+   bottom of /index.html — keep the field names in sync. Rybbit: feedback_send {rodzaj} (+ translation_fix as before). */
 (function(){
   "use strict";
   var HH = window.HH || {};
   var T = {
-    link:   {en:"✎ Spot a translation mistake?", nl:"✎ Fout in de vertaling?", pl:"✎ Błąd w tłumaczeniu?", ru:"✎ Ошибка в переводе?"},
-    title:  {en:"Suggest a better translation", nl:"Stel een betere vertaling voor", pl:"Zaproponuj lepsze tłumaczenie", ru:"Предложите лучший перевод"},
+    link:   {en:"Report a problem or idea", nl:"Meld een probleem of idee", pl:"Zgłoś problem lub pomysł", ru:"Сообщить о проблеме или идее"},
+    title:  {en:"Report a problem or idea", nl:"Meld een probleem of idee", pl:"Zgłoś problem lub pomysł", ru:"Сообщить о проблеме или идее"},
+    kinds:  {en:"What is it about?", nl:"Waar gaat het over?", pl:"Czego dotyczy?", ru:"О чём сообщение?"},
+    kFix:   {en:"Translation fix", nl:"Vertaling verbeteren", pl:"Poprawka w tłumaczeniu", ru:"Правка перевода"},
+    kBook:  {en:"Missing book", nl:"Ontbrekend boek", pl:"Brakująca książka", ru:"Нет учебника"},
+    kMsg:   {en:"Message – a problem or an idea", nl:"Bericht – een probleem of idee", pl:"Wiadomość – problem albo pomysł", ru:"Сообщение — проблема или идея"},
     which:  {en:"Which word or text?", nl:"Welk woord of welke tekst?", pl:"Które słowo lub tekst?", ru:"Какое слово или текст?"},
     other:  {en:"Other text on this page", nl:"Andere tekst op deze pagina", pl:"Inny tekst na tej stronie", ru:"Другой текст на этой странице"},
     now:    {en:"Now it says:", nl:"Nu staat er:", pl:"Teraz jest:", ru:"Сейчас написано:"},
     should: {en:"How should it be?", nl:"Hoe moet het zijn?", pl:"Jak powinno być?", ru:"Как должно быть?"},
     who:    {en:"Your name (optional)", nl:"Je naam (niet verplicht)", pl:"Twoje imię (opcjonalnie)", ru:"Ваше имя (необязательно)"},
-    note:   {en:"No e-mail needed. Please don't write personal details.", nl:"Geen e-mail nodig. Schrijf geen persoonlijke gegevens.", pl:"Nie trzeba e-maila. Nie wpisuj danych osobowych.", ru:"Почта не нужна. Пожалуйста, не пишите личные данные."},
+    book:   {en:"Which book? (title, volume)", nl:"Welk boek? (titel, deel)", pl:"Która książka? (tytuł, tom)", ru:"Какой учебник? (название, том)"},
+    message:{en:"Your message", nl:"Je bericht", pl:"Twoja wiadomość", ru:"Ваше сообщение"},
+    email:  {en:"E-mail, if you want a reply", nl:"E-mail, als je een antwoord wilt", pl:"E-mail, jeśli chcesz odpowiedź", ru:"E-mail, если хотите получить ответ"},
+    note:   {en:"No e-mail needed. Please don't write personal details.", nl:"Geen e-mail nodig. Schrijf geen persoonlijke gegevens.", pl:"Nie trzeba e-maila. Nie wpisuj danych osobowych.", ru:"Почта не нужна. Пожалуйста, не указывайте личные данные."},
+    noteMsg:{en:"We use the e-mail address only to answer you.", nl:"We gebruiken het e-mailadres alleen om je te antwoorden.", pl:"Adresu e-mail użyjemy tylko do odpowiedzi.", ru:"Адрес почты используем только для ответа."},
     send:   {en:"Send", nl:"Versturen", pl:"Wyślij", ru:"Отправить"},
     cancel: {en:"Cancel", nl:"Annuleren", pl:"Anuluj", ru:"Отмена"},
     thanks: {en:"Thank you! We'll fix it soon.", nl:"Dank je! We passen het snel aan.", pl:"Dziękujemy! Wkrótce poprawimy.", ru:"Спасибо! Скоро исправим."},
+    thanks2:{en:"Thank you! We read every message.", nl:"Dank je! We lezen elk bericht.", pl:"Dziękujemy! Czytamy każdą wiadomość.", ru:"Спасибо! Мы читаем каждое сообщение."},
     fail:   {en:"Could not send. Please try again later.", nl:"Versturen lukte niet. Probeer het later opnieuw.", pl:"Nie udało się wysłać. Spróbuj później.", ru:"Не удалось отправить. Попробуйте позже."},
     close:  {en:"Close", nl:"Sluiten", pl:"Zamknij", ru:"Закрыть"},
     // the second link of the same line: /privacy/ — what the site counts and what stays on the phone
@@ -343,10 +356,19 @@
     ".hh-fixbox .row button{font:700 .95rem/1 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;border-radius:999px;padding:11px 18px;cursor:pointer;border:2px solid #CFDEEA;background:#fff;color:#16324F}" +
     ".hh-fixbox .row .go{background:#16324F;border-color:#16324F;color:#fff}" +
     ".hh-fixbox .row .go[disabled]{opacity:.5;cursor:default}" +
-    ".hh-fixbox .msg{margin:14px 0 0;font-weight:700}" +
-    ".hh-fixbox .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}";
+    ".hh-fixbox .fxmsg{margin:14px 0 0;font-weight:700}" +
+    ".hh-fixbox .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}" +
+    ".hh-kinds{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}" +
+    ".hh-kinds button{font:700 .9rem/1.2 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;border:2px solid #CFDEEA;border-radius:999px;padding:8px 13px;background:#fff;color:#16324F;cursor:pointer;text-align:left}" +
+    ".hh-kinds button.on{background:#16324F;border-color:#16324F;color:#fff}" +
+    ".hh-fixbox .klab{font-weight:700;font-size:.9rem;margin:0 0 2px}" +
+    ".hh-fixbox button:focus-visible,.hh-fixbox select:focus-visible,.hh-fixbox textarea:focus-visible,.hh-fixbox input:focus-visible{outline:3px solid #FFD76B;outline-offset:2px}";
 
-  function open(){
+  var KINDS = ["tlumaczenie", "ksiazka", "wiadomosc"];
+  function open(kind){
+    if(KINDS.indexOf(kind) < 0) kind = "tlumaczenie";
+    if(document.querySelector(".hh-fixbg")) return;
+    try { if(!document.getElementById("hh-fix-css")){ var st = document.createElement("style"); st.id = "hh-fix-css"; st.textContent = css; document.head.appendChild(st); } } catch(e){}
     var list = items();
     var bg = document.createElement("div");
     bg.className = "hh-fixbg";
@@ -355,24 +377,40 @@
       if(lab.length > 70) lab = lab.slice(0, 68) + "…";
       return '<option value="' + i + '">' + esc(lab) + '</option>';
     }).join("");
-    bg.innerHTML = '<form class="hh-fixbox" role="dialog" aria-modal="true" aria-labelledby="hh-fix-h">' +
+    function pill(k, lab){ return '<button type="button" data-kind="' + k + '" aria-pressed="false">' + esc(t(lab)) + '</button>'; }
+    bg.innerHTML = '<form class="hh-fixbox" role="dialog" aria-modal="true" aria-labelledby="hh-fix-h" novalidate>' +
       '<h2 id="hh-fix-h">' + esc(t(T.title)) + '</h2>' +
-      '<label for="hh-fix-item">' + esc(t(T.which)) + '</label>' +
-      '<select id="hh-fix-item">' + opts + '<option value="other">' + esc(t(T.other)) + '</option></select>' +
-      '<p class="now"></p>' +
-      '<label for="hh-fix-new">' + esc(t(T.should)) + '</label>' +
-      '<textarea id="hh-fix-new" required></textarea>' +
-      '<label for="hh-fix-who">' + esc(t(T.who)) + '</label>' +
-      '<input id="hh-fix-who" type="text" maxlength="60" autocomplete="off">' +
+      '<p class="klab" id="hh-fix-k">' + esc(t(T.kinds)) + '</p>' +
+      '<div class="hh-kinds" role="group" aria-labelledby="hh-fix-k">' + pill("tlumaczenie", T.kFix) + pill("ksiazka", T.kBook) + pill("wiadomosc", T.kMsg) + '</div>' +
+      '<div data-for="tlumaczenie">' +
+        '<label for="hh-fix-item">' + esc(t(T.which)) + '</label>' +
+        '<select id="hh-fix-item">' + opts + '<option value="other">' + esc(t(T.other)) + '</option></select>' +
+        '<p class="now"></p>' +
+        '<label for="hh-fix-new">' + esc(t(T.should)) + '</label>' +
+        '<textarea id="hh-fix-new"></textarea>' +
+        '<label for="hh-fix-who">' + esc(t(T.who)) + '</label>' +
+        '<input id="hh-fix-who" type="text" maxlength="60" autocomplete="off">' +
+      '</div>' +
+      '<div data-for="ksiazka">' +
+        '<label for="hh-fix-book">' + esc(t(T.book)) + '</label>' +
+        '<input id="hh-fix-book" type="text" maxlength="120" autocomplete="off">' +
+      '</div>' +
+      '<div data-for="wiadomosc">' +
+        '<label for="hh-fix-msg">' + esc(t(T.message)) + '</label>' +
+        '<textarea id="hh-fix-msg" maxlength="2000"></textarea>' +
+        '<label for="hh-fix-mail">' + esc(t(T.email)) + '</label>' +
+        '<input id="hh-fix-mail" type="email" maxlength="120" autocomplete="email" inputmode="email">' +
+      '</div>' +
       '<p class="hp"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>' +
-      '<p class="note">' + esc(t(T.note)) + '</p>' +
+      '<p class="note"></p>' +
       '<div class="row"><button type="button" class="no">' + esc(t(T.cancel)) + '</button>' +
       '<button type="submit" class="go">' + esc(t(T.send)) + '</button></div>' +
-      '<p class="msg" role="status"></p></form>';
+      '<p class="fxmsg" role="status"></p></form>';
     document.body.appendChild(bg);
     var f = bg.querySelector("form"), sel = f.querySelector("select"), now = f.querySelector(".now"),
-        ta = f.querySelector("textarea"), who = f.querySelector("#hh-fix-who"), go = f.querySelector(".go"),
-        no = f.querySelector(".no"), msg = f.querySelector(".msg");
+        ta = f.querySelector("#hh-fix-new"), who = f.querySelector("#hh-fix-who"), book = f.querySelector("#hh-fix-book"),
+        mtxt = f.querySelector("#hh-fix-msg"), mail = f.querySelector("#hh-fix-mail"), note = f.querySelector(".note"),
+        go = f.querySelector(".go"), no = f.querySelector(".no"), msg = f.querySelector(".fxmsg");
     function shut(){ try { document.removeEventListener("keydown", onKey); bg.parentNode.removeChild(bg); } catch(e){} }
     function onKey(e){ if(e.key === "Escape") shut(); }
     function showNow(){
@@ -380,24 +418,37 @@
       now.textContent = it ? t(T.now) + " " + it.tr : "";
       now.style.display = it ? "" : "none";
     }
+    function setKind(k, focus){
+      kind = k;
+      var ps = f.querySelectorAll("[data-kind]"), ds = f.querySelectorAll("[data-for]"), i;
+      for(i = 0; i < ps.length; i++){ var on = ps[i].getAttribute("data-kind") === k; ps[i].className = on ? "on" : ""; ps[i].setAttribute("aria-pressed", on ? "true" : "false"); }
+      for(i = 0; i < ds.length; i++) ds[i].hidden = ds[i].getAttribute("data-for") !== k;
+      note.textContent = t(k === "wiadomosc" ? T.noteMsg : T.note);
+      msg.textContent = "";
+      if(focus) try { (k === "tlumaczenie" ? sel : k === "ksiazka" ? book : mtxt).focus(); } catch(e){}
+    }
+    var pills = f.querySelectorAll("[data-kind]");
+    for(var pi = 0; pi < pills.length; pi++) pills[pi].addEventListener("click", function(){ setKind(this.getAttribute("data-kind"), true); });
     sel.addEventListener("change", showNow); showNow();
     no.addEventListener("click", shut);
     bg.addEventListener("click", function(e){ if(e.target === bg) shut(); });
     document.addEventListener("keydown", onKey);
     f.addEventListener("submit", function(e){
       e.preventDefault();
-      var fix = ta.value.trim(); if(!fix){ ta.focus(); return; }
-      var it = list[+sel.value] || {zh: "", tr: "(" + t(T.other) + ")"};
-      var data = {
-        "form-name": "tlumaczenie",
-        "page": location.pathname + location.hash,
-        "lang": HH.lang || "",
-        "item": it.zh,
-        "current": it.tr,
-        "suggestion": fix,
-        "who": who.value.trim(),
-        "bot-field": f.querySelector('[name="bot-field"]').value
-      };
+      var data = {"form-name": "tlumaczenie", "rodzaj": kind, "page": location.pathname + location.hash, "lang": HH.lang || ""};
+      if(kind === "tlumaczenie"){
+        var fix = ta.value.trim(); if(!fix){ ta.focus(); return; }
+        var it = list[+sel.value] || {zh: "", tr: "(" + t(T.other) + ")"};
+        data.item = it.zh; data.current = it.tr; data.suggestion = fix; data.who = who.value.trim();
+      } else if(kind === "ksiazka"){
+        var bk = book.value.trim(); if(!bk){ book.focus(); return; }
+        data.book = bk;
+      } else {
+        var m = mtxt.value.trim(); if(!m){ mtxt.focus(); return; }
+        data.message = m; data.email = mail.value.trim();
+      }
+      data["bot-field"] = f.querySelector('[name="bot-field"]').value;
+      var sent = kind;
       var body = Object.keys(data).map(function(k){ return encodeURIComponent(k) + "=" + encodeURIComponent(data[k]); }).join("&");
       go.disabled = true; msg.textContent = "";
       function failed(){ go.disabled = false; msg.textContent = t(T.fail); }
@@ -405,20 +456,27 @@
         fetch("/", {method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: body})
           .then(function(r){
             if(!r.ok) return failed();
-            try { if(HH.track) HH.track("translation_fix", {lang: data.lang, page: location.pathname}); } catch(e2){}
-            f.innerHTML = '<h2>' + esc(t(T.thanks)) + '</h2><div class="row"><button type="button" class="go">' + esc(t(T.close)) + '</button></div>';
+            try {
+              if(HH.track){
+                HH.track("feedback_send", {rodzaj: sent, lang: data.lang});
+                if(sent === "tlumaczenie") HH.track("translation_fix", {lang: data.lang, page: location.pathname});
+              }
+            } catch(e2){}
+            f.innerHTML = '<h2>' + esc(t(sent === "tlumaczenie" ? T.thanks : T.thanks2)) + '</h2><div class="row"><button type="button" class="go">' + esc(t(T.close)) + '</button></div>';
             f.querySelector(".go").addEventListener("click", shut);
           })
           .catch(failed);
       } catch(e3){ failed(); }
     });
-    try { sel.focus(); } catch(e){}
+    setKind(kind, true);
   }
+  // other scripts open the same box: the home page's "Your book is not here? Tell us which one" -> HH.feedback("ksiazka")
+  try { window.HH = HH; HH.feedback = function(kind){ try { open(kind); } catch(e){} }; } catch(e){}
 
   function boot(){
     try {
       if(document.querySelector(".hh-fix")) return;
-      var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+      var st = document.createElement("style"); st.id = "hh-fix-css"; st.textContent = css; document.head.appendChild(st);
       var p = document.createElement("p"); p.className = "hh-fix";
       var b = document.createElement("button"); b.type = "button";
       // data-en/-nl/-pl/-ru: relabelled by applyStatic on every switch (survives HH.reset on pinyin cards)

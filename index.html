@@ -15,10 +15,7 @@
 <title>héhéChinese · 和合中文</title>
 <meta name="description" content="Free Mandarin practice for young children: every word with sound, games to review, book lessons with pictures — checked by a teacher.">
 <script src="assets/lang.js?v=1"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Baloo+2:wght@500;600;700&family=Nunito:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E4%B8%AD%E6%96%87&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="assets/book.css?v=6">
 <style>
   :root{
@@ -192,62 +189,62 @@
   .btile .noico{width:60px;height:60px;border-radius:14px;background:var(--sky);display:flex;align-items:center;justify-content:center;flex:none}
   .pick .missing{margin:12px 0 0;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
   .linkbtn{appearance:none;border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;cursor:pointer}
-  .bform{display:none;gap:8px;flex-wrap:wrap;margin-top:10px}
-  .bform.open{display:flex}
-  .bform input{flex:1 1 220px;font:inherit;font-weight:600;border:2px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--ink);min-width:0}
-  .bform button{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:9px 18px;cursor:pointer}
-  .bform .ok{flex-basis:100%;font-weight:700;color:#1E8E52}
-  /* 我的课本 · your books: one card for every chosen book, in the book's colour like the header of its page (.bkbox in book.css).
-     --bk / --bkd (darker) / --bkg (12 % glow) / --bks (14 %, lessons already opened) are set per card by the script below. */
+  /* 我的课本 · your books: one low row for every chosen book, in the book's colour like the header of its page (.bkbox in
+     book.css). --bk / --bkd (darker) / --bkg (12 % glow) are set per row by the script below. */
   .sechrow{display:flex;align-items:flex-end;gap:12px}
   .sechrow .sech{flex:1 1 auto;min-width:0;margin-left:0;margin-right:0}
   .pillbtn{flex:none;appearance:none;border:2px solid var(--line);background:var(--paper);border-radius:999px;min-height:36px;padding:4px 16px;margin-bottom:5px;
     font:inherit;font-weight:700;font-size:.92rem;color:var(--ink);cursor:pointer}
-  .pillbtn:hover,.addbtn:hover,.mycard.add:hover{border-color:#9EBBD2}
+  .pillbtn:hover,.addbtn:hover{border-color:#9EBBD2}
   .mybooks{padding-bottom:8px}
-  .mygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .mycard{--bk:var(--ink);--bkd:var(--ink);--bkg:rgba(22,50,79,.1);--bks:rgba(22,50,79,.12);display:flex;flex-direction:column;gap:14px;min-width:0;box-sizing:border-box;
-    background:radial-gradient(circle at 100% 0,var(--bkg),rgba(255,255,255,0) 60%),#fff;border:3px solid var(--bk);border-radius:22px;padding:18px 20px}
-  .mctop{display:flex;align-items:center;gap:16px;min-width:0;text-decoration:none;color:inherit}
-  .mycard .cover{flex:none;font-size:6.6px;margin:2px 4px 2px 2px;transform:rotate(-4deg);box-shadow:0 6px 14px rgba(22,50,79,.28)}
-  .mctt{display:block;min-width:0}
-  .mct{display:flex;align-items:center;flex-wrap:wrap;gap:.25em;font-size:1.6rem;font-weight:700;line-height:1.15}
-  .mct .cjk{margin-left:-.3em}
-  .mcs{display:block;margin-top:5px;font-size:.92rem;font-weight:600;color:var(--ink-soft);line-height:1.3}
-  .mcgo{display:flex;align-items:center;gap:12px;min-height:60px;box-sizing:border-box;padding:9px 16px 9px 12px;border-radius:18px;background:var(--bk);color:#fff;text-decoration:none;
-    box-shadow:0 3px 0 var(--bkd);transition:transform .1s,box-shadow .1s}
-  .mcgo:hover{filter:brightness(1.06)}
-  .mcgo:active{transform:translateY(2px);box-shadow:0 1px 0 var(--bkd)}
-  .mcplay{flex:none;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;font-size:1rem;padding-left:2px;box-sizing:border-box}
-  .mcgt{min-width:0}
-  .mcgt small{display:block;font-size:.84rem;font-weight:700;opacity:.94;line-height:1.25}
-  .mcgt b{display:block;font-size:1.17rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .mcpath{display:flex;flex-wrap:wrap;gap:6px;padding:3px 3px 1px}
-  .mcd{flex:none;box-sizing:border-box;width:34px;height:34px;border-radius:50%;border:2px solid #d5dfea;background:#fff;display:flex;align-items:center;justify-content:center;
-    font-weight:700;font-size:.92rem;line-height:1;color:var(--ink);text-decoration:none}
-  .mcd:hover{border-color:var(--bk)}
-  .mcd.seen{border-color:transparent;background:var(--bks)}
-  .mcd.cur{background:#FFE14D;border-color:var(--bk);transform:scale(1.15)}
-  .mycard.add{appearance:none;font:inherit;color:var(--ink-soft);cursor:pointer;align-items:center;justify-content:center;gap:4px;text-align:center;background:none;border:3px dashed var(--line)}
-  .mycard.add .plus{font-size:2rem;font-weight:700;line-height:1}
-  .mycard.add b{font-size:1.1rem;color:var(--ink)}
-  .mycard.add small{font-size:.88rem;font-weight:600}
+  .mygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  /* one low row per book: small cover | title + volume ... "All lessons ›" / the main button + "next" */
+  .myrow{--bk:var(--ink);--bkd:var(--ink);--bkg:rgba(22,50,79,.1);display:flex;align-items:center;gap:14px;min-width:0;box-sizing:border-box;
+    background:radial-gradient(circle at 100% 0,var(--bkg),rgba(255,255,255,0) 60%),#fff;border:3px solid var(--bk);border-radius:20px;padding:10px 14px 11px 12px}
+  .mrcover{flex:none;display:block;line-height:0}
+  .myrow .cover{font-size:5.8px;margin:3px 4px 3px 3px;transform:rotate(-4deg);box-shadow:0 5px 12px rgba(22,50,79,.28)}
+  .mrmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:8px}
+  .mrtop{display:flex;align-items:center;gap:10px;min-width:0}
+  .mrt{display:flex;align-items:center;gap:.25em;min-width:0;font-size:1.35rem;font-weight:700;line-height:1.15;white-space:nowrap;text-decoration:none;color:inherit}
+  .mrt .cjk{margin-left:-.3em}
+  .mrall{flex:none;margin-left:auto;font-size:.86rem;font-weight:700;color:var(--ink-soft);white-space:nowrap;text-decoration:none;padding:4px 0}
+  .mrall:hover{color:var(--ink);text-decoration:underline}
+  .mrbtns{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;min-width:0}
+  /* the Chinese title is never cut: when the line is too narrow, "next" first drops to a line of its own, then only the Latin
+     part of the label (.lat) is shortened with an ellipsis */
+  .mrgo{flex:1 1 auto;min-width:0;max-width:100%;box-sizing:border-box;display:flex;align-items:center;gap:.45em;min-height:44px;padding:6px 16px 6px 8px;border-radius:999px;
+    background:var(--bk);color:#fff;font-weight:700;font-size:1.06rem;line-height:1.2;white-space:nowrap;text-decoration:none;box-shadow:0 3px 0 var(--bkd);transition:transform .1s,box-shadow .1s}
+  .mrgo:hover{filter:brightness(1.06)}
+  .mrgo:active{transform:translateY(2px);box-shadow:0 1px 0 var(--bkd)}
+  .mrplay{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;font-size:.78rem;padding-left:2px;box-sizing:border-box}
+  .mrgo .lat{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .mrgo .fix{flex:none}
+  .mrnext{flex:none;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;min-height:44px;padding:2px 12px;
+    border:2px solid var(--bk);border-radius:16px;background:#fff;color:var(--ink);font-weight:700;line-height:1.1;text-decoration:none;white-space:nowrap}
+  .mrnext:hover{background:#FFFBE6}
+  .mrnext small{font-size:.7rem;color:var(--ink-soft)}
+  .mrnext b{font-size:.98rem}
+  .myrow .short{display:none}
   .myline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
   .addbtn{appearance:none;font:inherit;font-weight:700;font-size:.95rem;color:var(--ink);background:none;border:2px dashed #9EBBD2;border-radius:999px;min-height:40px;padding:4px 16px;cursor:pointer}
   .myline .missing{margin:0;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
-  @media (min-width:641px){ .myline.dup .addbtn{display:none} }
-  .mcgo:focus-visible,.mcd:focus-visible,.mctop:focus-visible,.pillbtn:focus-visible,.addbtn:focus-visible,.mycard.add:focus-visible,.brem:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+  .mymore{margin:10px 0 0;font-size:.92rem;font-weight:600}
+  .mrgo:focus-visible,.mrnext:focus-visible,.mrt:focus-visible,.mrall:focus-visible,.mrcover:focus-visible,.pillbtn:focus-visible,.addbtn:focus-visible,.brem:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
   @media (max-width:640px){
-    .mygrid{grid-template-columns:minmax(0,1fr);gap:12px}
-    .mycard{padding:14px 14px 15px;gap:12px}
-    .mycard.add{display:none}
-    .mct{font-size:1.45rem}
-    .mcgt b{font-size:1.05rem}
-    .mcpath{flex-wrap:nowrap;gap:4px;padding:3px 2px 1px}
-    .mcd{width:26px;height:26px;font-size:.78rem}
+    .mygrid{grid-template-columns:minmax(0,1fr);gap:10px}
+    /* phone: small cover beside the title, the buttons under them across the whole row (room for the Chinese title) */
+    .myrow{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 10px;padding:9px 11px 11px 10px}
+    .mrmain{display:contents}
+    .mrbtns{grid-column:1 / -1}
+    .myrow .cover{font-size:3.8px;margin:2px 3px}
+    .mrt{font-size:1.25rem}
+    .myrow .full{display:none}
+    .myrow .short{display:inline}
+    .mrgo{font-size:1rem;padding:6px 13px 6px 7px;gap:.4em}
+    .mrplay{width:26px;height:26px;font-size:.7rem}
+    .mrnext{min-width:50px;padding:2px 9px}
   }
-  @media (max-width:374px){ .mcpath{flex-wrap:wrap} }      /* narrower than 375 px: ten circles of 26 px no longer fit one row */
-  @media (prefers-reduced-motion:reduce){ .mcgo{transition:none} }
+  @media (prefers-reduced-motion:reduce){ .mrgo{transition:none} }
   /* choosing books (first visit, "Change", "+ Add a book"): a chosen book can be taken off the home page */
   .btwrap{position:relative;display:flex}
   .btwrap .btile{flex:1;min-width:0}
@@ -281,7 +278,7 @@
   .cards{margin-bottom:0}
   .card{position:relative}
   .pchip{position:absolute;right:10px;top:10px;display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;color:var(--ink-soft);background:var(--sky);border-radius:999px;padding:3px 8px}
-  .card .titles{padding-right:3.4em}
+  .card.hasprint .t{display:block;padding-right:3.6em}      /* room for the PDF chip beside the title only; the description uses the full width */
   .pubnote{margin:10px 0 0;font-size:.84rem;font-weight:600;color:var(--ink-soft);line-height:1.45}
   .gcard.multi{justify-content:space-between}
   .gcard.multi .gfoot{align-items:flex-start}
@@ -395,11 +392,16 @@
 
 <!-- Netlify Forms finds forms only in static HTML at deploy time. These hidden twins register the "translation mistake" form
      that assets/lang.js opens on every page, and the "missing book" form of this page. Keep the field names in sync. -->
+<!-- Netlify Forms: the hidden twin of the "Report a problem or idea" box (assets/lang.js) — keep the field names in sync.
+     rodzaj = tlumaczenie | ksiazka | wiadomosc. -->
 <form name="tlumaczenie" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input type="hidden" name="form-name" value="tlumaczenie">
-  <input name="page"><input name="lang"><input name="item"><input name="current">
-  <textarea name="suggestion"></textarea><input name="who"><input name="bot-field">
+  <input name="rodzaj"><input name="page"><input name="lang"><input name="item"><input name="current">
+  <textarea name="suggestion"></textarea><input name="who">
+  <input name="book"><textarea name="message"></textarea><input name="email"><input name="bot-field">
 </form>
+<!-- "ksiazka" is no longer used (missing books go to the form above, rodzaj = ksiazka, since Oct 2026). The definition stays
+     so that the old submissions remain visible in Netlify. -->
 <form name="ksiazka" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input type="hidden" name="form-name" value="ksiazka">
   <input name="book"><input name="lang"><input name="bot-field">
@@ -523,29 +525,33 @@ function chooseBook(id, on){
   if(on){ delete st.off; if(!st.t) st.t = Date.now(); } else st.off = 1;
   o[id] = st; saveBooks(o);
 }
-// the book's colour for the card: --bk, a darker --bkd (button shadow), a 12 % glow and 14 % for the lessons already opened
+// the book's colour for its row: --bk, a darker --bkd (button shadow) and a 12 % glow
 function bkVars(c){
   const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c || "");
   if(!m) return "";
   const r = parseInt(m[1], 16), g = parseInt(m[2], 16), b = parseInt(m[3], 16);
-  return "--bk:" + c + ";--bkd:rgb(" + Math.round(r * .74) + "," + Math.round(g * .74) + "," + Math.round(b * .74) + ");--bkg:rgba(" + r + "," + g + "," + b + ",.12);--bks:rgba(" + r + "," + g + "," + b + ",.14)";
+  return "--bk:" + c + ";--bkd:rgb(" + Math.round(r * .74) + "," + Math.round(g * .74) + "," + Math.round(b * .74) + ");--bkg:rgba(" + r + "," + g + "," + b + ",.12)";
 }
-function cjkSpans(text){ return esc(text).replace(/[\u2E80-\u9FFF]+(?:·[\u2E80-\u9FFF]+)*/g, '<span class="cjk" lang="zh-Hans">$&</span>'); }
-function cardHtml(m){
+// one low row per chosen book (compact 我的课本): cover, title + volume, "All lessons ›"; the main button goes to the lesson the
+// phone remembers (or says "Start" with the first one), the small one next to it to the lesson after that
+function rowHtml(m){
   const b = m.book, first = b.lessons[0], go = m.lesson || first;
-  let h = '<div class="mycard" style="' + bkVars(b.color) + '">' +
-    '<a class="mctop" href="books/' + b.id + '/" data-book="' + b.id + '">' + b.cover.xs + '<span class="mctt"><span class="mct"><span class="cjk" lang="zh-Hans">' + esc(b.zh) + '</span>' +
-      (b.vol ? '<span class="bkvol">' + esc(b.vol) + '</span>' : '') + '</span><span class="mcs">' + cjkSpans(L4(b.line)) + '</span></span></a>' +
-    '<a class="mcgo" href="books/' + b.id + '/' + go.id + '/" data-go="' + b.id + '" data-lesson="' + go.id + '" data-first="' + (m.lesson ? "" : "1") + '"><span class="mcplay" aria-hidden="true">▶</span><span class="mcgt">';
-  if(m.lesson) h += '<small>' + esc(T({en:"Back to your lesson", nl:"Terug naar je les", pl:"Wróć do lekcji", ru:"Вернуться к уроку"})) + '</small><b>' + esc(L4(go.label)) + ' · <span class="cjk" lang="zh-Hans">' + esc(go.zh) + '</span></b>';
-  else h += '<small>' + esc(L4(b.start)) + '</small><b><span class="cjk" lang="zh-Hans">' + esc(go.zh) + '</span></b>';
-  h += '</span></a><div class="mcpath">';
-  b.lessons.forEach(function(l){
-    const cur = m.lesson && l.id === m.lesson.id;
-    h += '<a class="mcd' + (cur ? ' cur' : m.seen.indexOf(l.id) >= 0 ? ' seen' : '') + (/[^0-9]/.test(l.no) ? ' cjk' : '') + '" href="books/' + b.id + '/' + l.id + '/" data-dot="' + b.id + '" data-lesson="' + l.id +
-         '" title="' + esc(l.zh) + '" aria-label="' + esc(L4(l.label) + " · " + l.zh) + '"' + (cur ? ' aria-current="true"' : '') + '>' + esc(l.no) + '</a>';
-  });
-  return h + '</div></div>';
+  const i = b.lessons.indexOf(go), next = m.lesson && i >= 0 ? b.lessons[i + 1] : null;
+  const url = "books/" + b.id + "/";
+  let h = '<div class="myrow" style="' + bkVars(b.color) + '">' +
+    '<a class="mrcover" href="' + url + '" data-book="' + b.id + '" tabindex="-1" aria-hidden="true">' + b.cover.xs + '</a>' +
+    '<div class="mrmain"><div class="mrtop"><a class="mrt" href="' + url + '" data-book="' + b.id + '"><span class="cjk" lang="zh-Hans">' + esc(b.zh) + '</span>' +
+      (b.vol ? '<span class="bkvol">' + esc(b.vol) + '</span>' : '') + '</a>' +
+    '<a class="mrall" href="' + url + '" data-book="' + b.id + '"><span class="full">' + esc(T({en:"All lessons", nl:"Alle lessen", pl:"Wszystkie lekcje", ru:"Все уроки"})) +
+      '</span><span class="short">' + esc(T({en:"lessons", nl:"lessen", pl:"lekcje", ru:"уроки"})) + '</span> ›</a></div>' +
+    '<div class="mrbtns"><a class="mrgo" href="' + url + go.id + '/" data-go="' + b.id + '" data-lesson="' + go.id + '" data-first="' + (m.lesson ? "" : "1") + '"><span class="mrplay" aria-hidden="true">▶</span>';
+  const num = '<span class="cjk">' + esc(go.no) + '</span>', zh = '<span class="cjk" lang="zh-Hans">' + esc(go.zh) + '</span>';
+  if(m.lesson) h += '<span class="lat"><span class="full">' + esc(L4(go.label)) + '</span><span class="short">' + num + '</span></span><span class="fix">· ' + zh + '</span>';
+  else h += '<span class="lat">' + esc(T({en:"Start", nl:"Begin", pl:"Zacznij", ru:"Начать"})) + '</span><span class="fix">· ' + num + ' ' + zh + '</span>';
+  h += '</a>';
+  if(next) h += '<a class="mrnext" href="' + url + next.id + '/" data-next="' + b.id + '" data-lesson="' + next.id + '" title="' + esc(next.zh) + '" aria-label="' + esc(T({en:"Next", nl:"Verder", pl:"Dalej", ru:"Дальше"}) + ": " + L4(next.label) + " · " + next.zh) +
+            '"><small>' + esc(T({en:"next", nl:"verder", pl:"dalej", ru:"дальше"})) + '</small><b><span class="cjk">' + esc(next.no) + '</span> ›</b></a>';
+  return h + '</div></div></div>';
 }
 let pickMode = "";          // "" = decide from localStorage, "choose" = show the tiles although a book is chosen
 function sechHtml(zh, text, count){
@@ -561,17 +567,14 @@ function renderPick(){
        esc(T({en:"and we will add it.", nl:"en we voegen het toe.", pl:"— dodamy ją.", ru:"— мы его добавим."})) + '</span>';
   let h = "";
   if(mine.length){
-    // one card for every chosen book; with a single book the second column invites a second one (brothers and sisters)
-    const more = BOOKS.length > mine.length;
+    // one low row for every chosen book, the last used first; at most three, the rest behind "and N more"
+    const more = BOOKS.length > mine.length, shown = mine.slice(0, 3), rest = mine.length - shown.length;
     setHead("h-books", "我的课本", T({en:"Your books", nl:"Jouw boeken", pl:"Twoje książki", ru:"Ваши учебники"}));
     pill.textContent = T({en:"Change", nl:"Wijzig", pl:"Zmień", ru:"Изменить"}); pill.hidden = false;
     box.className = "mybooks";
-    h += '<div class="mygrid">' + mine.map(cardHtml).join("");
-    if(mine.length === 1 && more)
-      h += '<button type="button" class="mycard add" data-add="1"><span class="plus" aria-hidden="true">+</span><b>' + esc(T({en:"Add a second book", nl:"Voeg een tweede boek toe", pl:"Dodaj drugą książkę", ru:"Добавить второй учебник"})) +
-           '</b><small>' + esc(T({en:"for a brother or sister", nl:"voor een broer of zus", pl:"dla rodzeństwa", ru:"для брата или сестры"})) + '</small></button>';
-    h += '</div><div class="myline' + (mine.length === 1 && more ? ' dup' : '') + '">' +
-         (more ? '<button type="button" class="addbtn" data-add="1">+ ' + esc(T({en:"Add a book", nl:"Boek toevoegen", pl:"Dodaj książkę", ru:"Добавить учебник"})) + '</button>' : '') + missing + '</div>';
+    h += '<div class="mygrid">' + shown.map(rowHtml).join("") + '</div>';
+    if(rest > 0) h += '<p class="mymore"><button type="button" class="linkbtn" data-add="1">' + esc(T({en:"and " + rest + " more", nl:"en nog " + rest, pl:"i jeszcze " + rest, ru:"и ещё " + rest})) + '</button></p>';
+    h += '<div class="myline">' + (more ? '<button type="button" class="addbtn" data-add="1">+ ' + esc(T({en:"Add a book", nl:"Boek toevoegen", pl:"Dodaj książkę", ru:"Добавить учебник"})) + '</button>' : '') + missing + '</div>';
   } else {
     setHead("h-books", "找课本", T({en:"Which book is your child learning from?", nl:"Uit welk boek leert je kind?", pl:"Z której książki uczy się Twoje dziecko?", ru:"По какому учебнику занимается ребёнок?"}));
     pill.textContent = chosen.length ? T({en:"Done", nl:"Klaar", pl:"Gotowe", ru:"Готово"}) : ""; pill.hidden = !chosen.length;
@@ -588,9 +591,6 @@ function renderPick(){
          esc(T({en:"Topics and games", nl:"Onderwerpen en spelletjes", pl:"Tematy i gry", ru:"Темы и игры"})) + '</span></span></a></div>' +
          '<p class="missing">' + missing.replace(/^<span class="missing">/, "").replace(/<\/span>$/, "") + '</p>';
   }
-  h += '<form class="bform" id="bform"><input id="bname" maxlength="120" autocomplete="off" aria-label="' + esc(T({en:"Name of the book", nl:"Naam van het boek", pl:"Tytuł książki", ru:"Название учебника"})) +
-       '" placeholder="' + esc(T({en:"Name of the book, volume", nl:"Naam van het boek, deel", pl:"Tytuł książki, tom", ru:"Название учебника, том"})) + '">' +
-       '<button type="submit">' + esc(T({en:"Send", nl:"Verstuur", pl:"Wyślij", ru:"Отправить"})) + '</button><span class="ok" id="bok" hidden></span></form>';
   h += '<p class="pubnote">' + esc(T({en:"We show the lesson words, not pages from the books, and we are not connected to the publishers. More books are on the way.",
         nl:"We tonen de woorden uit de lessen, geen pagina's uit de boeken, en we zijn niet verbonden aan de uitgevers. Er komen meer boeken bij.",
         pl:"Pokazujemy słowa z lekcji, nie strony z książek, i nie jesteśmy związani z wydawcami. Kolejne książki są w drodze.",
@@ -607,19 +607,9 @@ function renderPick(){
   each("[data-add]", function(){ pickMode = "choose"; renderPick(); try { document.getElementById("h-books").scrollIntoView({block: "start"}); } catch(e){} });
   each("[data-rem]", function(){ chooseBook(this.getAttribute("data-rem"), false); if(!myBooks().length) pickMode = ""; renderPick(); });
   each("[data-go]", function(){ track("book_continue", {book: this.getAttribute("data-go"), lesson: this.getAttribute("data-lesson"), from: "home", first: !!this.getAttribute("data-first")}); });
-  each("[data-dot]", function(){ track("book_lesson_pick", {book: this.getAttribute("data-dot"), lesson: this.getAttribute("data-lesson")}); });
-  document.getElementById("btell").addEventListener("click", function(){ const f = document.getElementById("bform"); f.classList.add("open"); try { document.getElementById("bname").focus(); } catch(e){} });
-  document.getElementById("bform").addEventListener("submit", function(ev){
-    ev.preventDefault();
-    const v = (document.getElementById("bname").value || "").trim();
-    if(!v) return;
-    const data = {"form-name": "ksiazka", book: v, lang: (window.HH && HH.lang) || "", "bot-field": ""};
-    const body = Object.keys(data).map(function(k){ return encodeURIComponent(k) + "=" + encodeURIComponent(data[k]); }).join("&");
-    const ok = document.getElementById("bok");
-    const done = function(){ ok.textContent = T({en:"Thank you! We read every message.", nl:"Dank je! We lezen elk bericht.", pl:"Dziękujemy! Czytamy każdą wiadomość.", ru:"Спасибо! Мы читаем каждое сообщение."}); ok.hidden = false; document.getElementById("bname").value = ""; };
-    try { fetch("/", {method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: body}).then(done, done); } catch(e){ done(); }
-    track("book_missing", {});
-  });
+  each("[data-next]", function(){ track("book_next", {book: this.getAttribute("data-next"), lesson: this.getAttribute("data-lesson")}); });
+  // "Your book is not here? Tell us which one" opens the shared box of assets/lang.js on "missing book"
+  document.getElementById("btell").addEventListener("click", function(){ try { if(window.HH && HH.feedback) HH.feedback("ksiazka"); } catch(e){} });
 }
 
 /* ---------- 新 · New on the site ---------- */
@@ -692,7 +682,7 @@ function render(data){
     const linked = !!it.href && status === "live";
 
     const el = document.createElement(linked ? "a" : "div");
-    el.className = "card" + (linked ? "" : " soon");
+    el.className = "card" + (linked ? "" : " soon") + (it.print ? " hasprint" : "");
     if(linked) el.setAttribute("href", it.href);
 
     el.innerHTML =

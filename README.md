@@ -113,19 +113,38 @@ Order: `?lang=nl` in the link → the visitor's last choice → phone language �
 - Word data carries all four meanings; Polish lives in `tlumaczenia_pl.py` and Russian in `tlumaczenia_ru.py`
   next to each data table (countries: last two columns of DATA in `countries/index.html`). The generators print
   a warning for every word without Russian.
-- Fonts: Baloo 2 has no Cyrillic, so `--ui` is `"Baloo 2","Nunito",…` and every page loads Nunito from Google Fonts —
+- Fonts: Baloo 2 has no Cyrillic, so `--ui` is `"Baloo 2","Nunito",…` and every page loads Nunito too —
   the browser takes Cyrillic letters from Nunito and everything else from Baloo 2. Pinyin stays in Andika.
+  The fonts are served from this site, see "Fonts" below.
 - Share a link in one language: `https://hehechinese.com/food/?lang=nl`.
 
-## Translation mistakes (form)
+## Report a problem or idea (form) — and fonts
 
-Every page gets a small "✏️ Spot a translation mistake?" link at the bottom (added by `assets/lang.js`,
-not on the tiles). It opens a box with the words and texts of that page in the current language; a parent
-picks one and types the fix. Page and language are added automatically; no e-mail, no personal data.
-Submissions go to **Netlify Forms**, form `tlumaczenie` (fields: page, lang, item, current, suggestion, who).
-Netlify only registers forms it finds in static HTML, so a hidden twin of the form sits at the bottom of
-`index.html` — keep its field names in sync with lang.js. Needs, once, in the Netlify panel:
-Forms → enable form detection, and Forms → notifications → e-mail. Rybbit event: `translation_fix`.
+Every page gets two small links at the bottom, added by `assets/lang.js` (not on the tiles): **"Report a problem or idea"**
+and "What we measure" (/privacy/). The first opens one box with three kinds (three pills at the top; field `rodzaj`):
+
+- `tlumaczenie` — a better translation: the words and texts of that page in the current language; a parent picks one and
+  types the fix (the old "Translation mistake?" flow, unchanged);
+- `ksiazka` — a missing book. "Your book is not here? Tell us which one" on the home page opens the box on this kind
+  (`HH.feedback("ksiazka")`);
+- `wiadomosc` — a message, a problem or an idea, with an optional "E-mail, if you want a reply".
+
+Page and language are added automatically. Everything goes to **Netlify Forms**, form `tlumaczenie` (fields: rodzaj, page,
+lang, item, current, suggestion, who, book, message, email) — one form, so the history stays together. Netlify only registers
+forms it finds in static HTML, so a hidden twin of the form sits at the bottom of `index.html` — keep its field names in sync
+with lang.js. The old form `ksiazka` is no longer used; its hidden definition stays in `index.html` so that old submissions
+remain visible in Netlify. Needs, once, in the Netlify panel: Forms → enable form detection, and Forms → notifications →
+e-mail. Rybbit: `feedback_send {rodzaj}` for every submission, and `translation_fix` as before for a translation.
+
+**Fonts** are on our own server (GDPR: no request to Google; and pages open fast inside WeChat, where Google is blocked).
+`HeHeChinese/05-serwis-www/build-fonts.py` takes the woff2 files of the npm packages `@fontsource/*` (SIL Open Font
+License 1.1) and writes `/fonts/*.woff2` + `/fonts/LICENSE-<family>.txt` and `assets/fonts.css` (`@font-face` with
+`unicode-range` and `font-display: swap`): Baloo 2 500/600/700, Nunito 500/600/700 (with Cyrillic), Andika 400/700,
+Noto Sans SC 500/700 in the same ~100 slices per weight as @fontsource (a browser fetches only the slices whose characters
+are on the page), and Ma Shan Zheng cut down to 中 and 文 for the 《中文》 cover. Every page has one line,
+`<link rel="stylesheet" href="/assets/fonts.css?v=1">` — in the generators' templates too. No page may link to
+fonts.googleapis.com or fonts.gstatic.com. `/fonts/*` is cached for a year as immutable: never overwrite a font file — a new
+version gets new file names (`FILE_TAG` in build-fonts.py) and a new `?v=` of fonts.css. Credits: /credits/ "Fonts".
 
 ## Pinyin — permanent section (/pinyin/)
 
@@ -206,7 +225,7 @@ page, only on hehechinese.com (not in previews): `<script src="/stats/script.js"
 - Cost on Netlify (credit plan: 20 credits per GB, 2 credits per 10,000 requests): one session ≈ 20 requests and 10–50 KB,
   so 1,000 sessions ≈ 4–5 credits. October 2026 traffic (about 115 sessions a month) ≈ half a credit a month.
 - Pinyin card changes count as page views (SPA navigation). Custom events go through `HH.track()`: `game_start`, `game_done`,
-  `book_pick`, `book_continue`, `book_lesson_pick`, `book_missing`, `print_pdf`, `write_try`, `words_mode`, `tutor_open`,
+  `book_pick`, `book_continue`, `book_next`, `feedback_send`, `print_pdf`, `write_try`, `words_mode`, `tutor_open`,
   `tutor_copy`, `tutor_app`, `ai_gate`, `ai_on`, `ai_off`, `translation_fix`, `app_install`, banner and push events.
 - What we measure is written down for parents on **/privacy/** — keep that page true when an event or a setting is added.
 
@@ -216,9 +235,9 @@ page, only on hehechinese.com (not in previews): `<script src="/stats/script.js"
 the date of the last change — change the date with the text). Plain language: no cookies, no ads, no accounts; visit
 statistics (Rybbit: visits and events, no IP stored, device = hash of address and browser, no screen recording, page errors,
 servers in Germany per rybbit.com/security); what stays on the phone (language, chosen books and opened lessons, read
-messages, the AI practice switch); notifications (only a link to /credits/#push); forms; AI practice; fonts from Google
-Fonts; contact through the form at the bottom of every page. The link "What we measure" stands at the bottom of every page,
-next to "Spot a translation mistake?" — both are added by `assets/lang.js`.
+messages, the AI practice switch); notifications (only a link to /credits/#push); the form; AI practice; fonts from our own
+server; contact through the form at the bottom of every page. The link "What we measure" stands at the bottom of every page,
+next to "Report a problem or idea" — both are added by `assets/lang.js`.
 
 ## Hub header and hero (8 October 2026)
 
@@ -375,16 +394,18 @@ date, title, sub, href, `new`) → 随时练 topics (`items`) → 玩一玩 (`ga
   "Picked for this week" and hides the homework, until somebody sets a new `since`.
 - "Your book is not here? Tell us" posts to Netlify Forms `ksiazka` (hidden twin at the bottom of index.html).
 - A new book appears on the home page by itself: build-books.py writes `books/shelf.js` from its `BOOKS` list.
-- Rybbit events: `book_pick` (book, from), `book_missing`, `print_pdf`, `write_try`, `book_continue` (book, lesson, first; from the
-  home page also `from: "home"`), `book_lesson_pick` (book, lesson: a circle of the lesson path on the home page).
-- **我的课本 · Your books on the home page** (script in index.html, data from `books/shelf.js`: `color`, `line`, `start`): one card
-  for every chosen book — two columns on a computer, one under the other on a phone — in the book's colour like the header of
-  its page. Card: cover turned −4°, title + volume circle, one grey line; a full-width button ("Back to your lesson / Lesson 3 ·
-  你吃什么", or "Start with lesson 1 / 这是电脑" when no lesson was opened yet); the lesson path — circles with the lesson
-  numbers: current = yellow with the book-colour ring, lessons already opened on this device = pale book colour, the rest = grey
-  ring (26 px in one row on a 375 px phone; they wrap below that). Heading: 我的课本 + the pill "Change" on the right. Under the
-  cards: "+ Add a book" (only while there is a book left to add), "Your book is not here? Tell us", the note about publishers.
-  One book on a computer: the second column is a dashed card "Add a second book — for a brother or sister".
+- Rybbit events: `book_pick` (book, from), `print_pdf`, `write_try`, `book_continue` (book, lesson, first; from the home page
+  also `from: "home"`), `book_next` (book, lesson: the small "next" button of a book's row on the home page).
+- **我的课本 · Your books on the home page** (script in index.html, data from `books/shelf.js`): one low row for every chosen
+  book, the last used first — two columns on a computer, one under the other on a phone; at most three rows, more go behind
+  "and N more" (opens the choice of books). A row has the book's colour (3 px frame + glow, like the header of its page):
+  small cover turned −4°, the title + volume circle, "All lessons ›" ("lessons ›" on a phone) to the book page; under the
+  title the main button "▶ Lesson 3 · 你吃什么" (phone: "3 · 你吃什么"; no lesson opened yet: "Start · 1 这是电脑") and a
+  small outlined "next / 4 ›" to the lesson after it (not on the last lesson). The Chinese title is never cut: when a line
+  is too narrow, "next" drops to a line of its own first, then only the Latin part of the label is shortened. There are no
+  lesson circles here (they are on the book page). Heading: 我的课本 + the pill "Change". Under the rows: "+ Add a book"
+  (only while there is a book left to add), "Your book is not here? Tell us which one" (opens the report box), the note
+  about publishers.
 - `hh-books` in localStorage (written by assets/book.js and this page) = `{<book>: {l: last lesson, seen: [lessons opened], t,
   off}}`. A book is **chosen** when its page or one of its lessons is opened. "Change" / "+ Add a book" show the tiles again:
   a tile opens the book (= chooses it); a chosen book has "Remove from this page" (`off: 1`, its history is kept). This is a

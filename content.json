@@ -15,6 +15,12 @@
         "pl": "60 słów",
         "ru": "60 слов"
       },
+      "description": {
+        "en": "Fruit, vegetables and dishes — each with a picture and sound. A4 sheets to print.",
+        "nl": "Fruit, groenten en gerechten — elk met een plaatje en geluid. A4-bladen om te printen.",
+        "pl": "Owoce, warzywa i dania – każde z obrazkiem i dźwiękiem. Kartki A4 do druku.",
+        "ru": "Фрукты, овощи и блюда — каждое с картинкой и звуком. Листы A4 для печати."
+      },
       "icon": "food/img/ping2guo3.png",
       "emoji": "🍎",
       "href": "food/",
@@ -34,6 +40,12 @@
         "nl": "13 drankjes",
         "pl": "13 napojów",
         "ru": "13 напитков"
+      },
+      "description": {
+        "en": "Milk, juice, tea and more — with a picture and sound. An A4 sheet to print.",
+        "nl": "Melk, sap, thee en meer — met een plaatje en geluid. Een A4-blad om te printen.",
+        "pl": "Mleko, sok, herbata i inne – z obrazkiem i dźwiękiem. Kartka A4 do druku.",
+        "ru": "Молоко, сок, чай и другое — с картинкой и звуком. Лист A4 для печати."
       },
       "icon": "drinks/img/niu2nai3.png",
       "emoji": "🥛",
