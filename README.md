@@ -548,9 +548,15 @@ A song made from the words of one lesson. While it is tested the page is **hidde
   No forms and no voting on the page — opinions come by WeChat.
 - Page: the "‹ 《中文》 1 · Lesson 6" back button (an `a.crumb`, drawn by `assets/lang.js` — the way up is the lesson),
   the title frame of a lesson page (title, pinyin in tone colours, meaning) with the note "Test song — versions to
-  choose from", then the **version buttons** ("Version A", "Version B", …): play / pause, one plays at a time, the
-  playing one is marked and shows the time; the row stays under the top bar while the text scrolls. Below it the text,
-  section by section (the chorus is printed in full every time): pinyin above every character, coloured by the same
+  choose from". Then one sentence (`TAKE_NOTES_INTRO`: "Our notes are under each version. Please tell us if they are
+  right.") with a "↓ Lyrics" shortcut when there are more than four versions, and the **versions as a list of cards**
+  (one column on a phone, a grid on a computer): the big "Version A" play / pause button and, right under it, **our
+  note about that version** in the page language (`TAKE_NOTES[<song>][<letter>]` in the data — the teacher only checks
+  the notes; their wording is fixed in the data). Chinese words inside a note are set in Noto Sans SC, pinyin in
+  brackets in the pinyin font, without tone colours (it is a remark, not teaching material). One version plays at a
+  time; the playing one is marked and shows the time. The version started last also gets a small bar (`#snow`) that
+  stays under the top bar while the text scrolls — the same play / pause without going back up. Below: the text,
+  section by section (the chorus is printed in full every time), pinyin above every character, coloured by the same
   code as the lesson pages (`build-books.py` → `syl`), and the translation of the line in the page language.
 - Files: `assets/song.css`, `assets/song.js` (ES5, try/catch; one `<audio preload="none">` per version).
 - Rybbit: `song_play {id, take}` when a version starts from the beginning (not on resume).
