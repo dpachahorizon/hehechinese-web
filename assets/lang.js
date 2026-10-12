@@ -310,6 +310,7 @@
     privacy:{en:"Privacy", nl:"Privacy", pl:"Prywatność", ru:"Конфиденциальность"},
     settings:{en:"Settings", nl:"Instellingen", pl:"Ustawienia", ru:"Настройки"},
     credits:{en:"Credits", nl:"Verantwoording", pl:"Źródła", ru:"Источники"},
+    icons:  {en:"Icons: Magnific (Flaticon)", nl:"Iconen: Magnific (Flaticon)", pl:"Ikony: Magnific (Flaticon)", ru:"Иконки: Magnific (Flaticon)"},   // the attribution Magnific asks for: in the footer of the page, with a link
     // one small grey line on every page
     pub:    {en:"We show the lesson words, not pages from the books, and we are not connected to the publishers.",
              nl:"We tonen de woorden uit de lessen, geen pagina's uit de boeken, en we zijn niet verbonden aan de uitgevers.",
@@ -528,6 +529,9 @@
       var p = document.createElement("p"); p.className = "hh-pub";
       if(home){ var brand = document.createElement("b"); brand.textContent = "héhéChinese"; p.appendChild(brand); p.appendChild(document.createTextNode(" · ")); }
       p.appendChild(lab(document.createElement("span"), T.pub));
+      p.appendChild(document.createTextNode(" · "));
+      var ic = lab(document.createElement("a"), T.icons); ic.href = "https://www.magnific.com"; ic.target = "_blank"; ic.rel = "noopener";
+      p.appendChild(ic);
       p.appendChild(document.createTextNode(" · "));
       var c = lab(document.createElement("a"), T.credits); c.href = "/credits/";
       p.appendChild(c);

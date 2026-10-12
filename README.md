@@ -73,8 +73,8 @@ Volume 1 (Henryk) will be the same page with its own table, at /book1/.
 
 Pictures: emoji by default. When no emoji fits, put an SVG/PNG in
 `book2/img/` and map it in `IMAGES` in words_v2.py, then regenerate DATA.
-Flaticon's free licence requires the credit line; the page shows it
-automatically as soon as any image is in use.
+Flaticon's free licence requires an attribution: it stands in the foot line of every
+page ("Icons: Magnific (Flaticon)", drawn by `assets/lang.js`) and on `/credits/`.
 
 ## Pictures
 
@@ -82,7 +82,7 @@ automatically as soon as any image is in use.
   4:3 SVG, renamed to the audio keys. Licence text: `countries/img/LICENSE-flag-icons.txt`.
   Emoji stay in DATA as a fallback if an SVG fails to load (Windows Chrome has no emoji flags).
 - `book2/img/`, `img/` — Flaticon icons by Freepik (free licence, attribution required:
-  credit line on the page + `/credits/`). Downloaded by hand — Flaticon's terms forbid
+  the "Icons: Magnific (Flaticon)" link in the foot of every page + `/credits/`). Downloaded by hand — Flaticon's terms forbid
   automated downloading.
 
 ## Themes (hub top block) — first one: 吃和喝 (October 2026)
@@ -124,16 +124,21 @@ Order: `?lang=nl` in the link → the visitor's last choice → phone language �
 
 - every page but the home page: a centred row of three pills — **"Report a problem or idea"** (dark, with an envelope; the
   one that stands out), "Privacy" (/privacy/) and "Settings" (`/#ustawienia`) — and under it one small grey line: "We show the
-  lesson words, not pages from the books, and we are not connected to the publishers. · Credits". On a phone the first pill
+  lesson words, not pages from the books, and we are not connected to the publishers. · Icons: Magnific (Flaticon) ·
+  Credits". "Icons: Magnific (Flaticon)" links to https://www.magnific.com (new tab) — the attribution the free Flaticon
+  licence asks for, in the footer of every page (EN Icons / NL Iconen / PL Ikony / RU Иконки). On a phone the first pill
   has a row of its own. Icons are small inline SVGs, no emoji.
-- the home page: only the thin line, "**héhéChinese** · We show the lesson words … · Credits", under the section
+- the home page: only the thin line, "**héhéChinese** · We show the lesson words … · Icons: Magnific (Flaticon) · Credits", under the section
   家长 · For parents (which already holds the settings, "Write to us" and privacy).
 
 The old "Made by a dad … · Credits" line of the home page is gone (the dad's message lives in the banner). Book, lesson, topic
 and game pages no longer end with a note of their own ("Only the word list of the book is here…") or with the icon credit line
 ("Icons made by Magnific from www.flaticon.com · Fluent Emoji © Microsoft (MIT) · …"): both repeated the foot (12 Oct 2026).
-The full credits, the Flaticon attribution included, are on /credits/, one tap away from every page ("Credits" in the foot).
-The pinyin cards keep their Twinkl line and /words/ its Fluent Emoji line.  The first opens one box with three kinds (three pills at the top; field `rodzaj`):
+The Flaticon attribution is now the "Icons: Magnific (Flaticon)" link in the foot line of every page, plus the full list on
+/credits/. /words/ and /words/game/ lost their "Pictures: Fluent Emoji © Microsoft" line too (MIT: /credits/ is enough). The
+pinyin cards keep their Twinkl line.
+
+"Report a problem or idea" opens one box with three kinds (three pills at the top; field `rodzaj`):
 
 - `tlumaczenie` — a better translation: the words and texts of that page in the current language; a parent picks one and
   types the fix (the old "Translation mistake?" flow, unchanged);
