@@ -322,7 +322,8 @@
   .pbox h3{margin:0;font-size:1.1rem;line-height:1.2;display:flex;align-items:center;gap:9px}
   .pbox h3 .pic{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px}
   .pic.s{background:#E6EEFF} .pic.m{background:#FFF1D6} .pic.p{background:#E3F5EA}
-  .pmsgs{display:flex;flex-direction:column;gap:8px}
+  .pmsgs{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:8px}   /* the three tiles share the height of the card; past 84px each they stay centred */
+  .pmsgs .pmsg{flex:1 1 auto;max-height:84px}
   .pmsg{appearance:none;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px;color:var(--ink);background:#FFF8EA;border:2px solid #F6E2B8;border-radius:16px;padding:10px 12px;
     transition:border-color .15s,transform .15s,box-shadow .15s}
   .pmsg:hover{border-color:#E9C56B;transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,50,79,.08)}
