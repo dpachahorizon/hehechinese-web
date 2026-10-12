@@ -1,0 +1,36 @@
+# Song generation for hehechinese.com (Lyria via the Gemini API).
+# Claude writes songs/jobs/<job>.json on this branch and pushes; this workflow generates the missing takes
+# into songs/out/<job>/ and commits them back. Nothing here is published by Netlify.
+name: songs
+on:
+  push:
+    branches: [studio]
+    paths: ["songs/jobs/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: songs
+  cancel-in-progress: false
+jobs:
+  songs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: studio
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/song.py
+      - name: Commit results
+        run: |
+          git config user.name "studio-bot"
+          git config user.email "studio-bot@users.noreply.github.com"
+          git add songs/out
+          git diff --cached --quiet || git commit -m "studio: generated songs"
+          for i in 1 2 3; do git pull --rebase origin studio && git push && break; sleep 5; done
