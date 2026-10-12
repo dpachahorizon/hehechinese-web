@@ -132,3 +132,13 @@
 # a new version of a font gets new file names (FILE_TAG in build-fonts.py).
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Song pages (/songs/<id>/) are hidden while a song is tested: nothing on the site links to them, and search engines
+# are told to stay away (the pages also carry <meta name="robots" content="noindex,nofollow">). Netlify adds the
+# headers of every matching rule together, so the audio below gets both lines.
+/songs/*
+  X-Robots-Tag: noindex
+
+# Song audio: the file name carries the version (zw1-l6-a-v1.mp3), a re-made take gets a new name.
+/songs/audio/*
+  Cache-Control: public, max-age=31536000, immutable

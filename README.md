@@ -533,3 +533,26 @@ in content.json are unused). `#theme` is kept as an empty anchor for old links a
   idea). Word field 14 tells theme.js what a card shows instead of a plain picture; `PAGE.moreOptions` (lesson pages) and `set.more`
   (Panda run) are clear pictures from earlier lessons, used only as wrong answers when a lesson has few picture questions.
 - AI practice "everything" is a plain review (no theme of the week).
+
+## Songs (/songs/<id>/) — hidden test pages (12 October 2026)
+
+A song made from the words of one lesson. While it is tested the page is **hidden**: only the teacher gets the link.
+
+- Source: `HeHeChinese/03-materialy/piosenki/data_piosenki.py` (`SONGS`: title, lesson, takes, lyrics in sections —
+  hanzi, pinyin by syllable, EN/NL/PL/RU) and `audio/`. Generator: `piosenki/build-songs.py` (`HEHE_WEB=<worktree>`
+  like the others) → `songs/<id>/index.html` and `songs/audio/<take>-v<N>.mp3`. A file that is already on the site is
+  never overwritten: a re-made take gets a new number (`AUDIO_V` in the generator).
+- Hidden: `<meta name="robots" content="noindex,nofollow">` on the page and `/songs/*` → `X-Robots-Tag: noindex` in
+  `_headers` (the generator stops if the rule is missing or if `content.json`, the home page or the shelf mention
+  `/songs/`). Nothing links to a song page: not the hub, the shelf, the games, the AI practice texts or `build-tutor.py`.
+  No forms and no voting on the page — opinions come by WeChat.
+- Page: the "‹ 《中文》 1 · Lesson 6" back button (an `a.crumb`, drawn by `assets/lang.js` — the way up is the lesson),
+  the title frame of a lesson page (title, pinyin in tone colours, meaning) with the note "Test song — versions to
+  choose from", then the **version buttons** ("Version A", "Version B", …): play / pause, one plays at a time, the
+  playing one is marked and shows the time; the row stays under the top bar while the text scrolls. Below it the text,
+  section by section (the chorus is printed in full every time): pinyin above every character, coloured by the same
+  code as the lesson pages (`build-books.py` → `syl`), and the translation of the line in the page language.
+- Files: `assets/song.css`, `assets/song.js` (ES5, try/catch; one `<audio preload="none">` per version).
+- Rybbit: `song_play {id, take}` when a version starts from the beginning (not on resume).
+- Test: `push/testy/test-songs.mjs` (4 languages, the buttons, the hiding).
+
