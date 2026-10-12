@@ -555,9 +555,14 @@ A song made from the words of one lesson. While it is tested the page is **hidde
   the notes; their wording is fixed in the data). Chinese words inside a note are set in Noto Sans SC, pinyin in
   brackets in the pinyin font, without tone colours (it is a remark, not teaching material). One version plays at a
   time; the playing one is marked and shows the time. The version started last also gets a small bar (`#snow`) that
-  stays under the top bar while the text scrolls — the same play / pause without going back up. Below: the text,
+  is fixed under the top bar while the button of that version is out of sight (the child follows the text) — the same
+  play / pause without scrolling back. A version whose text differs (`take_lyrics` in the data — M of zw1-l6 starts with
+  the chorus) carries **its own text in its card**, under the note ("Lyrics — version M"); its card takes the whole
+  row, and the main text is then headed "Lyrics — versions A, J". Below: the main text,
   section by section (the chorus is printed in full every time), pinyin above every character, coloured by the same
   code as the lesson pages (`build-books.py` → `syl`), and the translation of the line in the page language.
+- On the page now (zw1-l6, 12 Oct 2026): versions **A, J, M**. Versions taken off the page stay in the data folder
+  (audio and notes); the generator removes their files from `songs/audio/`.
 - Files: `assets/song.css`, `assets/song.js` (ES5, try/catch; one `<audio preload="none">` per version).
 - Rybbit: `song_play {id, take}` when a version starts from the beginning (not on resume).
 - Test: `push/testy/test-songs.mjs` (4 languages, the buttons, the hiding).

@@ -1,8 +1,8 @@
 /* Song pages (/songs/<id>/): the "Version A / B / …" buttons.
    One <audio preload="none"> per version; a tap plays or pauses it, only one version plays at a time, and the
    button of the playing one is marked (.on, also on its card .stk). The version that was started last also gets
-   a small bar (#snow) that stays under the top bar while the text scrolls: the same play / pause, without going
-   back up to the list. ES5, everything in try/catch — like assets/app.js.
+   a small bar (#snow), fixed under the top bar while its own button is out of sight (the child follows the text):
+   the same play / pause, without scrolling back. ES5, everything in try/catch — like assets/app.js.
    Rybbit: song_play {id, take} when a version starts from the beginning (not when it resumes after a pause). */
 (function(){
   "use strict";
@@ -30,14 +30,24 @@
         b.querySelector(".stime").textContent = time;
         b.querySelector(".sbar i").style.width = (known && started) ? (100 * a.currentTime / d) + "%" : "0";
         var card = b.parentNode;
-        if(card && /(^| )stk( |$)/.test(card.className)) card.className = "stk" + (on ? " on" : "");
+        if(card && /(^| )stk( |$)/.test(card.className)) card.className = card.className.replace(/(^| )on( |$)/, "$2") + (on ? " on" : "");
         if(mini && b === cur){
-          mini.hidden = false;
+          place();
           mini.className = "snow" + (on ? " on" : "");
           mini.setAttribute("aria-pressed", String(on));
           mini.querySelector(".stt b").textContent = b.getAttribute("data-take") || "";
           mini.querySelector(".stime").textContent = time;
         }
+      } catch(e){}
+    }
+    // the small bar is shown only while the button of the started version is outside the window
+    function place(){
+      try {
+        if(!mini) return;
+        if(!cur){ mini.hidden = true; return; }
+        var a = audioOf(cur), live = !a.paused || (a.currentTime > 0 && !a.ended);
+        var r = cur.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight || 0;
+        mini.hidden = !(live && (r.bottom < 70 || r.top > h));
       } catch(e){}
     }
     function pauseOthers(b){
@@ -65,6 +75,10 @@
       for(var j = 0; j < evs.length; j++) a.addEventListener(evs[j], function(){ show(b); });
     }
     for(var i = 0; i < btns.length; i++) wire(btns[i]);
-    if(mini) mini.addEventListener("click", function(){ try { if(cur) cur.click(); } catch(e){} });
+    if(mini){
+      mini.addEventListener("click", function(){ try { if(cur) cur.click(); } catch(e){} });
+      window.addEventListener("scroll", place, false);
+      window.addEventListener("resize", place, false);
+    }
   } catch(e){}
 })();
