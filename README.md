@@ -10,3 +10,5 @@ from its own data scripts. Prices ~0.04–0.07 USD per picture.
 Same pattern for songs: Claude writes `songs/jobs/<job>.json` (style + lyrics built only from lesson words) and
 pushes; `.github/workflows/songs.yml` calls Lyria (`lyria-3.5`, Gemini API, same secret) and commits the takes to
 `songs/out/<job>/`. ~0.08 USD per take. Image jobs stay in `jobs/` (generate.yml), song jobs never touch it.
+Model `fal:<app>` (e.g. `fal:minimax/music-3`) goes through fal.ai instead, with the repository secret `FAL_KEY`;
+lyrics section tags are lowercased for it ([verse], [chorus]).

@@ -26,6 +26,7 @@ jobs:
       - name: Generate
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}
         run: python3 tools/song.py
       - name: Check (Whisper transcript vs lyrics)
         continue-on-error: true

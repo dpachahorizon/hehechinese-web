@@ -1,5 +1,5 @@
 {
-  "note": "First test: 《中文》 1, lesson 6 你吃什么. Lyrics use only lesson-6 words (苹果 西瓜 包子 生菜 吃 什么) + 你 我 from the lesson sentences.",
+  "note": "First test: 《中文》 1, lesson 6 你吃什么. Lyrics use only lesson-6 words (苹果 西瓜 包子 生菜 吃 什么) + 你 我 from the lesson sentences. Takes zw1-l6-minimax-*: MiniMax Music 3 via fal.ai (FAL_KEY secret), same lyrics, for comparison (Dave, 12.10).",
   "items": [
     {
       "id": "zw1-l6",
@@ -8,6 +8,16 @@
       "style": "A cheerful children's clapping chant (拍手歌 / 童谣) for young learners of Mandarin Chinese, about 60 seconds long. Standard Mandarin (Putonghua) pronunciation, every word sung slowly and very clearly by a warm, friendly young female voice. Speech-like melody that stays close to the natural spoken tones, one syllable per beat, call-and-response: a question line and an answer line. Ukulele, light percussion and hand claps, 100 BPM, bright and playful, nothing scary. Sing the lyrics exactly as written, in Mandarin Chinese, with no extra words and no English.",
       "lyrics_intro": "Lyrics (Mandarin Chinese, simplified characters):",
       "lyrics": "[Verse]\n你吃什么？你吃什么？\n我吃苹果，我吃苹果。\n你吃什么？你吃什么？\n我吃西瓜，我吃西瓜。\n\n[Chorus]\n吃，吃，吃！苹果，西瓜，包子！\n吃，吃，吃！生菜，包子，苹果！\n\n[Verse]\n你吃什么？我吃包子。\n你吃什么？我吃生菜。\n\n[Chorus]\n吃，吃，吃！苹果，西瓜，包子！\n吃，吃，吃！生菜，包子，苹果！\n\n[Outro]\n你吃什么？我吃苹果！"
+    },
+    {
+      "id": "zw1-l6-minimax",
+      "model": "fal:minimax/music-3",
+      "n": 2,
+      "style": "A cheerful children's clapping chant (拍手歌 / 童谣) for young learners of Mandarin Chinese, about 60 seconds long. Standard Mandarin (Putonghua) pronunciation, every word sung slowly and very clearly by a warm, friendly young female voice. Speech-like melody that stays close to the natural spoken tones, one syllable per beat, call-and-response: a question line and an answer line. Ukulele, light percussion and hand claps, 100 BPM, bright and playful, nothing scary. Sing the lyrics exactly as written, in Mandarin Chinese, with no extra words and no English.",
+      "lyrics_intro": "Lyrics (Mandarin Chinese, simplified characters):",
+      "lyrics": "[Verse]\n你吃什么？你吃什么？\n我吃苹果，我吃苹果。\n你吃什么？你吃什么？\n我吃西瓜，我吃西瓜。\n\n[Chorus]\n吃，吃，吃！苹果，西瓜，包子！\n吃，吃，吃！生菜，包子，苹果！\n\n[Verse]\n你吃什么？我吃包子。\n你吃什么？我吃生菜。\n\n[Chorus]\n吃，吃，吃！苹果，西瓜，包子！\n吃，吃，吃！生菜，包子，苹果！\n\n[Outro]\n你吃什么？我吃苹果！",
+      "duration": 70,
+      "fal_prompt": "Children's clapping chant (拍手歌) in Standard Mandarin Chinese, warm friendly young female voice singing slowly and very clearly, speech-like melody close to natural spoken tones, call and response, ukulele, light percussion, hand claps, 100 BPM, bright and playful"
     }
   ]
 }
