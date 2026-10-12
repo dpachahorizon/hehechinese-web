@@ -262,7 +262,7 @@
   "use strict";
   try {
     var s = document.createElement("script");
-    s.src = "/assets/tutor.js?v=9";
+    s.src = "/assets/tutor.js?v=10";
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   } catch(e){}
@@ -304,7 +304,12 @@
     fail:   {en:"Could not send. Please try again later.", nl:"Versturen lukte niet. Probeer het later opnieuw.", pl:"Nie udało się wysłać. Spróbuj później.", ru:"Не удалось отправить. Попробуйте позже."},
     close:  {en:"Close", nl:"Sluiten", pl:"Zamknij", ru:"Закрыть"},
     // the second link of the same line: /privacy/ — what the site counts and what stays on the phone
-    measure:{en:"What we measure", nl:"Wat we meten", pl:"Co mierzymy", ru:"Что мы измеряем"}
+    measure:{en:"What we measure", nl:"Wat we meten", pl:"Co mierzymy", ru:"Что мы измеряем"},
+    // one small grey line above the two links, on every page
+    pub:    {en:"We show the lesson words, not pages from the books, and we are not connected to the publishers.",
+             nl:"We tonen de woorden uit de lessen, geen pagina's uit de boeken, en we zijn niet verbonden aan de uitgevers.",
+             pl:"Pokazujemy słowa z lekcji, nie strony z książek, i nie jesteśmy związani z wydawcami.",
+             ru:"Мы показываем слова уроков, а не страницы учебников, и не связаны с издательствами."}
   };
   function t(v){ return HH.t ? HH.t(v) : v.en; }
   function txt(el){ return el ? String(el.textContent || "").replace(/\s+/g, " ").trim() : ""; }
@@ -333,11 +338,12 @@
     n = document.querySelectorAll(".filt, .poster-block h3");
     for(i = 0; i < n.length; i++) add(txt(n[i].querySelector(".cjk")), txt(n[i]).replace(txt(n[i].querySelector(".cjk")), ""));
     n = document.querySelectorAll("[data-en]");
-    for(i = 0; i < n.length; i++) if(!n[i].closest(".hh-fixbox, .hh-fix")) add("", txt(n[i]));
+    for(i = 0; i < n.length; i++) if(!n[i].closest(".hh-fixbox, .hh-fix")) add("", txt(n[i]));      // the footer line (.hh-pub) can be corrected too
     return out;
   }
 
-  var css = ".hh-fix{max-width:1080px;margin:28px auto 0;text-align:center;font:600 .85rem/1.4 \"Baloo 2\",\"Nunito\",system-ui,sans-serif}" +
+  var css = ".hh-pub{max-width:1080px;margin:28px auto 0;padding:0 4px;text-align:center;font:600 .8rem/1.45 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;color:#8CA3B6}" +
+    ".hh-fix{max-width:1080px;margin:2px auto 0;text-align:center;font:600 .85rem/1.4 \"Baloo 2\",\"Nunito\",system-ui,sans-serif}" +
     ".hh-fix button{appearance:none;border:0;background:none;color:#5A748C;cursor:pointer;font:inherit;text-decoration:underline;text-underline-offset:3px;padding:6px 10px}" +
     ".hh-fix button:hover,.hh-fix a:hover{color:#16324F}" +
     ".hh-fix a{color:#5A748C;text-decoration:underline;text-underline-offset:3px;padding:6px 10px;display:inline-block}" +
@@ -477,6 +483,10 @@
     try {
       if(document.querySelector(".hh-fix")) return;
       var st = document.createElement("style"); st.id = "hh-fix-css"; st.textContent = css; document.head.appendChild(st);
+      var pub = document.createElement("p"); pub.className = "hh-pub";
+      for(var k0 in T.pub) pub.setAttribute("data-" + k0, T.pub[k0]);
+      pub.textContent = t(T.pub);
+      document.body.appendChild(pub);
       var p = document.createElement("p"); p.className = "hh-fix";
       var b = document.createElement("button"); b.type = "button";
       // data-en/-nl/-pl/-ru: relabelled by applyStatic on every switch (survives HH.reset on pinyin cards)

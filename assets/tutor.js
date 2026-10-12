@@ -13,7 +13,7 @@
      opening the app happen in one tap. So on phones: tap 1 copies (synchronously), tap 2 opens the app,
      the parent pastes. The paste step is the one we explain (with a small picture).
    Parent gate (11 Oct 2026): AI practice is OFF on every device until a grown-up turns it on. Off = no button in the top bar;
-   the tile on the home page is grey with a lock ("For parents: turn on") and, like /#ai, opens the gate: a multiplication asked
+   the strip under the game cards on the home page has a button with a lock ("For parents: turn on") which, like /#ai, opens the gate: a multiplication asked
    in words (12–19 × 3–9), then three sentences to agree to. On = everything as before, with "turn off on this device" in the
    panel and in the 手机上 section of the home page (assets/app.js asks HH.aiBlock for that block). The "AI practice" card of a
    lesson page (HH.tutorOpen) behaves like the home tile. localStorage hh-ai = "1";
@@ -22,7 +22,7 @@
 (function(){
   "use strict";
   var HH = window.HH || (window.HH = {});
-  var TUTOR_V = 9;
+  var TUTOR_V = 10;
   var D = document;
 
   function T(v){ try { return HH.t ? HH.t(v) : v.en; } catch(e){ return v && v.en || ""; } }
@@ -94,6 +94,8 @@
     close:   {en:"Close", nl:"Sluiten", pl:"Zamknij", ru:"Закрыть"},
     tileT:   {en:"AI practice", nl:"Oefenen met AI", pl:"Trening z AI", ru:"Тренировка с AI"},
     tileS:   {en:"The AI leads, your child speaks", nl:"De AI leidt, je kind praat", pl:"AI prowadzi, dziecko mówi", ru:"AI ведёт, ребёнок говорит"},
+    stripS:  {en:"a voice conversation in ChatGPT or Gemini, with a parent next to the child", nl:"een gesprek met stem in ChatGPT of Gemini, met een ouder erbij",
+              pl:"rozmowa głosowa w ChatGPT albo Gemini, rodzic obok", ru:"голосовой разговор в ChatGPT или Gemini, родитель рядом"},
     tileGo:  {en:"▶ Start", nl:"▶ Start", pl:"▶ Zacznij", ru:"▶ Начать"}
   };
   var NAMES = {
@@ -241,9 +243,16 @@
       ".gchk input{flex:none;width:24px;height:24px;margin:0;accent-color:#1E8E52}" +
       ".tbig[disabled].gen{cursor:default;opacity:.45}" +
       ".toff{display:block;margin:10px 0 0;border:0;background:none;padding:6px 0;font:600 .85rem/1.2 'Baloo 2','Nunito',system-ui,sans-serif;color:#5A748C;text-decoration:underline;cursor:pointer;text-align:left}" +
-      ".gcard.ai.locked{filter:grayscale(1)}.gcard.ai.locked .gprev,.gcard.ai.locked .titles{opacity:.6}" +
-      ".gcard.ai.locked .gfoot{flex-wrap:wrap}.gcard.ai.locked .titles{flex:1 1 100%}" +
-      ".gcard.ai.locked .gplay{margin-left:0;background:#5A748C;display:inline-flex;align-items:center;gap:6px}" +
+      // home page: a thin strip under the game cards (AI practice is not one of the games)
+      ".aistrip{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 14px;border:2px dashed #C3D3E0;border-radius:16px;background:#F1F5F9;color:#16324F}" +
+      ".aistrip .aimic{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid #CFDEEA;display:flex;align-items:center;justify-content:center;color:#5A748C}" +
+      ".aistrip.on .aimic{background:#1E8E52;border-color:#1E8E52;color:#fff}" +
+      ".aistrip .aitxt{flex:1 1 auto;min-width:0;font-size:.95rem;font-weight:600;line-height:1.35;color:#5A748C}" +
+      ".aistrip .aitxt b{color:#16324F;font-weight:700}" +
+      ".aistrip .aibtn{flex:none;appearance:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 16px;border-radius:999px;background:#5A748C;color:#fff;font:700 .95rem/1.2 'Baloo 2','Nunito',system-ui,sans-serif;white-space:nowrap}" +
+      ".aistrip.on .aibtn{background:#1E8E52}" +
+      ".aistrip .aibtn:focus-visible{outline:3px solid #FFD76B;outline-offset:3px}" +
+      "@media (max-width:640px){.aistrip{flex-wrap:wrap;gap:10px 12px;padding:12px}.aistrip .aitxt{flex:1 1 0}.aistrip .aibtn{flex:1 1 100%;justify-content:center}}" +
       ".tcur{display:inline-flex;align-items:center;gap:7px;font:700 .95rem/1 'Baloo 2','Nunito',system-ui,sans-serif;color:#fff;background:#1E8E52;" +
       "border:2px solid #1E8E52;border-radius:999px;padding:8px 13px 8px 10px;cursor:pointer;box-shadow:0 2px 0 #14683B;white-space:nowrap}" +
       ".tcur:hover{background:#1A7D48}.tcur:focus-visible{outline:3px solid #FFD76B;outline-offset:2px}.tcur .sc{opacity:.85;font-weight:600}" +
@@ -291,9 +300,6 @@
       ".tback{position:fixed;inset:0;background:rgba(22,50,79,.35);z-index:55;display:none}" +
       "@media (max-width:600px){.tpanel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:88vh;border-radius:24px 24px 0 0;border-bottom:0;padding:16px 16px 22px}" +
       ".tpanel::before{content:'';display:block;width:44px;height:5px;border-radius:3px;background:#CFDEEA;margin:-4px auto 12px}html.t-open .tback{display:block}}" +
-      ".gcard.ai .gprev{gap:6px}.gcard.ai .gspk{background:#1E8E52;color:#fff}" +
-      ".gcard.ai .bub{background:#fff;border:2px solid #D7EBDF;border-radius:12px 12px 12px 4px;padding:6px 9px;font:700 .95rem/1.1 'Noto Sans SC','PingFang SC',sans-serif;color:#16324F;white-space:nowrap}" +
-      ".gcard.ai .bub.me{border-radius:12px 12px 4px 12px;background:#E6F5EC;border-color:#1E8E52;margin-left:auto}" +
       "@media (prefers-reduced-motion:reduce){.tpanel{transition:none}}";
     D.head.appendChild(s);
   }
@@ -533,21 +539,22 @@
   }
 
   // ---------------------------------------------------------------- home: tile at the end of the games section
+  // home page: AI practice is not a game — a thin strip under the game cards (index.html draws #games .ggrid). Off: a button
+  // with a lock, "For parents: turn on" (opens the gate); on: the same strip with a green "Start".
   function tile(redo){
     if(!isHome) return;
-    var g = D.querySelector("#games .gcards");
-    if(!g) return;
-    var old = g.querySelector(".gcard.ai");
+    var box = D.getElementById("games");
+    if(!box || !box.querySelector(".ggrid")) return;
+    var old = box.querySelector(".aistrip");
     if(old && !redo) return;
     if(old) old.parentNode.removeChild(old);
     var on = aiOn();
-    var a = D.createElement("a"); a.className = "gcard ai" + (on ? "" : " locked"); a.href = "#ai";
-    a.innerHTML = '<span class="gprev" aria-hidden="true"><span class="gspk">' + MIC + '</span>' +
-      '<span class="bub">你吃了吗？</span><span class="bub me">吃了！</span></span>' +
-      '<span class="gfoot"><span class="titles"><span class="t">' + esc(T(L.tileT)) + '</span>' +
-      '<span class="s">' + esc(T(L.tileS)) + '</span></span><span class="gplay">' + (on ? esc(T(L.tileGo)) : LOCK + '<span>' + esc(T(G.lockGo)) + '</span>') + '</span></span>';
-    a.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); openAI(); });
-    g.appendChild(a);
+    var d = D.createElement("div"); d.className = "aistrip" + (on ? " on" : " locked"); d.id = "ai";
+    d.innerHTML = '<span class="aimic" aria-hidden="true">' + MIC + '</span>' +
+      '<span class="aitxt"><b>' + esc(T(L.tileT)) + '</b> · ' + esc(T(L.stripS)) + '</span>' +
+      '<button type="button" class="aibtn">' + (on ? esc(T(L.tileGo)) : LOCK + '<span>' + esc(T(G.lockGo)) + '</span>') + '</button>';
+    d.querySelector(".aibtn").addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); openAI(); });
+    box.appendChild(d);
   }
 
   // lesson pages open the panel from their own "AI practice" card (assets/book.js): the same way in as the tile on the home

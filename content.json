@@ -289,124 +289,15 @@
     }
   ],
   "games": {
+    "_note": "Heading and lead of 玩一玩 on the home page. The three game cards (Panda run, Listen and find, Pinyin) and the AI practice strip are drawn by index.html / assets/tutor.js.",
     "zh": "玩一玩",
-    "title": {
-      "en": "Test yourself",
-      "nl": "Test jezelf",
-      "pl": "Sprawdź się",
-      "ru": "Проверь себя"
-    },
+    "title": {"en": "Test yourself", "nl": "Test jezelf", "pl": "Sprawdź się", "ru": "Проверь себя"},
     "sub": {
-      "en": "A running game, listening quizzes and talking practice with AI — always with the words on this site.",
-      "nl": "Een renspel, luisterquizzen en spreekoefening met AI — altijd met de woorden van deze site.",
-      "pl": "Gra w bieganie, quizy ze słuchu i rozmowa z AI — zawsze słowami z tej strony.",
-      "ru": "Игра-бег, викторины на слух и разговор с ИИ — всегда со словами с этого сайта."
-    },
-    "links": [
-      {
-        "title": {
-          "en": "Panda run",
-          "nl": "Pandarun",
-          "pl": "Biegnij, panda!",
-          "ru": "Беги, панда!"
-        },
-        "zh": "熊猫快跑",
-        "sub": {
-          "en": "Pictures · characters · pinyin · countries",
-          "nl": "Plaatjes · karakters · pinyin · landen",
-          "pl": "Obrazki · znaki · pinyin · kraje",
-          "ru": "Картинки · иероглифы · пиньинь · страны"
-        },
-        "href": "play/",
-        "emoji": "🐼",
-        "preview": [
-          "food/img/xi1gua1.png",
-          "food/img/ping2guo3.png",
-          "drinks/img/niu2nai3.png"
-        ]
-      },
-      {
-        "title": {
-          "en": "Listen and find",
-          "nl": "Luister en zoek",
-          "pl": "Posłuchaj i znajdź",
-          "ru": "Послушай и найди"
-        },
-        "zh": "听一听",
-        "sub": {
-          "en": "Hear a word, tap the right one. Pick what to play with:",
-          "nl": "Hoor een woord, tik op het goede. Kies waarmee je speelt:",
-          "pl": "Usłysz słowo, dotknij właściwego. Wybierz, czym gramy:",
-          "ru": "Услышь слово и нажми на нужное. Выбери, с чем играем:"
-        },
-        "preview": [
-          "food/img/mi3fan4.png",
-          "food/img/ping2guo3.png",
-          "food/img/xiang1jiao1.png"
-        ],
-        "choices": [
-          {
-            "title": {
-              "en": "Characters",
-              "nl": "Karakters",
-              "pl": "Znaki",
-              "ru": "Иероглифы"
-            },
-            "href": "words/game/#game"
-          },
-          {
-            "title": {
-              "en": "Food",
-              "nl": "Eten",
-              "pl": "Jedzenie",
-              "ru": "Еда"
-            },
-            "href": "food/#game"
-          },
-          {
-            "title": {
-              "en": "Drinks",
-              "nl": "Drinken",
-              "pl": "Napoje",
-              "ru": "Напитки"
-            },
-            "href": "drinks/#game"
-          }
-        ]
-      },
-      {
-        "title": {
-          "en": "Pinyin",
-          "nl": "Pinyin",
-          "pl": "Pinyin",
-          "ru": "Пиньинь"
-        },
-        "zh": "拼音",
-        "sub": {
-          "en": "Hear it: tones · letters",
-          "nl": "Luister: tonen · letters",
-          "pl": "Słuchaj: tony · litery",
-          "ru": "Слушай: тоны · буквы"
-        },
-        "href": "pinyin/game/#game",
-        "icon": "img/pinyin.png",
-        "emoji": "🔤",
-        "preview": [
-          {
-            "py": "mā",
-            "t": 1
-          },
-          {
-            "py": "má",
-            "t": 2
-          },
-          {
-            "py": "mǎ",
-            "t": 3
-          }
-        ]
-      }
-    ]
+      "en": "Games with the words from this site. Tap and play.",
+      "nl": "Spelletjes met de woorden van deze site. Tik en speel.",
+      "pl": "Gry na słowach z tej strony. Dotknij i graj.",
+      "ru": "Игры со словами с этого сайта. Нажми и играй."
+    }
   },
   "tagline": {
     "en": "Free Mandarin practice for young children: every word with sound, games to review, all checked by a teacher.",
