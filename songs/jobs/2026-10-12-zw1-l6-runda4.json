@@ -1,0 +1,74 @@
+{
+  "note": "Round 4 (Dave, 12.10, 18:43): Lyria out (刘老师: version A is incorrect). MiniMax only, many tries. One factor changed: LYRICS — three texts, each >=70% lesson-6 characters, <=30% from earlier lessons of 《中文》 1 (checked by HeHeChinese/03-materialy/piosenki/sprawdz_tekst.py): rodzina (爸爸 妈妈 弟弟, -a rhyme with 西瓜), zwierzeta (山羊 小鸟 小鱼), nihao (你好, 你们/我们). Prompt and settings = M (round 3); per text: M's seed 1577481790 + 2 random seeds.",
+  "items": [
+    {
+      "model": "fal:minimax/music-3",
+      "duration": 60,
+      "guidance_scale": 2.5,
+      "num_inference_steps": 50,
+      "style": "Happy Chinese nursery song for kindergarten children: a simple, catchy major-key pentatonic melody that a five-year-old can sing back after one listen, bouncy rhythm, repetitive sing-along chorus. Clear, sweet young female voice, standard Mandarin, very clear diction, moderate tempo 105 BPM. Ukulele, glockenspiel, xylophone, soft hand claps, light drums. Bright, cute and cheerful, like the theme of a children's TV show. No rap, no experimental sounds, no long intro. The chorus is the hook: short, bouncy, repeated, easy to shout along with.",
+      "fal_prompt": "Happy Chinese nursery song for kindergarten children: a simple, catchy major-key pentatonic melody that a five-year-old can sing back after one listen, bouncy rhythm, repetitive sing-along chorus. Clear, sweet young female voice, standard Mandarin, very clear diction, moderate tempo 105 BPM. Ukulele, glockenspiel, xylophone, soft hand claps, light drums. Bright, cute and cheerful, like the theme of a children's TV show. No rap, no experimental sounds, no long intro. The chorus is the hook: short, bouncy, repeated, easy to shout along with.",
+      "lyrics": "[Chorus]\n吃，吃，吃！你吃什么？\n吃，吃，吃！我吃西瓜！\n\n[Verse]\n爸爸，爸爸，你吃什么？\n爸爸吃西瓜，爸爸吃西瓜。\n妈妈，妈妈，你吃什么？\n妈妈吃苹果，妈妈吃苹果。\n弟弟，弟弟，你吃什么？\n弟弟吃包子，弟弟吃包子。\n\n[Chorus]\n吃，吃，吃！你吃什么？\n吃，吃，吃！我吃西瓜！",
+      "id": "r4-rodzina-m",
+      "n": 1,
+      "seed": 1577481790
+    },
+    {
+      "model": "fal:minimax/music-3",
+      "duration": 60,
+      "guidance_scale": 2.5,
+      "num_inference_steps": 50,
+      "style": "Happy Chinese nursery song for kindergarten children: a simple, catchy major-key pentatonic melody that a five-year-old can sing back after one listen, bouncy rhythm, repetitive sing-along chorus. Clear, sweet young female voice, standard Mandarin, very clear diction, moderate tempo 105 BPM. Ukulele, glockenspiel, xylophone, soft hand claps, light drums. Bright, cute and cheerful, like the theme of a children's TV show. No rap, no experimental sounds, no long intro. The chorus is the hook: short, bouncy, repeated, easy to shout along with.",
+      "fal_prompt": "Happy Chinese nursery song for kindergarten children: a simple, catchy major-key pentatonic melody that a five-year-old can sing back after one listen, bouncy rhythm, repetitive sing-along chorus. Clear, sweet young female voice, standard Mandarin, very clear diction, moderate tempo 105 BPM. Ukulele, glockenspiel, xylophone, soft hand claps, light drums. Bright, cute and cheerful, like the theme of a children's TV show. No rap, no experimental sounds, no long intro. The chorus is the hook: short, bouncy, repeated, easy to shout along with.",
+      "lyrics": "[Chorus]\n吃，吃，吃！你吃什么？\n吃，吃，吃！我吃西瓜！\n\n[Verse]\n爸爸，爸爸，你吃什么？\n爸爸吃西瓜，爸爸吃西瓜。\n妈妈，妈妈，你吃什么？\n妈妈吃苹果，妈妈吃苹果。\n弟弟，弟弟，你吃什么？\n弟弟吃包子，弟弟吃包子。\n\n[Chorus]\n吃，吃，吃！你吃什么？\n吃，吃，吃！我吃西瓜！",
+      "id": "r4-rodzina",
+      "n": 2
+    },
+    {
+      "model": "fal:minimax/music-3",
+      "duration": 60,
+      "guidance_scale": 2.5,
+      "num_inference_steps": 50,
+      "style": "Happy Chinese nursery song for kindergarten children: a simple, catchy major-key pentatonic melody that a five-year-old can sing back after one listen, bouncy rhythm, repetitive sing-along chorus. Clear, sweet young female voice, standard Mandarin, very clear diction, moderate tempo 105 BPM. Ukulele, glockenspiel, xylophone, soft hand claps, light drums. Bright, cute and cheerful, like the theme of a children's TV show. No rap, no experimental sounds, no long intro. The chorus is the hook: short, bouncy, repeated, easy to shout along with.",
+      "fal_prompt": "Happy Chinese nursery song for kindergarten children: a simple, catchy major-key pentatonic melody that a five-year-old can sing back after one listen, bouncy rhythm, repetitive sing-along chorus. Clear, sweet young female voice, standard Mandarin, very clear diction, moderate tempo 105 BPM. Ukulele, glockenspiel, xylophone, soft hand claps, light drums. Bright, cute and cheerful, like the theme of a children's TV show. No rap, no experimental sounds, no long intro. The chorus is the hook: short, bouncy, repeated, easy to shout along with.",
+      "lyrics": "[Chorus]\n吃，吃，吃！你吃什么？\n吃，吃，吃！我吃苹果！\n\n[Verse]\n山羊，山羊，你吃什么？\n山羊吃生菜，山羊吃生菜。\n小鸟，小鸟，你吃什么？\n小鸟吃西瓜，小鸟吃西瓜。\n小鱼，小鱼，你吃什么？\n小鱼吃包子，小鱼吃包子。\n\n[Chorus]\n吃，吃，吃！你吃什么？\n吃，吃，吃！我吃苹果！",
+      "id": "r4-zwierzeta-m",
+      "n": 1,
+      "seed": 1577481790
+    },
+    {
+      "model": "fal:minimax/music-3",
+      "duration": 60,
+      "guidance_scale": 2.5,
+      "num_inference_steps": 50,
+      "style": "Happy Chinese nursery song for kindergarten children: a simple, catchy major-key pentatonic melody that a five-year-old can sing back after one listen, bouncy rhythm, repetitive sing-along chorus. Clear, sweet young female voice, standard Mandarin, very clear diction, moderate tempo 105 BPM. Ukulele, glockenspiel, xylophone, soft hand claps, light drums. Bright, cute and cheerful, like the theme of a children's TV show. No rap, no experimental sounds, no long intro. The chorus is the hook: short, bouncy, repeated, easy to shout along with.",
+      "fal_prompt": "Happy Chinese nursery song for kindergarten children: a simple, catchy major-key pentatonic melody that a five-year-old can sing back after one listen, bouncy rhythm, repetitive sing-along chorus. Clear, sweet young female voice, standard Mandarin, very clear diction, moderate tempo 105 BPM. Ukulele, glockenspiel, xylophone, soft hand claps, light drums. Bright, cute and cheerful, like the theme of a children's TV show. No rap, no experimental sounds, no long intro. The chorus is the hook: short, bouncy, repeated, easy to shout along with.",
+      "lyrics": "[Chorus]\n吃，吃，吃！你吃什么？\n吃，吃，吃！我吃苹果！\n\n[Verse]\n山羊，山羊，你吃什么？\n山羊吃生菜，山羊吃生菜。\n小鸟，小鸟，你吃什么？\n小鸟吃西瓜，小鸟吃西瓜。\n小鱼，小鱼，你吃什么？\n小鱼吃包子，小鱼吃包子。\n\n[Chorus]\n吃，吃，吃！你吃什么？\n吃，吃，吃！我吃苹果！",
+      "id": "r4-zwierzeta",
+      "n": 2
+    },
+    {
+      "model": "fal:minimax/music-3",
+      "duration": 60,
+      "guidance_scale": 2.5,
+      "num_inference_steps": 50,
+      "style": "Happy Chinese nursery song for kindergarten children: a simple, catchy major-key pentatonic melody that a five-year-old can sing back after one listen, bouncy rhythm, repetitive sing-along chorus. Clear, sweet young female voice, standard Mandarin, very clear diction, moderate tempo 105 BPM. Ukulele, glockenspiel, xylophone, soft hand claps, light drums. Bright, cute and cheerful, like the theme of a children's TV show. No rap, no experimental sounds, no long intro. The chorus is the hook: short, bouncy, repeated, easy to shout along with.",
+      "fal_prompt": "Happy Chinese nursery song for kindergarten children: a simple, catchy major-key pentatonic melody that a five-year-old can sing back after one listen, bouncy rhythm, repetitive sing-along chorus. Clear, sweet young female voice, standard Mandarin, very clear diction, moderate tempo 105 BPM. Ukulele, glockenspiel, xylophone, soft hand claps, light drums. Bright, cute and cheerful, like the theme of a children's TV show. No rap, no experimental sounds, no long intro. The chorus is the hook: short, bouncy, repeated, easy to shout along with.",
+      "lyrics": "[Verse]\n你好！你好！你吃什么？\n我吃苹果，苹果，苹果！\n你好！你好！你吃什么？\n我吃西瓜，西瓜，西瓜！\n\n[Chorus]\n吃，吃，吃！包子，生菜！\n吃，吃，吃！苹果，西瓜！\n\n[Verse]\n你们吃什么？我们吃包子！\n你们吃什么？我们吃生菜！\n\n[Chorus]\n吃，吃，吃！包子，生菜！\n吃，吃，吃！苹果，西瓜！",
+      "id": "r4-nihao-m",
+      "n": 1,
+      "seed": 1577481790
+    },
+    {
+      "model": "fal:minimax/music-3",
+      "duration": 60,
+      "guidance_scale": 2.5,
+      "num_inference_steps": 50,
+      "style": "Happy Chinese nursery song for kindergarten children: a simple, catchy major-key pentatonic melody that a five-year-old can sing back after one listen, bouncy rhythm, repetitive sing-along chorus. Clear, sweet young female voice, standard Mandarin, very clear diction, moderate tempo 105 BPM. Ukulele, glockenspiel, xylophone, soft hand claps, light drums. Bright, cute and cheerful, like the theme of a children's TV show. No rap, no experimental sounds, no long intro. The chorus is the hook: short, bouncy, repeated, easy to shout along with.",
+      "fal_prompt": "Happy Chinese nursery song for kindergarten children: a simple, catchy major-key pentatonic melody that a five-year-old can sing back after one listen, bouncy rhythm, repetitive sing-along chorus. Clear, sweet young female voice, standard Mandarin, very clear diction, moderate tempo 105 BPM. Ukulele, glockenspiel, xylophone, soft hand claps, light drums. Bright, cute and cheerful, like the theme of a children's TV show. No rap, no experimental sounds, no long intro. The chorus is the hook: short, bouncy, repeated, easy to shout along with.",
+      "lyrics": "[Verse]\n你好！你好！你吃什么？\n我吃苹果，苹果，苹果！\n你好！你好！你吃什么？\n我吃西瓜，西瓜，西瓜！\n\n[Chorus]\n吃，吃，吃！包子，生菜！\n吃，吃，吃！苹果，西瓜！\n\n[Verse]\n你们吃什么？我们吃包子！\n你们吃什么？我们吃生菜！\n\n[Chorus]\n吃，吃，吃！包子，生菜！\n吃，吃，吃！苹果，西瓜！",
+      "id": "r4-nihao",
+      "n": 2
+    }
+  ]
+}
