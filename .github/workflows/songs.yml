@@ -30,7 +30,7 @@ jobs:
       - name: Check (Whisper transcript vs lyrics)
         continue-on-error: true
         run: |
-          pip install -q faster-whisper > songs/out/check-log.txt 2>&1 || true
+          pip install -q faster-whisper imageio-ffmpeg > songs/out/check-log.txt 2>&1 || true
           python3 tools/song_check.py >> songs/out/check-log.txt 2>&1 || true
           tail -40 songs/out/check-log.txt
       - name: Commit results
