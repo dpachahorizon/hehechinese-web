@@ -88,6 +88,9 @@ def fal_generate(app, it, log):
     """fal.ai queue: submit, poll, fetch result, download the audio. Returns (bytes, ext)."""
     lyrics = "\n".join(l.strip().lower() if l.strip().startswith("[") else l for l in it["lyrics"].split("\n"))
     body = {"prompt": it.get("fal_prompt", it["style"])[:2000], "lyrics": lyrics, "duration": it.get("duration", 70)}
+    for k in ("guidance_scale", "num_inference_steps", "seed"):   # optional model knobs, passed through as given
+        if k in it:
+            body[k] = it[k]
     sub = fal_req("POST", f"{FAL}/{app}", body)
     log.write(json.dumps(shrink(sub), ensure_ascii=False)[:2000] + "\n")
     t0 = time.time()

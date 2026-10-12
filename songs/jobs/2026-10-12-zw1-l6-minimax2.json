@@ -1,0 +1,38 @@
+{
+  "note": "MiniMax Music 3 (fal.ai), round 2 (Dave, 12.10): C and D sang every word right but the melody was too artsy. Three style prompts aimed at a catchy nursery-song melody (Chinese prompt, English prompt, female lead + children's choir), guidance 2.5, 50 steps, 2 takes each. Same lesson-6 lyrics.",
+  "items": [
+    {
+      "id": "zw1-l6-mm-cn",
+      "model": "fal:minimax/music-3",
+      "n": 2,
+      "duration": 70,
+      "guidance_scale": 2.5,
+      "num_inference_steps": 50,
+      "style": "A cheerful children's clapping chant (拍手歌 / 童谣) for young learners of Mandarin Chinese, about 60 seconds long. Standard Mandarin (Putonghua) pronunciation, every word sung slowly and very clearly by a warm, friendly young female voice. Speech-like melody that stays close to the natural spoken tones, one syllable per beat, call-and-response: a question line and an answer line. Ukulele, light percussion and hand claps, 100 BPM, bright and playful, nothing scary. Sing the lyrics exactly as written, in Mandarin Chinese, with no extra words and no English.",
+      "fal_prompt": "欢快的中文儿歌，幼儿园儿歌风格，适合4到7岁的小朋友跟着唱。大调，五声音阶，旋律简单、好听、好记，每一句都有清楚的旋律，副歌重复、朗朗上口。清亮温柔的年轻女声，标准普通话，吐字非常清楚，唱得慢一点。伴奏：尤克里里、钟琴、木琴、轻快的拍手和小鼓，110 BPM。明亮、可爱、活泼。不要说唱，不要实验性的声音，不要很长的前奏。",
+      "lyrics": "[Verse]\n你吃什么？你吃什么？\n我吃苹果，我吃苹果。\n你吃什么？你吃什么？\n我吃西瓜，我吃西瓜。\n\n[Chorus]\n吃，吃，吃！苹果，西瓜，包子！\n吃，吃，吃！生菜，包子，苹果！\n\n[Verse]\n你吃什么？我吃包子。\n你吃什么？我吃生菜。\n\n[Chorus]\n吃，吃，吃！苹果，西瓜，包子！\n吃，吃，吃！生菜，包子，苹果！\n\n[Outro]\n你吃什么？我吃苹果！"
+    },
+    {
+      "id": "zw1-l6-mm-en",
+      "model": "fal:minimax/music-3",
+      "n": 2,
+      "duration": 70,
+      "guidance_scale": 2.5,
+      "num_inference_steps": 50,
+      "style": "A cheerful children's clapping chant (拍手歌 / 童谣) for young learners of Mandarin Chinese, about 60 seconds long. Standard Mandarin (Putonghua) pronunciation, every word sung slowly and very clearly by a warm, friendly young female voice. Speech-like melody that stays close to the natural spoken tones, one syllable per beat, call-and-response: a question line and an answer line. Ukulele, light percussion and hand claps, 100 BPM, bright and playful, nothing scary. Sing the lyrics exactly as written, in Mandarin Chinese, with no extra words and no English.",
+      "fal_prompt": "Happy Chinese nursery song for kindergarten children: a simple, catchy major-key pentatonic melody that a five-year-old can sing back after one listen, bouncy rhythm, repetitive sing-along chorus. Clear, sweet young female voice, standard Mandarin, very clear diction, moderate tempo 105 BPM. Ukulele, glockenspiel, xylophone, soft hand claps, light drums. Bright, cute and cheerful, like the theme of a children's TV show. No rap, no experimental sounds, no long intro.",
+      "lyrics": "[Verse]\n你吃什么？你吃什么？\n我吃苹果，我吃苹果。\n你吃什么？你吃什么？\n我吃西瓜，我吃西瓜。\n\n[Chorus]\n吃，吃，吃！苹果，西瓜，包子！\n吃，吃，吃！生菜，包子，苹果！\n\n[Verse]\n你吃什么？我吃包子。\n你吃什么？我吃生菜。\n\n[Chorus]\n吃，吃，吃！苹果，西瓜，包子！\n吃，吃，吃！生菜，包子，苹果！\n\n[Outro]\n你吃什么？我吃苹果！"
+    },
+    {
+      "id": "zw1-l6-mm-choir",
+      "model": "fal:minimax/music-3",
+      "n": 2,
+      "duration": 70,
+      "guidance_scale": 2.5,
+      "num_inference_steps": 50,
+      "style": "A cheerful children's clapping chant (拍手歌 / 童谣) for young learners of Mandarin Chinese, about 60 seconds long. Standard Mandarin (Putonghua) pronunciation, every word sung slowly and very clearly by a warm, friendly young female voice. Speech-like melody that stays close to the natural spoken tones, one syllable per beat, call-and-response: a question line and an answer line. Ukulele, light percussion and hand claps, 100 BPM, bright and playful, nothing scary. Sing the lyrics exactly as written, in Mandarin Chinese, with no extra words and no English.",
+      "fal_prompt": "欢快的中文儿歌，幼儿园儿歌风格。大调，五声音阶，旋律简单好记，副歌重复、朗朗上口。主歌由清亮温柔的年轻女声领唱，副歌加入可爱的童声合唱一起唱。标准普通话，吐字非常清楚。伴奏：尤克里里、钟琴、拍手、轻快的小鼓，108 BPM。明亮、温暖、活泼。不要说唱，不要很长的前奏。",
+      "lyrics": "[Verse]\n你吃什么？你吃什么？\n我吃苹果，我吃苹果。\n你吃什么？你吃什么？\n我吃西瓜，我吃西瓜。\n\n[Chorus]\n吃，吃，吃！苹果，西瓜，包子！\n吃，吃，吃！生菜，包子，苹果！\n\n[Verse]\n你吃什么？我吃包子。\n你吃什么？我吃生菜。\n\n[Chorus]\n吃，吃，吃！苹果，西瓜，包子！\n吃，吃，吃！生菜，包子，苹果！\n\n[Outro]\n你吃什么？我吃苹果！"
+    }
+  ]
+}
