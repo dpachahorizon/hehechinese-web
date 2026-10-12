@@ -26,7 +26,8 @@ jobs:
       - name: Generate
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          FAL_KEY: ${{ secrets.FAL_KEY }}
+          # the fal.ai key: the secret is called CLAUDECODE in this repository (Dave, 12 Oct 2026); FAL_KEY wins if it is ever added
+          FAL_KEY: ${{ secrets.FAL_KEY || secrets.CLAUDECODE }}
         run: python3 tools/song.py
       - name: Check (Whisper transcript vs lyrics)
         continue-on-error: true
