@@ -120,9 +120,16 @@ Order: `?lang=nl` in the link → the visitor's last choice → phone language �
 
 ## Report a problem or idea (form) — and fonts
 
-Every page gets, at the very bottom, one small grey line — "We show the lesson words, not pages from the books, and we are
-not connected to the publishers." — and under it two small links: **"Report a problem or idea"** and "What we measure"
-(/privacy/). All three are added by `assets/lang.js` (not on the tiles). Book and lesson pages keep only a shorter note of
+**The foot of every page** is drawn by `assets/lang.js` (`.hh-foot`):
+
+- every page but the home page: a centred row of three pills — **"Report a problem or idea"** (dark, with an envelope; the
+  one that stands out), "Privacy" (/privacy/) and "Settings" (`/#ustawienia`) — and under it one small grey line: "We show the
+  lesson words, not pages from the books, and we are not connected to the publishers. · Credits". On a phone the first pill
+  has a row of its own. Icons are small inline SVGs, no emoji.
+- the home page: only the thin line, "**héhéChinese** · We show the lesson words … · Credits", under the section
+  家长 · For parents (which already holds the settings, "Write to us" and privacy).
+
+The old "Made by a dad … · Credits" line of the home page is gone (the dad's message lives in the banner). Book and lesson pages keep only a shorter note of
 their own (`.nobook`: "Only the word list of the book is here — with our own pictures and recordings"). The first opens one box with three kinds (three pills at the top; field `rodzaj`):
 
 - `tlumaczenie` — a better translation: the words and texts of that page in the current language; a parent picks one and
@@ -134,7 +141,8 @@ their own (`.nobook`: "Only the word list of the book is here — with our own p
 Page and language are added automatically. Everything goes to **Netlify Forms**, form `tlumaczenie` (fields: rodzaj, page,
 lang, item, current, suggestion, who, book, message, email) — one form, so the history stays together. Netlify only registers
 forms it finds in static HTML, so a hidden twin of the form sits at the bottom of `index.html` — keep its field names in sync
-with lang.js. The old form `ksiazka` is no longer used; its hidden definition stays in `index.html` so that old submissions
+with lang.js. Rybbit: `feedback_open {rodzaj, from}` when the box opens (`from` = "home" for the tiles of "Write to us" and
+"Your book is not here?", "footer" for the pill). The old form `ksiazka` is no longer used; its hidden definition stays in `index.html` so that old submissions
 remain visible in Netlify. Needs, once, in the Netlify panel: Forms → enable form detection, and Forms → notifications →
 e-mail. Rybbit: `feedback_send {rodzaj}` for every submission, and `translation_fix` as before for a translation.
 
@@ -197,7 +205,7 @@ itself happens in the parent's own account in those apps, not on this site.
 
 - **Off:** no green "AI practice" button in the top bar on any page (this replaces the 10 Oct rule "a green button on every
   page"). The strip under the game cards on the home page has a button with a lock, "For parents: turn on" (NL Voor ouders:
-  aanzetten, PL Dla rodziców: włącz, RU Для родителей: включить). That button, `/#ai` and the switch in 手机上 all open the gate,
+  aanzetten, PL Dla rodziców: włącz, RU Для родителей: включить). That button, `/#ai` and the switch in "On this phone" (家长 · For parents) all open the gate,
   never the panel.
 - **Gate:** "For grown-ups" + a multiplication asked in words in the page language — "What is thirteen times seven?"
   (random 12–19 × 3–9; EN times, NL keer, PL razy, RU умножить на; number words in `NUM`). The field has `inputmode="numeric"`.
@@ -207,7 +215,7 @@ itself happens in the parent's own account in those apps, not on this site.
   make mistakes — stay next to your child; those apps are meant for adults, the site only hands over a practice), a checkbox
   "I am a parent or guardian and I will stay next to the child", and "Turn on on this device", enabled only when the box is ticked.
 - **On:** the bar button and the strip (green "▶ Start") work as before, with no gate on later visits. The panel ends with "Turn off AI practice
-  on this device"; the same switch is the last block of 手机上 on the home page (`assets/app.js` draws the section and asks
+  on this device"; the same switch is the last row of "On this phone" on the home page (`assets/app.js` draws the list and asks
   `HH.aiBlock()` for the block, `HH.aiAct()` handles its buttons, `HH.appRedraw()` redraws after a change — that section is
   therefore shown on every device now, also where there is nothing to install).
 - Every way into the panel goes through `openAI()` / `setOpen(true)`, and `setOpen` itself sends a device that is off to the
@@ -216,8 +224,7 @@ itself happens in the parent's own account in those apps, not on this site.
   tile. The card carries both labels (`.gplay.go` = ▶ Start, `.gplay.lock` = lock + "For parents: turn on", written by
   `build-books.py`); `assets/book.css` shows one of them depending on the class `ai-on` that tutor.js keeps on `<html>`.
   Without that class (also when tutor.js has not loaded) the card is locked.
-- **关于 on the home page** has the tile "AI only if a parent turns it on" (NL AI alleen als een ouder het aanzet, PL AI tylko
-  za zgodą rodzica, RU ИИ — только с согласия родителя).
+- **家长 · For parents on the home page** says it once more in its Privacy card: "AI only if a parent turns it on".
 - Rybbit: `ai_gate` (gate shown), `ai_on`, `ai_off`; `tutor_open`, `tutor_copy`, `tutor_app` as before.
 - Test: `HeHeChinese/05-serwis-www/push/testy/test-ai-bramka.mjs` (clean device in 4 languages, gate, lock, consent, on / off,
   no storage, WeChat user agent; `LESSON=/books/zhongwen-1/l6/` adds the lesson card, `PAGES=…` sets the pages).
@@ -242,19 +249,19 @@ page, only on hehechinese.com (not in previews): `<script src="/stats/script.js"
 - Cost on Netlify (credit plan: 20 credits per GB, 2 credits per 10,000 requests): one session ≈ 20 requests and 10–50 KB,
   so 1,000 sessions ≈ 4–5 credits. October 2026 traffic (about 115 sessions a month) ≈ half a credit a month.
 - Pinyin card changes count as page views (SPA navigation). Custom events go through `HH.track()`: `game_start`, `game_done`,
-  `book_pick`, `book_continue`, `book_next`, `game_pick`, `feedback_send`, `print_pdf`, `write_try`, `words_mode`, `tutor_open`,
+  `book_pick`, `book_continue`, `book_next`, `game_pick`, `feedback_open`, `feedback_send`, `settings_toggle`, `print_pdf`, `write_try`, `words_mode`, `tutor_open`,
   `tutor_copy`, `tutor_app`, `ai_gate`, `ai_on`, `ai_off`, `translation_fix`, `app_install`, banner and push events.
-- What we measure is written down for parents on **/privacy/** — keep that page true when an event or a setting is added.
+- What the site measures is written down for parents on **/privacy/** — keep that page true when an event or a setting is added.
 
-## What we measure (/privacy/)
+## Privacy (/privacy/) — until 12 Oct 2026 the page was called "What we measure"
 
 `privacy/index.html` is written by `HeHeChinese/05-serwis-www/build-privacy.py` (texts in EN / NL / PL / RU live there, with
 the date of the last change — change the date with the text). Plain language: no cookies, no ads, no accounts; visit
 statistics (Rybbit: visits and events, no IP stored, device = hash of address and browser, no screen recording, page errors,
 servers in Germany per rybbit.com/security); what stays on the phone (language, chosen books and opened lessons, read
 messages, the AI practice switch); notifications (only a link to /credits/#push); the form; AI practice; fonts from our own
-server; contact through the form at the bottom of every page. The link "What we measure" stands at the bottom of every page,
-next to "Report a problem or idea" — both are added by `assets/lang.js`.
+server; contact through the form at the bottom of every page. The pill "Privacy" stands at the foot of every page, next to "Report a problem or idea" and "Settings"; the home page links to
+it from the Privacy card of 家长 · For parents.
 
 ## Hub header and hero (8 October 2026)
 
@@ -267,6 +274,35 @@ on top of the picture, sky cropped from the top (`aspect-ratio:2.15/1`, `object-
 Picture: NightCafe, Nano Banana 2, 16:9 — source JPG and `make-hero.py` in
 `../HeHeChinese/05-serwis-www/hero/`. A new picture = new number (`hero-kids-2`), never overwrite.
 
+## 家长 · For parents (home page) — settings, "Write to us", privacy (12 October 2026)
+
+The last section of the home page before the foot, `id="ustawienia"` (the "Settings" pill of every other page lands here).
+It replaces 关于 (About) and 手机上 (On your phone); the About tiles are gone.
+
+- **Lead**: first sentence bold — "Parents and teachers shape this site. One note from a teacher got the spinach picture
+  replaced; one message from a parent made AI practice parent-only. Tell us what to fix or what's missing – we read every
+  message." "spinach" links to the spinach card of the Food page (`food/#w-bo1cai4`: theme.js brings the tile of a word into
+  view and marks it for `#w-<key>`).
+- **Three white cards** (computer `1.1fr 1fr 1fr`, phone one under the other), each with a small Fluent Emoji icon in a
+  coloured square (`img/e/gear.svg`, `envelope.svg`, `check-mark-button.svg`; the tiles use `pencil`, `books`, `light-bulb`).
+  1. **On this phone** (`#hh-app`, list `#hh-set` drawn by `assets/app.js`) — rows like a phone's settings: name + grey
+     note on the left, the state on the right.
+     - Language of the site — the current one + "Change" (opens the switch in the top bar: `HH.langOpen`).
+     - Icon on the screen ("opens like an app") — "Add" (Chromium: the install prompt; iPhone, Android without a prompt and
+       in-app browsers: the instruction opens under the row) or "✓ added". Not shown on a computer without an install prompt.
+     - Notifications ("rarely, before a lesson") — a switch; the push logic is unchanged. iPhone without the icon: switch
+       disabled, "add the icon first"; inside WeChat or another app: "open in the browser"; blocked / old iOS: disabled with
+       the reason. "More" (what we keep for notifications, /credits/#push) stays under the row.
+     - AI practice ("only if a parent turns it on") — lock + switch; on = the parent gate, off = at once.
+     No new data: every state comes from the existing logic of app.js / tutor.js (`HH.aiState`, `HH.aiAct`).
+  2. **Write to us** — three large warm tiles: "Translation mistake", "My book is missing", "An idea or a problem"; each opens
+     the box "Report a problem or idea" on its kind (`HH.feedback(kind, "home")`).
+  3. **Privacy** — four lines with green ticks (no cookies, ads or accounts · we do not store your IP address · settings stay
+     on your phone · AI only if a parent turns it on) and the link "All about privacy ›" to /privacy/.
+- Rybbit: `settings_toggle {what: "push" | "ai", on}` on the switches, `feedback_open {rodzaj, from}`.
+- The iPhone tip (from the second visit) is unchanged; "Show me how" now opens the instruction in the list.
+- Test: `HeHeChinese/05-serwis-www/push/testy/test-app.mjs` (every phone / browser / state of the list).
+
 ## On the phone: home-screen app + notifications (PWA, October 2026)
 
 ```
@@ -275,7 +311,7 @@ icons/                 hh-192/512 (any), hh-maskable-192/512, hh-badge-96 — fr
 sw.js                  service worker at the root: offline page for navigations only (audio/pictures untouched,
                        Safari plays audio with Range requests), push, notificationclick, pushsubscriptionchange
 assets/app.js          loaded by lang.js on every page: environment detection, SW, install flows, push;
-                       the visible part only on the home page (#hh-app "手机上 · On your phone" + iPhone tip)
+                       the visible part only on the home page (#hh-app = "On this phone" in 家长 · For parents + iPhone tip)
 netlify/functions/     push.mjs  GET /api/push/key · POST/DELETE /api/push/subscribe
                        push-send.mjs  POST /api/push/send (Bearer PUSH_ADMIN_TOKEN)
 netlify/lib/           push-store.mjs: Netlify Blobs store, endpoint allow-list, validation
@@ -405,7 +441,7 @@ teach are copied, by build-books.py, from `../HeHeChinese/03-materialy/ksiazki/s
 with covers, from `books/shelf.js`; a phone that already chose a book sees **我的课本 · Your books**, one card per book —
 localStorage `hh-books`, see below) → this week's theme next to **新 · New on the site** (`content.json → news`:
 date, title, sub, href, `new`) → 随时练 topics (`items`) → 玩一玩 (`games`) → **课本 · Lesson by lesson** (every lesson as a chip) →
-关于 About → 手机上 (assets/app.js) → **打印 · Print at home** (`content.json → print`; PDFs and thumbnails in `/print/`) → footer.
+家长 · For parents (settings, "Write to us", privacy; replaced 关于 and 手机上 on 12 Oct) → **打印 · Print at home** (`content.json → print`; PDFs and thumbnails in `/print/`) → footer.
 
 - Theme of the week: `themes[].since` = the day the teacher picked it. 14 days later the frame takes a theme by rotation, says
   "Picked for this week" and hides the homework, until somebody sets a new `since`.
@@ -472,7 +508,7 @@ Lesson template, second pass (11 Oct 2026). Order: 词语 words → 说一说 �
 
 Home: banner (message from a dad) → 找课本 / 我的课本 (books that work; "back to your lesson") → 随时练 topics (`content.json → items`,
 in order: food, drinks, review, characters, pinyin, countries; `print: true` adds the small "PDF" mark) → 玩一玩 (`games.links`;
-a link with `choices` is one card with several buttons — "Listen and find": characters / food / drinks) → 关于 → 手机上 → footer.
+a link with `choices` is one card with several buttons — "Listen and find": characters / food / drinks) → 家长 · For parents → the foot.
 There is no week frame, no "New on the site", no shelf and no print section on the home page any more (`themes`, `news`, `print`
 in content.json are unused). `#theme` is kept as an empty anchor for old links and for the iPhone tip of app.js.
 

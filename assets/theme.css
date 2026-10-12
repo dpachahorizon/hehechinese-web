@@ -247,3 +247,5 @@ details.whole[open] > summary{margin-bottom:12px;background:var(--ink);border-co
 .tile.fn .pic{display:none}
 .tile.fn .hanzi{font-size:2.7rem;margin-top:auto}
 .tile.fn .hanzi .t1{color:var(--t1)}.tile.fn .hanzi .t2{color:var(--t2)}.tile.fn .hanzi .t3{color:var(--t3)}.tile.fn .hanzi .t4{color:var(--t4)}.tile.fn .hanzi .t0{color:var(--t0)}
+/* a tile reached by a link to one word (#w-<key>, theme.js) */
+.tile.hl{outline:3px solid var(--glow);outline-offset:3px}

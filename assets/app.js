@@ -3,8 +3,9 @@
      - registers the service worker (/sw.js),
      - remembers visits / a finished game (for the iPhone tip) and that the app runs from the icon,
      - keeps an existing push subscription in step with the server (new endpoint, language switch).
-   The visible part lives only on the home page: the section #hh-app (one place, four states) and,
-   on iPhone Safari after some use, a small dismissible tip above the theme.
+   The visible part lives only on the home page: the card "On this phone" of the section 家长 · For parents (#hh-app: a list of
+   settings like the one of a phone — language, icon on the screen, notifications, AI practice) and, on iPhone Safari after
+   some use, a small dismissible tip above the theme. No new data: every state comes from the logic below and assets/tutor.js.
 
    Two install mechanisms, never one shared "Install" button:
      Android / Chromium  beforeinstallprompt (caught early in lang.js as HH._bip) → our button → prompt()
@@ -218,7 +219,6 @@
   /* ---------- 6. Texts (EN · NL · PL · RU; WeChat lines also in Chinese) ---------- */
   var SHARE = '<svg class="hh-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
   var X = {
-    sec:      {en:"On your phone", nl:"Op je telefoon", pl:"Na telefonie", ru:"На телефоне"},
     leadIos:  {en:"Put héhéChinese on your Home Screen: it opens like an app, full screen, with its own icon.",
                nl:"Zet héhéChinese op je beginscherm: het opent als een app, schermvullend, met een eigen icoon.",
                pl:"Dodaj héhéChinese do ekranu początkowego: otworzy się jak aplikacja, na całym ekranie, z własną ikoną.",
@@ -227,7 +227,6 @@
                nl:"Zet héhéChinese op je startscherm: het opent als een app, schermvullend, met een eigen icoon.",
                pl:"Dodaj héhéChinese do ekranu głównego: otworzy się jak aplikacja, na całym ekranie, z własną ikoną.",
                ru:"Добавьте héhéChinese на главный экран: сайт откроется как приложение, на весь экран, со своей иконкой."},
-    install:  {en:"Install the app", nl:"App installeren", pl:"Zainstaluj aplikację", ru:"Установить приложение"},
     andMenu:  {en:"In Chrome: tap ⋮ (top right) → “Install app” or “Add to Home screen”.",
                nl:"In Chrome: tik op ⋮ (rechtsboven) → ‘App installeren’ of ‘Toevoegen aan startscherm’.",
                pl:"W Chrome: stuknij ⋮ (prawy górny róg) → „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.",
@@ -236,11 +235,6 @@
                nl:"Kies in het menu van je browser ‘Toevoegen aan startscherm’ (soms ‘Pagina toevoegen aan’ → ‘Startscherm’).",
                pl:"W menu przeglądarki wybierz „Dodaj do ekranu głównego” (czasem „Dodaj stronę do” → „Ekran główny”).",
                ru:"В меню браузера выберите «Добавить на главный экран» (иногда «Добавить страницу» → «Главный экран»)."},
-    installedTab: {en:"The app is installed: open héhéChinese from your home screen.",
-               nl:"De app is geïnstalleerd: open héhéChinese vanaf je startscherm.",
-               pl:"Aplikacja jest zainstalowana: otwórz héhéChinese z ekranu głównego.",
-               ru:"Приложение установлено: откройте héhéChinese с главного экрана."},
-    appOk:    {en:"✓ You're using the héhéChinese app.", nl:"✓ Je gebruikt de héhéChinese-app.", pl:"✓ Korzystasz z aplikacji héhéChinese.", ru:"✓ Вы используете приложение héhéChinese."},
     /* iPhone / iPad steps; {share} = the Share icon, {where} = where to find it */
     s1old:    {en:"Tap Share {share} {where}.", nl:"Tik op Deel {share} {where}.", pl:"Stuknij Udostępnij {share} {where}.", ru:"Нажмите «Поделиться» {share} {where}."},
     s1new:    {en:"Tap ••• {where}.", nl:"Tik op ••• {where}.", pl:"Stuknij ••• {where}.", ru:"Нажмите ••• {where}."},
@@ -281,14 +275,6 @@
     chrome:   {en:"Open in Chrome", nl:"Openen in Chrome", pl:"Otwórz w Chrome", ru:"Открыть в Chrome"},
     copy:     {en:"Copy link", nl:"Link kopiëren", pl:"Kopiuj link", ru:"Скопировать ссылку"},
     copied:   {en:"Copied ✓", nl:"Gekopieerd ✓", pl:"Skopiowano ✓", ru:"Скопировано ✓"},
-    pushLead: {en:"Notifications: a short message when there's a new theme or game, and a reminder before a lesson or test. Rarely, never ads.",
-               nl:"Meldingen: een kort bericht bij een nieuw thema of spel, en een herinnering voor een les of toets. Zelden, nooit reclame.",
-               pl:"Powiadomienia: krótka wiadomość o nowym temacie albo grze i przypomnienie przed lekcją lub sprawdzianem. Rzadko, nigdy reklamy.",
-               ru:"Уведомления: короткое сообщение о новой теме или игре и напоминание перед уроком или контрольной. Редко, никакой рекламы."},
-    pushOn:   {en:"🔔 Turn on notifications", nl:"🔔 Meldingen aanzetten", pl:"🔔 Włącz powiadomienia", ru:"🔔 Включить уведомления"},
-    pushOff:  {en:"Turn off", nl:"Uitzetten", pl:"Wyłącz", ru:"Выключить"},
-    pushIsOn: {en:"🔔 Notifications are on.", nl:"🔔 Meldingen staan aan.", pl:"🔔 Powiadomienia są włączone.", ru:"🔔 Уведомления включены."},
-    wait:     {en:"One moment…", nl:"Even geduld…", pl:"Chwileczkę…", ru:"Минутку…"},
     deniedIos:{en:"Notifications are blocked. To allow them: Settings → Notifications → héhéChinese → Allow Notifications.",
                nl:"Meldingen zijn geblokkeerd. Zo zet je ze aan: Instellingen → Berichtgeving → héhéChinese → Sta berichtgeving toe.",
                pl:"Powiadomienia są zablokowane. Aby je włączyć: Ustawienia → Powiadomienia → héhéChinese → Pozwalaj na powiadomienia.",
@@ -308,6 +294,20 @@
     privacy:  {en:"We keep only what's needed to deliver them: no name, no e-mail.", nl:"We bewaren alleen wat nodig is om ze te bezorgen: geen naam, geen e-mail.",
                pl:"Przechowujemy tylko to, co potrzebne do ich dostarczenia: bez imienia i e-maila.", ru:"Храним только то, что нужно для доставки: без имени и почты."},
     more:     {en:"More", nl:"Meer", pl:"Więcej", ru:"Подробнее"},
+    /* the rows of "On this phone" */
+    rLang:    {en:"Language of the site", nl:"Taal van de site", pl:"Język strony", ru:"Язык сайта"},
+    change:   {en:"Change", nl:"Wijzig", pl:"Zmień", ru:"Изменить"},
+    rIcon:    {en:"Icon on the screen", nl:"Icoon op het scherm", pl:"Ikona na ekranie", ru:"Иконка на экране"},
+    rIconS:   {en:"opens like an app", nl:"opent als een app", pl:"otwiera się jak aplikacja", ru:"открывается как приложение"},
+    add:      {en:"Add", nl:"Toevoegen", pl:"Dodaj", ru:"Добавить"},
+    added:    {en:"✓ added", nl:"✓ toegevoegd", pl:"✓ dodana", ru:"✓ добавлена"},
+    rPush:    {en:"Notifications", nl:"Meldingen", pl:"Powiadomienia", ru:"Уведомления"},
+    rPushS:   {en:"rarely, before a lesson", nl:"zelden, vóór een les", pl:"rzadko, przed lekcją", ru:"редко, перед уроком"},
+    pushIcon: {en:"add the icon first", nl:"zet eerst het icoon op je scherm", pl:"najpierw dodaj ikonę", ru:"сначала добавьте иконку"},
+    pushOpen: {en:"open in the browser", nl:"open in de browser", pl:"otwórz w przeglądarce", ru:"откройте в браузере"},
+    pushBlk:  {en:"blocked on this device", nl:"geblokkeerd op dit apparaat", pl:"zablokowane na tym urządzeniu", ru:"заблокированы на этом устройстве"},
+    rAi:      {en:"AI practice", nl:"Oefenen met AI", pl:"Trening z AI", ru:"Тренировка с AI"},
+    rAiS:     {en:"only if a parent turns it on", nl:"alleen als een ouder het aanzet", pl:"tylko za zgodą rodzica", ru:"только с согласия родителя"},
     tip:      {en:"📲 Tip: put héhéChinese on your Home Screen. It opens like an app, full screen.",
                nl:"📲 Tip: zet héhéChinese op je beginscherm. Het opent als een app, schermvullend.",
                pl:"📲 Wskazówka: dodaj héhéChinese do ekranu początkowego. Otworzy się jak aplikacja, na całym ekranie.",
@@ -323,28 +323,43 @@
 
   /* ---------- 7. UI on the home page ---------- */
   var CSS =
-    ".hh-app{margin:30px 0 0}.hh-app[hidden],.hh-tip[hidden]{display:none}" +
-    ".hh-appbox{background:#fff;border:2px solid #CFDEEA;border-radius:24px;padding:18px 20px 20px;display:grid;gap:16px}" +
-    ".hh-appbox p{margin:0;line-height:1.45}.hh-appbox .soft{color:#5A748C;font-size:.88rem;font-weight:600}" +
-    ".hh-appbox .soft a{color:inherit}.hh-appbox .zh{font-family:\"Noto Sans SC\",\"PingFang SC\",sans-serif;font-weight:700}" +
-    ".hh-blk{display:grid;gap:10px}.hh-blk + .hh-blk{border-top:2px dashed #CFDEEA;padding-top:16px}" +
+    ".hh-tip[hidden]{display:none}" +
+    ".hh-list{list-style:none;margin:0;padding:0}" +
+    ".hh-list > li{padding:9px 0;border-top:1px solid #E8EEF4}.hh-list > li:first-child{border-top:0;padding-top:2px}" +
+    ".hh-row{display:flex;align-items:center;gap:10px;min-height:34px}" +
+    ".hh-lbl{flex:1 1 auto;min-width:0;font-weight:600;font-size:.95rem;line-height:1.25}" +
+    ".hh-lbl small{display:block;font-size:.78rem;font-weight:600;color:#7A8794;line-height:1.3;margin-top:1px}" +
+    ".hh-r{flex:none;display:flex;align-items:center;gap:7px;font-size:.88rem;font-weight:600;color:#5A748C;white-space:nowrap}" +
+    ".hh-ok{font-weight:700;color:#1E8E52}" +
+    ".hh-pill{appearance:none;cursor:pointer;font:700 .85rem/1.2 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;border:2px solid #D5DFEA;border-radius:999px;padding:5px 13px;background:#fff;color:#16324F}" +
+    ".hh-pill.dark{background:#16324F;border-color:#16324F;color:#fff}" +
+    ".hh-pill:hover{border-color:#9EBBD2}.hh-pill.dark:hover{border-color:#16324F;filter:brightness(1.15)}" +
+    ".hh-tg{appearance:none;cursor:pointer;flex:none;position:relative;width:44px;height:26px;border:0;border-radius:999px;background:#CFD8E2;padding:0;transition:background .15s}" +
+    ".hh-tg::after{content:\"\";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}" +
+    ".hh-tg.on{background:#1E8E52}.hh-tg.on::after{left:21px}" +
+    ".hh-tg[disabled]{opacity:.45;cursor:default}" +
+    ".hh-pill:focus-visible,.hh-tg:focus-visible,.hh-btn:focus-visible{outline:3px solid #FFD76B;outline-offset:2px}" +
+    ".hh-lock{flex:none;color:#C79A2B;display:flex}" +
+    ".hh-more{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#F3F8FC;display:grid;gap:8px}" +
+    ".hh-more p{margin:0;line-height:1.45;font-size:.92rem;font-weight:600}" +
+    ".hh-soft{margin:4px 0 0;color:#7A8794;font-size:.78rem;font-weight:600;line-height:1.4}.hh-soft a{color:inherit}" +
+    ".hh-more .soft{color:#5A748C;font-size:.85rem}.hh-more .zh{font-family:\"Noto Sans SC\",\"PingFang SC\",sans-serif;font-weight:700}" +
     ".hh-steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px}" +
-    ".hh-steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;line-height:1.4;font-weight:600}" +
+    ".hh-steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;line-height:1.4;font-weight:600;font-size:.92rem}" +
     ".hh-steps li::before{content:counter(s);flex:none;width:1.6em;height:1.6em;border-radius:50%;background:#16324F;color:#fff;" +
     "display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;margin-top:.05em}" +
     ".hh-ico{vertical-align:-3px;color:#2C6FD1;margin:0 1px}" +
-    ".hh-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}" +
-    ".hh-btn{appearance:none;font:700 1rem/1 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;border-radius:999px;padding:12px 20px;cursor:pointer;" +
+    ".hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}" +
+    ".hh-btn{appearance:none;font:700 .95rem/1 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;border-radius:999px;padding:10px 18px;cursor:pointer;" +
     "border:2px solid #16324F;background:#16324F;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px}" +
     ".hh-btn.alt{background:#fff;color:#16324F;border-color:#CFDEEA}.hh-btn[disabled]{opacity:.55;cursor:default}" +
-    ".hh-btn:focus-visible{outline:3px solid #FFD76B;outline-offset:2px}" +
-    ".hh-on{font-weight:700;color:#1E8E52}" +
     ".hh-tip{position:relative;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:#FFF6DC;border:2px solid #F2B630;" +
     "border-radius:16px;padding:12px 44px 12px 16px;margin:0 0 20px}" +
     ".hh-tip p{margin:0;flex:1 1 220px;font-weight:600;line-height:1.35}" +
     ".hh-tip .hh-btn{padding:9px 16px;font-size:.92rem}" +
     ".hh-tip .x{position:absolute;top:4px;right:4px;appearance:none;border:0;background:none;font-size:1.25rem;line-height:1;color:#9A6A00;cursor:pointer;padding:8px 10px}" +
-    ".hh-tip .x:focus-visible{outline:3px solid #FFD76B;border-radius:8px}";
+    ".hh-tip .x:focus-visible{outline:3px solid #FFD76B;border-radius:8px}" +
+    "@media (prefers-reduced-motion:reduce){.hh-tg,.hh-tg::after{transition:none}}";
 
   function siteLink(){ try { return location.origin + "/"; } catch(e){ return "https://hehechinese.com/"; } }
   function chromeIntent(){
@@ -378,59 +393,83 @@
     return '<ol class="hh-steps"><li><span>' + li.join("</span></li><li><span>") + "</span></li></ol>";
   }
 
-  /* Block A: getting the app on the screen. Returns "" when there is nothing to say. */
-  function installBlock(){
+  /* The icon on the screen: "done" (runs from the icon / installed), "prompt" (the browser can install it: one tap),
+     "how" (needs an instruction: iPhone Share steps, the browser menu on Android, "open in Safari / Chrome" inside another
+     app) or "" (a computer without an install prompt: nothing to add). */
+  function iconState(){
+    if(E.isStandalone) return "done";
+    if(HH._bip) return "prompt";
+    if(E.isInApp || E.isIos) return "how";
+    if(E.isAndroid) return lsGet(K.installed) ? "done" : "how";
+    return "";
+  }
+  function howHtml(){
     if(E.isInApp){
       var h = "<p>" + tx(E.isIos ? "inappIos" : "inappAnd") + "</p>";
       if(E.isWeChat) h += "<p><b>" + tx(E.isIos ? "wechatIos" : "wechatAnd") + "</b><br><span class=\"zh\" lang=\"zh-Hans\">" +
                           esc(E.isIos ? X.wechatZhIos : X.wechatZhAnd) + "</span></p>";
       else h += '<p class="soft">' + tx("inappHint") + "</p>";
-      h += '<div class="hh-row">';
+      h += '<div class="hh-btns">';
       if(E.isAndroid && !E.isWeChat) h += '<a class="hh-btn" href="' + esc(chromeIntent()) + '" data-act="chrome">' + tx("chrome") + "</a>";
       h += '<button type="button" class="hh-btn' + (E.isAndroid && !E.isWeChat ? " alt" : "") + '" data-act="copy">' + tx("copy") + "</button></div>";
       return h;
     }
-    if(E.isStandalone) return '<p class="hh-on">' + tx("appOk") + "</p>";
     if(E.isIos){
-      if(E.iosOtherBrowser) return "<p>" + tx("iosOther") + '</p><div class="hh-row"><button type="button" class="hh-btn" data-act="copy">' + tx("copy") + "</button></div>";
+      if(E.iosOtherBrowser) return "<p>" + tx("iosOther") + '</p><div class="hh-btns"><button type="button" class="hh-btn" data-act="copy">' + tx("copy") + "</button></div>";
       return "<p>" + tx("leadIos") + "</p>" + iosSteps() + '<p class="soft">' + tx("iosThen") + "</p>";
     }
-    if(HH._bip) return "<p>" + tx("leadAnd") + '</p><div class="hh-row"><button type="button" class="hh-btn" data-act="install">📲 ' + tx("install") + "</button></div>";
-    if(E.isAndroid){
-      if(lsGet(K.installed)) return "<p>" + tx("installedTab") + "</p>";
-      return "<p>" + tx("leadAnd") + "</p><p><b>" + tx(E.browser === "chrome" ? "andMenu" : "andOther") + "</b></p>";
-    }
-    return "";   // desktop without an install prompt: nothing to install
+    return "<p>" + tx("leadAnd") + "</p><p><b>" + tx(E.browser === "chrome" ? "andMenu" : "andOther") + "</b></p>";
   }
 
-  /* Block B: notifications. */
-  function pushBlock(state){
-    var priv = '<p class="soft">' + tx("privacy") + ' <a href="/credits/#push">' + tx("more") + "</a></p>";
-    if(state === "inapp" || state === "needs-install") return "";
-    if(state === "unsupported") return E.platform === "desktop" ? "" : '<p class="soft">' + tx("noPush") + "</p>";
-    if(state === "old-ios") return '<p class="soft">' + tx("oldIos") + "</p>";
-    if(state === "denied") return "<p>" + tx(E.isIos ? "deniedIos" : E.isAndroid ? "deniedAnd" : "deniedPc") + "</p>";
-    if(state === "on") return '<div class="hh-row"><span class="hh-on">' + tx("pushIsOn") + '</span><button type="button" class="hh-btn alt" data-act="push-off"' +
-                              (busy ? " disabled" : "") + ">" + tx(busy ? "wait" : "pushOff") + "</button></div>" + priv;
-    return "<p>" + tx("pushLead") + '</p><div class="hh-row"><button type="button" class="hh-btn" data-act="push-on"' + (busy ? " disabled" : "") + ">" +
-           tx(busy ? "wait" : "pushOn") + "</button></div>" + (lastError ? '<p class="soft">' + tx("err") + "</p>" : "") + priv;
+  var LOCK = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5" fill="currentColor" stroke="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  function line(name, sub, right, under){
+    return '<li><div class="hh-row"><span class="hh-lbl">' + name + (sub ? "<small>" + sub + "</small>" : "") + '</span><span class="hh-r">' + right + "</span></div>" + (under || "") + "</li>";
+  }
+  function toggle(on, act, label, off){
+    return '<button type="button" class="hh-tg' + (on ? " on" : "") + '" role="switch" aria-checked="' + (on ? "true" : "false") + '" aria-label="' + label + '"' +
+           (act ? ' data-act="' + act + '"' : "") + (off ? " disabled" : "") + "></button>";
   }
 
-  var drawing = 0;
+  var drawing = 0, showHow = false;
   function redraw(){
     try {
-      var sec = D.getElementById("hh-app"); if(!sec) return;
+      var box = D.getElementById("hh-set"); if(!box) return;
       var my = ++drawing;
       pushState().then(function(state){
         if(my !== drawing) return;
         if(state === "off" && !vapidKey) loadKey().catch(function(){});     // ready before the tap
-        var a = installBlock(), b = pushBlock(state), c = "";
-        try { c = HH.aiBlock ? HH.aiBlock() : ""; } catch(e3){}      // AI practice on / off for this device (assets/tutor.js)
-        if(!a && !b && !c){ sec.hidden = true; return; }
-        sec.innerHTML = '<h2 class="sec"><span class="cjk" lang="zh-Hans">手机上</span>' + esc(t(X.sec)) + "</h2>" +
-          '<div class="hh-appbox">' + (a ? '<div class="hh-blk">' + a + "</div>" : "") + (b ? '<div class="hh-blk">' + b + "</div>" : "") +
-          (c ? '<div class="hh-blk">' + c + "</div>" : "") + "</div>";
-        sec.hidden = false;
+        var h = "";
+        // 1. language of the site: the current one + "Change" (opens the switch in the top bar)
+        var name = ""; try { name = HH.langName ? HH.langName() : ""; } catch(e1){}
+        h += line(tx("rLang"), "", "<span>" + esc(name) + '</span><button type="button" class="hh-pill" data-act="lang">' + tx("change") + "</button>");
+        // 2. icon on the screen
+        var ic = iconState();
+        if(ic) h += line(tx("rIcon"), tx("rIconS"),
+          ic === "done" ? '<span class="hh-ok">' + tx("added") + "</span>"
+                        : '<button type="button" class="hh-pill dark" data-act="' + (ic === "prompt" ? "install" : "how") + '"' +
+                          (ic === "how" ? ' aria-expanded="' + (showHow ? "true" : "false") + '"' : "") + ">" + tx("add") + "</button>",
+          ic === "how" && showHow ? '<div class="hh-more">' + howHtml() + "</div>" : "");
+        // 3. notifications: the same push logic as before, shown as a switch
+        var more = '<p class="hh-soft">' + tx("privacy") + ' <a href="/credits/#push">' + tx("more") + "</a></p>";
+        if(!(state === "unsupported" && E.platform === "desktop")){
+          var sub = tx("rPushS"), under = more, sw;
+          if(state === "on" || state === "off"){
+            sw = toggle(state === "on", state === "on" ? "push-off" : "push-on", tx("rPush"), busy);
+            if(lastError) under = '<p class="hh-soft">' + tx("err") + "</p>" + more;
+          } else {
+            sw = toggle(false, "", tx("rPush"), true);
+            if(state === "needs-install") sub = tx("pushIcon");
+            else if(state === "inapp") sub = tx("pushOpen");
+            else if(state === "old-ios") sub = tx("oldIos");
+            else if(state === "denied"){ sub = tx("pushBlk"); under = '<p class="hh-soft">' + tx(E.isIos ? "deniedIos" : E.isAndroid ? "deniedAnd" : "deniedPc") + "</p>" + more; }
+            else sub = tx("noPush");
+          }
+          h += line(tx("rPush"), sub, sw, under);
+        }
+        // 4. AI practice: off until a parent turns it on (the gate lives in assets/tutor.js); turning it off needs no gate
+        var ai = false; try { ai = !!(HH.aiState && HH.aiState()); } catch(e3){}
+        h += line(tx("rAi"), tx("rAiS"), (ai ? "" : '<span class="hh-lock">' + LOCK + "</span>") + toggle(ai, ai ? "ai-off" : "ai-on", tx("rAi"), false));
+        box.innerHTML = h;
       });
       drawTip();
     } catch(e){}
@@ -441,13 +480,16 @@
     if(!el) return;
     var act = el.getAttribute("data-act");
     if(act === "install"){ e.preventDefault(); promptInstall(); }
+    else if(act === "how"){ e.preventDefault(); showHow = !showHow; redraw(); }
+    else if(act === "lang"){ e.preventDefault(); setTimeout(function(){ try { if(HH.langOpen) HH.langOpen(); } catch(e4){} }, 0); }      // after this click has finished: the page-wide click listener closes the switch
     else if(act === "copy"){ e.preventDefault(); copyLink(el); }
-    else if(act === "push-on"){ e.preventDefault(); enablePush(); }
-    else if(act === "push-off"){ e.preventDefault(); disablePush(); }
-    else if(act === "ai-on" || act === "ai-off"){ e.preventDefault(); try { if(HH.aiAct) HH.aiAct(act); } catch(e3){} }
+    else if(act === "push-on"){ e.preventDefault(); track("settings_toggle", {what: "push", on: true}); enablePush(); }
+    else if(act === "push-off"){ e.preventDefault(); track("settings_toggle", {what: "push", on: false}); disablePush(); }
+    else if(act === "ai-on" || act === "ai-off"){ e.preventDefault(); track("settings_toggle", {what: "ai", on: act === "ai-on"}); try { if(HH.aiAct) HH.aiAct(act); } catch(e3){} }
     else if(act === "tip-off"){ e.preventDefault(); lsSet(K.tipOff, Date.now()); drawTip(); }
     else if(act === "tip-how"){
       e.preventDefault();
+      showHow = true; redraw();
       var s = D.getElementById("hh-app");
       if(s) try { s.scrollIntoView({behavior: "smooth", block: "start"}); } catch(e2){ s.scrollIntoView(); }
     }
@@ -468,7 +510,7 @@
 
   function boot(){
     try {
-      if(!D.getElementById("hh-app")) return;            // UI only on the home page
+      if(!D.getElementById("hh-set")) return;            // UI only on the home page
       var st = D.createElement("style"); st.textContent = CSS; D.head.appendChild(st);
       D.addEventListener("click", onClick);
       redraw();

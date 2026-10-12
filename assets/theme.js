@@ -158,6 +158,7 @@
       var b = document.createElement("button");
       b.type = "button"; b.className = "tile" + (w[12] === false ? " nq" : "") + (w[14] && w[14].fn ? " fn" : "") + (w[14] && w[14].as ? " as" : "");
       b.setAttribute("aria-label", meaning(w) + t(UI.tapHear));
+      b.setAttribute("data-w", w[0]);
       b.innerHTML = '<span class="pic">' + picHtml(w) + '</span>' +
         '<span class="hanzi" data-n="' + w[1].length + '">' + hanziHtml(w) + '</span>' +
         '<span class="pinyin">' + pinyinHtml(w[2], w[9]) + '</span>' +
@@ -424,4 +425,14 @@
     if(mode === "game") showStart();
   });
   if(location.hash === "#game") setMode("game");
+  // a link to one word, e.g. /food/#w-bo1cai4 (the home page links to the spinach card): bring its tile into view and mark it
+  try {
+    var wm = /^#w-([A-Za-z0-9_\/-]+)$/.exec(location.hash || "");
+    if(wm) setTimeout(function(){
+      try {
+        var el = document.querySelector('.tile[data-w="' + wm[1] + '"]');
+        if(el){ el.classList.add("on", "hl"); el.scrollIntoView({block: "center"}); }
+      } catch(e){}
+    }, 350);
+  } catch(e){}
 })();

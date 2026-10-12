@@ -15,14 +15,14 @@
    Parent gate (11 Oct 2026): AI practice is OFF on every device until a grown-up turns it on. Off = no button in the top bar;
    the strip under the game cards on the home page has a button with a lock ("For parents: turn on") which, like /#ai, opens the gate: a multiplication asked
    in words (12–19 × 3–9), then three sentences to agree to. On = everything as before, with "turn off on this device" in the
-   panel and in the 手机上 section of the home page (assets/app.js asks HH.aiBlock for that block). The "AI practice" card of a
+   panel and in the list "On this phone" of the home page (assets/app.js asks HH.aiState for the switch). The "AI practice" card of a
    lesson page (HH.tutorOpen) behaves like the home tile. localStorage hh-ai = "1";
    no storage = always off. Rybbit: ai_gate, ai_on, ai_off.
    ES5 + every entry point in try/catch, like app.js: this must never break a page. */
 (function(){
   "use strict";
   var HH = window.HH || (window.HH = {});
-  var TUTOR_V = 10;
+  var TUTOR_V = 11;
   var D = document;
 
   function T(v){ try { return HH.t ? HH.t(v) : v.en; } catch(e){ return v && v.en || ""; } }
@@ -143,10 +143,7 @@
     noStore: {en:"This browser cannot remember the setting (private mode?). Open the site in Safari or Chrome.", nl:"Deze browser kan de instelling niet onthouden (privémodus?). Open de site in Safari of Chrome.",
               pl:"Ta przeglądarka nie zapamięta ustawienia (tryb prywatny?). Otwórz stronę w Safari albo Chrome.", ru:"Этот браузер не может запомнить настройку (приватный режим?). Откройте сайт в Safari или Chrome."},
     off:     {en:"Turn off AI practice on this device", nl:"Oefenen met AI uitzetten op dit apparaat", pl:"Wyłącz Trening z AI na tym urządzeniu", ru:"Выключить тренировку с AI на этом устройстве"},
-    lockGo:  {en:"For parents: turn on", nl:"Voor ouders: aanzetten", pl:"Dla rodziców: włącz", ru:"Для родителей: включить"},
-    isOff:   {en:"AI practice is off on this device.", nl:"Oefenen met AI staat uit op dit apparaat.", pl:"Trening z AI jest wyłączony na tym urządzeniu.", ru:"Тренировка с AI выключена на этом устройстве."},
-    isOn:    {en:"AI practice is on", nl:"Oefenen met AI staat aan", pl:"Trening z AI jest włączony", ru:"Тренировка с AI включена"},
-    offShort:{en:"Turn off", nl:"Uitzetten", pl:"Wyłącz", ru:"Выключить"}
+    lockGo:  {en:"For parents: turn on", nl:"Voor ouders: aanzetten", pl:"Dla rodziców: włącz", ru:"Для родителей: включить"}
   };
   // numbers in words: the question must be read, not copied into a calculator at a glance
   var NUM = {
@@ -561,11 +558,8 @@
   // page — the practice when a parent has turned it on, the gate otherwise. The card's look (grey, lock, "For parents: turn on")
   // is CSS in assets/book.css, driven by the class "ai-on" on <html> (mark() below); without this script it stays locked.
   HH.tutorOpen = function(){ try { openAI(); } catch(e){} };
-  // 手机上 on the home page (assets/app.js draws the section and calls these): the same switch as in the panel
-  HH.aiBlock = function(){
-    if(aiOn()) return '<div class="hh-row"><span class="hh-on">' + esc(T(G.isOn)) + '</span><button type="button" class="hh-btn alt" data-act="ai-off">' + esc(T(G.offShort)) + '</button></div>';
-    return '<p>' + esc(T(G.isOff)) + '</p><div class="hh-row"><button type="button" class="hh-btn alt" data-act="ai-on">' + esc(T(G.lockGo)) + '</button></div>';
-  };
+  // "On this phone" on the home page (assets/app.js draws the list and calls these): the same switch as in the panel
+  HH.aiState = function(){ return aiOn(); };
   HH.aiAct = function(act){
     // after the click has finished travelling: the page-wide "click closes the panel" listener must not close what we open
     setTimeout(function(){ try { if(act === "ai-off") aiDisable(); else openAI(); } catch(e){} }, 0);

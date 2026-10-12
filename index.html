@@ -109,8 +109,6 @@
   .t{font-size:1.08rem;font-weight:700;line-height:1.2}
   .s{font-size:.82rem;color:var(--ink-soft);font-weight:600;margin-top:1px}
   .zh{font-family:var(--cjk);font-weight:700;color:var(--ink-soft);font-size:.9rem}
-  footer a{color:inherit}
-  footer .cjk{font-family:var(--cjk)}
 
   /* current theme */
   .theme{background:var(--paper);border:3px solid var(--glow);border-radius:24px;padding:20px 22px 22px;margin-bottom:0}
@@ -190,11 +188,9 @@
   @media (min-width:641px){ .gsbg{align-items:center} .gsheet{border-radius:22px} }
   @media (prefers-reduced-motion:reduce){.gc{transition:none}.gc:hover{transform:none}}
   .wrap > .sech,.wrap .col > .sech,.wrap > .secnote{max-width:none}
-  .wrap .hh-app{margin:0}
   .psheets:first-child{margin-top:0}
   @media (prefers-reduced-motion:reduce){.tlink,.card{transition:none}a.tlink:hover,a.card:hover{transform:none}}
-  footer{margin-top:40px;border-top:2px dashed var(--line);padding-top:16px;
-    font-size:.85rem;color:var(--ink-soft);line-height:1.5}
+  .loaderr{margin-top:20px;font-weight:600;color:var(--ink-soft)}
 
   /* ---------- new home page (Oct 2026): which book → this week + news → topics → games → shelf → about → phone → print ---------- */
   .cjk{font-family:var(--cjk)}
@@ -234,8 +230,8 @@
   .mrtop{display:flex;align-items:center;gap:10px;min-width:0}
   .mrt{display:flex;align-items:center;gap:.25em;min-width:0;font-size:1.35rem;font-weight:700;line-height:1.15;white-space:nowrap;text-decoration:none;color:inherit}
   .mrt .cjk{margin-left:-.3em}
-  .mrall{flex:none;margin-left:auto;font-size:.86rem;font-weight:700;color:var(--ink-soft);white-space:nowrap;text-decoration:none;padding:4px 0}
-  .mrall:hover{color:var(--ink);text-decoration:underline}
+  .mrall{flex:none;margin-left:auto;font-size:.86rem;font-weight:700;color:var(--bk);white-space:nowrap;text-decoration:none;padding:4px 0}
+  .mrall:hover{text-decoration:underline}
   .mrbtns{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;min-width:0}
   /* the Chinese title is never cut: when the line is too narrow, "next" first drops to a line of its own, then only the Latin
      part of the label (.lat) is shortened with an ellipsis */
@@ -317,15 +313,35 @@
   .brow .cover{font-size:6.4px}
   .shelf .note{margin:10px 0 0;font-size:.88rem;font-weight:600;color:var(--ink-soft);line-height:1.45}
   /* about */
-  .about{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
-  .about .txt{flex:3 1 420px;min-width:0}
-  .about p{margin:6px 0 0;font-size:1.05rem;font-weight:600;line-height:1.5}
-  .about p:first-child{margin-top:0}
-  .about p.small{font-size:.95rem;color:var(--ink-soft)}
-  .facts{flex:2 1 280px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .facts div{background:var(--sky);border-radius:14px;padding:12px 14px}
-  .facts div.wide{grid-column:1/-1}
-  .facts .t,.facts .s{display:block}
+  /* 家长 · For parents: lead + three white cards (1.1fr 1fr 1fr; one under the other on a phone) */
+  .plead{margin:0 0 14px;max-width:820px;font-size:1rem;font-weight:600;line-height:1.5;color:var(--ink-soft)}
+  .plead b{color:var(--ink);font-weight:700}
+  .plead a{color:inherit;font-weight:700}
+  .pcols{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px;align-items:stretch}
+  .pbox{display:flex;flex-direction:column;gap:10px;min-width:0;background:#fff;border:2px solid #D5DFEA;border-radius:22px;padding:16px 18px}
+  .pbox h3{margin:0;font-size:1.1rem;line-height:1.2;display:flex;align-items:center;gap:9px}
+  .pbox h3 .pic{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px}
+  .pic.s{background:#E6EEFF} .pic.m{background:#FFF1D6} .pic.p{background:#E3F5EA}
+  .pmsgs{display:flex;flex-direction:column;gap:8px}
+  .pmsg{appearance:none;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px;color:var(--ink);background:#FFF8EA;border:2px solid #F6E2B8;border-radius:16px;padding:10px 12px;
+    transition:border-color .15s,transform .15s,box-shadow .15s}
+  .pmsg:hover{border-color:#E9C56B;transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,50,79,.08)}
+  .pmsg .pe{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#fff}
+  .pmsg .pt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+  .pmsg .pt b{font-weight:700;font-size:.98rem}
+  .pmsg .pt small{font-size:.78rem;font-weight:600;color:#7A8794}
+  .pmsg .pgo{flex:none;color:#C08A1E;font-size:1.25rem;font-weight:700}
+  .pprom{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .pprom li{display:flex;gap:10px;align-items:flex-start;line-height:1.3}
+  .pprom li b{display:block;font-weight:700;font-size:.95rem}
+  .pprom li small{display:block;font-size:.78rem;font-weight:600;color:#7A8794}
+  .pck{flex:none;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#E3F5EA;color:#1E8E52;margin-top:1px}
+  .pmore{margin-top:auto;padding-top:6px;font-weight:700;font-size:.94rem;color:#1E8E52;text-decoration:none}
+  .pmore:hover{text-decoration:underline}
+  .pmsg:focus-visible,.pmore:focus-visible,.plead a:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+  #ustawienia{scroll-margin-top:80px}
+  @media (max-width:820px){ .pcols{grid-template-columns:minmax(0,1fr)} }
+  @media (prefers-reduced-motion:reduce){ .pmsg{transition:none} .pmsg:hover{transform:none} }
   /* print at home */
   .phead{display:flex;justify-content:flex-end}
   .pall{flex:none;display:inline-flex;align-items:center;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 20px;min-height:44px}
@@ -389,25 +405,37 @@
   <p class="secnote" id="n-games" hidden></p>
   <section id="games" hidden></section>
 
-  <h2 class="sech" id="about"><span class="cjk" lang="zh-Hans">关于</span><span class="sn" data-en="About this site" data-nl="Over deze site" data-pl="O tej stronie" data-ru="Об этом сайте">About this site</span></h2>
-  <section class="box about">
-    <div class="txt">
-      <p data-html data-en="A dad in the Netherlands makes it for his children, Helena and Henryk, and every child learning Chinese with them. Their teacher &lt;span class=&quot;cjk&quot; lang=&quot;zh-Hans&quot;&gt;刘老师&lt;/span&gt; checks the words, the pinyin and the sound." data-nl="Een vader in Nederland maakt deze site voor zijn kinderen, Helena en Henryk, en voor elk kind dat samen met hen Chinees leert. Hun juf &lt;span class=&quot;cjk&quot; lang=&quot;zh-Hans&quot;&gt;刘老师&lt;/span&gt; controleert de woorden, de pinyin en het geluid." data-pl="Stronę robi tata z Holandii dla swoich dzieci, Heleny i Henryka, i dla każdego dziecka, które uczy się z nimi chińskiego. Ich nauczycielka &lt;span class=&quot;cjk&quot; lang=&quot;zh-Hans&quot;&gt;刘老师&lt;/span&gt; sprawdza słowa, pinyin i nagrania." data-ru="Сайт делает папа из Нидерландов для своих детей, Хелены и Хенрика, и для всех детей, которые учат вместе с ними китайский. Их учительница &lt;span class=&quot;cjk&quot; lang=&quot;zh-Hans&quot;&gt;刘老师&lt;/span&gt; проверяет слова, пиньинь и звук.">A dad in the Netherlands makes it for his children, Helena and Henryk, and every child learning Chinese with them. Their teacher <span class="cjk" lang="zh-Hans">刘老师</span> checks the words, the pinyin and the sound.</p>
-      <p class="small" data-en="Teachers: every page has its own link, so you can send any lesson or game straight to your class group." data-nl="Leerkrachten: elke pagina heeft een eigen link, dus je kunt elke les of elk spel zo naar je klasgroep sturen." data-pl="Nauczyciele: każda strona ma własny link, więc każdą lekcję albo grę można wysłać prosto do grupy klasowej." data-ru="Учителям: у каждой страницы своя ссылка — любой урок или игру можно отправить прямо в группу класса.">Teachers: every page has its own link, so you can send any lesson or game straight to your class group.</p>
-    </div>
-    <div class="facts">
-      <div><span class="t" data-en="Free" data-nl="Gratis" data-pl="Za darmo" data-ru="Бесплатно">Free</span><span class="s" data-en="for every family" data-nl="voor elk gezin" data-pl="dla każdej rodziny" data-ru="для каждой семьи">for every family</span></div>
-      <div><span class="t" data-en="No ads" data-nl="Geen reclame" data-pl="Bez reklam" data-ru="Без рекламы">No ads</span><span class="s" data-en="and no accounts" data-nl="en geen accounts" data-pl="i bez kont" data-ru="и без регистрации">and no accounts</span></div>
-      <div><span class="t" data-en="Every word with sound" data-nl="Elk woord met geluid" data-pl="Każde słowo z dźwiękiem" data-ru="Каждое слово со звуком">Every word with sound</span><span class="s" data-en="tones checked by a teacher" data-nl="tonen nagekeken door een juf" data-pl="tony sprawdza nauczycielka" data-ru="тоны проверяет учительница">tones checked by a teacher</span></div>
-      <div><span class="t" data-en="4 languages" data-nl="4 talen" data-pl="4 języki" data-ru="4 языка">4 languages</span><span class="s">EN · NL · PL · RU</span></div>
-      <div class="wide"><span class="t" data-en="AI only if a parent turns it on" data-nl="AI alleen als een ouder het aanzet" data-pl="AI tylko za zgodą rodzica" data-ru="ИИ — только с согласия родителя">AI only if a parent turns it on</span><span class="s" data-en="off on every device until then" data-nl="tot dan uit op elk apparaat" data-pl="do tego czasu wyłączone na każdym urządzeniu" data-ru="до этого выключен на каждом устройстве">off on every device until then</span></div>
-    </div>
-  </section>
-
-  <!-- 手机上 · On your phone: install + notifications, filled by assets/app.js (hidden when there is nothing to show) -->
-  <section class="hh-app" id="hh-app" hidden></section>
-
-  <footer id="foot"></footer>
+  <!-- 家长 · For parents: the last section before the foot. It replaces 关于 (About) and 手机上 (On your phone) since 12 Oct 2026.
+       Card 1 "On this phone": the list #hh-set is drawn by assets/app.js (language, icon on the screen, notifications, AI practice).
+       Card 2 "Write to us": three tiles that open the box "Report a problem or idea" (assets/lang.js) on the right kind.
+       Card 3 "Privacy": four promises + a link to /privacy/. Icons are Fluent Emoji SVGs from img/e/ (no text emoji). -->
+  <h2 class="sech" id="ustawienia"><span class="cjk" lang="zh-Hans">家长</span><span class="sn" data-en="For parents" data-nl="Voor ouders" data-pl="Dla rodziców" data-ru="Для родителей">For parents</span></h2>
+  <p class="plead" data-html data-en="&lt;b&gt;Parents and teachers shape this site.&lt;/b&gt; One note from a teacher got the &lt;a href=&quot;food/#w-bo1cai4&quot;&gt;spinach&lt;/a&gt; picture replaced; one message from a parent made AI practice parent-only. Tell us what to fix or what&#x27;s missing – we read every message." data-nl="&lt;b&gt;Ouders en leerkrachten veranderen deze site.&lt;/b&gt; Na één opmerking van een juf hebben we het plaatje van de &lt;a href=&quot;food/#w-bo1cai4&quot;&gt;spinazie&lt;/a&gt; vervangen, en na een bericht van een ouder gaat Oefenen met AI alleen aan met toestemming van een volwassene. Schrijf wat beter kan of wat ontbreekt – we lezen elk bericht." data-pl="&lt;b&gt;Tę stronę zmieniają rodzice i nauczyciele.&lt;/b&gt; Po jednej uwadze nauczycielki wymieniliśmy obrazek &lt;a href=&quot;food/#w-bo1cai4&quot;&gt;szpinaku&lt;/a&gt;, a po wiadomości od rodzica Trening z AI włącza się tylko za zgodą dorosłego. Napisz, co poprawić albo czego brakuje – czytamy każdą wiadomość." data-ru="&lt;b&gt;Этот сайт меняют родители и учителя.&lt;/b&gt; После одного замечания учительницы мы заменили картинку &lt;a href=&quot;food/#w-bo1cai4&quot;&gt;шпината&lt;/a&gt;, а после сообщения от родителя тренировка с AI включается только с согласия взрослого. Напишите, что исправить или чего не хватает, — мы читаем каждое сообщение."><b>Parents and teachers shape this site.</b> One note from a teacher got the <a href="food/#w-bo1cai4">spinach</a> picture replaced; one message from a parent made AI practice parent-only. Tell us what to fix or what's missing – we read every message.</p>
+  <div class="pcols">
+    <section class="pbox" id="hh-app" aria-labelledby="p-h1">
+      <h3 id="p-h1"><span class="pic s" aria-hidden="true"><img src="img/e/gear.svg" alt="" width="20" height="20" decoding="async"></span><span data-en="On this phone" data-nl="Op deze telefoon" data-pl="Na tym telefonie" data-ru="На этом телефоне">On this phone</span></h3>
+      <ul class="hh-list" id="hh-set"></ul>
+    </section>
+    <section class="pbox" aria-labelledby="p-h2">
+      <h3 id="p-h2"><span class="pic m" aria-hidden="true"><img src="img/e/envelope.svg" alt="" width="20" height="20" decoding="async"></span><span data-en="Write to us" data-nl="Schrijf ons" data-pl="Napisz do nas" data-ru="Напишите нам">Write to us</span></h3>
+      <div class="pmsgs">
+      <button type="button" class="pmsg" data-fb="tlumaczenie"><span class="pe" aria-hidden="true"><img src="img/e/pencil.svg" alt="" width="22" height="22" decoding="async"></span><span class="pt"><b data-en="Translation mistake" data-nl="Fout in de vertaling" data-pl="Błąd w tłumaczeniu" data-ru="Ошибка в переводе">Translation mistake</b><small data-en="we fix it fast" data-nl="we passen het snel aan" data-pl="poprawimy szybko" data-ru="быстро исправим">we fix it fast</small></span><span class="pgo" aria-hidden="true">›</span></button>
+      <button type="button" class="pmsg" data-fb="ksiazka"><span class="pe" aria-hidden="true"><img src="img/e/books.svg" alt="" width="22" height="22" decoding="async"></span><span class="pt"><b data-en="My book is missing" data-nl="Mijn boek ontbreekt" data-pl="Brakuje mojej książki" data-ru="Нет моего учебника">My book is missing</b><small data-en="tell us which one – we add it" data-nl="laat weten welk boek – we voegen het toe" data-pl="napisz którą – dodamy" data-ru="напишите какого — добавим">tell us which one – we add it</small></span><span class="pgo" aria-hidden="true">›</span></button>
+      <button type="button" class="pmsg" data-fb="wiadomosc"><span class="pe" aria-hidden="true"><img src="img/e/light-bulb.svg" alt="" width="22" height="22" decoding="async"></span><span class="pt"><b data-en="An idea or a problem" data-nl="Een idee of een probleem" data-pl="Pomysł albo problem" data-ru="Идея или проблема">An idea or a problem</b><small data-en="we read every message" data-nl="we lezen elk bericht" data-pl="czytamy każdą wiadomość" data-ru="читаем каждое сообщение">we read every message</small></span><span class="pgo" aria-hidden="true">›</span></button>
+      </div>
+    </section>
+    <section class="pbox" aria-labelledby="p-h3">
+      <h3 id="p-h3"><span class="pic p" aria-hidden="true"><img src="img/e/check-mark-button.svg" alt="" width="20" height="20" decoding="async"></span><span data-en="Privacy" data-nl="Privacy" data-pl="Prywatność" data-ru="Конфиденциальность">Privacy</span></h3>
+      <ul class="pprom">
+      <li><span class="pck" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b data-en="No cookies, no ads, no accounts" data-nl="Geen cookies, reclame of accounts" data-pl="Bez ciasteczek, reklam i kont" data-ru="Без cookie, рекламы и регистрации">No cookies, no ads, no accounts</b></span></li>
+      <li><span class="pck" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b data-en="We do not store your IP address" data-nl="We bewaren geen IP-adres" data-pl="Nie zapisujemy adresu IP" data-ru="IP-адрес не сохраняем">We do not store your IP address</b><small data-en="we only count visits and games" data-nl="we tellen alleen bezoeken en spellen" data-pl="liczymy tylko wejścia i gry" data-ru="считаем только посещения и игры">we only count visits and games</small></span></li>
+      <li><span class="pck" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b data-en="Settings stay on your phone" data-nl="Instellingen blijven op je telefoon" data-pl="Ustawienia zostają na telefonie" data-ru="Настройки остаются на телефоне">Settings stay on your phone</b></span></li>
+      <li><span class="pck" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b data-en="AI only if a parent turns it on" data-nl="AI alleen als een ouder het aanzet" data-pl="AI tylko za zgodą rodzica" data-ru="ИИ — только с согласия родителя">AI only if a parent turns it on</b></span></li>
+      </ul>
+      <a class="pmore" href="privacy/"><span data-en="All about privacy" data-nl="Alles over privacy" data-pl="Wszystko o prywatności" data-ru="Всё о конфиденциальности">All about privacy</span> ›</a>
+    </section>
+  </div>
+  <p id="foot" class="loaderr" hidden></p>      <!-- only when content.json cannot be read -->
 </div>
 
 <!-- Netlify Forms finds forms only in static HTML at deploy time. These hidden twins register the "translation mistake" form
@@ -431,6 +459,14 @@
 <script>
 const CARDS = document.getElementById("cards");
 const BOOKS = window.HH_BOOKS || [];
+
+// 家长 · "Write to us": the three tiles open the box "Report a problem or idea" (assets/lang.js) on their kind
+document.addEventListener("click", function(e){
+  try {
+    const b = e.target && e.target.closest ? e.target.closest("[data-fb]") : null;
+    if(b && window.HH && HH.feedback) HH.feedback(b.getAttribute("data-fb"), "home");
+  } catch(x){}
+});
 
 function esc(s){
   return String(s == null ? "" : s)
@@ -628,7 +664,7 @@ function renderPick(){
   each("[data-go]", function(){ track("book_continue", {book: this.getAttribute("data-go"), lesson: this.getAttribute("data-lesson"), from: "home", first: !!this.getAttribute("data-first")}); });
   each("[data-next]", function(){ track("book_next", {book: this.getAttribute("data-next"), lesson: this.getAttribute("data-lesson")}); });
   // "Your book is not here? Tell us which one" opens the shared box of assets/lang.js on "missing book"
-  document.getElementById("btell").addEventListener("click", function(){ try { if(window.HH && HH.feedback) HH.feedback("ksiazka"); } catch(e){} });
+  document.getElementById("btell").addEventListener("click", function(){ try { if(window.HH && HH.feedback) HH.feedback("ksiazka", "home"); } catch(e){} });
 }
 
 /* ---------- 新 · New on the site ---------- */
@@ -715,12 +751,6 @@ function listenSheet(opener){
   try { (bg.querySelector('.gset[aria-current="true"]') || tiles[0]).focus(); } catch(e){}
 }
 
-const FOOT = {
-  en: 'Made by a dad with help from their teacher <span class="cjk" lang="zh-Hans">刘老师</span>, for Helena, Henryk and all the children learning Chinese with them. · <a href="credits/">Credits</a>',
-  nl: 'Gemaakt door een vader, met hulp van hun juf <span class="cjk" lang="zh-Hans">刘老师</span>, voor Helena, Henryk en alle kinderen die samen met hen Chinees leren. · <a href="credits/">Verantwoording</a>',
-  pl: 'Zrobione przez tatę z pomocą ich nauczycielki <span class="cjk" lang="zh-Hans">刘老师</span> dla Heleny, Henryka i wszystkich dzieci, które uczą się z nimi chińskiego. · <a href="credits/">Źródła</a>',
-  ru: 'Сделано папой с помощью их учительницы <span class="cjk" lang="zh-Hans">刘老师</span> для Хелены, Хенрика и всех детей, которые учат вместе с ними китайский. · <a href="credits/">Источники</a>'
-};
 let DATA = null;
 function render(data){
   DATA = data;
@@ -755,7 +785,6 @@ function render(data){
     CARDS.appendChild(el);
   });
 
-  document.getElementById("foot").innerHTML = T(FOOT);
 }
 if(window.HH) HH.on(function(){ if(DATA) render(DATA); });
 
@@ -764,7 +793,7 @@ function fallback(msg){
     '<a class="card" href="countries/"><span class="icon">🌍</span><span class="titles">' +
     '<span class="t">Countries in Chinese</span><span class="s">59 countries with audio</span></span></a>';
   try { renderPick(); } catch(e){}
-  document.getElementById("foot").textContent = msg;
+  const fe = document.getElementById("foot"); fe.textContent = msg; fe.hidden = false;
 }
 
 // Cache-bust so an edited content.json shows up straight away.

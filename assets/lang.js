@@ -60,6 +60,7 @@
     if(cur) cur.textContent = NAMES[HH.lang];
   }
 
+  HH.langName = function(){ return NAMES[HH.lang] || ""; };
   HH.set = function(l){
     l = valid(l); if(!l || l === HH.lang) return;
     HH.lang = l; store(l);
@@ -186,6 +187,7 @@
     });
     sw.appendChild(nav);
     cur.addEventListener("click", function(e){ e.stopPropagation(); setOpen(!sw.classList.contains("open")); });
+    HH.langOpen = function(){ try { setOpen(true); } catch(e){} };      // "Language of the site → Change" on the home page (assets/app.js)
     nav.addEventListener("click", function(e){ e.stopPropagation(); });
     document.addEventListener("click", function(){ if(sw.classList.contains("open")) setOpen(false); });
     document.addEventListener("keydown", function(e){ if((e.key === "Escape" || e.key === "Esc") && sw.classList.contains("open")){ setOpen(false); cur.focus(); } });
@@ -250,7 +252,7 @@
   } catch(e){}
   try {
     var s = document.createElement("script");
-    s.src = "/assets/app.js?v=2";
+    s.src = "/assets/app.js?v=3";
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   } catch(e){}
@@ -262,13 +264,14 @@
   "use strict";
   try {
     var s = document.createElement("script");
-    s.src = "/assets/tutor.js?v=10";
+    s.src = "/assets/tutor.js?v=11";
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   } catch(e){}
 })();
 
-/* "Report a problem or idea" — a small link at the bottom of every page (not on the tiles, so children don't tap it).
+/* "Report a problem or idea" — a pill at the foot of every page (not on the tiles, so children don't tap it); on the home
+   page the three tiles of "Write to us" in the section 家长 · For parents open the same box.
    One box, three kinds (the field "rodzaj" of the form):
      tlumaczenie — a better translation: lists the words and texts of THIS page in the current language; a parent picks one
                    and types how it should be (the flow that used to be "Translation mistake?");
@@ -303,9 +306,11 @@
     thanks2:{en:"Thank you! We read every message.", nl:"Dank je! We lezen elk bericht.", pl:"Dziękujemy! Czytamy każdą wiadomość.", ru:"Спасибо! Мы читаем каждое сообщение."},
     fail:   {en:"Could not send. Please try again later.", nl:"Versturen lukte niet. Probeer het later opnieuw.", pl:"Nie udało się wysłać. Spróbuj później.", ru:"Не удалось отправить. Попробуйте позже."},
     close:  {en:"Close", nl:"Sluiten", pl:"Zamknij", ru:"Закрыть"},
-    // the second link of the same line: /privacy/ — what the site counts and what stays on the phone
-    measure:{en:"What we measure", nl:"Wat we meten", pl:"Co mierzymy", ru:"Что мы измеряем"},
-    // one small grey line above the two links, on every page
+    // the foot of every page: /privacy/ (what the site counts and what stays on the phone), the settings on the home page, credits
+    privacy:{en:"Privacy", nl:"Privacy", pl:"Prywatność", ru:"Конфиденциальность"},
+    settings:{en:"Settings", nl:"Instellingen", pl:"Ustawienia", ru:"Настройки"},
+    credits:{en:"Credits", nl:"Verantwoording", pl:"Źródła", ru:"Источники"},
+    // one small grey line on every page
     pub:    {en:"We show the lesson words, not pages from the books, and we are not connected to the publishers.",
              nl:"We tonen de woorden uit de lessen, geen pagina's uit de boeken, en we zijn niet verbonden aan de uitgevers.",
              pl:"Pokazujemy słowa z lekcji, nie strony z książek, i nie jesteśmy związani z wydawcami.",
@@ -338,16 +343,22 @@
     n = document.querySelectorAll(".filt, .poster-block h3");
     for(i = 0; i < n.length; i++) add(txt(n[i].querySelector(".cjk")), txt(n[i]).replace(txt(n[i].querySelector(".cjk")), ""));
     n = document.querySelectorAll("[data-en]");
-    for(i = 0; i < n.length; i++) if(!n[i].closest(".hh-fixbox, .hh-fix")) add("", txt(n[i]));      // the footer line (.hh-pub) can be corrected too
+    for(i = 0; i < n.length; i++) if(!n[i].closest(".hh-fixbox, .hh-fp")) add("", txt(n[i]));      // the footer line (.hh-pub) can be corrected too
     return out;
   }
 
-  var css = ".hh-pub{max-width:1080px;margin:28px auto 0;padding:0 4px;text-align:center;font:600 .8rem/1.45 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;color:#8CA3B6}" +
-    ".hh-fix{max-width:1080px;margin:2px auto 0;text-align:center;font:600 .85rem/1.4 \"Baloo 2\",\"Nunito\",system-ui,sans-serif}" +
-    ".hh-fix button{appearance:none;border:0;background:none;color:#5A748C;cursor:pointer;font:inherit;text-decoration:underline;text-underline-offset:3px;padding:6px 10px}" +
-    ".hh-fix button:hover,.hh-fix a:hover{color:#16324F}" +
-    ".hh-fix a{color:#5A748C;text-decoration:underline;text-underline-offset:3px;padding:6px 10px;display:inline-block}" +
-    ".hh-fix a:focus-visible,.hh-fix button:focus-visible{outline:3px solid #FFD76B;outline-offset:2px;border-radius:8px}" +
+  var css = ".hh-foot{max-width:1080px;margin:34px auto 0;padding:16px 4px 0;border-top:2px dashed #CFDEEA;font:600 .8rem/1.45 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;color:#7A8794;text-align:center}" +
+    ".hh-foot.home{text-align:left}" +
+    ".hh-pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 10px}" +
+    ".hh-fp{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;box-sizing:border-box;padding:6px 15px;border:2px solid #D5DFEA;border-radius:999px;background:#fff;color:#16324F;" +
+    "font:700 .9rem/1.2 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;text-decoration:none;white-space:nowrap}" +
+    ".hh-fp:hover{border-color:#9EBBD2}" +
+    ".hh-fp.dark{background:#16324F;border-color:#16324F;color:#fff}.hh-fp.dark:hover{filter:brightness(1.15)}" +
+    ".hh-fp svg{flex:none}" +
+    ".hh-fp:focus-visible,.hh-foot a:focus-visible{outline:3px solid #FFD76B;outline-offset:2px}" +
+    ".hh-br{display:none;flex-basis:100%;height:0}" +
+    "@media (max-width:640px){.hh-br{display:block}}" +
+    ".hh-pub{margin:0}.hh-pub b{color:#16324F}.hh-pub a{color:#5A748C;font-weight:700}" +
     ".hh-fixbg{position:fixed;inset:0;z-index:60;background:rgba(22,50,79,.45);display:flex;align-items:center;justify-content:center;padding:16px}" +
     ".hh-fixbox{background:#fff;color:#16324F;border-radius:20px;max-width:440px;width:100%;max-height:92vh;overflow:auto;padding:20px;box-shadow:0 12px 40px rgba(22,50,79,.3);" +
     "font:500 1rem/1.4 \"Baloo 2\",\"Nunito\",system-ui,sans-serif}" +
@@ -371,9 +382,10 @@
     ".hh-fixbox button:focus-visible,.hh-fixbox select:focus-visible,.hh-fixbox textarea:focus-visible,.hh-fixbox input:focus-visible{outline:3px solid #FFD76B;outline-offset:2px}";
 
   var KINDS = ["tlumaczenie", "ksiazka", "wiadomosc"];
-  function open(kind){
+  function open(kind, from){
     if(KINDS.indexOf(kind) < 0) kind = "tlumaczenie";
     if(document.querySelector(".hh-fixbg")) return;
+    try { if(HH.track) HH.track("feedback_open", {rodzaj: kind, from: from || "footer"}); } catch(e){}
     try { if(!document.getElementById("hh-fix-css")){ var st = document.createElement("style"); st.id = "hh-fix-css"; st.textContent = css; document.head.appendChild(st); } } catch(e){}
     var list = items();
     var bg = document.createElement("div");
@@ -476,31 +488,51 @@
     });
     setKind(kind, true);
   }
-  // other scripts open the same box: the home page's "Your book is not here? Tell us which one" -> HH.feedback("ksiazka")
-  try { window.HH = HH; HH.feedback = function(kind){ try { open(kind); } catch(e){} }; } catch(e){}
+  // other scripts open the same box: HH.feedback("ksiazka", "home") — the home page's "Your book is not here?" and the three
+  // tiles of "Write to us"; from = "home" | "footer" goes into the Rybbit event feedback_open
+  try { window.HH = HH; HH.feedback = function(kind, from){ try { open(kind, from); } catch(e){} }; } catch(e){}
 
+  /* The foot of every page.
+     Home page: the section 家长 · For parents already holds settings, "Write to us" and privacy, so only one thin line follows it:
+       "héhéChinese · We show the lesson words, not pages from the books … · Credits".
+     Every other page: a centred row of three pills — "Report a problem or idea" (dark, the one that stands out), "Privacy",
+       "Settings" (-> /#ustawienia) — and the same line under it. Icons are small inline SVGs, no emoji. */
+  var ICO = {
+    mail: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 8l8 6 8-6"/></svg>',
+    check: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    gear: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="5.4" stroke-width="2.4"/><circle cx="12" cy="12" r="1.3" stroke-width="2"/><path stroke-width="3.2" d="M12 2.4v3M12 18.6v3M2.4 12h3M18.6 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg>'
+  };
+  function lab(el, v){ for(var k in v) el.setAttribute("data-" + k, v[k]); el.textContent = t(v); return el; }   // data-en/-nl/-pl/-ru: relabelled by applyStatic on every switch
   function boot(){
     try {
-      if(document.querySelector(".hh-fix")) return;
+      if(document.querySelector(".hh-foot")) return;
       var st = document.createElement("style"); st.id = "hh-fix-css"; st.textContent = css; document.head.appendChild(st);
-      var pub = document.createElement("p"); pub.className = "hh-pub";
-      for(var k0 in T.pub) pub.setAttribute("data-" + k0, T.pub[k0]);
-      pub.textContent = t(T.pub);
-      document.body.appendChild(pub);
-      var p = document.createElement("p"); p.className = "hh-fix";
-      var b = document.createElement("button"); b.type = "button";
-      // data-en/-nl/-pl/-ru: relabelled by applyStatic on every switch (survives HH.reset on pinyin cards)
-      for(var k in T.link) b.setAttribute("data-" + k, T.link[k]);
-      b.textContent = t(T.link);
-      b.addEventListener("click", function(){ try { open(); } catch(e){} });
-      p.appendChild(b);
-      if(!/^\/privacy\//.test(location.pathname)){          // "What we measure", on every page but its own
-        var a = document.createElement("a"); a.href = "/privacy/";
-        for(var k2 in T.measure) a.setAttribute("data-" + k2, T.measure[k2]);
-        a.textContent = t(T.measure);
-        p.appendChild(document.createTextNode(" · ")); p.appendChild(a);
+      var home = /^\/(index\.html)?$/.test(location.pathname);
+      var foot = document.createElement("div"); foot.className = "hh-foot" + (home ? " home" : "");
+      if(!home){
+        var row = document.createElement("div"); row.className = "hh-pills";
+        var b = document.createElement("button"); b.type = "button"; b.className = "hh-fp dark";
+        b.innerHTML = ICO.mail; b.appendChild(lab(document.createElement("span"), T.link));
+        b.addEventListener("click", function(){ try { open("", "footer"); } catch(e){} });
+        row.appendChild(b);
+        var br = document.createElement("span"); br.className = "hh-br"; br.setAttribute("aria-hidden", "true"); row.appendChild(br);   // phone: the first pill on a row of its own
+        var a1 = document.createElement("a"); a1.className = "hh-fp"; a1.href = "/privacy/";
+        if(/^\/privacy\//.test(location.pathname)) a1.setAttribute("aria-current", "page");
+        a1.innerHTML = ICO.check; a1.appendChild(lab(document.createElement("span"), T.privacy));
+        row.appendChild(a1);
+        var a2 = document.createElement("a"); a2.className = "hh-fp"; a2.href = "/#ustawienia";
+        a2.innerHTML = ICO.gear; a2.appendChild(lab(document.createElement("span"), T.settings));
+        row.appendChild(a2);
+        foot.appendChild(row);
       }
-      document.body.appendChild(p);
+      var p = document.createElement("p"); p.className = "hh-pub";
+      if(home){ var brand = document.createElement("b"); brand.textContent = "héhéChinese"; p.appendChild(brand); p.appendChild(document.createTextNode(" · ")); }
+      p.appendChild(lab(document.createElement("span"), T.pub));
+      p.appendChild(document.createTextNode(" · "));
+      var c = lab(document.createElement("a"), T.credits); c.href = "/credits/";
+      p.appendChild(c);
+      foot.appendChild(p);
+      document.body.appendChild(foot);
     } catch(e){}
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
