@@ -3,7 +3,7 @@
      - registers the service worker (/sw.js),
      - remembers visits / a finished game (for the iPhone tip) and that the app runs from the icon,
      - keeps an existing push subscription in step with the server (new endpoint, language switch).
-   The visible part lives only on the home page: the card "On this phone" of the section 家长 · For parents (#hh-app: a list of
+   The visible part lives only on the home page: the card "On this phone" ("… tablet" / "… computer") of the section 家长 · For parents (#hh-app: a list of
    settings like the one of a phone — language, icon on the screen, notifications, AI practice) and, on iPhone Safari after
    some use, a small dismissible tip above the theme. No new data: every state comes from the logic below and assets/tutor.js.
 
@@ -36,7 +36,7 @@
     var standalone = false;
     try { standalone = !!(w.matchMedia && (w.matchMedia("(display-mode: standalone)").matches || w.matchMedia("(display-mode: fullscreen)").matches)); } catch(e){}
     if(n.standalone === true) standalone = true;
-    var iPadOS = n.platform === "MacIntel" && n.maxTouchPoints > 1;           // iPad pretending to be a Mac
+    var iPadOS = n.platform === "MacIntel" && n.maxTouchPoints > 1 && !/Android/i.test(ua);   // iPad pretending to be a Mac (not a Mac browser emulating an Android phone)
     var isIos = /iPhone|iPad|iPod/.test(ua) || iPadOS;
     var isIphone = /iPhone|iPod/.test(ua);
     var isAndroid = /Android/i.test(ua);
@@ -288,8 +288,6 @@
                pl:"Powiadomienia są zablokowane dla tej strony. Możesz je włączyć w ustawieniach strony w przeglądarce.",
                ru:"Уведомления для этого сайта заблокированы. Их можно разрешить в настройках сайта в браузере."},
     oldIos:   {en:"Notifications need iOS 16.4 or newer.", nl:"Meldingen werken vanaf iOS 16.4.", pl:"Powiadomienia działają od iOS 16.4.", ru:"Уведомления работают с iOS 16.4."},
-    noPush:   {en:"This browser can't receive notifications from websites.", nl:"Deze browser kan geen meldingen van websites ontvangen.",
-               pl:"Ta przeglądarka nie odbiera powiadomień ze stron.", ru:"Этот браузер не получает уведомления от сайтов."},
     err:      {en:"That didn't work. Please try again later.", nl:"Dat lukte niet. Probeer het later opnieuw.", pl:"Nie udało się. Spróbuj później.", ru:"Не получилось. Попробуйте позже."},
     privacy:  {en:"We keep only what's needed to deliver them: no name, no e-mail.", nl:"We bewaren alleen wat nodig is om ze te bezorgen: geen naam, geen e-mail.",
                pl:"Przechowujemy tylko to, co potrzebne do ich dostarczenia: bez imienia i e-maila.", ru:"Храним только то, что нужно для доставки: без имени и почты."},
@@ -306,6 +304,25 @@
     pushIcon: {en:"add the icon first", nl:"zet eerst het icoon op je scherm", pl:"najpierw dodaj ikonę", ru:"сначала добавьте иконку"},
     pushOpen: {en:"open in the browser", nl:"open in de browser", pl:"otwórz w przeglądarce", ru:"откройте в браузере"},
     pushBlk:  {en:"blocked on this device", nl:"geblokkeerd op dit apparaat", pl:"zablokowane na tym urządzeniu", ru:"заблокированы на этом устройстве"},
+    unblock:  {en:"How to unblock", nl:"Zo zet je ze weer aan", pl:"Jak odblokować", ru:"Как разблокировать"},
+    pushNo:   {en:"this browser cannot receive them", nl:"deze browser kan ze niet ontvangen", pl:"ta przeglądarka ich nie odbiera", ru:"этот браузер их не получает"},
+    /* the icon on a computer (no install prompt): Chrome / Edge, Safari on a Mac (menu names as Apple writes them:
+       support.apple.com/104996 in each language, checked 12 Oct 2026), any other browser */
+    pcChrome: {en:"In Chrome or Edge: click the install icon at the end of the address bar.",
+               nl:"In Chrome of Edge: klik op het installatie-icoon aan het einde van de adresbalk.",
+               pl:"W Chrome albo Edge: kliknij ikonę instalacji na końcu paska adresu.",
+               ru:"В Chrome или Edge: нажмите значок установки в конце адресной строки."},
+    pcSafari: {en:"In Safari on a Mac: File → Add to Dock.", nl:"In Safari op een Mac: Archief → Voeg toe aan Dock.",
+               pl:"W Safari na Macu: Plik → Dodaj do Docka.", ru:"В Safari на Mac: «Файл» → «Добавить в Dock»."},
+    pcOther:  {en:"This browser cannot add the icon. Use Chrome, Edge or Safari.", nl:"Deze browser kan het icoon niet toevoegen. Gebruik Chrome, Edge of Safari.",
+               pl:"Ta przeglądarka nie dodaje ikony. Użyj Chrome, Edge albo Safari.", ru:"Этот браузер не может добавить иконку. Используйте Chrome, Edge или Safari."},
+    /* the card and one line of the Privacy card name the device the page is open on */
+    devPhone: {en:"On this phone", nl:"Op deze telefoon", pl:"Na tym telefonie", ru:"На этом телефоне"},
+    devTablet:{en:"On this tablet", nl:"Op deze tablet", pl:"Na tym tablecie", ru:"На этом планшете"},
+    devPc:    {en:"On this computer", nl:"Op deze computer", pl:"Na tym komputerze", ru:"На этом компьютере"},
+    stayPhone:{en:"Settings stay on your phone", nl:"Instellingen blijven op je telefoon", pl:"Ustawienia zostają na telefonie", ru:"Настройки остаются на телефоне"},
+    stayTablet:{en:"Settings stay on your tablet", nl:"Instellingen blijven op je tablet", pl:"Ustawienia zostają na tablecie", ru:"Настройки остаются на планшете"},
+    stayPc:   {en:"Settings stay on your computer", nl:"Instellingen blijven op je computer", pl:"Ustawienia zostają na komputerze", ru:"Настройки остаются на компьютере"},
     rAi:      {en:"AI practice", nl:"Oefenen met AI", pl:"Trening z AI", ru:"Тренировка с AI"},
     rAiS:     {en:"only if a parent turns it on", nl:"alleen als een ouder het aanzet", pl:"tylko za zgodą rodzica", ru:"только с согласия родителя"},
     tip:      {en:"📲 Tip: put héhéChinese on your Home Screen. It opens like an app, full screen.",
@@ -338,7 +355,8 @@
     ".hh-tg::after{content:\"\";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}" +
     ".hh-tg.on{background:#1E8E52}.hh-tg.on::after{left:21px}" +
     ".hh-tg[disabled]{opacity:.45;cursor:default}" +
-    ".hh-pill:focus-visible,.hh-tg:focus-visible,.hh-btn:focus-visible{outline:3px solid #FFD76B;outline-offset:2px}" +
+    ".hh-link{appearance:none;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:#16324F;font-weight:700;text-decoration:underline;text-underline-offset:2px}" +
+    ".hh-pill:focus-visible,.hh-tg:focus-visible,.hh-btn:focus-visible,.hh-link:focus-visible{outline:3px solid #FFD76B;outline-offset:2px}" +
     ".hh-lock{flex:none;color:#C79A2B;display:flex}" +
     ".hh-more{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#F3F8FC;display:grid;gap:8px}" +
     ".hh-more p{margin:0;line-height:1.45;font-size:.92rem;font-weight:600}" +
@@ -393,15 +411,33 @@
     return '<ol class="hh-steps"><li><span>' + li.join("</span></li><li><span>") + "</span></li></ol>";
   }
 
-  /* The icon on the screen: "done" (runs from the icon / installed), "prompt" (the browser can install it: one tap),
+  /* The icon on the screen: "done" (runs from the icon / installed), "prompt" (the browser can install it: one tap) or
      "how" (needs an instruction: iPhone Share steps, the browser menu on Android, "open in Safari / Chrome" inside another
-     app) or "" (a computer without an install prompt: nothing to add). */
+     app, and on a computer the install icon of Chrome / Edge or Safari's File → Add to Dock). */
   function iconState(){
     if(E.isStandalone) return "done";
     if(HH._bip) return "prompt";
     if(E.isInApp || E.isIos) return "how";
     if(E.isAndroid) return lsGet(K.installed) ? "done" : "how";
-    return "";
+    return "how";
+  }
+  /* phone | tablet | pc — for the title of the card and the line "Settings stay on your …" */
+  function deviceKind(){
+    var ua = ""; try { ua = navigator.userAgent || ""; } catch(e){}
+    if(E.platform === "desktop") return "pc";
+    if((E.isIos && !E.isIphone) || (E.isAndroid && !/Mobile/.test(ua))) return "tablet";
+    return "phone";
+  }
+  function nameDevice(){
+    try {
+      var k = deviceKind(), map = {"hh-dev": k === "pc" ? X.devPc : k === "tablet" ? X.devTablet : X.devPhone,
+                                   "hh-stay": k === "pc" ? X.stayPc : k === "tablet" ? X.stayTablet : X.stayPhone};
+      for(var id in map){
+        var el = D.getElementById(id); if(!el) continue;
+        for(var l in map[id]) el.setAttribute("data-" + l, map[id][l]);       // lang.js relabels from these on a language switch
+        el.textContent = t(map[id]);
+      }
+    } catch(e){}
   }
   function howHtml(){
     if(E.isInApp){
@@ -418,7 +454,8 @@
       if(E.iosOtherBrowser) return "<p>" + tx("iosOther") + '</p><div class="hh-btns"><button type="button" class="hh-btn" data-act="copy">' + tx("copy") + "</button></div>";
       return "<p>" + tx("leadIos") + "</p>" + iosSteps() + '<p class="soft">' + tx("iosThen") + "</p>";
     }
-    return "<p>" + tx("leadAnd") + "</p><p><b>" + tx(E.browser === "chrome" ? "andMenu" : "andOther") + "</b></p>";
+    if(E.isAndroid) return "<p>" + tx("leadAnd") + "</p><p><b>" + tx(E.browser === "chrome" ? "andMenu" : "andOther") + "</b></p>";
+    return "<p>" + tx(E.browser === "chrome" || E.browser === "edge" ? "pcChrome" : E.browser === "safari" ? "pcSafari" : "pcOther") + "</p>";
   }
 
   var LOCK = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5" fill="currentColor" stroke="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
@@ -430,7 +467,7 @@
            (act ? ' data-act="' + act + '"' : "") + (off ? " disabled" : "") + "></button>";
   }
 
-  var drawing = 0, showHow = false;
+  var drawing = 0, showHow = false, showUnblock = false;
   function redraw(){
     try {
       var box = D.getElementById("hh-set"); if(!box) return;
@@ -449,23 +486,26 @@
                         : '<button type="button" class="hh-pill dark" data-act="' + (ic === "prompt" ? "install" : "how") + '"' +
                           (ic === "how" ? ' aria-expanded="' + (showHow ? "true" : "false") + '"' : "") + ">" + tx("add") + "</button>",
           ic === "how" && showHow ? '<div class="hh-more">' + howHtml() + "</div>" : "");
-        // 3. notifications: the same push logic as before, shown as a switch
+        // 3. notifications: the same push logic as before, shown as a switch. "More" (what we keep for them) stands under the
+        //    row wherever notifications can work, now or after one step; a blocked permission gets "How to unblock".
         var more = '<p class="hh-soft">' + tx("privacy") + ' <a href="/credits/#push">' + tx("more") + "</a></p>";
-        if(!(state === "unsupported" && E.platform === "desktop")){
-          var sub = tx("rPushS"), under = more, sw;
-          if(state === "on" || state === "off"){
-            sw = toggle(state === "on", state === "on" ? "push-off" : "push-on", tx("rPush"), busy);
-            if(lastError) under = '<p class="hh-soft">' + tx("err") + "</p>" + more;
-          } else {
-            sw = toggle(false, "", tx("rPush"), true);
-            if(state === "needs-install") sub = tx("pushIcon");
-            else if(state === "inapp") sub = tx("pushOpen");
-            else if(state === "old-ios") sub = tx("oldIos");
-            else if(state === "denied"){ sub = tx("pushBlk"); under = '<p class="hh-soft">' + tx(E.isIos ? "deniedIos" : E.isAndroid ? "deniedAnd" : "deniedPc") + "</p>" + more; }
-            else sub = tx("noPush");
+        var sub = tx("rPushS"), under = more, sw;
+        if(state === "on" || state === "off"){
+          sw = toggle(state === "on", state === "on" ? "push-off" : "push-on", tx("rPush"), busy);
+          if(lastError) under = '<p class="hh-soft">' + tx("err") + "</p>" + more;
+        } else {
+          sw = toggle(false, "", tx("rPush"), true);
+          if(state === "needs-install") sub = tx("pushIcon");
+          else if(state === "inapp") sub = tx("pushOpen");
+          else if(state === "old-ios"){ sub = tx("oldIos"); under = ""; }
+          else if(state === "denied"){
+            sub = tx("pushBlk");
+            under = '<p class="hh-soft"><button type="button" class="hh-link" data-act="unblock" aria-expanded="' + (showUnblock ? "true" : "false") + '">' + tx("unblock") + "</button></p>" +
+                    (showUnblock ? '<div class="hh-more"><p>' + tx(E.isIos ? "deniedIos" : E.isAndroid ? "deniedAnd" : "deniedPc") + "</p></div>" : "") + more;
           }
-          h += line(tx("rPush"), sub, sw, under);
+          else { sub = tx("pushNo"); under = ""; }
         }
+        h += line(tx("rPush"), sub, sw, under);
         // 4. AI practice: off until a parent turns it on (the gate lives in assets/tutor.js); turning it off needs no gate
         var ai = false; try { ai = !!(HH.aiState && HH.aiState()); } catch(e3){}
         h += line(tx("rAi"), tx("rAiS"), (ai ? "" : '<span class="hh-lock">' + LOCK + "</span>") + toggle(ai, ai ? "ai-off" : "ai-on", tx("rAi"), false));
@@ -481,6 +521,7 @@
     var act = el.getAttribute("data-act");
     if(act === "install"){ e.preventDefault(); promptInstall(); }
     else if(act === "how"){ e.preventDefault(); showHow = !showHow; redraw(); }
+    else if(act === "unblock"){ e.preventDefault(); showUnblock = !showUnblock; redraw(); }
     else if(act === "lang"){ e.preventDefault(); setTimeout(function(){ try { if(HH.langOpen) HH.langOpen(); } catch(e4){} }, 0); }      // after this click has finished: the page-wide click listener closes the switch
     else if(act === "copy"){ e.preventDefault(); copyLink(el); }
     else if(act === "push-on"){ e.preventDefault(); track("settings_toggle", {what: "push", on: true}); enablePush(); }
@@ -513,6 +554,7 @@
       if(!D.getElementById("hh-set")) return;            // UI only on the home page
       var st = D.createElement("style"); st.textContent = CSS; D.head.appendChild(st);
       D.addEventListener("click", onClick);
+      nameDevice();
       redraw();
     } catch(e){}
   }

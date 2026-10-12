@@ -129,8 +129,11 @@ Order: `?lang=nl` in the link → the visitor's last choice → phone language �
 - the home page: only the thin line, "**héhéChinese** · We show the lesson words … · Credits", under the section
   家长 · For parents (which already holds the settings, "Write to us" and privacy).
 
-The old "Made by a dad … · Credits" line of the home page is gone (the dad's message lives in the banner). Book and lesson pages keep only a shorter note of
-their own (`.nobook`: "Only the word list of the book is here — with our own pictures and recordings"). The first opens one box with three kinds (three pills at the top; field `rodzaj`):
+The old "Made by a dad … · Credits" line of the home page is gone (the dad's message lives in the banner). Book, lesson, topic
+and game pages no longer end with a note of their own ("Only the word list of the book is here…") or with the icon credit line
+("Icons made by Magnific from www.flaticon.com · Fluent Emoji © Microsoft (MIT) · …"): both repeated the foot (12 Oct 2026).
+The full credits, the Flaticon attribution included, are on /credits/, one tap away from every page ("Credits" in the foot).
+The pinyin cards keep their Twinkl line and /words/ its Fluent Emoji line.  The first opens one box with three kinds (three pills at the top; field `rodzaj`):
 
 - `tlumaczenie` — a better translation: the words and texts of that page in the current language; a parent picks one and
   types the fix (the old "Translation mistake?" flow, unchanged);
@@ -279,26 +282,31 @@ Picture: NightCafe, Nano Banana 2, 16:9 — source JPG and `make-hero.py` in
 The last section of the home page before the foot, `id="ustawienia"` (the "Settings" pill of every other page lands here).
 It replaces 关于 (About) and 手机上 (On your phone); the About tiles are gone.
 
-- **Lead**: first sentence bold — "Parents and teachers shape this site. One note from a teacher got the spinach picture
-  replaced; one message from a parent made AI practice parent-only. Tell us what to fix or what's missing – we read every
-  message." "spinach" links to the spinach card of the Food page (`food/#w-bo1cai4`: theme.js brings the tile of a word into
+- **Lead**: the same small note as under every other section heading (`.secnote`), across the full width, first sentence
+  bold — "Teachers and parents shape this site. A teacher's note got the spinach picture replaced; a parent's message made AI
+  practice parent-only. Tell us what to fix – we read every message." "spinach" links to the spinach card of the Food page (`food/#w-bo1cai4`: theme.js brings the tile of a word into
   view and marks it for `#w-<key>`).
 - **Three white cards** (computer `1.1fr 1fr 1fr`, phone one under the other), each with a small Fluent Emoji icon in a
   coloured square (`img/e/gear.svg`, `envelope.svg`, `check-mark-button.svg`; the tiles use `pencil`, `books`, `light-bulb`).
-  1. **On this phone** (`#hh-app`, list `#hh-set` drawn by `assets/app.js`) — rows like a phone's settings: name + grey
-     note on the left, the state on the right.
+  1. **On this phone** — "On this tablet" / "On this computer" where that is the device (app.js renames `#hh-dev` and the
+     Privacy line `#hh-stay`) — `#hh-app`, list `#hh-set` drawn by `assets/app.js`: rows like a phone's settings, name + grey
+     note on the left, the state on the right. A computer gets the same four rows.
      - Language of the site — the current one + "Change" (opens the switch in the top bar: `HH.langOpen`).
-     - Icon on the screen ("opens like an app") — "Add" (Chromium: the install prompt; iPhone, Android without a prompt and
-       in-app browsers: the instruction opens under the row) or "✓ added". Not shown on a computer without an install prompt.
+     - Icon on the screen ("opens like an app") — "Add" (Chromium: the install prompt; otherwise the instruction opens under
+       the row: iPhone Share steps, the browser menu on Android, "open in Safari / Chrome" inside another app, and on a
+       computer the install icon of Chrome / Edge or Safari's File → Add to Dock — menu names as Apple writes them in each
+       language) or "✓ added".
      - Notifications ("rarely, before a lesson") — a switch; the push logic is unchanged. iPhone without the icon: switch
-       disabled, "add the icon first"; inside WeChat or another app: "open in the browser"; blocked / old iOS: disabled with
-       the reason. "More" (what we keep for notifications, /credits/#push) stays under the row.
+       disabled, "add the icon first"; inside WeChat or another app: "open in the browser"; blocked: "blocked on this device"
+       + "How to unblock" (opens the instruction); old iOS or a browser without web push: disabled with the reason. "More"
+       (what we keep for notifications, /credits/#push) stands under the row wherever notifications can work.
      - AI practice ("only if a parent turns it on") — lock + switch; on = the parent gate, off = at once.
      No new data: every state comes from the existing logic of app.js / tutor.js (`HH.aiState`, `HH.aiAct`).
   2. **Write to us** — three large warm tiles: "Translation mistake", "My book is missing", "An idea or a problem"; each opens
      the box "Report a problem or idea" on its kind (`HH.feedback(kind, "home")`).
-  3. **Privacy** — four lines with green ticks (no cookies, ads or accounts · we do not store your IP address · settings stay
-     on your phone · AI only if a parent turns it on) and the link "All about privacy ›" to /privacy/.
+  3. **Privacy** — four rows with green ticks, in the same row rhythm as the settings list (no cookies, ads or accounts ·
+     we do not store your IP address — "we count visits, games and taps, such as picking a book" · settings stay on your
+     phone · AI only if a parent turns it on) and the link "All about privacy ›" to /privacy/.
 - Rybbit: `settings_toggle {what: "push" | "ai", on}` on the switches, `feedback_open {rodzaj, from}`.
 - The iPhone tip (from the second visit) is unchanged; "Show me how" now opens the instruction in the list.
 - Test: `HeHeChinese/05-serwis-www/push/testy/test-app.mjs` (every phone / browser / state of the list).
