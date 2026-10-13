@@ -433,8 +433,17 @@ A lesson page IS a theme page: `window.PAGE` in the theme.js format with `audioB
 are site paths (`books/audio/shan1yang2`, `book2/audio/shan1`). Filters = Words / Characters / More from this lesson.
 Nothing from the books themselves is published — no pages, texts, rhymes or illustrations, only the word lists.
 Twinkl cut-outs stay on /pinyin/; book pages use other pictures for the same words.
-Books so far: 《中文》 小学·欧洲版 1 (`/books/zhongwen-1/`, units 1–2 and lessons 1–8) and 《幼儿汉语》 2 (`/books/youer-hanyu-2/`, ten lessons;
-its word table is still `youer-hanyu-2/skrypty/words_v2.py`). The old page `/book2/` is gone: `_redirects` sends it to the new
+Books so far: 《中文》 小学·欧洲版 1 (`/books/zhongwen-1/`, units 1–2 and lessons 1–8), 《幼儿汉语》 1 (`/books/youer-hanyu-1/`, ten lessons,
+`data_youer1.py`) and 《幼儿汉语》 2 (`/books/youer-hanyu-2/`, ten lessons; its word table is still `youer-hanyu-2/skrypty/words_v2.py`).
+The address of a volume is flat (`youer-hanyu-1`, not `youer-hanyu/1`); `_redirects` sends the nested form to it.
+
+《幼儿汉语》 1 (13 Oct 2026) differs from volume 2 in two places. Its 写一写 teaches a **stroke** per lesson (横, 竖, 撇 …) on one
+practice character: the lesson shows that character in the usual writing box and names the stroke in a small line above it
+(`STROKES` in the data, written by `build_lesson()`). And many of its words are greetings: a greeting has a small scene of a
+child in that situation as a hint and is never a picture question in the games (不客气 has no picture at all). The eight names
+of the children in the book (宝宝, 婷婷 …) are in 词汇表 but are **not words on the site** — a name is nothing to learn as a word;
+宝宝 only appears in the titles and sentences the book prints with it. Lesson 1 has no 说一说 box in the book, so its page has
+no "Say it" section. The old page `/book2/` is gone: `_redirects` sends it to the new
 book page (`/book2/#lesson-3` lands on lesson 3), while `/book2/audio/` and `/book2/img/` stay — many pages use those files.
 
 Covers (`.cover` in book.css, `cover()` in build-books.py) are our own interpretation of the real covers, never scans:
