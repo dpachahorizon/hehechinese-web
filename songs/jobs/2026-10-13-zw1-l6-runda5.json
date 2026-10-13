@@ -1,0 +1,16 @@
+{
+  "note": "Round 5 (13.10): Helena liked only M (round 3). Model closed: MiniMax Music 3 only. Siblings of M: exactly M's lyrics, prompt and settings, 8 random seeds — is M's recipe reliably good, or was M a lucky seed?",
+  "items": [
+    {
+      "id": "r5-m",
+      "model": "fal:minimax/music-3",
+      "n": 8,
+      "duration": 60,
+      "guidance_scale": 2.5,
+      "num_inference_steps": 50,
+      "style": "Happy Chinese nursery song for kindergarten children: a simple, catchy major-key pentatonic melody that a five-year-old can sing back after one listen, bouncy rhythm, repetitive sing-along chorus. Clear, sweet young female voice, standard Mandarin, very clear diction, moderate tempo 105 BPM. Ukulele, glockenspiel, xylophone, soft hand claps, light drums. Bright, cute and cheerful, like the theme of a children's TV show. No rap, no experimental sounds, no long intro. The chorus is the hook: short, bouncy, repeated, easy to shout along with.",
+      "fal_prompt": "Happy Chinese nursery song for kindergarten children: a simple, catchy major-key pentatonic melody that a five-year-old can sing back after one listen, bouncy rhythm, repetitive sing-along chorus. Clear, sweet young female voice, standard Mandarin, very clear diction, moderate tempo 105 BPM. Ukulele, glockenspiel, xylophone, soft hand claps, light drums. Bright, cute and cheerful, like the theme of a children's TV show. No rap, no experimental sounds, no long intro. The chorus is the hook: short, bouncy, repeated, easy to shout along with.",
+      "lyrics": "[Chorus]\n吃，吃，吃！你吃什么？\n吃，吃，吃！我吃苹果！\n\n[Verse]\n你吃什么？你吃什么？\n我吃苹果，我吃西瓜。\n你吃什么？你吃什么？\n我吃包子，我吃生菜。\n\n[Chorus]\n吃，吃，吃！苹果，西瓜！\n吃，吃，吃！包子，生菜！\n\n[Chorus]\n吃，吃，吃！你吃什么？\n吃，吃，吃！我吃苹果！"
+    }
+  ]
+}
