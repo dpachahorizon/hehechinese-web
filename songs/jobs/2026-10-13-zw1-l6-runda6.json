@@ -1,0 +1,16 @@
+{
+  "note": "Round 6 (13.10): ONE change vs round 5 — the style prompt, rebuilt from Grok's MiniMax Music 3 best practices (genre first: 儿歌/nursery rhyme, 110 BPM, C major, production-brief sentences, children's chorus in the chorus, no 'pentatonic'/'TV theme'). Same lyrics (M), same settings, 8 random seeds. Compare with round 5 (M's prompt, 8 seeds).",
+  "items": [
+    {
+      "id": "r6-grok",
+      "model": "fal:minimax/music-3",
+      "n": 8,
+      "duration": 60,
+      "guidance_scale": 2.5,
+      "num_inference_steps": 50,
+      "style": "儿歌 / bright children's nursery rhyme for preschool kids, 110 BPM, C major. A simple, catchy, bouncy melody, 欢快, 朗朗上口, easy to sing back after two listens, with short repeated phrases. A bright, clear young female lead sings every word clearly in standard Mandarin; a cheerful children's chorus joins in the chorus. Xylophone, ukulele, handclaps and light percussion. Happy and playful from the first second, no long intro.",
+      "fal_prompt": "儿歌 / bright children's nursery rhyme for preschool kids, 110 BPM, C major. A simple, catchy, bouncy melody, 欢快, 朗朗上口, easy to sing back after two listens, with short repeated phrases. A bright, clear young female lead sings every word clearly in standard Mandarin; a cheerful children's chorus joins in the chorus. Xylophone, ukulele, handclaps and light percussion. Happy and playful from the first second, no long intro.",
+      "lyrics": "[Chorus]\n吃，吃，吃！你吃什么？\n吃，吃，吃！我吃苹果！\n\n[Verse]\n你吃什么？你吃什么？\n我吃苹果，我吃西瓜。\n你吃什么？你吃什么？\n我吃包子，我吃生菜。\n\n[Chorus]\n吃，吃，吃！苹果，西瓜！\n吃，吃，吃！包子，生菜！\n\n[Chorus]\n吃，吃，吃！你吃什么？\n吃，吃，吃！我吃苹果！"
+    }
+  ]
+}
