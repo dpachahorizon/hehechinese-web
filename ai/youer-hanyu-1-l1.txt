@@ -4,9 +4,6 @@ Source: hehechinese.com. Simplified characters, pinyin with tone marks; 一 and 
 ## Words of this lesson
 - 爸爸 bà ba (dad)
 - 妈妈 mā ma (mum)
-- 宝宝 bǎo bao (Baobao (a boy's name in the book))
-- 婷婷 tíng ting (Tingting (a girl's name in the book))
-- 嘟嘟 dū du (Dudu (a boy's name in the book))
 
 ## Characters of this lesson that are parts of words (the child is learning to read them)
 - 王 wáng (king)

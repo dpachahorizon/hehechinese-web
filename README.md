@@ -439,10 +439,11 @@ The address of a volume is flat (`youer-hanyu-1`, not `youer-hanyu/1`); `_redire
 
 《幼儿汉语》 1 (13 Oct 2026) differs from volume 2 in two places. Its 写一写 teaches a **stroke** per lesson (横, 竖, 撇 …) on one
 practice character: the lesson shows that character in the usual writing box and names the stroke in a small line above it
-(`STROKES` in the data, written by `build_lesson()`). And many of its words are greetings and the names of the children in the
-book: a greeting has a small scene of a child in that situation as a hint, a name has the boy or girl icon with a name badge
-over its corner (`"f:boy+name-badge"` in `slowa.py`) — neither is ever a picture question in the games. Lesson 1 has no
-说一说 box in the book, so its page has no "Say it" section. The old page `/book2/` is gone: `_redirects` sends it to the new
+(`STROKES` in the data, written by `build_lesson()`). And many of its words are greetings: a greeting has a small scene of a
+child in that situation as a hint and is never a picture question in the games (不客气 has no picture at all). The eight names
+of the children in the book (宝宝, 婷婷 …) are in 词汇表 but are **not words on the site** — a name is nothing to learn as a word;
+宝宝 only appears in the titles and sentences the book prints with it. Lesson 1 has no 说一说 box in the book, so its page has
+no "Say it" section. The old page `/book2/` is gone: `_redirects` sends it to the new
 book page (`/book2/#lesson-3` lands on lesson 3), while `/book2/audio/` and `/book2/img/` stay — many pages use those files.
 
 Covers (`.cover` in book.css, `cover()` in build-books.py) are our own interpretation of the real covers, never scans:
