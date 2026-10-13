@@ -1,0 +1,32 @@
+
+== 2026-10-13 07:10:51 r5-m-1 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a13419-8c48-7e20-9616-6fc11cea0424", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a13419-8c48-7e20-9616-6fc11cea0424", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a13419-8c48-7e20-9616-6fc11cea0424/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a13419-8c48-7e20-9616-6fc11cea0424/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae2f69/2cK2-kIxSQINUz1WoA9OC_4MoOTRxl.wav", "content_type": "audio/wav", "file_name": "2cK2-kIxSQINUz1WoA9OC_4MoOTRxl.wav", "file_size": null}, "seed": 1658933321, "duration": 51.37}
+
+== 2026-10-13 07:13:40 r5-m-2 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a1341c-1ef8-7fd0-b1ae-db58a322a2c3", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a1341c-1ef8-7fd0-b1ae-db58a322a2c3", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a1341c-1ef8-7fd0-b1ae-db58a322a2c3/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a1341c-1ef8-7fd0-b1ae-db58a322a2c3/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae2f72/SSdzfAvCKLkGYr00L0hCO_zLliIr3r.wav", "content_type": "audio/wav", "file_name": "SSdzfAvCKLkGYr00L0hCO_zLliIr3r.wav", "file_size": null}, "seed": 384067072, "duration": 41.45}
+
+== 2026-10-13 07:15:05 r5-m-3 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a1341d-6931-79a2-b514-b311a77e9824", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a1341d-6931-79a2-b514-b311a77e9824", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a1341d-6931-79a2-b514-b311a77e9824/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a1341d-6931-79a2-b514-b311a77e9824/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae2f7c/dBtl_oDcQhY_iJNmxwVEi_2hsBZsUD.wav", "content_type": "audio/wav", "file_name": "dBtl_oDcQhY_iJNmxwVEi_2hsBZsUD.wav", "file_size": null}, "seed": 1368183466, "duration": 50.33}
+
+== 2026-10-13 07:16:50 r5-m-4 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a1341f-037a-7e81-8c6e-a727196bf7fe", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a1341f-037a-7e81-8c6e-a727196bf7fe", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a1341f-037a-7e81-8c6e-a727196bf7fe/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a1341f-037a-7e81-8c6e-a727196bf7fe/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae2f86/X_Nx1hyzPjT6Zxk_QsRYp_9ajNbnVy.wav", "content_type": "audio/wav", "file_name": "X_Nx1hyzPjT6Zxk_QsRYp_9ajNbnVy.wav", "file_size": null}, "seed": 514159385, "duration": 60.07}
+
+== 2026-10-13 07:18:31 r5-m-5 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a13420-8de9-7ef1-971a-bfe85ddc9359", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a13420-8de9-7ef1-971a-bfe85ddc9359", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a13420-8de9-7ef1-971a-bfe85ddc9359/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a13420-8de9-7ef1-971a-bfe85ddc9359/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae2f8b/jEoVwQ6IF8P_IrOno1zFX_oGzWmzSn.wav", "content_type": "audio/wav", "file_name": "jEoVwQ6IF8P_IrOno1zFX_oGzWmzSn.wav", "file_size": null}, "seed": 1132825893, "duration": 37.76}
+
+== 2026-10-13 07:19:14 r5-m-6 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a13421-3937-7890-9924-cd03da575128", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a13421-3937-7890-9924-cd03da575128", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a13421-3937-7890-9924-cd03da575128/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a13421-3937-7890-9924-cd03da575128/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae2f90/ufDa_WSgZUfU3VIjb9sZe_JCVjjFyC.wav", "content_type": "audio/wav", "file_name": "ufDa_WSgZUfU3VIjb9sZe_JCVjjFyC.wav", "file_size": null}, "seed": 1544636389, "duration": 48.58}
+
+== 2026-10-13 07:20:13 r5-m-7 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a13422-1cea-7162-b57e-5f51bb06c927", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a13422-1cea-7162-b57e-5f51bb06c927", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a13422-1cea-7162-b57e-5f51bb06c927/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a13422-1cea-7162-b57e-5f51bb06c927/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae2f97/AIz8GI1m-dq1zidwdwDN-_UZ5zAKpp.wav", "content_type": "audio/wav", "file_name": "AIz8GI1m-dq1zidwdwDN-_UZ5zAKpp.wav", "file_size": null}, "seed": 1447741911, "duration": 55.05}
+
+== 2026-10-13 07:21:13 r5-m-8 model=fal:minimax/music-3
+{"status": "IN_QUEUE", "request_id": "01a13423-0838-7433-823b-232278405fd7", "response_url": "https://queue.fal.run/minimax/music-3/requests/01a13423-0838-7433-823b-232278405fd7", "status_url": "https://queue.fal.run/minimax/music-3/requests/01a13423-0838-7433-823b-232278405fd7/status", "cancel_url": "https://queue.fal.run/minimax/music-3/requests/01a13423-0838-7433-823b-232278405fd7/cancel", "logs": null, "metrics": {}, "queue_position": 0, "user_queue_position": 0, "user_queued_count": 1}
+{"audio": {"url": "https://v3b.fal.media/files/b/0aae2f9c/ATrmarodvAOTmuo8IMtcY_pfI4bUyp.wav", "content_type": "audio/wav", "file_name": "ATrmarodvAOTmuo8IMtcY_pfI4bUyp.wav", "file_size": null}, "seed": 695671238, "duration": 47.21}
