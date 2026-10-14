@@ -7,6 +7,8 @@
 .rset .pv{display:flex;gap:4px;height:46px;align-items:center}
 .rset .pv img{width:42px;height:42px;object-fit:contain}
 .rset .pv .hz{font-family:var(--cjk);font-weight:700;font-size:1.7rem;width:42px;text-align:center}
+.rset .pv{max-width:100%;overflow:hidden}
+.rset .pv .hz.hzl{width:auto;font-size:1.15rem;white-space:nowrap;padding:0 3px}     /* a word of several characters (对不起) in the preview */
 .rset .zh{font-family:var(--cjk);font-weight:700;font-size:1.05rem}
 .rset .nm{font-weight:600;font-size:.95rem;color:var(--ink-soft);line-height:1.1;text-align:center}
 .rset .n{font-size:.8rem;color:var(--ink-soft)}

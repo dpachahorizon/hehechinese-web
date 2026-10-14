@@ -78,7 +78,7 @@
         var w = s.words[j];
         if(s.kinds[0] === "pics"){ if(w[4]){ pv += '<img src="' + esc(w[4]) + '" alt="" width="42" height="42">'; c++; } }
         else if(s.kinds[0] === "spell"){ var y = tsyl(w); if(y[1] >= 1 && y[1] <= 4){ pv += '<span class="py t' + y[1] + 'c">' + esc(y[0]) + '</span>'; c++; } }
-        else { pv += '<span class="hz">' + esc(w[1]) + '</span>'; c++; }
+        else { pv += '<span class="hz' + (w[1].length > 1 ? ' hzl' : '') + '">' + esc(w[1]) + '</span>'; c++; }      // 对不起: one line, smaller
       }
       h += '<button type="button" class="rset" data-set="' + esc(s.id) + '" aria-pressed="' + (sel.set === s ? "true" : "false") + '">' +
            '<span class="pv">' + pv + '</span><span class="zh">' + esc(s.zh) + '</span><span class="nm">' + esc(nm(s.names)) + '</span>' +
