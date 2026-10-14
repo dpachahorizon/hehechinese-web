@@ -117,7 +117,8 @@
              '<span class="wmean">' + esc(m4(d.m)) + '</span>';
         if(d.part) h += '<button type="button" class="wpart" data-k="' + esc(d.part.k) + '">' + (d.part.img ? '<img src="' + esc(d.part.img) + '" alt="" width="30" height="30">' : '') +
                         esc(t({en:"part of the word", nl:"deel van het woord", pl:"część słowa", ru:"часть слова"})) +
-                        ' <b class="cjk">' + esc(d.part.hz) + '</b> <span class="wppy">' + esc(d.part.py) + '</span> · ' + esc(m4(d.part.m)) + '</button>';
+                        ' <b class="cjk">' + esc(d.part.hz) + '</b> <span class="wppy">' + esc(d.part.py) + '</span> · ' + esc(m4(d.part.m)) +
+                        (d.part.from ? ' <span class="wpfrom">(' + esc(m4(d.part.from)) + ')</span>' : '') + '</button>';
         info.innerHTML = h + '</div>';
         var pb = info.querySelector(".wpart");
         if(pb) pb.addEventListener("click", function(){ say(this.getAttribute("data-k"), this); });

@@ -2,7 +2,8 @@
    Data: window.RUN_DATA from play/data.js (build-runner.py):
      sets: [{id, names:[en,nl,pl,ru], zh, kinds:["pics","chars"], audio, page,
              words: [[key, hz, [[syl,tone]…], [en,nl,pl,ru], picUrl, audioUrl, cat, practisedSyllable, [wrongSpellings],
-                      pictureQuestion (false = never asked in "pics"), lookAlikeGroup], …]}]
+                      pictureQuestion (false = never asked in "pics"), lookAlikeGroup], …],
+             more / moreChars (book lessons with too few of their own): wrong answers from earlier lessons, "pics" / "chars"}]
    Modes (kind): pics = pictures on the lanes, chars = characters, spell = how the practised syllable is written
    (bēi / pēi / mēi; wrong ones are real pinyin from the pinyin cards), tone = that syllable in three tones.
    In spell/tone a card at the top shows the picture and the word with the syllable hidden (?ēi / bei).
@@ -213,10 +214,11 @@
       (o[6] === w[6] ? same : others).push(o);
     }
     // a lesson with too few clear pictures of its own: wrong answers also come from earlier lessons of the book (set.more)
-    var mo = G.kind === "pics" && G.set && G.set.more ? G.set.more : [];
+    // (and the same for characters: set.moreChars)
+    var mo = !G.set ? [] : G.kind === "pics" ? G.set.more || [] : G.kind === "chars" ? G.set.moreChars || [] : [];
     if(same.length + others.length < 4) for(var m = 0; m < mo.length; m++){
       var e = mo[m];
-      if(e[1] !== w[1] && e[4] && !alike(e, w) && !sameSound(e, w)) others.push(e);
+      if(e[1] !== w[1] && (G.kind !== "pics" || (e[4] && !alike(e, w))) && !sameSound(e, w)) others.push(e);
     }
     shuffle(same); shuffle(others);
     var picks = [];

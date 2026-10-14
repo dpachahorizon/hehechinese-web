@@ -19,6 +19,7 @@
        {as:"生菜", img:"food/img/…"} a character that only lives in a word of the lesson ("as in 生菜" with that word's small picture).
      moreOptions (optional): words of earlier lessons, used only as WRONG answers in the picture game when the page has too few
        picture questions of its own (the right answer always comes from the page).
+     moreChars (optional): the same for the character game, when the page has fewer than four words of its own (book lessons).
      kinds (optional): game types offered, first = default. Default ["pics","chars"] (hear a word, find it).
        Pinyin pages: "tone"  = hear the word, pick the tone of the underlined syllable;
                      "spell" = hear the word, pick how the underlined syllable is written (bēi / pēi / mēi …),
@@ -319,9 +320,9 @@
     g.recent.push(g.target[0]); if(g.recent.length > Math.min(5, pl.length - 1)) g.recent.shift();
     // never offer two answers that sound the same (他 她 它) or, with pictures, look the same (哥 and 哥哥 share one drawing)
     var tSound = soundOf(g.target), shown = [g.target];
-    var more = g.kind === "pics" && P.moreOptions ? P.moreOptions : [];
+    var more = g.kind === "pics" && P.moreOptions ? P.moreOptions : (g.kind === "chars" && P.moreChars ? P.moreChars : []);
     var others = [], want = Math.min(OPTS, pl.length + more.length) - 1;
-    // wrong answers: the page's own words first, then (picture game only) clear pictures from earlier lessons
+    // wrong answers: the page's own words first, then words from earlier lessons (pictures: clear pictures only)
     shuffle(pl.slice()).concat(shuffle(more.slice())).forEach(function(w){
       if(others.length >= want || w[0] === g.target[0] || w[1] === g.target[1] || soundOf(w) === tSound) return;
       if(g.kind === "pics"){ for(var q = 0; q < shown.length; q++) if(clash(shown[q], w)) return; shown.push(w); }
