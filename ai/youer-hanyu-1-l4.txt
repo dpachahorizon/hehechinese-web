@@ -5,9 +5,6 @@ Source: hehechinese.com. Simplified characters, pinyin with tone marks; 一 and 
 - 对不起 duì bu qǐ (sorry)
 - 没关系 méi guān xi (never mind, it's all right)
 
-## Characters of this lesson that are parts of words (the child is learning to read them)
-- 又 yòu (again)
-
 ## Sentence patterns of this lesson
 - 对不起。 (duì bu qǐ) — Sorry.
 - 没关系。 (méi guān xi) — Never mind.
