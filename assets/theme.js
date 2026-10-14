@@ -20,6 +20,9 @@
      moreOptions (optional): words of earlier lessons, used only as WRONG answers in the picture game when the page has too few
        picture questions of its own (the right answer always comes from the page).
      moreChars (optional): the same for the character game, when the page has fewer than four words of its own (book lessons).
+     Word field 15 (optional, book lessons): 1 = a word of an EARLIER lesson that is asked here too, because the lesson has fewer
+       than six words of its own ("Lesson 5 + review of lessons 3–4", build-books.py). Such a game follows a plan (revPlan):
+       about half of the rounds are the lesson's own words, each at least twice; the review fills the rest, each word at most twice.
      kinds (optional): game types offered, first = default. Default ["pics","chars"] (hear a word, find it).
        Pinyin pages: "tone"  = hear the word, pick the tone of the underlined syllable;
                      "spell" = hear the word, pick how the underlined syllable is written (bēi / pēi / mēi …),
@@ -189,7 +192,7 @@
     spell: {zh:"听一听，选一选", title:UI.findS, intro:UI.introS, label:UI.kindS},
     tone:  {zh:"听一听，第几声", title:UI.findT, intro:UI.introT, label:UI.kindT}
   };
-  var g = { round:0, score:0, target:null, first:true, recent:[], kind:KINDS[0], busy:false };
+  var g = { round:0, score:0, target:null, first:true, recent:[], kind:KINDS[0], busy:false, plan:null };
   function gameBox(){ return $("game"); }
   function showStart(){
     var box = gameBox(), K = KIND[g.kind];
@@ -210,7 +213,7 @@
   function track(name, extra){
     try { if(window.HH && HH.track){ var p = {page: location.pathname, kind: g.kind}; for(var k in extra) p[k] = extra[k]; HH.track(name, p); } } catch(e){}
   }
-  function startGame(){ g.round = 0; g.score = 0; g.recent = []; track("game_start", {}); nextRound(); }
+  function startGame(){ g.round = 0; g.score = 0; g.recent = []; g.plan = null; track("game_start", {}); nextRound(); }
   /* ---- pinyin helpers for "tone" and "spell" ---- */
   var MARK = {a:"āáǎà", e:"ēéěè", i:"īíǐì", o:"ōóǒò", u:"ūúǔù", "ü":"ǖǘǚǜ"};
   var PLAIN = {};
@@ -301,6 +304,29 @@
     }
     return false;
   }
+  // the plan of a game with review words (w[15]): the lesson's own words in at least half of the R rounds and at least twice each,
+  // review words in the rest (at most twice each), never the same word twice in a row. null = no review here: rounds stay random.
+  function revPlan(pl, R){
+    var own = [], rev = [];
+    for(var i = 0; i < pl.length; i++) (pl[i][15] ? rev : own).push(pl[i]);
+    if(!own.length || !rev.length) return null;
+    var nRev = Math.max(0, Math.min(R - Math.max(Math.ceil(R / 2), 2 * own.length), 2 * rev.length));
+    return noRepeat(spread(own, R - nRev).concat(spread(rev, nRev)));
+  }
+  function spread(ws, n){ var s = shuffle(ws.slice()), out = []; for(var i = 0; i < n; i++) out.push(s[i % s.length]); return out; }
+  function noRepeat(bag){
+    var out = [], last = "";
+    while(bag.length){
+      var n = {}, top = 0, ok = [], i;
+      for(i = 0; i < bag.length; i++) n[bag[i][0]] = (n[bag[i][0]] || 0) + 1;
+      for(i = 1; i < bag.length; i++) if(n[bag[i][0]] > n[bag[top][0]]) top = i;
+      if(bag[top][0] !== last && 2 * n[bag[top][0]] > bag.length) ok = [top];      // the most frequent word must go now
+      else for(i = 0; i < bag.length; i++) if(bag[i][0] !== last) ok.push(i);
+      var k = ok.length ? ok[Math.floor(Math.random() * ok.length)] : 0;
+      last = bag[k][0]; out.push(bag.splice(k, 1)[0]);
+    }
+    return out;
+  }
   function nextRound(){
     if(P.overlay && mode !== "game") return;      // the layer was closed while a round was waiting
     var pl = pool(); if(pl.length < 2) pl = W.slice();
@@ -314,10 +340,14 @@
     }
     if(g.round >= ROUNDS) return finish();
     g.round++; g.first = true; g.busy = false;
-    var choices = pl.filter(function(w){ return g.recent.indexOf(w[0]) < 0; });
-    if(!choices.length) choices = pl.slice();
-    g.target = choices[Math.floor(Math.random()*choices.length)];
-    g.recent.push(g.target[0]); if(g.recent.length > Math.min(5, pl.length - 1)) g.recent.shift();
+    if(g.plan === null) g.plan = revPlan(pl, ROUNDS) || false;
+    if(g.plan) g.target = g.plan[g.round - 1];
+    else {
+      var choices = pl.filter(function(w){ return g.recent.indexOf(w[0]) < 0; });
+      if(!choices.length) choices = pl.slice();
+      g.target = choices[Math.floor(Math.random()*choices.length)];
+      g.recent.push(g.target[0]); if(g.recent.length > Math.min(5, pl.length - 1)) g.recent.shift();
+    }
     // never offer two answers that sound the same (他 她 它) or, with pictures, look the same (哥 and 哥哥 share one drawing)
     var tSound = soundOf(g.target), shown = [g.target];
     var more = g.kind === "pics" && P.moreOptions ? P.moreOptions : (g.kind === "chars" && P.moreChars ? P.moreChars : []);
@@ -425,7 +455,7 @@
     labelGuess(); labelNote();
     if(mode === "game") showStart();
   });
-  if(location.hash === "#game") setMode("game");
+  if(location.hash === "#game" && gameBox()) setMode("game");     // a lesson without a game (too few words) has no #game
   // a link to one word, e.g. /food/#w-bo1cai4 (the home page links to the spinach card): bring its tile into view and mark it
   try {
     var wm = /^#w-([A-Za-z0-9_\/-]+)$/.exec(location.hash || "");

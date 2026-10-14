@@ -2,8 +2,9 @@
    Data: window.RUN_DATA from play/data.js (build-runner.py):
      sets: [{id, names:[en,nl,pl,ru], zh, kinds:["pics","chars"], audio, page,
              words: [[key, hz, [[syl,tone]…], [en,nl,pl,ru], picUrl, audioUrl, cat, practisedSyllable, [wrongSpellings],
-                      pictureQuestion (false = never asked in "pics"), lookAlikeGroup], …],
-             more / moreChars (book lessons with too few of their own): wrong answers from earlier lessons, "pics" / "chars"}]
+                      pictureQuestion (false = never asked in "pics"), lookAlikeGroup, review (1 = a word of an earlier lesson)], …],
+             more / moreChars (book lessons with too few of their own): wrong answers from earlier lessons, "pics" / "chars",
+             rounds (book lessons with review words): the run asks this many words by a plan — revPlan}]
    Modes (kind): pics = pictures on the lanes, chars = characters, spell = how the practised syllable is written
    (bēi / pēi / mēi; wrong ones are real pinyin from the pinyin cards), tone = that syllable in three tones.
    In spell/tone a card at the top shows the picture and the word with the syllable hidden (?ēi / bei).
@@ -173,9 +174,34 @@
   var N_WORDS = 15, SPAWN = 9.5, PD = 1.25, V0 = 2.0, VMAX = 3.6, SAY_D = SPAWN + 2.2, QUIET = 1.7;
   var G = null, cv, cx, W = 0, H = 0, DPR = 1, raf = 0, last = 0;
 
+  // a book lesson with fewer than six words of its own also asks words of earlier lessons (w[11] = 1, build-books.py, "Lesson 5 +
+  // review of lessons 3–4"): its own words in at least half of the R rounds and at least twice each, review words in the rest
+  // (at most twice each), never the same word twice in a row — the same plan as assets/theme.js. null = no review in this mode.
+  function revPlan(pl, R){
+    var own = [], rev = [];
+    for(var i = 0; i < pl.length; i++) (pl[i][11] ? rev : own).push(pl[i]);
+    if(!own.length || !rev.length) return null;
+    var nRev = Math.max(0, Math.min(R - Math.max(Math.ceil(R / 2), 2 * own.length), 2 * rev.length));
+    return noRepeat(spread(own, R - nRev).concat(spread(rev, nRev)));
+  }
+  function spread(ws, n){ var s = shuffle(ws.slice()), out = []; for(var i = 0; i < n; i++) out.push(s[i % s.length]); return out; }
+  function noRepeat(bag){
+    var out = [], last = "";
+    while(bag.length){
+      var n = {}, top = 0, ok = [], i;
+      for(i = 0; i < bag.length; i++) n[bag[i][0]] = (n[bag[i][0]] || 0) + 1;
+      for(i = 1; i < bag.length; i++) if(n[bag[i][0]] > n[bag[top][0]]) top = i;
+      if(bag[top][0] !== last && 2 * n[bag[top][0]] > bag.length) ok = [top];      // the most frequent word must go now
+      else for(i = 0; i < bag.length; i++) if(bag[i][0] !== last) ok.push(i);
+      var k = ok.length ? ok[Math.floor(Math.random() * ok.length)] : 0;
+      last = bag[k][0]; out.push(bag.splice(k, 1)[0]);
+    }
+    return out;
+  }
+
   function newGame(){
     var s = sel.set, kind = sel.kind, p = pool(s, kind);
-    var q = shuffle(p.slice()).slice(0, Math.min(N_WORDS, p.length));
+    var q = (s.rounds && revPlan(p, s.rounds)) || shuffle(p.slice()).slice(0, Math.min(N_WORDS, p.length));
     G = {set: s, kind: kind, pool: p, queue: q, total: q.length, done: 0, firstOk: 0, stars: 0, res: {}, order: [],
          dist: 0, v: V0, lane: 0, px: 0, objs: [], nextWordZ: SPAWN + 2.2 + 2.5, streak: 0, cleared: 0, time: 0, endAt: 0, lastLanes: [],
          trip: 0, hop: 0, runT: 0, current: null, finished: false, paused: false, tipRows: 2, fly: []};

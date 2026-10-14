@@ -108,6 +108,11 @@ body.wm-speak .tile.nq:not(.on) .en{order:-1;margin-top:0;min-height:3.4rem;disp
 .ptxt b{font-size:1.08rem;line-height:1.2}
 .ptxt b .cjk{font-size:.85rem;color:var(--ink-soft);margin-left:.2em;white-space:nowrap}
 .ptxt small{font-size:.84rem;font-weight:600;color:var(--ink-soft)}
+/* a lesson with too few words: its games also ask earlier lessons — "Lesson 5 + review of lessons 3–4" under the game's line;
+   a lesson without a game (too few even with the review): one line under the cards, "Game from lesson 3" (build-books.py) */
+.ptxt .grev{display:block;margin-top:3px;color:var(--ok);font-weight:700}
+.gfrom{margin-top:10px;font-size:.92rem;font-weight:700}
+.gfrom a{color:var(--ok);text-decoration:underline;text-underline-offset:3px}
 .playcard .gplay{flex:none;background:var(--ok);color:#fff;font-weight:700;border-radius:999px;padding:5px 14px;font-size:.95rem;white-space:nowrap}
 /* AI practice card: locked until a parent turns AI practice on — assets/tutor.js puts "ai-on" on <html>; without it (also
    when the script has not loaded) the card is grey with a lock, and a tap opens the parent gate, not the practice */
