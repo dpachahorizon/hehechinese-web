@@ -254,4 +254,111 @@
       try { if(window.HH && HH.track) HH.track("chapter_sounds", {page: location.pathname}); } catch(e){}
     });
   } catch(e){}
+
+  /* ---------- "★ I know it!": words this child already had in ANOTHER of its books (Dave, 15 Oct 2026; replaced the 其他课本 section).
+     LESSON.also = {word as on the card: [[book id, lesson id], …]}, LESSON.alsoBooks = {book id: {name, cover, order, lessons}}
+     (build-books.py). A lesson counts when the phone remembers it (hh-books: opened on this device, or before the last opened lesson
+     of that book; a book the parent took off the home page does not count). Nothing shows for a visitor without other books.
+     The card still plays its sound; only the seal opens the bubble, under the card (above it when there is no room), never over it. */
+  try {
+    var AL = L && L.also, AB = L && L.alsoBooks;
+    if(AL && AB){
+      var mine = {}; try { mine = JSON.parse(localStorage.getItem("hh-books") || "{}") || {}; } catch(e){}
+      var knownIn = function(hz){
+        var out = [], list = AL[hz] || [];
+        for(var i=0;i<list.length;i++){
+          var bid = list[i][0], lid = list[i][1], m = mine[bid], b = AB[bid];
+          if(!m || m.off || !b) continue;
+          var seen = (m.seen && m.seen.slice) ? m.seen : [], ord = b.order || [];
+          if(seen.indexOf(lid) >= 0 || (m.l && ord.indexOf(lid) >= 0 && ord.indexOf(lid) <= ord.indexOf(m.l))) out.push(list[i]);
+        }
+        return out;
+      };
+      var any = false;
+      for(var hk in AL){ if(knownIn(hk).length){ any = true; break; } }
+      if(any){
+        var SEAL = {en:"I know it!", nl:"Ken ik!", pl:"Znam!", ru:"Знаю!"};
+        var pop = null, popFor = null;
+        var closePop = function(){ if(pop){ pop.parentNode.removeChild(pop); pop = null; popFor = null; } };
+        var openPop = function(seal, hz){
+          closePop();
+          var list = knownIn(hz), h = "";
+          var kn = t({en:"You know " + hz + " from", nl:"Je kent " + hz + " uit", pl:"Znasz " + hz + " z:", ru:"Ты знаешь " + hz + " из"});
+          for(var i=0;i<list.length;i++){
+            var b = AB[list[i][0]], le = b.lessons[list[i][1]] || ["", "", "", "", ""];
+            h += '<a href="/books/' + esc(list[i][0]) + '/' + esc(list[i][1]) + '/#words"><span class="pcov">' + b.cover + '</span><span class="ptx">' +
+                 (i ? '' : '<em class="kn">' + esc(kn) + '</em>') + '<b>' + esc(t({en:le[0], nl:le[1], pl:le[2], ru:le[3]})) + '</b>' +
+                 '<small class="cjk">' + esc(b.name) + ' · ' + esc(le[4]) + '</small></span><span class="go" aria-hidden="true">›</span></a>';
+          }
+          pop = document.createElement("div"); pop.className = "xuepop"; pop.setAttribute("role", "dialog"); pop.innerHTML = h;
+          document.body.appendChild(pop); popFor = seal;
+          var card = seal.parentNode.getBoundingClientRect(), w = pop.offsetWidth, ph = pop.offsetHeight;
+          var vw = document.documentElement.clientWidth, sy = window.pageYOffset || 0, sx = window.pageXOffset || 0;
+          var below = card.bottom + ph + 14 < window.innerHeight || card.top - ph - 14 < 0;
+          if(!below) pop.className += " up";
+          pop.style.top = (below ? card.bottom + sy + 10 : card.top + sy - ph - 10) + "px";
+          var left = Math.max(16, Math.min(card.left + card.width / 2 - w / 2, vw - w - 16));
+          pop.style.left = (left + sx) + "px";
+          pop.style.setProperty("--ax", (card.left + card.width / 2 - left - 8) + "px");
+          try { if(window.HH && HH.track) HH.track("known_open", {page: location.pathname, word: hz}); } catch(e){}
+        };
+        document.addEventListener("click", function(ev){
+          var tg = ev.target;
+          if(pop && !pop.contains(tg) && !(tg.closest && tg.closest(".xue"))) closePop();
+        });
+        document.addEventListener("keydown", function(ev){ if(ev.key === "Escape" || ev.keyCode === 27) closePop(); });
+        window.addEventListener("resize", closePop);
+        var mark = function(){
+          var tl = document.querySelectorAll("#grid .tile, #zirow .zi"), n = {}, books = [];
+          for(var i=0;i<tl.length;i++){
+            var el = tl[i], hEl = el.querySelector(".hanzi, .zih");
+            if(!hEl) continue;
+            var hz = hEl.textContent.replace(/\s+/g, ""), list = knownIn(hz);
+            if(!list.length) continue;
+            n[hz] = 1;
+            for(var k=0;k<list.length;k++) if(books.indexOf(list[k][0]) < 0) books.push(list[k][0]);
+            var s = el.querySelector(".xue");
+            if(!s){
+              el.classList.add("known");
+              s = document.createElement("span"); s.className = "xue"; s.setAttribute("role", "button"); s.tabIndex = 0;
+              s.setAttribute("data-hz", hz);
+              var act = function(ev){
+                ev.preventDefault(); ev.stopPropagation();
+                if(popFor === this) closePop(); else openPop(this, this.getAttribute("data-hz"));
+              };
+              s.addEventListener("click", act);
+              s.addEventListener("keydown", function(ev){ if(ev.key === "Enter" || ev.key === " "){ act.call(this, ev); } });
+              el.appendChild(s);
+            }
+            s.textContent = t(SEAL);
+            s.setAttribute("aria-label", t({en:"You already know this word — where from?", nl:"Dit woord ken je al — waarvan?",
+                                            pl:"To słowo już znasz — skąd?", ru:"Это слово ты уже знаешь — откуда?"}));
+          }
+          var c = 0; for(var x in n) c++;
+          var sum = document.querySelector(".xuesum"), note = document.querySelector("#words + .secnote");
+          if(!c){ if(sum) sum.parentNode.removeChild(sum); return; }
+          if(!sum && note){
+            sum = document.createElement("p"); sum.className = "xuesum";
+            note.parentNode.insertBefore(sum, note.nextSibling);
+          }
+          if(!sum) return;
+          var cov = "";
+          for(var j=0;j<books.length;j++) cov += '<a href="/books/' + esc(books[j]) + '/" aria-label="' + esc(AB[books[j]].name) + '">' + AB[books[j]].cover + '</a>';
+          sum.innerHTML = '<span class="xue">' + esc(t(SEAL)) + '</span><span class="stx">' +
+            esc(t({en:"You already know " + c + " of these words", nl:"Je kent al " + c + " van deze woorden",
+                   pl:"Znasz już " + c + " z tych słów", ru:"Ты уже знаешь " + c + " из этих слов"})) +
+            '<small>' + esc(t({en:"Tap ★ to see where from", nl:"Tik op ★ en zie waarvan", pl:"Dotknij ★, żeby zobaczyć skąd",
+                                ru:"Нажми ★ — увидишь откуда"})) + '</small></span><span class="scov">' + cov + '</span>';
+        };
+        mark();
+        var g = document.getElementById("grid");
+        if(g && window.MutationObserver){
+          var busy = false;
+          new MutationObserver(function(){ if(busy) return; busy = true; setTimeout(function(){ busy = false; try { mark(); } catch(e){} }, 0); })
+            .observe(g, {childList: true});
+        }
+        if(window.HH && HH.on) HH.on(function(){ closePop(); mark(); });
+      }
+    }
+  } catch(e){}
 })();

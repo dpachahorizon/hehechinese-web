@@ -71,20 +71,42 @@ body.wm-speak .tile.nq:not(.on) .en{order:-1;margin-top:0;min-height:3.4rem;disp
 .zi[aria-pressed="true"]{border-color:var(--tc);background:#fff;box-shadow:0 2px 0 var(--tc)}
 .pbtn:focus-visible,.snd:focus-visible,.lcard:focus-visible,.bcard:focus-visible,.lnav a:focus-visible,.lbook:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
 
-/* "also in another book": one frame, one entry per book with its small cover */
-.alsobox{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:14px 18px;display:flex;flex-direction:column;gap:14px}
-.alsob{display:flex;gap:14px;align-items:flex-start}
-.alsocov{flex:none;line-height:0;margin-top:2px}
-.alsob > div{flex:1;min-width:0}
-.alsoname{font-weight:700;font-size:1.05rem;color:var(--ink);text-decoration:none}
-.alsoname:hover,.alsol:hover{text-decoration:underline}
-.alsob ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-.alsob li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
-.alsol{font-weight:700;font-size:.92rem;color:var(--ink-soft);text-decoration:none}
-.alsol .cjk{color:var(--ink)}
-.alsow{display:flex;flex-wrap:wrap;gap:6px}
-.alsow a{font-weight:700;font-size:1.05rem;color:var(--ink);text-decoration:none;background:#F3FAF6;border:2px solid #D7EBDF;border-radius:10px;padding:1px 9px}
-.alsow a:hover{border-color:var(--ok)}
+/* "★ I know it!" (assets/book.js): a word the child had in another of its books. Violet = outside the four tone colours.
+   The seal is small, its touch area is 44 px (::after); the bubble opens under the card with an arrow (.up = above it). */
+.tile,.zi{position:relative}
+.xue{position:absolute;top:7px;left:7px;z-index:2;display:inline-flex;align-items:center;font-weight:800;font-size:.78rem;line-height:1;
+  color:#fff;background:#7B4FD6;border-radius:8px;padding:4px 7px 3px;transform:rotate(-8deg);box-shadow:0 1px 0 rgba(0,0,0,.12);
+  cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.xue::before{content:"★";font-size:.72rem;margin-right:3px;color:#FFD76B}
+.xue::after{content:"";position:absolute;inset:-12px -8px}
+.xue:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.zi .xue{top:-9px;left:-9px;font-size:.6rem;padding:3px 4px 2px}
+.zi .xue::before{display:none}
+.tile.known{border-color:#D9CCF5}
+.xuesum{max-width:1080px;margin:-4px auto 12px;display:flex;align-items:center;gap:12px;font-size:.95rem;font-weight:700;color:var(--ink);
+  background:#F4EFFD;border:2px solid #E2D7F8;border-radius:14px;padding:9px 14px}
+.xuesum .xue{position:static;flex:none}
+.xuesum .xue::after{display:none}
+.xuesum .stx{min-width:0}
+.xuesum small{display:block;font-weight:600;color:var(--ink-soft);font-size:.8rem}
+.xuesum .scov{margin-left:auto;display:flex;gap:8px;flex:none}
+.xuesum .scov a{line-height:0;display:block}
+.xuesum .scov .cover{font-size:4.6px}
+.xuepop{position:absolute;z-index:50;width:min(300px,calc(100vw - 32px));background:var(--paper);border:2px solid #D9CCF5;border-radius:16px;
+  box-shadow:0 10px 30px rgba(22,50,79,.18);padding:8px 10px;color:var(--ink)}
+.xuepop::before{content:"";position:absolute;left:var(--ax,24px);top:-9px;width:14px;height:14px;background:var(--paper);
+  border-left:2px solid #D9CCF5;border-top:2px solid #D9CCF5;transform:rotate(45deg)}
+.xuepop.up::before{top:auto;bottom:-9px;transform:rotate(225deg)}
+.xuepop a{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);padding:8px;border-radius:10px}
+.xuepop a:hover{background:#F4EFFD}
+.xuepop .pcov{flex:none;display:block;line-height:0}
+.xuepop .pcov .cover{font-size:6.2px}
+.xuepop .ptx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.xuepop .kn{font-style:normal;font-weight:700;font-size:.85rem;color:#7B4FD6}
+.xuepop b{font-size:1.1rem;line-height:1.2}
+.xuepop small{color:var(--ink-soft);font-weight:600;font-size:.82rem}
+.xuepop .go{margin-left:auto;font-size:1.2rem;color:var(--ink-soft)}
+@media (max-width:560px){.xuesum{gap:10px;padding:8px 10px;font-size:.9rem}.xuesum .scov{gap:5px}.xuesum .scov .cover{font-size:3.3px}}
 
 /* sentences with pinyin */
 .says{margin-top:0;margin-bottom:0}
