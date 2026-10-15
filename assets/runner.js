@@ -2,10 +2,13 @@
    Data: window.RUN_DATA from play/data.js (build-runner.py):
      sets: [{id, names:[en,nl,pl,ru], zh, kinds:["pics","chars"], audio, page,
              words: [[key, hz, [[syl,tone]…], [en,nl,pl,ru], picUrl, audioUrl, cat, practisedSyllable, [wrongSpellings],
-                      pictureQuestion (false = never asked in "pics"), lookAlikeGroup], …]}]
+                      pictureQuestion (false = never asked in "pics"), lookAlikeGroup, review (1 = a word of an earlier lesson)], …],
+             more / moreChars (book lessons with too few of their own): wrong answers from earlier lessons, "pics" / "chars",
+             a run asks every word of the set once (up to N_WORDS; the lesson's own words first, review words fill the rest)}]
    Modes (kind): pics = pictures on the lanes, chars = characters, spell = how the practised syllable is written
    (bēi / pēi / mēi; wrong ones are real pinyin from the pinyin cards), tone = that syllable in three tones.
-   In spell/tone a card at the top shows the picture and the word with the syllable hidden (?ēi / bei).
+   fin = the same for the final of that syllable (b? → bái / béi / bói), wrong ones in w[12] (book lessons of finals; w[11] is then 0 or 1).
+   In spell/fin/tone a card at the top shows the picture and the word with the syllable hidden (?ēi / b? / bei).
    Game: a word is spoken, a row of three things comes down three lanes, the panda runs into the right one.
    Between words a short line of stars to catch. No game over: a mistake makes the panda trip and slows the run,
    and the word comes back later. 15 words per run. Link: /play/?set=food&kind=pics */
@@ -25,10 +28,12 @@
     chars:  {en:"Characters: ", nl:"Karakters: ", pl:"Znaków: ", ru:"Иероглифов: "},
     countries:{en:"Countries: ", nl:"Landen: ", pl:"Krajów: ", ru:"Стран: "},
     kinds:  {pics:{en:"Pictures", nl:"Plaatjes", pl:"Obrazki", ru:"Картинки"}, chars:{en:"Characters", nl:"Karakters", pl:"Znaki", ru:"Иероглифы"},
-             spell:{en:"Letters", nl:"Letters", pl:"Litery", ru:"Буквы"}, tone:{en:"Tones", nl:"Tonen", pl:"Tony", ru:"Тоны"}},
+             spell:{en:"Letters", nl:"Letters", pl:"Litery", ru:"Буквы"}, fin:{en:"Finals", nl:"Eindklanken", pl:"Końcówki", ru:"Финали"},
+             tone:{en:"Tones", nl:"Tonen", pl:"Tony", ru:"Тоны"}},
     hints:  {pics:{en:"Pictures: also for little ones who can't read yet.", nl:"Plaatjes: ook voor kleintjes die nog niet lezen.", pl:"Obrazki: także dla maluchów, które jeszcze nie czytają.", ru:"Картинки: и для малышей, которые ещё не читают."},
              chars:{en:"Hear the word, run to its characters.", nl:"Hoor het woord, ren naar de karakters.", pl:"Usłysz słowo i biegnij do jego znaków.", ru:"Услышь слово и беги к его иероглифам."},
              spell:{en:"Hear the word, run to the right spelling of the hidden syllable.", nl:"Hoor het woord, ren naar de goede schrijfwijze van de verborgen lettergreep.", pl:"Usłysz słowo i biegnij do właściwego zapisu ukrytej sylaby.", ru:"Услышь слово и беги к правильной записи спрятанного слога."},
+             fin:{en:"Hear the word, run to the right ending of the hidden syllable.", nl:"Hoor het woord, ren naar de goede eindklank van de verborgen lettergreep.", pl:"Usłysz słowo i biegnij do właściwej końcówki ukrytej sylaby.", ru:"Услышь слово и беги к правильному финалю спрятанного слога."},
              tone:{en:"Hear the word, run to the right tone.", nl:"Hoor het woord, ren naar de goede toon.", pl:"Usłysz słowo i biegnij do właściwego tonu.", ru:"Услышь слово и беги к правильному тону."}},
     again:  {en:"Again", nl:"Nog eens", pl:"Jeszcze raz", ru:"Ещё раз"},
     tip:    {en:"Tap a lane or swipe", nl:"Tik op een baan of veeg", pl:"Dotknij toru albo przesuń palcem", ru:"Нажми на дорожку или проведи пальцем"},
@@ -63,7 +68,7 @@
     var out = [];
     for(var i=0;i<set.words.length;i++){
       var w = set.words[i], sy = tsyl(w);
-      if(kind === "pics" ? (w[4] && w[9] !== false) : kind === "spell" ? (w[8] && w[8].length >= 2) : kind === "tone" ? (sy && sy[1] >= 1 && sy[1] <= 4) : true) out.push(w);
+      if(kind === "pics" ? (w[4] && w[9] !== false) : kind === "spell" ? (w[8] && w[8].length >= 2) : kind === "fin" ? (w[12] && w[12].length >= 2) : kind === "tone" ? (sy && sy[1] >= 1 && sy[1] <= 4) : true) out.push(w);
     }
     return out;
   }
@@ -75,8 +80,8 @@
       for(var j=0;j<s.words.length && c<3;j++){
         var w = s.words[j];
         if(s.kinds[0] === "pics"){ if(w[4]){ pv += '<img src="' + esc(w[4]) + '" alt="" width="42" height="42">'; c++; } }
-        else if(s.kinds[0] === "spell"){ var y = tsyl(w); if(y[1] >= 1 && y[1] <= 4){ pv += '<span class="py t' + y[1] + 'c">' + esc(y[0]) + '</span>'; c++; } }
-        else { pv += '<span class="hz">' + esc(w[1]) + '</span>'; c++; }
+        else if(s.kinds[0] === "spell" || s.kinds[0] === "fin"){ var y = tsyl(w); if(y[1] >= 1 && y[1] <= 4){ pv += '<span class="py t' + y[1] + 'c">' + esc(y[0]) + '</span>'; c++; } }
+        else { pv += '<span class="hz' + (w[1].length > 1 ? ' hzl' : '') + '">' + esc(w[1]) + '</span>'; c++; }      // 对不起: one line, smaller
       }
       h += '<button type="button" class="rset" data-set="' + esc(s.id) + '" aria-pressed="' + (sel.set === s ? "true" : "false") + '">' +
            '<span class="pv">' + pv + '</span><span class="zh">' + esc(s.zh) + '</span><span class="nm">' + esc(nm(s.names)) + '</span>' +
@@ -172,9 +177,18 @@
   var N_WORDS = 15, SPAWN = 9.5, PD = 1.25, V0 = 2.0, VMAX = 3.6, SAY_D = SPAWN + 2.2, QUIET = 1.7;
   var G = null, cv, cx, W = 0, H = 0, DPR = 1, raf = 0, last = 0;
 
+  // the words of a run: every word once, so a small lesson is a short run (Dave, 15 Oct 2026) — a word answered wrong still comes back
+  // later in the same run. The lesson's own words first; words of earlier lessons (w[11] = 1, "Lesson 5 + review of lessons 3–4")
+  // fill the rest, up to N_WORDS. The same plan as assets/theme.js.
+  function runPlan(pl){
+    var own = [], rev = [], seen = {};
+    for(var i = 0; i < pl.length; i++){ if(seen[pl[i][0]]) continue; seen[pl[i][0]] = 1; (pl[i][11] === 1 ? rev : own).push(pl[i]); }
+    return shuffle(shuffle(own).concat(shuffle(rev)).slice(0, N_WORDS));
+  }
+
   function newGame(){
     var s = sel.set, kind = sel.kind, p = pool(s, kind);
-    var q = shuffle(p.slice()).slice(0, Math.min(N_WORDS, p.length));
+    var q = runPlan(p);
     G = {set: s, kind: kind, pool: p, queue: q, total: q.length, done: 0, firstOk: 0, stars: 0, res: {}, order: [],
          dist: 0, v: V0, lane: 0, px: 0, objs: [], nextWordZ: SPAWN + 2.2 + 2.5, streak: 0, cleared: 0, time: 0, endAt: 0, lastLanes: [],
          trip: 0, hop: 0, runT: 0, current: null, finished: false, paused: false, tipRows: 2, fly: []};
@@ -205,7 +219,7 @@
   }
   function spawnWord(z){
     var w = G.queue.shift(); if(!w) return;
-    if(G.kind === "spell" || G.kind === "tone") return spawnAsk(w, z);
+    if(G.kind === "spell" || G.kind === "fin" || G.kind === "tone") return spawnAsk(w, z);
     var others = [], same = [], p = G.pool, pSame = Math.min(0.8, 0.25 + 0.05 * G.firstOk);
     for(var i=0;i<p.length;i++){
       var o = p[i];
@@ -213,10 +227,11 @@
       (o[6] === w[6] ? same : others).push(o);
     }
     // a lesson with too few clear pictures of its own: wrong answers also come from earlier lessons of the book (set.more)
-    var mo = G.kind === "pics" && G.set && G.set.more ? G.set.more : [];
+    // (and the same for characters: set.moreChars)
+    var mo = !G.set ? [] : G.kind === "pics" ? G.set.more || [] : G.kind === "chars" ? G.set.moreChars || [] : [];
     if(same.length + others.length < 4) for(var m = 0; m < mo.length; m++){
       var e = mo[m];
-      if(e[1] !== w[1] && e[4] && !alike(e, w) && !sameSound(e, w)) others.push(e);
+      if(e[1] !== w[1] && (G.kind !== "pics" || (e[4] && !alike(e, w))) && !sameSound(e, w)) others.push(e);
     }
     shuffle(same); shuffle(others);
     var picks = [];
@@ -240,8 +255,8 @@
   // spell / tone: the lanes carry pinyin of the practised syllable — the right one and two wrong ones
   function spawnAsk(w, z){
     var sy = tsyl(w), opts = [];
-    if(G.kind === "spell"){
-      var alts = shuffle(w[8].slice());
+    if(G.kind === "spell" || G.kind === "fin"){
+      var alts = shuffle((G.kind === "fin" ? w[12] : w[8]).slice());
       opts = [[alts[0], sy[1]], [alts[1], sy[1]]];
     } else {
       var b = bare(sy[0]), tones = shuffle([1, 2, 3, 4].filter(function(x){ return x !== sy[1]; }));
@@ -352,14 +367,14 @@
   // spell / tone: picture + word with the practised syllable hidden, while the row comes down
   function showAsk(w){
     var a = $("rask");
-    if(G.kind !== "spell" && G.kind !== "tone"){ a.hidden = true; return; }
+    if(G.kind !== "spell" && G.kind !== "fin" && G.kind !== "tone"){ a.hidden = true; return; }
     var ti = w[7] || 0, sy = tsyl(w), hz = "", py = "";
     for(var i=0;i<w[1].length;i++) hz += i === ti ? '<b class="hl">' + esc(w[1].charAt(i)) + '</b>' : '<span class="dim">' + esc(w[1].charAt(i)) + '</span>';
     for(var j=0;j<w[2].length;j++){
       var s = w[2][j];
       if(j === ti){
-        var asked = G.kind === "spell" ? "?" + s[0].slice(initialOf(s[0]).length) : bare(s[0]);
-        py += (j ? " " : "") + '<b class="ask' + (G.kind === "spell" ? " t" + s[1] + "c" : "") + '">' + esc(asked) + '</b>';
+        var asked = G.kind === "spell" ? "?" + s[0].slice(initialOf(s[0]).length) : G.kind === "fin" ? initialOf(s[0]) + "?" : bare(s[0]);
+        py += (j ? " " : "") + '<b class="ask' + (G.kind === "spell" || G.kind === "fin" ? " t" + s[1] + "c" : "") + '">' + esc(asked) + '</b>';
       } else py += (j ? " " : "") + '<span class="dim t' + s[1] + 'c">' + esc(s[0]) + '</span>';
     }
     a.innerHTML = (w[4] ? '<img src="' + esc(w[4]) + '" alt="" width="64" height="64">' : '') +

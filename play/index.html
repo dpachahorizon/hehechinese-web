@@ -17,7 +17,7 @@
 <script src="../assets/lang.js?v=1"></script>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="../assets/theme.css?v=4">
-<link rel="stylesheet" href="../assets/runner.css?v=1">
+<link rel="stylesheet" href="../assets/runner.css?v=2">
 </head>
 <body>
 <header>
@@ -60,7 +60,7 @@
 (function(){
   try {
     var m = /[?&]book=([a-z0-9-]+)/.exec(location.search);
-    if(m) document.write('<script src="/books/' + m[1] + '/run.js?v=1"><\/script>');
+    if(m) document.write('<script src="/books/' + m[1] + '/run.js?v=4"><\/script>');
   } catch(e){}
 })();
 </script>
@@ -73,6 +73,6 @@
   } catch(e){}
 })();
 </script>
-<script src="../assets/runner.js?v=1"></script>
+<script src="../assets/runner.js?v=4"></script>
 </body>
 </html>

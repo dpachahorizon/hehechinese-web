@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="héhéChinese">
+<title>Pinyin zi · héhéChinese</title>
+<meta name="description" content="Pinyin zi: hear the sound and practise it with the same words as in class.">
+<script src="../../assets/lang.js?v=1"></script>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="../../assets/theme.css?v=3">
+<link rel="stylesheet" href="../../assets/pinyin.css?v=8">
+</head>
+<body>
+<div id="card">
+<header><div><a class="crumb" href="../../">&larr; <img src="../../img/logo-mark.png" alt="" width="18" height="18" style="width:1.15em;height:1.15em;vertical-align:-.22em;margin:0 .2em 0 .25em"><b>héhé</b>Chinese</a><a class="crumb" href="../#whole">拼音 · Pinyin</a><h1>zi<span class="cjk">整体认读</span></h1></div></header>
+<section class="hero" aria-label="sound">
+<div class="hero-row"><a class="step prev" href="../ri/" aria-label="previous">‹<small>ri</small></a><button class="letter" id="letter" type="button" data-k="say-zi" data-aria-en="hear zi" data-aria-nl="luister naar zi" data-aria-pl="posłuchaj zi" data-aria-ru="послушать zi">zi<span class="spk" aria-hidden="true">🔊</span></button><a class="step next" href="../ci/" aria-label="next">›<small>ci</small></a></div>
+<div class="tones"><button class="tone t1" type="button" data-k="tone-zi-1">zī<small data-en="1st" data-nl="1e" data-pl="1." data-ru="1-й">1st</small></button><button class="tone t2" type="button" data-k="tone-zi-2">zí<small data-en="2nd" data-nl="2e" data-pl="2." data-ru="2-й">2nd</small></button><button class="tone t3" type="button" data-k="tone-zi-3">zǐ<small data-en="3rd" data-nl="3e" data-pl="3." data-ru="3-й">3rd</small></button><button class="tone t4" type="button" data-k="tone-zi-4">zì<small data-en="4th" data-nl="4e" data-pl="4." data-ru="4-й">4th</small></button></div>
+<nav class="chips" aria-label="family"><a href="../zhi/">zhi</a><a href="../chi/">chi</a><a href="../shi/">shi</a><a href="../ri/">ri</a><a href="../zi/" aria-current="page">zi</a><a href="../ci/">ci</a><a href="../si/">si</a><a href="../yi/">yi</a><a href="../wu/">wu</a><a href="../yu/">yu</a><a href="../ye/">ye</a><a href="../yue/">yue</a><a href="../yuan/">yuan</a><a href="../yin/">yin</a><a href="../yun/">yun</a><a href="../ying/">ying</a></nav>
+<p class="lede"><span data-en="This syllable is read as one whole sound — you don&#x27;t build it from letters. Tap it, then the four tones. Each word below has it — say the word, then tap to check." data-nl="Deze lettergreep lees je als één geheel — je bouwt hem niet uit letters. Tik erop en dan op de vier tonen. Elk woord hieronder heeft hem — zeg het woord en tik om te controleren." data-pl="Tę sylabę czyta się w całości — nie składa się jej z liter. Dotknij jej, potem czterech tonów. Każde słowo niżej ją ma — powiedz słowo i dotknij, żeby sprawdzić." data-ru="Этот слог читается целиком — его не собирают из букв. Нажми на него, потом на четыре тона. В каждом слове ниже он есть — скажи слово и нажми, чтобы проверить.">This syllable is read as one whole sound — you don't build it from letters. Tap it, then the four tones. Each word below has it — say the word, then tap to check.</span></p>
+</section>
+<div class="bar">
+  <span class="seg" role="group" aria-label="Mode">
+    <button type="button" data-mode="learn" aria-pressed="true">学 <span data-en="Learn" data-nl="Leren" data-pl="Nauka" data-ru="Учим">Learn</span></button>
+    <button type="button" data-mode="game" aria-pressed="false">听 <span data-en="Game" data-nl="Spel" data-pl="Gra" data-ru="Игра">Game</span></button>
+  </span>
+  <button class="ctl" id="guess" type="button" aria-pressed="false">Hide names</button>
+</div>
+<nav class="filters" id="filters" aria-label="Filter" hidden></nav>
+<section class="pattern" id="pattern" hidden></section>
+<main class="grid" id="grid"></main>
+<section class="game" id="game" hidden></section>
+<section class="letwrap" style="max-width:1080px;margin:22px auto 0"><h2 style="font-size:1.15rem;margin:0 0 6px"><span class="cjk" lang="zh-Hans">写字母</span> · <span data-en="Write the letter" data-nl="Schrijf de letter" data-pl="Napisz literę" data-ru="Напиши букву">Write the letter</span></h2><div class="letw" data-letters="zi" data-keys="zi" data-audio="../audio/"></div></section>
+<div class="legend">
+  <span data-en="Pinyin colours show the tone:" data-nl="De kleur van de pinyin laat de toon zien:" data-pl="Kolor pinyinu pokazuje ton:" data-ru="Цвет пиньиня показывает тон:">Pinyin colours show the tone:</span>
+  <span class="t1"><b>mā</b> <span data-en="1st" data-nl="1e" data-pl="1." data-ru="1-й">1st</span></span><span class="t2"><b>má</b> <span data-en="2nd" data-nl="2e" data-pl="2." data-ru="2-й">2nd</span></span>
+  <span class="t3"><b>mǎ</b> <span data-en="3rd" data-nl="3e" data-pl="3." data-ru="3-й">3rd</span></span><span class="t4"><b>mà</b> <span data-en="4th" data-nl="4e" data-pl="4." data-ru="4-й">4th</span></span><span class="t0"><b>ma</b> <span data-en="neutral" data-nl="neutraal" data-pl="neutralny" data-ru="нейтральный">neutral</span></span>
+</div>
+<p class="lede" id="audionote" style="max-width:1080px;margin:10px auto 0"></p>
+<p class="credit"><span data-en="Pictures from the class posters by Twinkl" data-nl="Plaatjes van de posters uit de klas, door Twinkl" data-pl="Obrazki z plakatów z lekcji, autor: Twinkl" data-ru="Картинки с плакатов в классе, автор: Twinkl">Pictures from the class posters by Twinkl</span> (<a href="https://www.twinkl.com" rel="noopener" target="_blank">twinkl.com</a>)</p>
+</div>
+<script>
+window.PAGE = {"audio": true, "audioV": "1", "audioBase": "../audio/", "imgBase": "../img/", "rounds": 8, "options": 4, "cats": [], "words": [["xie3zi4", "写字", [["xiě", 3], ["zì", 4]], "write characters", "tekens schrijven", "✍️", "", "xie3zi4.png", "pisać znaki", 1, "писать иероглифы", ["cì", "sì", "zhì"]], ["ya1zi5", "鸭子", [["yā", 1], ["zi", 5]], "duck", "eend", "🦆", "", "ya1zi5.png", "kaczka", 1, "утка", ["ci", "si", "zhi"]], ["qie2zi5", "茄子", [["qié", 2], ["zi", 5]], "aubergine", "aubergine", "🍆", "", "qie2zi5.svg", "bakłażan", 1, "баклажан", ["ci", "si", "zhi"]], ["shua1zi5", "刷子", [["shuā", 1], ["zi", 5]], "brush", "borstel", "🪥", "", "shua1zi5.png", "szczotka", 1, "щётка", ["ci", "si", "zhi"]], ["zhua3zi5", "爪子", [["zhuǎ", 3], ["zi", 5]], "claw", "klauw", "🐾", "", "zh_zhua3zi5.webp", "pazur", 1, "коготь", ["ci", "si", "zhi"]], ["qun2zi5", "裙子", [["qún", 2], ["zi", 5]], "dress, skirt", "jurk, rok", "👗", "", "q_qun2zi5.webp", "sukienka", 1, "платье, юбка", ["ci", "si", "zhi"]]], "sentences": [], "kinds": ["tone"]};
+</script>
+<script src="../../assets/theme.js?v=5"></script>
+<script src="../../assets/pinyin.js?v=8"></script>
+<script src="../../assets/letters.js?v=1"></script>
+</body>
+</html>

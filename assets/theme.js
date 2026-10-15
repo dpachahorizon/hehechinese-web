@@ -19,10 +19,18 @@
        {as:"生菜", img:"food/img/…"} a character that only lives in a word of the lesson ("as in 生菜" with that word's small picture).
      moreOptions (optional): words of earlier lessons, used only as WRONG answers in the picture game when the page has too few
        picture questions of its own (the right answer always comes from the page).
+     moreChars (optional): the same for the character game, when the page has fewer than four words of its own (book lessons).
+     Word field 15 (optional, book lessons): 1 = a word of an EARLIER lesson that is asked here too, because the lesson has fewer
+       than six words of its own ("Lesson 5 + review of lessons 3–4", build-books.py).
+     rounds (optional, default 10): the MOST rounds of a game. A game asks every word at most once (plan, made at the start), so it
+       is as long as the page has words to ask, up to this number: a lesson of 3 words is a game of 3 rounds (Dave, 15 Oct 2026).
+       The lesson's own words always come first; review words fill the rest.
      kinds (optional): game types offered, first = default. Default ["pics","chars"] (hear a word, find it).
        Pinyin pages: "tone"  = hear the word, pick the tone of the underlined syllable;
                      "spell" = hear the word, pick how the underlined syllable is written (bēi / pēi / mēi …),
-                               wrong answers come from w[11] (real pinyin only, made by build-pinyin-pages.py). }
+                               wrong answers come from w[11] (real pinyin only, made by build-pinyin-pages.py);
+                     "fin"   = the same, but the FINAL of the syllable is hidden (b? → bái / béi …), wrong answers from w[16]
+                               (book lessons of finals, build-books.py; w[15] is then 0 or 1). }
    Two modes: Learn (tap a tile to hear it) and Game. */
 (function(){
   "use strict";
@@ -60,6 +68,8 @@
     introS:  {en:"Listen to the word and tap how the underlined syllable is written.", nl:"Luister naar het woord en tik op hoe de onderstreepte lettergreep geschreven wordt.", pl:"Posłuchaj słowa i dotknij, jak zapisuje się podkreśloną sylabę.", ru:"Послушай слово и нажми, как пишется подчёркнутый слог."},
     introT:  {en:"Listen to the word and tap the tone of the underlined syllable.", nl:"Luister naar het woord en tik op de toon van de onderstreepte lettergreep.", pl:"Posłuchaj słowa i dotknij tonu podkreślonej sylaby.", ru:"Послушай слово и нажми на тон подчёркнутого слога."},
     kindS:   {en:"Letters", nl:"Letters", pl:"Litery", ru:"Буквы"},
+    kindF:   {en:"Finals", nl:"Eindklanken", pl:"Końcówki", ru:"Финали"},
+    introF:  {en:"Listen to the word and tap the right ending of the underlined syllable.", nl:"Luister naar het woord en tik op de goede eindklank van de onderstreepte lettergreep.", pl:"Posłuchaj słowa i dotknij właściwej końcówki podkreślonej sylaby.", ru:"Послушай слово и нажми на правильный финаль подчёркнутого слога."},
     kindT:   {en:"Tones", nl:"Tonen", pl:"Tony", ru:"Тоны"},
     tn:      [{en:"1st", nl:"1e", pl:"1.", ru:"1-й"}, {en:"2nd", nl:"2e", pl:"2.", ru:"2-й"}, {en:"3rd", nl:"3e", pl:"3.", ru:"3-й"}, {en:"4th", nl:"4e", pl:"4.", ru:"4-й"}],
     soon:    {en:"Sound is being recorded — coming very soon.", nl:"Het geluid wordt opgenomen — komt heel snel.", pl:"Dźwięk jest w trakcie nagrywania — już niedługo.", ru:"Звук записывается — уже скоро."}
@@ -186,9 +196,10 @@
     pics:  {zh:"听一听，找一找", title:UI.find,  intro:UI.introP, label:UI.kindP},
     chars: {zh:"听一听，找一找", title:UI.find,  intro:UI.introC, label:UI.kindC},
     spell: {zh:"听一听，选一选", title:UI.findS, intro:UI.introS, label:UI.kindS},
+    fin:   {zh:"听一听，选一选", title:UI.findS, intro:UI.introF, label:UI.kindF},
     tone:  {zh:"听一听，第几声", title:UI.findT, intro:UI.introT, label:UI.kindT}
   };
-  var g = { round:0, score:0, target:null, first:true, recent:[], kind:KINDS[0], busy:false };
+  var g = { round:0, score:0, target:null, first:true, kind:KINDS[0], busy:false, plan:[] };
   function gameBox(){ return $("game"); }
   function showStart(){
     var box = gameBox(), K = KIND[g.kind];
@@ -200,7 +211,7 @@
     }
     box.innerHTML =
       '<div class="start"><h2>' + K.zh + ' · ' + esc(t(K.title)) + '</h2>' +
-      '<p>' + esc(t(K.intro)) + ' ' + ROUNDS + esc(t(UI.rounds)) + '</p>' +
+      '<p>' + esc(t(K.intro)) + ' ' + plan(gamePool()).length + esc(t(UI.rounds)) + '</p>' +
       '<button class="big" type="button" id="go">' + esc(t(UI.start)) + '</button>' + seg + '</div>';
     $("go").addEventListener("click", startGame);
     var ks = box.querySelectorAll("[data-kind]");
@@ -209,7 +220,7 @@
   function track(name, extra){
     try { if(window.HH && HH.track){ var p = {page: location.pathname, kind: g.kind}; for(var k in extra) p[k] = extra[k]; HH.track(name, p); } } catch(e){}
   }
-  function startGame(){ g.round = 0; g.score = 0; g.recent = []; track("game_start", {}); nextRound(); }
+  function startGame(){ g.round = 0; g.score = 0; g.plan = plan(gamePool()); track("game_start", {rounds: g.plan.length}); nextRound(); }
   /* ---- pinyin helpers for "tone" and "spell" ---- */
   var MARK = {a:"āáǎà", e:"ēéěè", i:"īíǐì", o:"ōóǒò", u:"ūúǔù", "ü":"ǖǘǚǜ"};
   var PLAIN = {};
@@ -224,24 +235,20 @@
   function tgt(w){ return w[9] == null ? 0 : w[9]; }
   function tonePool(pl){ return pl.filter(function(w){ var s = w[2][tgt(w)]; return s && s[1] >= 1 && s[1] <= 4; }); }
 
-  function pickTarget(pl){
-    var choices = pl.filter(function(w){ return g.recent.indexOf(w[0]) < 0; });
-    if(!choices.length) choices = pl.slice();
-    g.target = choices[Math.floor(Math.random()*choices.length)];
-    g.recent.push(g.target[0]); if(g.recent.length > Math.min(5, pl.length - 1)) g.recent.shift();
-  }
+  function pickTarget(){ g.target = g.plan[g.round - 1]; }
   function bar(withAgain){
     return '<div class="gbar">' + (withAgain ? '<button class="again" type="button" id="again">' + esc(t(UI.again)) + '</button>' : '') +
-           '<span class="round">' + esc(t(UI.round)) + g.round + ' / ' + ROUNDS + '</span>' +
+           '<span class="round">' + esc(t(UI.round)) + g.round + ' / ' + g.plan.length + '</span>' +
            '<span class="score">★ ' + g.score + '</span></div>';
   }
   function initialOf(syl){ var m = /^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])/.exec(syl); return m ? m[1] : ""; }
   function spellPool(pl){ return pl.filter(function(w){ return w[11] && w[11].length; }); }
+  function finPool(pl){ return pl.filter(function(w){ return w[16] && w[16].length; }); }
   function roundAsk(pl){                 // "tone" and "spell": hear the word, choose how the underlined syllable is written
     pickTarget(pl);
-    var w = g.target, ti = tgt(w), syl = w[2][ti], b = bare(syl[0]), spell = g.kind === "spell";
+    var w = g.target, ti = tgt(w), syl = w[2][ti], b = bare(syl[0]), fin = g.kind === "fin", spell = g.kind === "spell" || fin;
     var ini = initialOf(syl[0]);
-    var asked = spell ? '?' + syl[0].slice(ini.length) : b;   // spell: ?ēi   tone: bei
+    var asked = fin ? ini + '?' : spell ? '?' + syl[0].slice(ini.length) : b;   // spell: ?ēi   fin: b?   tone: bei
     var py = w[2].map(function(s, i){
       return i === ti ? '<span class="hl ask' + (spell ? ' t' + syl[1] : '') + '">' + esc(asked) + '</span>'
                       : '<span class="t' + (s[1] === 5 ? 0 : s[1]) + ' dim">' + esc(s[0]) + '</span>';
@@ -250,7 +257,7 @@
             '<span class="hanzi">' + hanziHtml(w) + '</span>' +
             '<span class="pinyin big-py">' + py + '</span></div><div class="opts tone-opts">';
     if(spell){
-      var forms = shuffle(w[11].concat([syl[0]]));
+      var forms = shuffle((fin ? w[16] : w[11]).concat([syl[0]]));
       forms.forEach(function(f){
         h += '<button class="opt t' + syl[1] + '" type="button" data-ans="' + esc(f) + '"><span class="big-py">' + esc(f) + '</span></button>';
       });
@@ -300,28 +307,38 @@
     }
     return false;
   }
-  function nextRound(){
-    if(P.overlay && mode !== "game") return;      // the layer was closed while a round was waiting
+  // the words a game asks, in this kind of game (only clear pictures in "pics", only words with a toned syllable in "tone" …)
+  function gamePool(){
     var pl = pool(); if(pl.length < 2) pl = W.slice();
     if(g.kind === "pics"){ var qp = pl.filter(function(w){ return w[12] !== false; }); if(qp.length >= (P.moreOptions ? 1 : 3)) pl = qp; }   // only clear pictures are asked
     if(g.kind === "tone"){ var tp = tonePool(pl); if(tp.length) pl = tp; }
     if(g.kind === "spell"){ var sp = spellPool(pl); if(sp.length) pl = sp; }
-    if(g.round >= ROUNDS) return finish();
-    if(g.kind === "tone" || g.kind === "spell"){
+    if(g.kind === "fin"){ var fp = finPool(pl); if(fp.length) pl = fp; }
+    return pl;
+  }
+  // the plan of a game: every word at most once, so the game is as long as the page has words, up to ROUNDS — no fixed number of
+  // rounds that a small lesson can only fill by asking the same two words in turn. The lesson's own words first, review words
+  // (w[15], earlier lessons) fill the rest; the same character twice (他 in two words) is still two different words.
+  function plan(pl){
+    var own = [], rev = [], seen = {};
+    for(var i = 0; i < pl.length; i++){ if(seen[pl[i][0]]) continue; seen[pl[i][0]] = 1; (pl[i][15] ? rev : own).push(pl[i]); }
+    return shuffle(shuffle(own).concat(shuffle(rev)).slice(0, ROUNDS));
+  }
+  function nextRound(){
+    if(P.overlay && mode !== "game") return;      // the layer was closed while a round was waiting
+    var pl = gamePool();
+    if(g.round >= g.plan.length) return finish();
+    if(g.kind === "tone" || g.kind === "spell" || g.kind === "fin"){
       g.round++; g.first = true; g.busy = false;
       return roundAsk(pl);
     }
-    if(g.round >= ROUNDS) return finish();
     g.round++; g.first = true; g.busy = false;
-    var choices = pl.filter(function(w){ return g.recent.indexOf(w[0]) < 0; });
-    if(!choices.length) choices = pl.slice();
-    g.target = choices[Math.floor(Math.random()*choices.length)];
-    g.recent.push(g.target[0]); if(g.recent.length > Math.min(5, pl.length - 1)) g.recent.shift();
+    pickTarget();
     // never offer two answers that sound the same (他 她 它) or, with pictures, look the same (哥 and 哥哥 share one drawing)
     var tSound = soundOf(g.target), shown = [g.target];
-    var more = g.kind === "pics" && P.moreOptions ? P.moreOptions : [];
+    var more = g.kind === "pics" && P.moreOptions ? P.moreOptions : (g.kind === "chars" && P.moreChars ? P.moreChars : []);
     var others = [], want = Math.min(OPTS, pl.length + more.length) - 1;
-    // wrong answers: the page's own words first, then (picture game only) clear pictures from earlier lessons
+    // wrong answers: the page's own words first, then words from earlier lessons (pictures: clear pictures only)
     shuffle(pl.slice()).concat(shuffle(more.slice())).forEach(function(w){
       if(others.length >= want || w[0] === g.target[0] || w[1] === g.target[1] || soundOf(w) === tSound) return;
       if(g.kind === "pics"){ for(var q = 0; q < shown.length; q++) if(clash(shown[q], w)) return; shown.push(w); }
@@ -330,7 +347,7 @@
     var opts = shuffle(others.concat([g.target]));
     var box = gameBox();
     var h = '<div class="gbar"><button class="again" type="button" id="again">' + esc(t(UI.again)) + '</button>' +
-            '<span class="round">' + esc(t(UI.round)) + g.round + ' / ' + ROUNDS + '</span>' +
+            '<span class="round">' + esc(t(UI.round)) + g.round + ' / ' + g.plan.length + '</span>' +
             '<span class="score">★ ' + g.score + '</span></div><div class="opts">';
     opts.forEach(function(w, i){
       h += '<button class="opt" type="button" data-i="' + i + '" aria-label="' + esc(t(UI.option)) + (i+1) + '">' +
@@ -360,12 +377,12 @@
     }
   }
   function finish(){
-    var pct = g.score / ROUNDS;
-    track("game_done", {score: g.score, rounds: ROUNDS});
+    var n = g.plan.length, pct = n ? g.score / n : 0;
+    track("game_done", {score: g.score, rounds: n});
     var stars = pct >= 0.9 ? "★★★" : pct >= 0.6 ? "★★" : "★";
     gameBox().innerHTML = '<div class="done"><div class="stars">' + stars + '</div>' +
       '<h2>' + (pct >= 0.9 ? "太棒了！ " + esc(t(UI.great)) : pct >= 0.6 ? "很好！ " + esc(t(UI.good)) : "加油！ " + esc(t(UI.keep))) + '</h2>' +
-      '<p>' + g.score + ' / ' + ROUNDS + esc(t(UI.first)) + '</p>' +
+      '<p>' + g.score + ' / ' + n + esc(t(UI.first)) + '</p>' +
       '<button class="big" type="button" id="again2">' + esc(t(UI.replay)) + '</button></div>';
     $("again2").addEventListener("click", startGame);
   }
@@ -424,7 +441,7 @@
     labelGuess(); labelNote();
     if(mode === "game") showStart();
   });
-  if(location.hash === "#game") setMode("game");
+  if(location.hash === "#game" && gameBox()) setMode("game");     // a lesson without a game (too few words) has no #game
   // a link to one word, e.g. /food/#w-bo1cai4 (the home page links to the spinach card): bring its tile into view and mark it
   try {
     var wm = /^#w-([A-Za-z0-9_\/-]+)$/.exec(location.hash || "");

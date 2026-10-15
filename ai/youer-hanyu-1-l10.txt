@@ -13,9 +13,6 @@ Source: hehechinese.com. Simplified characters, pinyin with tone marks; 一 and 
 - 九 jiǔ (nine)
 - 十 shí (ten)
 
-## Characters of this lesson that are parts of words (the child is learning to read them)
-- 宝 bǎo (treasure)
-
 ## Sentence patterns of this lesson
 - 一 二 三 四 五 六 七 八 九 (yī èr sān sì wǔ liù qī bā jiǔ) — One, two, three … nine
 - 十 (shí) — Ten!
