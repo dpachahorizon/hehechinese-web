@@ -4,7 +4,7 @@
              words: [[key, hz, [[syl,tone]…], [en,nl,pl,ru], picUrl, audioUrl, cat, practisedSyllable, [wrongSpellings],
                       pictureQuestion (false = never asked in "pics"), lookAlikeGroup, review (1 = a word of an earlier lesson)], …],
              more / moreChars (book lessons with too few of their own): wrong answers from earlier lessons, "pics" / "chars",
-             rounds (book lessons with review words): the run asks this many words by a plan — revPlan}]
+             a run asks every word of the set once (up to N_WORDS; the lesson's own words first, review words fill the rest)}]
    Modes (kind): pics = pictures on the lanes, chars = characters, spell = how the practised syllable is written
    (bēi / pēi / mēi; wrong ones are real pinyin from the pinyin cards), tone = that syllable in three tones.
    fin = the same for the final of that syllable (b? → bái / béi / bói), wrong ones in w[12] (book lessons of finals; w[11] is then 0 or 1).
@@ -177,34 +177,18 @@
   var N_WORDS = 15, SPAWN = 9.5, PD = 1.25, V0 = 2.0, VMAX = 3.6, SAY_D = SPAWN + 2.2, QUIET = 1.7;
   var G = null, cv, cx, W = 0, H = 0, DPR = 1, raf = 0, last = 0;
 
-  // a book lesson with fewer than six words of its own also asks words of earlier lessons (w[11] = 1, build-books.py, "Lesson 5 +
-  // review of lessons 3–4"): its own words in at least half of the R rounds and at least twice each, review words in the rest
-  // (at most twice each), never the same word twice in a row — the same plan as assets/theme.js. null = no review in this mode.
-  function revPlan(pl, R){
-    var own = [], rev = [];
-    for(var i = 0; i < pl.length; i++) (pl[i][11] ? rev : own).push(pl[i]);
-    if(!own.length || !rev.length) return null;
-    var nRev = Math.max(0, Math.min(R - Math.max(Math.ceil(R / 2), 2 * own.length), 2 * rev.length));
-    return noRepeat(spread(own, R - nRev).concat(spread(rev, nRev)));
-  }
-  function spread(ws, n){ var s = shuffle(ws.slice()), out = []; for(var i = 0; i < n; i++) out.push(s[i % s.length]); return out; }
-  function noRepeat(bag){
-    var out = [], last = "";
-    while(bag.length){
-      var n = {}, top = 0, ok = [], i;
-      for(i = 0; i < bag.length; i++) n[bag[i][0]] = (n[bag[i][0]] || 0) + 1;
-      for(i = 1; i < bag.length; i++) if(n[bag[i][0]] > n[bag[top][0]]) top = i;
-      if(bag[top][0] !== last && 2 * n[bag[top][0]] > bag.length) ok = [top];      // the most frequent word must go now
-      else for(i = 0; i < bag.length; i++) if(bag[i][0] !== last) ok.push(i);
-      var k = ok.length ? ok[Math.floor(Math.random() * ok.length)] : 0;
-      last = bag[k][0]; out.push(bag.splice(k, 1)[0]);
-    }
-    return out;
+  // the words of a run: every word once, so a small lesson is a short run (Dave, 15 Oct 2026) — a word answered wrong still comes back
+  // later in the same run. The lesson's own words first; words of earlier lessons (w[11] = 1, "Lesson 5 + review of lessons 3–4")
+  // fill the rest, up to N_WORDS. The same plan as assets/theme.js.
+  function runPlan(pl){
+    var own = [], rev = [], seen = {};
+    for(var i = 0; i < pl.length; i++){ if(seen[pl[i][0]]) continue; seen[pl[i][0]] = 1; (pl[i][11] === 1 ? rev : own).push(pl[i]); }
+    return shuffle(shuffle(own).concat(shuffle(rev)).slice(0, N_WORDS));
   }
 
   function newGame(){
     var s = sel.set, kind = sel.kind, p = pool(s, kind);
-    var q = (s.rounds && revPlan(p, s.rounds)) || shuffle(p.slice()).slice(0, Math.min(N_WORDS, p.length));
+    var q = runPlan(p);
     G = {set: s, kind: kind, pool: p, queue: q, total: q.length, done: 0, firstOk: 0, stars: 0, res: {}, order: [],
          dist: 0, v: V0, lane: 0, px: 0, objs: [], nextWordZ: SPAWN + 2.2 + 2.5, streak: 0, cleared: 0, time: 0, endAt: 0, lastLanes: [],
          trip: 0, hop: 0, runT: 0, current: null, finished: false, paused: false, tipRows: 2, fly: []};
