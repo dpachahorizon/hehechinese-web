@@ -17,7 +17,7 @@
 <script src="/assets/lang.js?v=1"></script>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="/assets/theme.css?v=12">
-<link rel="stylesheet" href="/assets/book.css?v=9">
+<link rel="stylesheet" href="/assets/book.css?v=10">
 </head>
 <body class="lesson">
 <header class="lhdr">
@@ -35,8 +35,8 @@
 </header>
 
 <h2 class="sech" id="words"><span class="cjk" lang="zh-Hans">更多</span><span class="sn" data-en="More of this lesson" data-nl="Meer uit deze les" data-pl="Więcej z tej lekcji" data-ru="Ещё из этого урока">More of this lesson</span><small>3</small></h2>
-<p class="secnote" data-en="Tap a card to hear it." data-nl="Tik op een kaart om het te horen." data-pl="Dotknij karty, żeby usłyszeć." data-ru="Нажми на карточку, чтобы услышать.">Tap a card to hear it.</p>
-<div class="wmodes" id="wmodes" role="group"><span class="wml" data-en="Test yourself:" data-nl="Test jezelf:" data-pl="Sprawdź się:" data-ru="Проверь себя:">Test yourself:</span><button type="button" data-wm="read" aria-pressed="false"><span data-en="I read the characters" data-nl="Ik lees de tekens" data-pl="Czytam znaki" data-ru="Читаю иероглифы">I read the characters</span></button><button type="button" data-wm="speak" aria-pressed="false"><span data-en="I say it in Chinese" data-nl="Ik zeg het in het Chinees" data-pl="Mówię po chińsku" data-ru="Говорю по-китайски">I say it in Chinese</span></button></div>
+<div class="wmodes" id="wmodes" role="group"><button type="button" data-wm="learn" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><rect x="7.5" y="6.5" width="9" height="6" rx="1.5" fill="currentColor" stroke="none" opacity=".35"/><path d="M8 16h8M9.5 18.5h5"/></svg><span data-en="Learn" data-nl="Leren" data-pl="Uczę się" data-ru="Учусь">Learn</span></button><button type="button" data-wm="read" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg><span data-en="Read" data-nl="Lezen" data-pl="Czytam" data-ru="Читаю">Read</span></button><button type="button" data-wm="speak" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H11l-4.5 3.5v-3.5h-2A1.5 1.5 0 0 1 3 15V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.6"/></svg><span data-en="Speak" data-nl="Spreken" data-pl="Mówię" data-ru="Говорю">Speak</span></button></div>
+<div class="wmhint"><p class="secnote wmh-learn" data-en="Tap a card to hear it." data-nl="Tik op een kaart om het te horen." data-pl="Dotknij karty, żeby usłyszeć." data-ru="Нажми на карточку, чтобы услышать.">Tap a card to hear it.</p><p class="secnote wmh-read" data-en="Read the character and say what it means. Tap to check." data-nl="Lees het teken en zeg wat het betekent. Tik om te controleren." data-pl="Przeczytaj znak i powiedz, co znaczy. Dotknij, żeby sprawdzić." data-ru="Прочитай иероглиф и скажи, что он значит. Нажми, чтобы проверить.">Read the character and say what it means. Tap to check.</p><p class="secnote wmh-speak" data-en="Say the word in Chinese. Tap to check." data-nl="Zeg het woord in het Chinees. Tik om te controleren." data-pl="Powiedz słowo po chińsku. Dotknij, żeby sprawdzić." data-ru="Скажи слово по-китайски. Нажми, чтобы проверить.">Say the word in Chinese. Tap to check.</p></div>
 <main class="grid" id="grid"></main>
 
 <h2 class="sech" id="sounds"><span class="cjk" lang="zh-Hans">拼音</span><span class="sn" data-en="Sounds of this lesson" data-nl="Klanken van deze les" data-pl="Dźwięki z tej lekcji" data-ru="Звуки этого урока">Sounds of this lesson</span></h2>
@@ -63,6 +63,6 @@ window.LESSON = {"book":"zhongwen-1","id":"l8","zh":"拼音复习2","label":["Le
 window.PAGE = {"audio":true,"audioV":"1","audioBase":"/","imgBase":"/","rounds":10,"options":6,"kinds":["pics","chars"],"cats":[],"words":[["pinyin/audio/xin1","心",[["xīn",1]],"heart","hart","","x","img/e/red-heart.svg","serce",null,"сердце",null,true,"",null],["pinyin/audio/chun1tian1","春天",[["chūn",1],["tiān",1]],"spring","lente","","x","img/e/tulip.svg","wiosna",null,"весна",null,true,"",null],["book2/audio/gong1yuan2","公园",[["gōng",1],["yuán",2]],"park","park","","x","book2/img/gong1yuan2.png","park",null,"парк",null,true,"",null],["books/audio/he1shui3","喝水",[["hē",1],["shuǐ",3]],"to drink water","water drinken","","r","books/img/he1shui3.png","pić wodę",null,"пить воду",null,true,"water drinking !drink",null,1],["books/audio/da3dian4hua4","打电话",[["dǎ",3],["diàn",4],["huà",4]],"to make a phone call","bellen","","r","books/img/da3dian4hua4.png","dzwonić (przez telefon)",null,"звонить по телефону",null,true,"phone",null,1],["books/audio/kai1che1","开车",[["kāi",1],["chē",1]],"to drive a car","autorijden","","r","books/img/kai1che1.png","prowadzić samochód",null,"вести машину",null,true,"car",null,1]],"sentences":[],"overlay":true,"gridCats":["w","x"],"groupHeads":{},"moreOptions":[],"moreChars":[]};
 </script>
 <script src="/assets/theme.js?v=12"></script>
-<script src="/assets/book.js?v=9"></script>
+<script src="/assets/book.js?v=10"></script>
 </body>
 </html>

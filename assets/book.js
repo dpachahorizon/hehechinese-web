@@ -54,30 +54,34 @@
     }
   } catch(e){}
 
-  /* ---------- words: "test yourself" — two ways to look at the cards (remembered: localStorage hh-words-mode) ----------
-     read  = "I read the characters": a card shows only the character; a tap shows picture, meaning, pinyin and plays the clip
-     speak = "I say it in Chinese":   a card shows only the picture (or the meaning, when the picture is not clear enough to ask);
-                                      a tap shows character and pinyin and plays the clip.   The look is CSS: body.wm-read / body.wm-speak. */
+  /* ---------- words: one switch, three ways to look at the cards (remembered for this visit only: sessionStorage hh-words-mode) ----------
+     learn = "Learn" (default): everything visible — picture, character, pinyin, meaning; a tap plays the clip
+     read  = "Read":  a card shows only the character; a tap shows picture, meaning, pinyin and plays the clip
+     speak = "Speak": a card shows only the picture (or the meaning, when the picture is not clear enough to ask);
+                      a tap shows character and pinyin and plays the clip.   The look is CSS: body.wm-learn / wm-read / wm-speak. */
   try {
     var wm = document.getElementById("wmodes");
     if(wm){
       var wbtns = wm.querySelectorAll("[data-wm]"), wcur = "";
       var setWm = function(m, keep){
+        if(m !== "read" && m !== "speak") m = "learn";
         wcur = m;
-        document.body.classList.remove("wm-read"); document.body.classList.remove("wm-speak");
-        if(m) document.body.classList.add("wm-" + m);
+        document.body.classList.remove("wm-learn", "wm-read", "wm-speak");
+        document.body.classList.add("wm-" + m);
         for(var i=0;i<wbtns.length;i++) wbtns[i].setAttribute("aria-pressed", String(wbtns[i].getAttribute("data-wm") === m));
         var on = document.querySelectorAll("#grid .tile.on");               // cards opened before the switch close again
         for(var k=0;k<on.length;k++) on[k].classList.remove("on");
-        if(!keep){ try { localStorage.setItem("hh-words-mode", m); } catch(e){} }
+        if(!keep){ try { sessionStorage.setItem("hh-words-mode", m); } catch(e){} }
       };
       for(var w0=0;w0<wbtns.length;w0++) wbtns[w0].addEventListener("click", function(){
         var m = this.getAttribute("data-wm");
-        setWm(wcur === m ? "" : m);
-        try { if(window.HH && HH.track) HH.track("words_mode", {mode: wcur || "off"}); } catch(e){}
+        if(m === wcur) return;
+        setWm(m);
+        try { if(window.HH && HH.track) HH.track("words_mode", {mode: wcur}); } catch(e){}
       });
-      var saved = ""; try { saved = localStorage.getItem("hh-words-mode") || ""; } catch(e){}
-      if(saved === "read" || saved === "speak") setWm(saved, true);
+      try { localStorage.removeItem("hh-words-mode"); } catch(e){}   // the old switch remembered the mode for good
+      var saved = ""; try { saved = sessionStorage.getItem("hh-words-mode") || ""; } catch(e){}
+      setWm(saved, true);
     }
   } catch(e){}
 
