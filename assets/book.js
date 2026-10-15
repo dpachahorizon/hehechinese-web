@@ -339,7 +339,7 @@
                                             pl:"To słowo już znasz — skąd?", ru:"Это слово ты уже знаешь — откуда?"}));
           }
           var c = 0; for(var x in n) c++;
-          var sum = document.querySelector(".xuesum"), note = document.querySelector("#words + .secnote");
+          var sum = document.querySelector(".xuesum"), note = document.querySelector(".wmhint") || document.querySelector("#words + .secnote");
           if(!c){ if(sum) sum.parentNode.removeChild(sum); return; }
           if(!sum && note){
             sum = document.createElement("p"); sum.className = "xuesum";
