@@ -22,7 +22,7 @@ Source: hehechinese.com. Simplified characters, pinyin with tone marks; 一 and 
 - 这些 zhè xiē (these)
 - 那些 nà xiē (those)
 - 什么 shén me (what)
-- 坐 zuò (sit)
+- 坐 zuò (to sit · to go by (car, train …))
 - 男 nán (male · man)
 - 这 zhè (this)
 - 那 nà (that)

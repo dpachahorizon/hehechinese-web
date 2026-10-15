@@ -434,7 +434,9 @@ are site paths (`books/audio/shan1yang2`, `book2/audio/shan1`). Filters = Words 
 Nothing from the books themselves is published — no pages, texts, rhymes or illustrations, only the word lists.
 Twinkl cut-outs stay on /pinyin/; book pages use other pictures for the same words.
 Books so far: 《中文》 小学·欧洲版 1 (`/books/zhongwen-1/`, units 1–2 and lessons 1–8), 《幼儿汉语》 1 (`/books/youer-hanyu-1/`, ten lessons,
-`data_youer1.py`) and 《幼儿汉语》 2 (`/books/youer-hanyu-2/`, ten lessons; its word table is still `youer-hanyu-2/skrypty/words_v2.py`).
+`data_youer1.py`), 《幼儿汉语》 2 (`/books/youer-hanyu-2/`, ten lessons; its word table is still `youer-hanyu-2/skrypty/words_v2.py`)
+and 《幼儿汉语》 3 (`/books/youer-hanyu-3/`, ten lessons, `data_youer3.py`; its 写一写 writes the two characters of one word per
+lesson — 红色, 土豆, 足球 …; colours are flat colour discs, the place words 上面 下面 … one red ball and a wooden box).
 The address of a volume is flat (`youer-hanyu-1`, not `youer-hanyu/1`); `_redirects` sends the nested form to it.
 
 《幼儿汉语》 1 (13 Oct 2026) differs from volume 2 in two places. Its 写一写 teaches a **stroke** per lesson (横, 竖, 撇 …) on one
