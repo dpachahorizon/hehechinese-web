@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reads every jobs/*.json and generates the images that are not in out/<job>/ yet.
 
-Job file: {"model": optional, "items": [{"id": "ta-kot", "prompt": "...", "ref": "ref/x.png" (optional),
+Job file: {"model": optional, "items": [{"id": "ta-kot", "prompt": "...", "ref": "ref/x.png" (optional), "size": "512"/"1K"/"2K" (optional, per item or job; default 512),
             "n": 4, "aspect": "1:1"}]}
 Output:   out/<job file name>/<id>-<k>.png  (+ out/<job>/log.txt with the model used / errors)
 Only the standard library: no installs on the runner.
@@ -10,7 +10,7 @@ import base64, glob, json, os, sys, time, urllib.request, urllib.error
 
 KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 API = "https://generativelanguage.googleapis.com/v1beta"
-CANDIDATES = ["gemini-3.1-flash-image-preview", "gemini-3.1-flash-image", "gemini-2.5-flash-image", "gemini-2.5-flash-image-preview"]
+CANDIDATES = ["gemini-3.1-flash-image", "gemini-3.1-flash-image-preview", "gemini-2.5-flash-image", "gemini-2.5-flash-image-preview"]
 
 
 def call(model, body):
@@ -53,7 +53,8 @@ def main():
                     mime = "image/png" if it["ref"].endswith(".png") else "image/jpeg"
                     parts.append({"inline_data": {"mime_type": mime, "data": data}})
                 body = {"contents": [{"parts": parts}],
-                        "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": it.get("aspect", "1:1")}}}
+                        "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": it.get("aspect", "1:1"),
+                                                                                   "imageSize": it.get("size", job.get("size", "512"))}}}
                 done = False
                 for model in dict.fromkeys(models):
                     try:
@@ -78,7 +79,7 @@ def main():
                                 break
                         if done:
                             break
-                    log.write(f"{it['id']}-{k} {model}: {'ok' if done else 'no image ' + json.dumps(resp)[:300]}\n")
+                    log.write(f"{it['id']}-{k} {model} {body['generationConfig']['imageConfig']['imageSize']}: {'ok' if done else 'no image ' + json.dumps(resp)[:300]}\n")
                     break
                 print(it["id"], k, "ok" if done else "FAILED")
         log.close()
