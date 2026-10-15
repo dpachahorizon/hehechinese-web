@@ -26,7 +26,9 @@
      kinds (optional): game types offered, first = default. Default ["pics","chars"] (hear a word, find it).
        Pinyin pages: "tone"  = hear the word, pick the tone of the underlined syllable;
                      "spell" = hear the word, pick how the underlined syllable is written (bēi / pēi / mēi …),
-                               wrong answers come from w[11] (real pinyin only, made by build-pinyin-pages.py). }
+                               wrong answers come from w[11] (real pinyin only, made by build-pinyin-pages.py);
+                     "fin"   = the same, but the FINAL of the syllable is hidden (b? → bái / béi …), wrong answers from w[16]
+                               (book lessons of finals, build-books.py; w[15] is then 0 or 1). }
    Two modes: Learn (tap a tile to hear it) and Game. */
 (function(){
   "use strict";
@@ -64,6 +66,8 @@
     introS:  {en:"Listen to the word and tap how the underlined syllable is written.", nl:"Luister naar het woord en tik op hoe de onderstreepte lettergreep geschreven wordt.", pl:"Posłuchaj słowa i dotknij, jak zapisuje się podkreśloną sylabę.", ru:"Послушай слово и нажми, как пишется подчёркнутый слог."},
     introT:  {en:"Listen to the word and tap the tone of the underlined syllable.", nl:"Luister naar het woord en tik op de toon van de onderstreepte lettergreep.", pl:"Posłuchaj słowa i dotknij tonu podkreślonej sylaby.", ru:"Послушай слово и нажми на тон подчёркнутого слога."},
     kindS:   {en:"Letters", nl:"Letters", pl:"Litery", ru:"Буквы"},
+    kindF:   {en:"Finals", nl:"Eindklanken", pl:"Końcówki", ru:"Финали"},
+    introF:  {en:"Listen to the word and tap the right ending of the underlined syllable.", nl:"Luister naar het woord en tik op de goede eindklank van de onderstreepte lettergreep.", pl:"Posłuchaj słowa i dotknij właściwej końcówki podkreślonej sylaby.", ru:"Послушай слово и нажми на правильный финаль подчёркнутого слога."},
     kindT:   {en:"Tones", nl:"Tonen", pl:"Tony", ru:"Тоны"},
     tn:      [{en:"1st", nl:"1e", pl:"1.", ru:"1-й"}, {en:"2nd", nl:"2e", pl:"2.", ru:"2-й"}, {en:"3rd", nl:"3e", pl:"3.", ru:"3-й"}, {en:"4th", nl:"4e", pl:"4.", ru:"4-й"}],
     soon:    {en:"Sound is being recorded — coming very soon.", nl:"Het geluid wordt opgenomen — komt heel snel.", pl:"Dźwięk jest w trakcie nagrywania — już niedługo.", ru:"Звук записывается — уже скоро."}
@@ -190,6 +194,7 @@
     pics:  {zh:"听一听，找一找", title:UI.find,  intro:UI.introP, label:UI.kindP},
     chars: {zh:"听一听，找一找", title:UI.find,  intro:UI.introC, label:UI.kindC},
     spell: {zh:"听一听，选一选", title:UI.findS, intro:UI.introS, label:UI.kindS},
+    fin:   {zh:"听一听，选一选", title:UI.findS, intro:UI.introF, label:UI.kindF},
     tone:  {zh:"听一听，第几声", title:UI.findT, intro:UI.introT, label:UI.kindT}
   };
   var g = { round:0, score:0, target:null, first:true, recent:[], kind:KINDS[0], busy:false, plan:null };
@@ -241,11 +246,12 @@
   }
   function initialOf(syl){ var m = /^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])/.exec(syl); return m ? m[1] : ""; }
   function spellPool(pl){ return pl.filter(function(w){ return w[11] && w[11].length; }); }
+  function finPool(pl){ return pl.filter(function(w){ return w[16] && w[16].length; }); }
   function roundAsk(pl){                 // "tone" and "spell": hear the word, choose how the underlined syllable is written
     pickTarget(pl);
-    var w = g.target, ti = tgt(w), syl = w[2][ti], b = bare(syl[0]), spell = g.kind === "spell";
+    var w = g.target, ti = tgt(w), syl = w[2][ti], b = bare(syl[0]), fin = g.kind === "fin", spell = g.kind === "spell" || fin;
     var ini = initialOf(syl[0]);
-    var asked = spell ? '?' + syl[0].slice(ini.length) : b;   // spell: ?ēi   tone: bei
+    var asked = fin ? ini + '?' : spell ? '?' + syl[0].slice(ini.length) : b;   // spell: ?ēi   fin: b?   tone: bei
     var py = w[2].map(function(s, i){
       return i === ti ? '<span class="hl ask' + (spell ? ' t' + syl[1] : '') + '">' + esc(asked) + '</span>'
                       : '<span class="t' + (s[1] === 5 ? 0 : s[1]) + ' dim">' + esc(s[0]) + '</span>';
@@ -254,7 +260,7 @@
             '<span class="hanzi">' + hanziHtml(w) + '</span>' +
             '<span class="pinyin big-py">' + py + '</span></div><div class="opts tone-opts">';
     if(spell){
-      var forms = shuffle(w[11].concat([syl[0]]));
+      var forms = shuffle((fin ? w[16] : w[11]).concat([syl[0]]));
       forms.forEach(function(f){
         h += '<button class="opt t' + syl[1] + '" type="button" data-ans="' + esc(f) + '"><span class="big-py">' + esc(f) + '</span></button>';
       });
@@ -333,8 +339,9 @@
     if(g.kind === "pics"){ var qp = pl.filter(function(w){ return w[12] !== false; }); if(qp.length >= (P.moreOptions ? 1 : 3)) pl = qp; }   // only clear pictures are asked
     if(g.kind === "tone"){ var tp = tonePool(pl); if(tp.length) pl = tp; }
     if(g.kind === "spell"){ var sp = spellPool(pl); if(sp.length) pl = sp; }
+    if(g.kind === "fin"){ var fp = finPool(pl); if(fp.length) pl = fp; }
     if(g.round >= ROUNDS) return finish();
-    if(g.kind === "tone" || g.kind === "spell"){
+    if(g.kind === "tone" || g.kind === "spell" || g.kind === "fin"){
       g.round++; g.first = true; g.busy = false;
       return roundAsk(pl);
     }

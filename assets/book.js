@@ -236,4 +236,22 @@
       }
     }
   } catch(e){}
+
+  /* ---------- a chapter picture that plays the sounds of its lesson (《汉语拼音》: data-snd = the clips of the /pinyin/ cards) ----------
+     On the book page the picture sits inside the link of the lesson card: a tap on the picture plays, the rest of the card opens
+     the lesson. "Listen, this is who lives here." */
+  try {
+    var pics = document.querySelectorAll(".chap[data-snd]"), seq = null;
+    var playAll = function(list, i){
+      if(i >= list.length) return;
+      try { if(seq) seq.pause(); } catch(e){}
+      seq = new Audio(list[i]); seq.onended = function(){ setTimeout(function(){ playAll(list, i + 1); }, 250); };
+      try { var pr = seq.play(); if(pr && pr.catch) pr.catch(function(){}); } catch(e){}
+    };
+    for(var pi = 0; pi < pics.length; pi++) pics[pi].addEventListener("click", function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      playAll(this.getAttribute("data-snd").split(" "), 0);
+      try { if(window.HH && HH.track) HH.track("chapter_sounds", {page: location.pathname}); } catch(e){}
+    });
+  } catch(e){}
 })();
