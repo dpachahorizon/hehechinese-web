@@ -373,12 +373,12 @@ body.game-open{overflow:hidden}
 .psheet:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
 
 /* 说一说 as a conversation (15 Oct 2026): bubbles, pinyin under each character, tap = play */
-.dlg{max-width:760px;margin:0 auto 22px;display:flex;flex-direction:column;gap:14px}
+.dlg{max-width:1080px;margin:0 auto 22px;display:flex;flex-direction:column;gap:14px}
 .dctl{display:flex;gap:10px;flex-wrap:wrap}
 .dbtn{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
 .dbtn.you{background:#2E7D32;border-color:#2E7D32;color:#fff}
 .dbtn:disabled{opacity:.5;cursor:default}
-.dl{display:flex;align-items:flex-end;gap:10px}
+.dl{display:flex;align-items:flex-end;gap:10px;width:100%;max-width:800px}
 .dl.r{flex-direction:row-reverse}
 .dav{width:44px;height:44px;flex:none;background:var(--paper);border:2px solid var(--line);border-radius:50%;padding:5px;box-sizing:border-box}
 .dcol{display:flex;flex-direction:column;max-width:calc(100% - 56px)}
@@ -388,9 +388,9 @@ body.game-open{overflow:hidden}
 .dlg .bub:hover{border-color:#9EBBD2;transform:translateY(-1px)}
 .dlg .bub.playing{border-color:var(--ink);box-shadow:0 0 0 4px var(--glow)}
 .bub .spk{position:absolute;right:14px;top:12px;font-size:1.05rem;opacity:.55}
-.rr{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 2px}
+.rr{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 7px}
 .rb{display:inline-flex;flex-direction:column;align-items:center;min-width:1.15em}
-.rz{font-family:var(--cjk,inherit);font-size:2.1rem;line-height:1.15;font-weight:700}
+.rz{font-family:var(--cjk,inherit);font-size:2.4rem;line-height:1.15;font-weight:700}
 .rp{font-size:.95rem;font-weight:700;line-height:1.2;margin-top:2px}
 .rb.pu{min-width:.6em}
 .dcol .tr{font-size:.85rem;color:var(--ink-soft);margin:5px 8px 0}
@@ -399,5 +399,5 @@ body.game-open{overflow:hidden}
 .dlg.turn .dl.mine .bub .rr,.dlg.turn .dl.mine .tr{visibility:hidden}
 .dlg.turn .dl.mine .bub::after{content:"🎤";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem}
 @keyframes dpulse{50%{transform:scale(1.03)}}
-@media (max-width:560px){.rz{font-size:1.7rem}.rp{font-size:.8rem}.dav{width:36px;height:36px}.dlg .bub{padding:12px 38px 10px 14px}}
+@media (max-width:560px){.rr{gap:0 4px}.rz{font-size:1.7rem}.rp{font-size:.8rem}.dav{width:36px;height:36px}.dlg .bub{padding:12px 38px 10px 14px}}
 @media (prefers-reduced-motion:reduce){.dlg.turn .dl.mine .bub{animation:none}}
