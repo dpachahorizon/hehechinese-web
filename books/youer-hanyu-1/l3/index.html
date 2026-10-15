@@ -17,7 +17,7 @@
 <script src="/assets/lang.js?v=1"></script>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="/assets/theme.css?v=12">
-<link rel="stylesheet" href="/assets/book.css?v=11">
+<link rel="stylesheet" href="/assets/book.css?v=12">
 </head>
 <body class="lesson">
 <header class="lhdr">
@@ -40,9 +40,10 @@
 <main class="grid" id="grid"></main>
 
 <h2 class="sech" id="say"><span class="cjk" lang="zh-Hans">说一说</span><span class="sn" data-en="Say it: sentences of this lesson" data-nl="Zeg het: zinnen van deze les" data-pl="Powiedz to: zdania z tej lekcji" data-ru="Скажи: фразы этого урока">Say it: sentences of this lesson</span></h2>
-<section class="pattern says">
-  <div class="line"><span class="zhp"><span class="zh">谢谢！</span><span class="pinyin on"><span class="t4">xiè</span><span class="t0">xie</span></span></span><button class="say" type="button" data-k="pinyin/audio/xie4xie5" data-en="▶ Play" data-nl="▶ Luister" data-pl="▶ Posłuchaj" data-ru="▶ Слушать">▶ Play</button><span class="tr" data-en="Thank you!" data-nl="Dank je wel!" data-pl="Dziękuję!" data-ru="Спасибо!">Thank you!</span></div>
-  <div class="line"><span class="zhp"><span class="zh">不客气。</span><span class="pinyin on"><span class="t2">bú</span><span class="t4">kè</span><span class="t0">qi</span></span></span><button class="say" type="button" data-k="books/audio/bu2ke4qi5" data-en="▶ Play" data-nl="▶ Luister" data-pl="▶ Posłuchaj" data-ru="▶ Слушать">▶ Play</button><span class="tr" data-en="You&#x27;re welcome." data-nl="Graag gedaan." data-pl="Nie ma za co." data-ru="Не за что.">You&#x27;re welcome.</span></div>
+<section class="says dlg" data-n="2">
+<div class="dctl"><button type="button" class="dbtn" data-dlg="all"><span data-en="▶ Whole conversation" data-nl="▶ Hele gesprek" data-pl="▶ Cała rozmowa" data-ru="▶ Весь диалог">▶ Whole conversation</span></button><button type="button" class="dbtn you" data-dlg="you"><span data-en="🎤 Your turn" data-nl="🎤 Jouw beurt" data-pl="🎤 Twoja kolej" data-ru="🎤 Твоя очередь">🎤 Your turn</span></button></div>
+  <div class="dl l"><img class="dav" src="/img/e/panda.svg" alt="" width="44" height="44"><div class="dcol"><button class="bub say" type="button" data-k="pinyin/audio/xie4xie5"><span class="rr"><span class="rb"><span class="rz">谢</span><span class="rp t4">xiè</span></span><span class="rb"><span class="rz">谢</span><span class="rp t0">xie</span></span><span class="rb pu"><span class="rz">！</span><span class="rp">&nbsp;</span></span></span><span class="spk" aria-hidden="true">🔊</span></button><span class="tr" data-en="Thank you!" data-nl="Dank je wel!" data-pl="Dziękuję!" data-ru="Спасибо!">Thank you!</span></div></div>
+  <div class="dl r"><img class="dav" src="/img/e/girl.svg" alt="" width="44" height="44"><div class="dcol"><button class="bub say" type="button" data-k="books/audio/bu2ke4qi5"><span class="rr"><span class="rb"><span class="rz">不</span><span class="rp t2">bú</span></span><span class="rb"><span class="rz">客</span><span class="rp t4">kè</span></span><span class="rb"><span class="rz">气</span><span class="rp t0">qi</span></span><span class="rb pu"><span class="rz">。</span><span class="rp">&nbsp;</span></span></span><span class="spk" aria-hidden="true">🔊</span></button><span class="tr" data-en="You&#x27;re welcome." data-nl="Graag gedaan." data-pl="Nie ma za co." data-ru="Не за что.">You&#x27;re welcome.</span></div></div>
 </section>
 
 <h2 class="sech" id="chars"><span class="cjk" lang="zh-Hans">写一写</span><span class="sn" data-en="Write it" data-nl="Schrijven" data-pl="Pisanie" data-ru="Пишем">Write it</span></h2>
@@ -77,6 +78,6 @@ window.LESSON = {"book":"youer-hanyu-1","id":"l3","zh":"谢谢","label":["Lesson
 window.PAGE = {"audio":true,"audioV":"1","audioBase":"/","imgBase":"/","rounds":10,"options":6,"kinds":["chars"],"cats":[],"words":[["pinyin/audio/xie4xie5","谢谢",[["xiè",4],["xie",5]],"thank you","dank je","","w","books/img/xie4xie5.png","dziękuję",null,"спасибо",null,false,"",null],["books/audio/bu2ke4qi5","不客气",[["bú",2],["kè",4],["qi",5]],"you're welcome","graag gedaan","","w","img/e/speech-balloon.svg","nie ma za co",null,"не за что, пожалуйста",null,false,"",{"fn":1}],["books/audio/bu4-not","不",[["bù",4]],"not, no","niet, nee","","c","img/e/cross-mark.svg","nie",null,"не, нет",null,false,"",{"fn":1}],["pinyin/audio/lao3shi1","老师",[["lǎo",3],["shī",1]],"teacher","juf, meester","","r","books/img/lao3shi1.png","nauczycielka, nauczyciel",null,"учительница, учитель",null,true,"",null,1],["books/audio/ni3hao3","你好",[["nǐ",3],["hǎo",3]],"hello","hallo","","r","img/e/waving-hand.svg","cześć, dzień dobry",null,"привет, здравствуй",null,false,"wave",null,1],["pinyin/audio/ba4ba5","爸爸",[["bà",4],["ba",5]],"dad","papa","","r","books/img/ba4ba5.png","tata",null,"папа",null,true,"man",null,1]],"sentences":[],"overlay":true,"gridCats":["w","x"],"groupHeads":{},"moreOptions":[["books/audio/ma1ma5","妈妈",[["mā",1],["ma",5]],"mum","mama","","w","books/img/ma1ma5.png","mama",null,"мама",null,true,"woman",null]],"moreChars":[]};
 </script>
 <script src="/assets/theme.js?v=12"></script>
-<script src="/assets/book.js?v=11"></script>
+<script src="/assets/book.js?v=12"></script>
 </body>
 </html>

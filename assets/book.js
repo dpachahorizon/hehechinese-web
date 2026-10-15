@@ -27,6 +27,38 @@
     for(var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ say(this.getAttribute("data-k"), this); });
   } catch(e){}
 
+  /* ---------- 说一说 as a conversation: "whole conversation" plays every line in turn; "your turn" plays the
+     panda's lines and leaves the child's bubble empty for a few seconds, then plays it as the check ---------- */
+  try {
+    var D = document.querySelector(".dlg"), run = 0;
+    if(D){
+      var lines = D.querySelectorAll(".dl"), btns = D.querySelectorAll(".dbtn");
+      var one = function(el, cb){
+        var key = el.getAttribute("data-k"), a = new Audio("/" + key + ".m4a?v=1"), done = false;
+        var fin = function(){ if(done) return; done = true; el.classList.remove("playing"); cb(); };
+        el.classList.add("playing"); a.onended = fin; a.onerror = function(){ setTimeout(fin, 600); };
+        var pr = a.play(); if(pr && pr.catch) pr.catch(function(){ setTimeout(fin, 600); });
+      };
+      var stop = function(){ run++; D.classList.remove("turn"); for(var j=0;j<lines.length;j++) lines[j].classList.remove("mine"); for(var b=0;b<btns.length;b++) btns[b].disabled = false; };
+      var go = function(you){
+        stop(); var me = run; for(var b=0;b<btns.length;b++) btns[b].disabled = true;
+        var i = 0;
+        var next = function(){
+          if(me !== run) return;
+          if(i >= lines.length){ stop(); return; }
+          var ln = lines[i++], bub = ln.querySelector(".bub");
+          if(you && ln.classList.contains("r")){
+            D.classList.add("turn"); ln.classList.add("mine");
+            setTimeout(function(){ if(me !== run) return; D.classList.remove("turn"); ln.classList.remove("mine");
+              one(bub, function(){ setTimeout(next, 500); }); }, 4500);
+          } else one(bub, function(){ setTimeout(next, 500); });
+        };
+        next();
+      };
+      for(var b=0;b<btns.length;b++) btns[b].addEventListener("click", function(){ go(this.getAttribute("data-dlg") === "you"); });
+    }
+  } catch(e){}
+
   /* ---------- "Listen and find" opens as a full-screen layer over the lesson (theme.js, PAGE.overlay); ✕, Esc or the dark edge close it ---------- */
   try {
     var ov = document.getElementById("govl"), lastFocus = null;
