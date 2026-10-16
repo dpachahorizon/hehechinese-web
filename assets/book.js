@@ -37,6 +37,7 @@
       var lines = D.querySelectorAll(".dl"), btns = D.querySelectorAll(".dbtn");
       var TX = {
         you:  {en:"Your turn! Answer the panda", nl:"Jouw beurt! Antwoord de panda", pl:"Teraz Ty! Odpowiedz pandzie", ru:"Твоя очередь! Ответь панде"},
+        hint: {en:"💡 Hint", nl:"💡 Hint", pl:"💡 Podpowiedź", ru:"💡 Подсказка"},
         done: {en:"✓ Done", nl:"✓ Klaar", pl:"✓ Gotowe", ru:"✓ Готово"},
         me:   {en:"🗣 You:", nl:"🗣 Jij:", pl:"🗣 Ty:", ru:"🗣 Ты:"},
         model:{en:"🔊 Model:", nl:"🔊 Voorbeeld:", pl:"🔊 Wzór:", ru:"🔊 Образец:"}
@@ -51,7 +52,7 @@
       var tag = function(ln, txt){ var c = ln.querySelector(".dtag"); if(!c){ c = document.createElement("span"); c.className = "dtag"; ln.querySelector(".dcol").insertBefore(c, ln.querySelector(".bub")); } c.textContent = txt || ""; c.hidden = !txt; };
       var stop = function(){
         run++; D.classList.remove("turn");
-        for(var j=0;j<lines.length;j++){ lines[j].classList.remove("mine"); tag(lines[j], ""); var o = lines[j].querySelector(".drec"); if(o) o.parentNode.removeChild(o); }
+        for(var j=0;j<lines.length;j++){ lines[j].classList.remove("mine"); lines[j].classList.remove("hint"); tag(lines[j], ""); var o = lines[j].querySelector(".drec"); if(o) o.parentNode.removeChild(o); }
         for(var b=0;b<btns.length;b++) btns[b].disabled = false;
       };
       var getMic = function(cb){
@@ -65,9 +66,11 @@
         var bub = ln.querySelector(".bub");
         D.classList.add("turn"); ln.classList.add("mine");
         var box = document.createElement("div"); box.className = "drec";
-        box.innerHTML = '<b>' + esc(t(TX.you)) + '</b><span class="dbar"><i></i></span><button type="button" class="dbtn ddone">' + esc(t(TX.done)) + '</button>';
+        box.innerHTML = '<b>' + esc(t(TX.you)) + '</b><span class="dbar"><i></i></span><button type="button" class="dbtn dhint">' + esc(t(TX.hint)) + '</button><button type="button" class="dbtn ddone">' + esc(t(TX.done)) + '</button>';
+        box.addEventListener("click", function(ev){ ev.stopPropagation(); });
+        box.querySelector(".dhint").addEventListener("click", function(){ ln.classList.add("hint"); });
         bub.appendChild(box);
-        var end = function(url){ if(box.parentNode) box.parentNode.removeChild(box); D.classList.remove("turn"); ln.classList.remove("mine"); cb(url); };
+        var end = function(url){ ln.classList.remove("hint"); if(box.parentNode) box.parentNode.removeChild(box); D.classList.remove("turn"); ln.classList.remove("mine"); cb(url); };
         getMic(function(s){
           if(me !== run) return;
           var bar = box.querySelector(".dbar i"), secs = s ? 6 : 3;
@@ -83,7 +86,7 @@
         });
       };
       var go = function(you){
-        stop(); var me = run; for(var b=0;b<btns.length;b++) btns[b].disabled = true;
+        stop(); var me = run; for(var b=0;b<btns.length;b++) if(btns[b].hasAttribute("data-dlg")) btns[b].disabled = true;
         var i = 0;
         var next = function(){
           if(me !== run) return;
@@ -99,7 +102,13 @@
         };
         next();
       };
-      for(var b=0;b<btns.length;b++) btns[b].addEventListener("click", function(){ go(this.getAttribute("data-dlg") === "you"); });
+      for(var b=0;b<btns.length;b++) if(btns[b].hasAttribute("data-dlg")) btns[b].addEventListener("click", function(){ go(this.getAttribute("data-dlg") === "you"); });
+      var mb = D.querySelector("[data-memo]");
+      if(mb){
+        var setMemo = function(on){ D.classList.toggle("memo", on); mb.setAttribute("aria-pressed", on ? "true" : "false"); try { localStorage.setItem("hh-dlg-memo", on ? "1" : "0"); } catch(e){} };
+        try { setMemo(localStorage.getItem("hh-dlg-memo") === "1"); } catch(e){}
+        mb.addEventListener("click", function(){ setMemo(!D.classList.contains("memo")); });
+      }
     }
   } catch(e){}
 

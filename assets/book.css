@@ -419,3 +419,17 @@ body.game-open{overflow:hidden}
 @keyframes dshrink{to{transform:scaleX(0)}}
 .drec .ddone{padding:4px 12px;font-size:.85rem}
 .dtag{font-size:.8rem;font-weight:700;color:#2E7D32;margin:0 8px 3px}
+/* 16 Oct, round 3: narrower talk, clauses wrap only after a comma, your turn shows the characters (pinyin behind a hint) */
+.dl{max-width:680px}
+.rcl{display:inline-flex;flex-wrap:nowrap;align-items:flex-end;gap:0 7px}
+.rr{row-gap:10px}
+@media (max-width:560px){.rcl{gap:0 4px;flex-wrap:wrap}}
+.dlg.turn .dl.mine .bub .rr{visibility:visible}
+.dlg.turn .dl.mine .rp{visibility:hidden}
+.dlg.turn .dl.mine.hint .rp{visibility:visible}
+.dlg.memo.turn .dl.mine .rz{visibility:hidden}
+.dlg.memo.turn .dl.mine.hint .rz{visibility:visible}
+.drec{position:static;inset:auto;background:none;padding:10px 0 0;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:8px 10px}
+.drec b{flex-basis:100%}
+.drec .dbar{flex:1 1 120px;width:auto}
+.dbtn.memo[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
