@@ -14,6 +14,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>héhéChinese · 和合中文</title>
 <meta name="description" content="Free Mandarin practice for young children: every word with sound, games to review, book lessons with pictures — checked by a teacher.">
+<script>
+/* Messages left the home page for /news/ (16 Oct 2026). An old link to a message (/#msg-<id>, sent in push notifications)
+   lands on the same message there. */
+try { if(/^#msg-/.test(location.hash || "")) location.replace("/news/" + location.search + location.hash); } catch(e){}
+</script>
 <script src="assets/lang.js?v=1"></script>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="assets/book.css?v=6">
@@ -49,55 +54,6 @@
   header{margin-bottom:0}
   /* the logo lives in the top bar (assets/lang.js); the h1 stays for search engines and screen readers */
   .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  /* hero banner = a disclosure, the same on a phone and on a computer.
-     First visit: open — slogan, the message from a dad, the picture. From the second visit: a low strip (the top of the banner,
-     faded out at the bottom, with an arrow) that opens on a tap. A red badge counts unread messages (content.json → messages). */
-  .banner{--hero-sky:#D6EAF7;position:relative;background:var(--hero-sky);border:2px solid var(--line);border-radius:24px;overflow:hidden;
-    transition:transform .15s,box-shadow .15s,border-color .15s}
-  .bhead{appearance:none;display:block;width:100%;position:relative;border:0;background:none;margin:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:center}
-  .bhead:focus-visible{outline:3px solid var(--glow);outline-offset:-3px;border-radius:22px}
-  .says{display:block;margin:0;padding:18px 44px 14px;color:var(--ink);font-size:1.05rem;font-weight:600;line-height:1.35;text-wrap:balance}
-  .says .cjk{display:block;font-family:var(--cjk);font-weight:700;font-size:1.7rem;line-height:1.2;letter-spacing:.06em;margin-bottom:2px}
-  .says .pitch{display:block;font-size:.86em;color:#34506B;margin-top:4px;font-weight:600}
-  .chev{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;
-    box-shadow:0 1px 3px rgba(22,50,79,.18);transition:transform .2s}
-  .banner:not(.min) .chev{transform:rotate(180deg)}
-  .mbadge{position:absolute;right:6px;top:6px;z-index:2;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#FF3B30;color:#fff;
-    font:700 12.5px/20px system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;box-shadow:0 0 0 2px var(--hero-sky)}
-  .kids{display:block;width:100%;height:auto;aspect-ratio:2.4/1;object-fit:cover;object-position:50% 100%}
-  .msgs{max-width:660px;margin:0 auto;padding:0 14px 6px;display:flex;flex-direction:column;gap:8px}
-  .msg{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:0;text-align:left;scroll-margin-top:90px}
-  .msg > button{appearance:none;width:100%;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-align:left;padding:12px 16px;display:flex;align-items:center;gap:10px;border-radius:16px}
-  .msg > button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
-  .msg .mlab{display:block;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#C0392B}
-  .msg .mt{display:block;font-size:1.12rem;font-weight:700;line-height:1.25}
-  .msg .mdate{margin-left:auto;flex:none;font-size:.8rem;font-weight:700;color:var(--ink-soft)}
-  .msg .dot{flex:none;width:10px;height:10px;border-radius:50%;background:#FF3B30}
-  .msg .mbody{margin:0;padding:0 16px 14px;font-size:1rem;font-weight:500;line-height:1.55;color:var(--ink)}
-  .msg .mbody .cjk{font-weight:700;white-space:nowrap}
-  .msg:not(.open) .mbody{display:none}
-  .banner.min{cursor:pointer}
-  .banner.min .bbody{display:none}
-  .banner.min .bhead{max-height:70px;overflow:hidden}
-  .banner.min .says{padding-top:12px}
-  .banner.min .bhead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(rgba(214,234,247,0),var(--hero-sky) 62%);pointer-events:none}
-  .banner.min .chev{top:auto;bottom:6px;right:50%;margin-right:-15px;z-index:1;width:30px;height:22px;border-radius:999px}
-  .banner.min:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,50,79,.10);border-color:#9EBBD2}
-  .banner:not(.min) .bbody{animation:bopen .25s ease}
-  @keyframes bopen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-  @media (min-width:700px){
-    .says{font-size:1.2rem;padding:22px 60px 16px}
-    .says .cjk{font-size:2.2rem}
-    .kids{aspect-ratio:3/1}
-    .banner.min .bhead{max-height:84px}
-    .banner.min .says{padding-top:10px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .banner,.chev{transition:none}
-    .banner.min:hover{transform:none}
-    .banner:not(.min) .bbody{animation:none}
-  }
-  .tagline{margin:8px 0 0;color:var(--ink-soft);font-size:1.05rem;max-width:46ch;line-height:1.45}
 
   .cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
   .card .d{font-size:.9rem;color:var(--ink-soft);line-height:1.45;margin:6px 0 0;font-weight:500}
@@ -393,32 +349,6 @@
 <div class="wrap">
   <header class="hero">
     <h1 class="vh" id="title">héhéChinese · 和合中文</h1>
-    <div class="banner" id="banner">
-      <button type="button" class="bhead" id="bhead" aria-expanded="true" aria-controls="bbody">
-        <span class="says"><span class="cjk" lang="zh-Hans" title="hé hé zhōng wén">和合中文</span><span data-en="We learn Chinese together, and in tune." data-nl="We leren samen Chinees, in harmonie." data-pl="Uczymy się chińskiego razem i w zgodzie." data-ru="Учим китайский вместе и в ладу.">We learn Chinese together, and in tune.</span><span class="pitch" id="pitch"></span></span>
-        <span class="mbadge" id="mbadge" hidden></span>
-        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#16324F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-      </button>
-      <div class="bbody" id="bbody">
-        <div class="msgs" id="msgs"></div>
-        <img class="kids" src="img/hero-kids-1.webp" srcset="img/hero-kids-1-800.webp 800w, img/hero-kids-1.webp 1600w" sizes="(max-width:1120px) 100vw, 1080px" width="1600" height="893" alt="">
-      </div>
-    </div>
-    <script>
-    /* From the second visit the banner starts as a low strip. Decided here, before anything is drawn, so the page does not jump.
-       A link to a message (/#msg-<id>, used by push notifications) always opens the banner. */
-    (function(){
-      try {
-        var seen = false;
-        try { seen = localStorage.getItem("hh-home-seen") === "1"; localStorage.setItem("hh-home-seen", "1"); } catch(e){}
-        window.HH_BANNER_MIN = seen && !/^#msg-/.test(location.hash || "");
-        if(window.HH_BANNER_MIN){
-          document.getElementById("banner").className = "banner min";
-          document.getElementById("bhead").setAttribute("aria-expanded", "false");
-        }
-      } catch(e){}
-    })();
-    </script>
   </header>
 
   <!-- Every section: its heading (.sech, assets/book.css) on the page background, then the content in its own form. -->
@@ -521,80 +451,6 @@ function iconHtml(it){
          ' data-e="' + esc(it.emoji || "📄") + '" onerror="this.parentNode.textContent=this.getAttribute(\'data-e\')">';
 }
 
-/* ---------- banner: message from a dad (content.json → messages, newest first) ---------- */
-// Messages are rare and come from Dave: only things that matter. Small news goes to "New on the site".
-let MSGS = [], msgOpen = null;
-function readIds(){ try { return JSON.parse(localStorage.getItem("hh-msg-read") || "[]") || []; } catch(e){ return []; } }
-function markRead(id){
-  try { const r = readIds(); if(r.indexOf(id) < 0){ r.push(id); localStorage.setItem("hh-msg-read", JSON.stringify(r)); } } catch(e){}
-}
-function unread(){ const r = readIds(); return MSGS.filter(function(m){ return r.indexOf(m.id) < 0; }); }
-function bannerMin(){ return document.getElementById("banner").className.indexOf("min") >= 0; }
-function drawBadge(){
-  const b = document.getElementById("mbadge"), n = unread().length;
-  b.hidden = !n;
-  b.textContent = n ? String(n) : "";
-  const head = document.getElementById("bhead");
-  head.setAttribute("aria-label", "和合中文 · " + T({en:"We learn Chinese together, and in tune.", nl:"We leren samen Chinees, in harmonie.", pl:"Uczymy się chińskiego razem i w zgodzie.", ru:"Учим китайский вместе и в ладу."}) +
-    " · " + T({en:"Message from a dad", nl:"Bericht van een vader", pl:"Wiadomość od taty", ru:"Сообщение от папы"}) +
-    (n ? " · " + T({en:"unread: ", nl:"ongelezen: ", pl:"nieprzeczytane: ", ru:"непрочитанных: "}) + n : ""));
-}
-function drawMsgs(){
-  const box = document.getElementById("msgs");
-  if(!MSGS.length){ box.innerHTML = ""; return; }
-  const r = readIds();
-  let h = "";
-  MSGS.forEach(function(m){
-    const open = m.id === msgOpen, isNew = r.indexOf(m.id) < 0 && !open;
-    h += '<article class="msg' + (open ? ' open' : '') + '" id="msg-' + esc(m.id) + '"><button type="button" aria-expanded="' + open + '" data-m="' + esc(m.id) + '">' +
-         (isNew ? '<span class="dot" aria-hidden="true"></span>' : '') +
-         '<span><span class="mlab">' + esc(T({en:"Message from a dad", nl:"Bericht van een vader", pl:"Wiadomość od taty", ru:"Сообщение от папы"})) + '</span>' +
-         '<span class="mt">' + esc(T(m.title)) + '</span></span><span class="mdate">' + esc(shortDate(m.date)) + '</span></button>' +
-         '<p class="mbody">' + esc(T(m.body)).replace(/(刘老师|王老师|加油！)/g, '<span class="cjk" lang="zh-Hans">$1</span>') + '</p></article>';
-  });
-  box.innerHTML = h;
-  const bs = box.querySelectorAll("button[data-m]");
-  for(let i = 0; i < bs.length; i++) bs[i].addEventListener("click", function(){
-    const id = this.getAttribute("data-m");
-    msgOpen = msgOpen === id ? null : id;
-    if(msgOpen) markRead(msgOpen);
-    drawMsgs(); drawBadge();
-  });
-}
-function setBanner(open){
-  const b = document.getElementById("banner");
-  b.className = open ? "banner" : "banner min";
-  document.getElementById("bhead").setAttribute("aria-expanded", String(open));
-  if(open){
-    if(!msgOpen && MSGS.length) msgOpen = (unread()[0] || MSGS[0]).id;     // the newest unread one, else the newest
-    if(msgOpen) markRead(msgOpen);
-  }
-  drawMsgs(); drawBadge();
-}
-function openFromHash(){
-  const m = /^#msg-(.+)$/.exec(location.hash || "");
-  if(!m) return false;
-  const id = decodeURIComponent(m[1]);
-  if(!MSGS.some(function(x){ return x.id === id; })) return false;
-  msgOpen = id;
-  setBanner(true);
-  try { document.getElementById("msg-" + id).scrollIntoView({block: "center"}); } catch(e){}
-  return true;
-}
-function renderMsgs(list){
-  MSGS = (list || []).slice().sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
-  if(openFromHash()) return;
-  setBanner(!bannerMin());
-}
-try {
-  document.getElementById("bhead").addEventListener("click", function(){
-    const willOpen = bannerMin();
-    setBanner(willOpen);
-    track(willOpen ? "banner_open" : "banner_close", {});
-  });
-  window.addEventListener("hashchange", function(){ try { openFromHash(); } catch(e){} });
-} catch(e){}
-
 /* ---------- 找课本 · Which book? / 我的课本 · Your books (16 Oct 2026, assets/polka.js) ----------
    A phone with added books sees 我的课本: one tile per book with the scene of the lesson it remembers, the cover sticking out above
    the tile; under it the book's name and "Next 5 ›". No limit on the number of books; "All books ›" and "+ Add a book" lead to the
@@ -638,12 +494,6 @@ function renderPick(){
 }
 
 /* ---------- 新 · New on the site ---------- */
-const MONTHS = {en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], nl:["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"],
-                pl:["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"], ru:["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"]};
-function shortDate(iso){
-  const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || ""); if(!m) return "";
-  return (+m[3]) + " " + T({en:MONTHS.en[m[2]-1], nl:MONTHS.nl[m[2]-1], pl:MONTHS.pl[m[2]-1], ru:MONTHS.ru[m[2]-1]});
-}
 // 玩一玩: ways to practise (16 Oct 2026). Each card is a link, or a button that opens a small sheet (which words / which situation /
 // cards or game). Heading and lead come from content.json → games; AI practice is the strip that assets/tutor.js adds under the cards.
 // art = one object that is that way of learning (img/home/obj-*, cut out of one generated sheet, real Chinese written on it by
@@ -774,8 +624,7 @@ let DATA = null;
 function render(data){
   DATA = data;
   CARDS.innerHTML = "";
-  try { document.getElementById("pitch").textContent = data.tagline ? T(data.tagline) : ""; } catch(e){}
-  try { renderMsgs(data.messages); } catch(e){}
+  try { if(window.HH && HH.newsSet) HH.newsSet(data.messages); } catch(e){}   // badge on 和合中文 in the top bar (messages live on /news/)
   try { renderPick(); } catch(e){}
   try { renderGames(data.games); } catch(e){}
 

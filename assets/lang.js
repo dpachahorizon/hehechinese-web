@@ -77,6 +77,66 @@
      ("吃和喝 · This week's theme", "拼音 · Pinyin") becomes a clear "‹ back" button above the title. */
   var HOME_TXT = { en: "Home", nl: "Start", pl: "Start", ru: "Главная" };
   function isHome(){ return /^\/(index\.html)?$/.test(location.pathname); }
+  function isNews(){ return /^\/news\/?(index\.html)?$/.test(location.pathname); }
+
+  /* 和合中文 · News (/news/): messages from content.json → messages. Read ids in localStorage hh-msg-read (as in the old
+     banner); the list of ids and titles is kept for the session (sessionStorage hh-news), so a page fetches content.json
+     at most once per visit — the home page and /news/ hand over their own copy with HH.newsSet. A red badge on 和合中文
+     counts unread messages on every page; on the home page a small tip under it names the newest unread one (max. 3 visits). */
+  var SLOGAN = { en: "We learn Chinese together, and in tune.", nl: "We leren samen Chinees, in harmonie.",
+                 pl: "Uczymy się chińskiego razem i w zgodzie.", ru: "Учим китайский вместе и в ладу." };
+  var NEWS_T = { en: "News", nl: "Nieuws", pl: "Aktualności", ru: "Новости" };
+  var UNREAD_T = { en: "unread: ", nl: "ongelezen: ", pl: "nieprzeczytane: ", ru: "непрочитанных: " };
+  var READ_T = { en: "read it", nl: "lees het", pl: "przeczytaj", ru: "читать" };
+  var MSGKEY = "hh-msg-read", NEWSKEY = "hh-news", TIPKEY = "hh-news-tip", tipDone = false, tipEl = null;
+  HH.msgRead = function(){ try { return JSON.parse(localStorage.getItem(MSGKEY) || "[]") || []; } catch(e){ return []; } };
+  HH.msgMark = function(id){
+    try { var r = HH.msgRead(); if(r.indexOf(id) < 0){ r.push(id); localStorage.setItem(MSGKEY, JSON.stringify(r)); } } catch(e){}
+    drawMid();
+  };
+  HH.newsList = null;
+  HH.newsSet = function(list){
+    HH.newsList = (list || []).map(function(m){ return { id: m.id, date: m.date, title: m.title }; })
+      .sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    try { sessionStorage.setItem(NEWSKEY, JSON.stringify(HH.newsList)); } catch(e){}
+    drawMid();
+  };
+  function loadNews(){
+    try { var c = sessionStorage.getItem(NEWSKEY); if(c){ HH.newsList = JSON.parse(c); drawMid(); } } catch(e){}
+    if(HH.newsList || isHome() || isNews()) return;
+    try {
+      fetch("/content.json").then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(d){ if(d && !HH.newsList) HH.newsSet(d.messages || []); }).catch(function(){});
+    } catch(e){}
+  }
+  function drawMid(){
+    var mid = document.querySelector(".sitebar .hhmid");
+    if(!mid) return;
+    var list = HH.newsList || [], r = HH.msgRead(), n = 0, first = null;
+    for(var i = 0; i < list.length; i++) if(r.indexOf(list[i].id) < 0){ n++; if(!first) first = list[i]; }
+    var b = mid.querySelector(".hbadge");
+    if(b){ b.hidden = !n; b.textContent = n ? String(n) : ""; }
+    mid.setAttribute("aria-label", "和合中文 · " + HH.t(SLOGAN) + " · " + HH.t(NEWS_T) + (n ? " · " + HH.t(UNREAD_T) + n : ""));
+    if(tipEl && !n){ if(tipEl.parentNode) tipEl.parentNode.removeChild(tipEl); tipEl = null; }
+    if(tipEl && first) tipEl.innerHTML = esc(HH.t(first.title)) + " · <b>" + esc(HH.t(READ_T)) + " ›</b>";
+    if(tipDone || !n || !isHome() || document.querySelector(".ltip")) return;
+    tipDone = true;
+    try {
+      var k = (+localStorage.getItem(TIPKEY) || 0) + 1;
+      if(k > 3) return;
+      localStorage.setItem(TIPKEY, String(k));
+    } catch(e){ return; }
+    tipEl = document.createElement("span");
+    tipEl.className = "htip"; tipEl.setAttribute("aria-hidden", "true");
+    tipEl.innerHTML = esc(HH.t(first.title)) + " · <b>" + esc(HH.t(READ_T)) + " ›</b>";
+    mid.appendChild(tipEl);
+    setTimeout(function(){
+      if(!tipEl) return;
+      tipEl.style.transition = "opacity .4s"; tipEl.style.opacity = "0";
+      setTimeout(function(){ if(tipEl && tipEl.parentNode) tipEl.parentNode.removeChild(tipEl); tipEl = null; }, 450);
+    }, 9000);
+  }
+  function esc(v){ return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function tidyCrumbs(){
     var cs = document.querySelectorAll("a.crumb");
     for(var i = 0; i < cs.length; i++){
@@ -144,19 +204,54 @@
       "a.crumb.back::before{content:\"\\2039\";font-size:1.3em;line-height:.8;margin-right:.1em}" +
       "a.crumb.back:hover{border-color:#9EBBD2}" +
       "body{padding-top:84px!important}" +
-      "@media (max-width:420px){.sitebar .home-lab{display:none}.sitebar .home{padding-right:12px}}" +
+      /* 和合中文 in the middle of the bar = the link to /news/ (16 Oct 2026; it replaced the banner of the home page).
+         Truly centred (absolute), so both sides get narrower step by step: slogan only from 1000 px, the long label of the
+         AI button only from 1400 px, the "Home" label only from 761 px; on a phone the logo, the language and AI are icons. */
+      ".sitebar .hhmid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;" +
+      "text-decoration:none;color:#16324F;padding:3px 12px;border-radius:14px;white-space:nowrap;transition:background .15s ease}" +
+      "@media (hover:hover){.sitebar .hhmid:hover{background:#EEF4F9}}" +
+      ".sitebar .hhmid .hz{position:relative;font-family:\"Noto Sans SC\",\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",sans-serif;" +
+      "font-weight:700;font-size:1.3rem;line-height:1.2;letter-spacing:.1em;margin-right:-.1em}" +
+      ".sitebar .hhmid .hs{font-size:.78rem;font-weight:600;color:#5A748C;line-height:1.15}" +
+      ".sitebar .hhmid.on::after{content:\"\";position:absolute;left:50%;bottom:-9px;width:44px;height:4px;margin-left:-22px;border-radius:2px;background:#C0392B}" +
+      ".sitebar .hbadge{position:absolute;top:-6px;right:-22px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;" +
+      "background:#FF3B30;color:#fff;font:700 11.5px/18px system-ui,-apple-system,\"Segoe UI\",sans-serif;letter-spacing:0;text-align:center;box-shadow:0 0 0 2px #fff}" +
+      ".sitebar .htip{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#16324F;color:#fff;" +
+      "border-radius:12px;padding:7px 12px;font:700 .8rem/1.25 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;letter-spacing:0;pointer-events:none;" +
+      "box-shadow:0 6px 18px rgba(22,50,79,.22);animation:htip .35s ease-out both}" +
+      "@keyframes htip{from{opacity:0;transform:translate(-50%,-4px)}to{opacity:1;transform:translate(-50%,0)}}" +
+      ".sitebar .htip b{color:#FFD76B}" +
+      ".sitebar .htip::before{content:\"\";position:absolute;left:50%;margin-left:-6px;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:#16324F}" +
+      ".sitebar .hhmid:focus-visible{outline:3px solid #FFD76B;outline-offset:2px}" +
+      "@media (max-width:999px){.sitebar .hhmid .hs{display:none}}" +
+      "@media (max-width:1399px){.sitebar .tcur .long{display:none}.sitebar .tcur .short{display:inline}}" +
+      "@media (max-width:760px){.sitebar .home-lab{display:none}.sitebar .home{padding-right:12px}}" +
       "@media (max-width:600px){.lsw{position:static}.sitebar .langs{left:8px;right:8px;justify-content:space-between}" +
-      ".sitebar .langs button{flex:1 1 auto;padding:10px 4px;font-size:.88rem}.ltip{right:12px}}" +
-      "@media (max-width:360px){.lcur .lglobe{display:none}.lcur{padding:8px 10px}.sitebar .langs button{font-size:.8rem;padding:10px 2px}}" +
+      ".sitebar .langs button{flex:1 1 auto;padding:10px 4px;font-size:.88rem}.ltip{right:12px}" +
+      ".sitebar .home .hname{display:none}.sitebar .home{padding:4px}.sitebar .home.on-home{padding:2px}" +
+      ".lcur .lname,.lcur .lchev{display:none}.lcur{width:42px;height:42px;padding:0;justify-content:center}" +
+      ".sitebar .tcur .short{display:none}.sitebar .tcur{width:42px;height:42px;padding:0;justify-content:center;border-radius:50%}" +
+      ".sitebar .hhmid{padding:3px 8px}.sitebar .hhmid .hz{font-size:1.2rem}" +
+      ".sitebar .htip{white-space:normal;width:max-content;max-width:calc(100vw - 32px);text-align:center}}" +
+      "@media (max-width:360px){.sitebar .langs button{font-size:.8rem;padding:10px 2px}.sitebar .hhmid .hz{font-size:1.05rem;letter-spacing:.04em;margin-right:-.04em}" +
+      ".sitebar .hbadge{right:-17px}.lcur,.sitebar .tcur{width:38px;height:38px}}" +
+      "@media (prefers-reduced-motion:reduce){.sitebar .hhmid{transition:none}.sitebar .htip{animation:none}}" +
       "@media (prefers-reduced-motion:reduce){.langs,.lsw.open .langs,.lcur .lchev{transition:none}.lcur.hint,.ltip{animation:none}}";
     document.head.appendChild(css);
     var bar = document.createElement("div");
     bar.className = "sitebar";
     var a = document.createElement("a");
     a.className = "home" + (isHome() ? " on-home" : ""); a.href = "/";
-    a.innerHTML = '<img src="/img/logo-mark.png" alt="" width="28" height="28"><span><b>héhé</b>Chinese</span><span class="home-lab"></span>';
+    a.innerHTML = '<img src="/img/logo-mark.png" alt="" width="28" height="28"><span class="hname"><b>héhé</b>Chinese</span><span class="home-lab"></span>';
     a.setAttribute("aria-label", "héhéChinese — home");
     bar.appendChild(a);
+    var mid = document.createElement("a");
+    mid.className = "hhmid" + (isNews() ? " on" : ""); mid.href = "/news/";
+    if(isNews()) mid.setAttribute("aria-current", "page");
+    mid.innerHTML = '<span class="hz" lang="zh-Hans">和合中文<span class="hbadge" hidden></span></span>' +
+      '<span class="hs" data-en="' + SLOGAN.en + '" data-nl="' + SLOGAN.nl + '" data-pl="' + SLOGAN.pl + '" data-ru="' + SLOGAN.ru + '">' + SLOGAN.en + '</span>';
+    mid.addEventListener("click", function(){ try { HH.track("news_open", {from: isHome() ? "home" : "bar"}); } catch(e){} });
+    bar.appendChild(mid);
     var sw = document.createElement("div");
     sw.className = "lsw";
     var GLOBE = '<svg class="lglobe" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2">' +
@@ -212,7 +307,7 @@
     document.body.insertBefore(bar, document.body.firstChild);
   }
 
-  function boot(){ try { addSwitcher(); } catch(e){} applyStatic(); }
+  function boot(){ try { addSwitcher(); } catch(e){} applyStatic(); try { HH.on(drawMid); loadNews(); drawMid(); } catch(e){} }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
   try { document.documentElement.lang = HH.lang; } catch(e){}
 })();
