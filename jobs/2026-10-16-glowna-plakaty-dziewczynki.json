@@ -1,0 +1,36 @@
+{
+ "items": [
+  {
+   "id": "plakat-food-g",
+   "n": 2,
+   "aspect": "3:4",
+   "size": "1K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, rosy cheeks, warm friendly palette. Do not copy its children, kite, lantern or layout. A happy little Chinese girl with two pigtails at a kitchen table holding chopsticks over a bowl of rice, with steamed buns, an apple, a banana, a watermelon slice, carrots and broccoli on the table; a cosy kitchen behind. Full-bleed portrait illustration like a children's film poster: a complete, rich scene that fills the whole picture edge to edge, with a real background setting and warm light. The main character is big and close, placed in the upper and middle part of the picture, facing the viewer; the lowest quarter shows only simple, calm scenery (floor, table, grass or sky), with nothing important there, because a title will be laid over it. Original drawing, not based on any existing character or book. No text, no letters, no numbers, no digits, no Chinese characters, no logos, no flags, no border, no frame."
+  },
+  {
+   "id": "plakat-countries-g",
+   "n": 2,
+   "aspect": "3:4",
+   "size": "1K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, rosy cheeks, warm friendly palette. Do not copy its children, kite, lantern or layout. A happy girl with curly hair hugging a big globe of the Earth, a suitcase beside her, a paper airplane flying above, under a wide blue sky with soft clouds and distant hills. Full-bleed portrait illustration like a children's film poster: a complete, rich scene that fills the whole picture edge to edge, with a real background setting and warm light. The main character is big and close, placed in the upper and middle part of the picture, facing the viewer; the lowest quarter shows only simple, calm scenery (floor, table, grass or sky), with nothing important there, because a title will be laid over it. Original drawing, not based on any existing character or book. No text, no letters, no numbers, no digits, no Chinese characters, no logos, no flags, no border, no frame."
+  },
+  {
+   "id": "plakat-animals-g",
+   "n": 2,
+   "aspect": "3:4",
+   "size": "1K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, rosy cheeks, warm friendly palette. Do not copy its children, kite, lantern or layout. A happy girl with a ponytail sitting on the grass cuddling a puppy, with a cat, a rabbit and a little bird nearby, in a sunny garden with flowers and a tree. No pandas. Full-bleed portrait illustration like a children's film poster: a complete, rich scene that fills the whole picture edge to edge, with a real background setting and warm light. The main character is big and close, placed in the upper and middle part of the picture, facing the viewer; the lowest quarter shows only simple, calm scenery (floor, table, grass or sky), with nothing important there, because a title will be laid over it. Original drawing, not based on any existing character or book. No text, no letters, no numbers, no digits, no Chinese characters, no logos, no flags, no border, no frame."
+  },
+  {
+   "id": "plakat-body-g",
+   "n": 2,
+   "aspect": "3:4",
+   "size": "1K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, rosy cheeks, warm friendly palette. Do not copy its children, kite, lantern or layout. A cheerful little girl with short black hair and a hair clip standing in a bright playroom, both hands on top of her head, laughing, like in the song 'head, shoulders, knees and toes'. Hands only on her head. Full-bleed portrait illustration like a children's film poster: a complete, rich scene that fills the whole picture edge to edge, with a real background setting and warm light. The main character is big and close, placed in the upper and middle part of the picture, facing the viewer; the lowest quarter shows only simple, calm scenery (floor, table, grass or sky), with nothing important there, because a title will be laid over it. Original drawing, not based on any existing character or book. No text, no letters, no numbers, no digits, no Chinese characters, no logos, no flags, no border, no frame."
+  }
+ ]
+}
