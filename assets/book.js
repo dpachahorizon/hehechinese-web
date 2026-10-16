@@ -330,8 +330,8 @@
 
   /* ---------- your books: last lesson of each book ----------
      localStorage hh-books = {<book id>: {l: last lesson, seen: [lessons opened on this device], t: time, off: 1 = taken off the
-     home page by the parent}}. Opening a book page or a lesson puts the book on the home page (我的课本); "seen" colours the
-     lesson path there. A feature of the page on this device, not statistics: nothing of it leaves the phone. */
+     home page by the parent, add: 1 = added by hand on the shelf}}. Opening a lesson puts the book on the home page (我的课本), from
+     wherever it was opened; the book page alone does not (16 Oct 2026). "seen" fills the progress bar of its tile. A feature of the page on this device, not statistics: nothing of it leaves the phone. */
   function load(){ try { return JSON.parse(localStorage.getItem("hh-books") || "{}") || {}; } catch(e){ return {}; } }
   function save(o){ try { localStorage.setItem("hh-books", JSON.stringify(o)); } catch(e){} }
   try {
@@ -352,11 +352,10 @@
      "You are here" (a row of its own above the picture, so it never covers the title). Rybbit: book_continue. */
   try {
     if(B && B.id){
+      // the book page alone no longer adds the book to the home page (Dave, 16 Oct 2026): opening a lesson does (above), or
+      // "+ Add" on the shelf (assets/polka.js)
       var all = load(), mine = all[B.id];
-      if(!mine || mine.off){                      // opening the book page = choosing the book (a card on the home page)
-        mine = mine || {}; delete mine.off; mine.t = Date.now(); all[B.id] = mine; save(all);
-      }
-      var st = mine, go = document.getElementById("bkgo");
+      var st = mine && !mine.off ? mine : null, go = document.getElementById("bkgo");
       var known = !!(st && B.lessons[st.l] && B.back && B.back[st.l]);
       if(go){
         if(known){
