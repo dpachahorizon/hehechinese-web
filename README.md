@@ -131,7 +131,7 @@ Order: `?lang=nl` in the link → the visitor's last choice → phone language �
 - the home page: only the thin line, "**héhéChinese** · We show the lesson words … · Icons: Magnific (Flaticon) · Credits", under the section
   家长 · For parents (which already holds the settings, "Write to us" and privacy).
 
-The old "Made by a dad … · Credits" line of the home page is gone (the dad's message lives in the banner). Book, lesson, topic
+The old "Made by a dad … · Credits" line of the home page is gone (the dad's message lives on /news/). Book, lesson, topic
 and game pages no longer end with a note of their own ("Only the word list of the book is here…") or with the icon credit line
 ("Icons made by Magnific from www.flaticon.com · Fluent Emoji © Microsoft (MIT) · …"): both repeated the foot (12 Oct 2026).
 The Flaticon attribution is now the "Icons: Magnific (Flaticon)" link in the foot line of every page, plus the full list on
@@ -258,7 +258,7 @@ page, only on hehechinese.com (not in previews): `<script src="/stats/script.js"
   so 1,000 sessions ≈ 4–5 credits. October 2026 traffic (about 115 sessions a month) ≈ half a credit a month.
 - Pinyin card changes count as page views (SPA navigation). Custom events go through `HH.track()`: `game_start`, `game_done`,
   `book_pick`, `book_continue`, `book_next`, `game_pick`, `feedback_open`, `feedback_send`, `settings_toggle`, `print_pdf`, `write_try`, `words_mode`, `tutor_open`,
-  `tutor_copy`, `tutor_app`, `ai_gate`, `ai_on`, `ai_off`, `translation_fix`, `app_install`, banner and push events.
+  `tutor_copy`, `tutor_app`, `ai_gate`, `ai_on`, `ai_off`, `translation_fix`, `app_install`, `news_open`, `msg_open` and push events.
 - What the site measures is written down for parents on **/privacy/** — keep that page true when an event or a setting is added.
 
 ## Privacy (/privacy/) — until 12 Oct 2026 the page was called "What we measure"
@@ -271,16 +271,29 @@ messages, the AI practice switch); notifications (only a link to /credits/#push)
 server; contact through the form at the bottom of every page. The pill "Privacy" stands at the foot of every page, next to "Report a problem or idea" and "Settings"; the home page links to
 it from the Privacy card of 家长 · For parents.
 
-## Hub header and hero (8 October 2026)
+## Top bar: 和合中文 in the middle, messages on /news/ (16 October 2026)
 
-The logo is in the top bar on every page, the hub included (`assets/lang.js`; on the hub it has no "Home"
-label and links to `/`). The hub has no big logo any more: the `h1` is visually hidden and the slogan
-和合中文 + "We learn Chinese together, and in tune." sits on the hero banner, over the empty sky of
-`img/hero-kids-1.webp` (1600 w) / `-800.webp`. The banner colour (`--hero-sky`) matches the picture's sky,
-so the edge never shows. Phones: text above, picture pulled up under it (`margin-top:-18%`); ≥700 px: text
-on top of the picture, sky cropped from the top (`aspect-ratio:2.15/1`, `object-position:50% 100%`).
-Picture: NightCafe, Nano Banana 2, 16:9 — source JPG and `make-hero.py` in
-`../HeHeChinese/05-serwis-www/hero/`. A new picture = new number (`hero-kids-2`), never overwrite.
+The home page has no banner any more (the hero banner of 8 Oct and its collapsed strip of 10 Oct are gone). `assets/lang.js`
+puts **和合中文** in the exact middle of the top bar on every page, with the slogan "We learn Chinese together, and in tune."
+under it (4 languages, from 1000 px). It is a plain link to **/news/** — nothing folds open. The h1 of the home page stays
+visually hidden for search engines and screen readers.
+
+- **Narrowing, step by step** (the middle is truly centred, so both sides must leave it room): slogan from 1000 px; the long
+  label of the green AI button ("AI practice · lesson") from 1400 px, "AI" below; the "Home" label of the logo from 761 px;
+  **phone (≤600 px)**: the logo is the mark only (no "héhéChinese"), the language button a globe, the AI button a microphone.
+- **Badge**: a red count of unread messages on 和合中文, on every page. Messages = `content.json → messages`; read ids in
+  localStorage `hh-msg-read` (as before); ids and titles are kept for the visit in sessionStorage `hh-news`, so other pages fetch
+  content.json at most once per visit (the home page and /news/ hand over their own copy, `HH.newsSet`).
+- **Tip on the home page**: while a message is unread, a dark bubble under 和合中文 names it ("Why this site exists · read it ›"),
+  9 s, at most 3 visits (`hh-news-tip`), never at the same time as the language hint.
+- **/news/** (`news/index.html`, hand-written): "‹ Home", a header with 和合中文, pinyin, slogan, `content.json → tagline` and the
+  picture `img/hero-kids-1.webp`, then 消息 · News / Nieuws / Aktualności / Новости with the messages, newest first; the newest
+  unread one opens by itself and counts as read. On /news/ 和合中文 in the bar has a red underline (`aria-current`).
+- **Old links** `/#msg-<id>` (push notifications) are sent on to `/news/#msg-<id>` by a line in the head of `index.html`.
+- A new message = a new entry in `content.json → messages` (`id`, `date`, `title` and `body` in en/nl/pl/ru).
+- Rybbit: `news_open {from: home | bar}` (tap on 和合中文), `msg_open {id}` (a message opened by hand); `banner_open/close` are gone.
+- Picture: NightCafe, Nano Banana 2, 16:9 — source JPG and `make-hero.py` in `../HeHeChinese/05-serwis-www/hero/`.
+  A new picture = new number (`hero-kids-2`), never overwrite.
 
 ## 家长 · For parents (home page) — settings, "Write to us", privacy (12 October 2026)
 
@@ -538,7 +551,7 @@ Lesson template, second pass (11 Oct 2026). Order: 词语 words → 说一说 �
 
 ## Home page and topics after 11 Oct 2026 (replaces the layout notes above where they differ)
 
-Home: banner (message from a dad) → 找课本 / 我的课本 (books that work; "back to your lesson") → 随时练 topics (`content.json → items`,
+Home: (no banner since 16 Oct 2026 — 和合中文 in the top bar links to /news/) → 找课本 / 我的课本 (books that work; "back to your lesson") → 随时练 topics (`content.json → items`,
 in order: food, drinks, review, characters, pinyin, countries; `print: true` adds the small "PDF" mark) → 玩一玩 (`games.links`;
 a link with `choices` is one card with several buttons — "Listen and find": characters / food / drinks) → 家长 · For parents → the foot.
 There is no week frame, no "New on the site", no shelf and no print section on the home page any more (`themes`, `news`, `print`

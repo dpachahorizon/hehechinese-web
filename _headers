@@ -43,6 +43,9 @@
 /privacy/
   Cache-Control: public, max-age=0, must-revalidate
 
+/news/
+  Cache-Control: public, max-age=0, must-revalidate
+
 # Theme pages (吃和喝 and later themes)
 /food/audio/*
   Cache-Control: public, max-age=31536000, immutable
