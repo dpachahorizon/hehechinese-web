@@ -433,3 +433,9 @@ body.game-open{overflow:hidden}
 .drec b{flex-basis:100%}
 .drec .dbar{flex:1 1 120px;width:auto}
 .dbtn.memo[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+/* three modes (16 Oct, round 4) */
+.dlg .dmodes{width:100%;max-width:none;margin:0}
+.dmodes button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;border-radius:12px;padding:10px 8px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.dmhint p{display:none;margin:0}
+.dmhint[data-m="all"] .dmh-all,.dmhint[data-m="you"] .dmh-you,.dmhint[data-m="memo"] .dmh-memo{display:block}
+.dlg .dmhint{margin-top:-4px}

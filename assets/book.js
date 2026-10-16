@@ -34,7 +34,7 @@
   try {
     var D = document.querySelector(".dlg"), run = 0, stream = null;
     if(D){
-      var lines = D.querySelectorAll(".dl"), btns = D.querySelectorAll(".dbtn");
+      var lines = D.querySelectorAll(".dl"), btns = D.querySelectorAll("[data-dlg]");
       var TX = {
         you:  {en:"Your turn! Answer the panda", nl:"Jouw beurt! Antwoord de panda", pl:"Teraz Ty! Odpowiedz pandzie", ru:"Твоя очередь! Ответь панде"},
         hint: {en:"💡 Hint", nl:"💡 Hint", pl:"💡 Podpowiedź", ru:"💡 Подсказка"},
@@ -53,7 +53,7 @@
       var stop = function(){
         run++; D.classList.remove("turn");
         for(var j=0;j<lines.length;j++){ lines[j].classList.remove("mine"); lines[j].classList.remove("hint"); tag(lines[j], ""); var o = lines[j].querySelector(".drec"); if(o) o.parentNode.removeChild(o); }
-        for(var b=0;b<btns.length;b++) btns[b].disabled = false;
+        for(var b=0;b<btns.length;b++) btns[b].setAttribute("aria-pressed", "false");
       };
       var getMic = function(cb){
         if(stream){ cb(stream); return; }
@@ -86,7 +86,7 @@
         });
       };
       var go = function(you){
-        stop(); var me = run; for(var b=0;b<btns.length;b++) if(btns[b].hasAttribute("data-dlg")) btns[b].disabled = true;
+        var me = run; 
         var i = 0;
         var next = function(){
           if(me !== run) return;
@@ -102,13 +102,15 @@
         };
         next();
       };
-      for(var b=0;b<btns.length;b++) if(btns[b].hasAttribute("data-dlg")) btns[b].addEventListener("click", function(){ go(this.getAttribute("data-dlg") === "you"); });
-      var mb = D.querySelector("[data-memo]");
-      if(mb){
-        var setMemo = function(on){ D.classList.toggle("memo", on); mb.setAttribute("aria-pressed", on ? "true" : "false"); try { localStorage.setItem("hh-dlg-memo", on ? "1" : "0"); } catch(e){} };
-        try { setMemo(localStorage.getItem("hh-dlg-memo") === "1"); } catch(e){}
-        mb.addEventListener("click", function(){ setMemo(!D.classList.contains("memo")); });
-      }
+      var hint = D.querySelector(".dmhint");
+      for(var b=0;b<btns.length;b++) btns[b].addEventListener("click", function(){
+        var m = this.getAttribute("data-dlg"), was = this.getAttribute("aria-pressed") === "true";
+        stop(); if(hint) hint.setAttribute("data-m", m);
+        if(was) return;                                   // a second tap on the running mode stops it
+        this.setAttribute("aria-pressed", "true");
+        D.classList.toggle("memo", m === "memo");
+        go(m !== "all");
+      });
     }
   } catch(e){}
 
