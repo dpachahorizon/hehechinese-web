@@ -293,6 +293,8 @@
                pl:"Przechowujemy tylko to, co potrzebne do ich dostarczenia: bez imienia i e-maila.", ru:"Храним только то, что нужно для доставки: без имени и почты."},
     more:     {en:"More", nl:"Meer", pl:"Więcej", ru:"Подробнее"},
     /* the rows of "On this phone" */
+    rMe:      {en:"My picture", nl:"Mijn plaatje", pl:"Mój obrazek", ru:"Моя картинка"},
+    rMeS:     {en:"in the talks with the panda", nl:"in de gesprekjes met de panda", pl:"w rozmowach z pandą", ru:"в разговорах с пандой"},
     rLang:    {en:"Language of the site", nl:"Taal van de site", pl:"Język strony", ru:"Язык сайта"},
     change:   {en:"Change", nl:"Wijzig", pl:"Zmień", ru:"Изменить"},
     rIcon:    {en:"Icon on the screen", nl:"Icoon op het scherm", pl:"Ikona na ekranie", ru:"Иконка на экране"},
@@ -467,7 +469,15 @@
            (act ? ' data-act="' + act + '"' : "") + (off ? " disabled" : "") + "></button>";
   }
 
-  var drawing = 0, showHow = false, showUnblock = false;
+  var drawing = 0, showHow = false, showUnblock = false, showMe = false;
+  var ME_LIST = (function(){ var out = [], T = ["", "-light", "-medium-light", "-medium", "-medium-dark", "-dark"];
+    ["girl", "boy", "child"].forEach(function(k){ T.forEach(function(t){ out.push(k + t); }); });
+    return out.concat(["cat-face", "rabbit-face", "fox", "dog-face"]); })();
+  var ME_CSS = ".hh-me{width:34px;height:34px;margin-right:8px;vertical-align:middle}" +
+    ".hh-megrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 4px}" +
+    ".hh-megrid button{appearance:none;border:2px solid transparent;background:none;border-radius:12px;padding:4px;cursor:pointer;display:flex;justify-content:center}" +
+    ".hh-megrid button:hover{background:#EEF4F9}.hh-megrid button[aria-pressed=true]{border-color:#1E8E52;background:#EFF9F2}" +
+    ".hh-megrid img{width:40px;height:40px}";
   function redraw(){
     try {
       var box = D.getElementById("hh-set"); if(!box) return;
@@ -479,6 +489,10 @@
         // 1. language of the site: the current one + "Change" (opens the switch in the top bar)
         var name = ""; try { name = HH.langName ? HH.langName() : ""; } catch(e1){}
         h += line(tx("rLang"), "", "<span>" + esc(name) + '</span><button type="button" class="hh-pill" data-act="lang">' + tx("change") + "</button>");
+        // 1b. my picture (16 Oct 2026): one tap on "Change" opens a grid; kept on this device only (hh-me)
+        var me = lsGet("hh-me") || "child";
+        h += line(tx("rMe"), tx("rMeS"), '<img class="hh-me" src="/img/e/me/' + esc(me) + '.svg" alt="" width="34" height="34"><button type="button" class="hh-pill" data-act="me" aria-expanded="' + (showMe ? "true" : "false") + '">' + tx("change") + "</button>",
+          showMe ? '<div class="hh-megrid">' + ME_LIST.map(function(id){ return '<button type="button" data-act="me-set" data-me="' + id + '" aria-pressed="' + (id === me ? "true" : "false") + '"><img src="/img/e/me/' + id + '.svg" alt="" width="40" height="40"></button>'; }).join("") + "</div>" : "");
         // 2. icon on the screen
         var ic = iconState();
         if(ic) h += line(tx("rIcon"), tx("rIconS"),
@@ -522,6 +536,8 @@
     if(act === "install"){ e.preventDefault(); promptInstall(); }
     else if(act === "how"){ e.preventDefault(); showHow = !showHow; redraw(); }
     else if(act === "unblock"){ e.preventDefault(); showUnblock = !showUnblock; redraw(); }
+    else if(act === "me"){ e.preventDefault(); showMe = !showMe; redraw(); }
+    else if(act === "me-set"){ e.preventDefault(); var id = el.getAttribute("data-me"); if(ME_LIST.indexOf(id) > -1){ lsSet("hh-me", id); track("settings_toggle", {what: "me", on: true}); } showMe = false; redraw(); }
     else if(act === "lang"){ e.preventDefault(); setTimeout(function(){ try { if(HH.langOpen) HH.langOpen(); } catch(e4){} }, 0); }      // after this click has finished: the page-wide click listener closes the switch
     else if(act === "copy"){ e.preventDefault(); copyLink(el); }
     else if(act === "push-on"){ e.preventDefault(); track("settings_toggle", {what: "push", on: true}); enablePush(); }
@@ -552,7 +568,7 @@
   function boot(){
     try {
       if(!D.getElementById("hh-set")) return;            // UI only on the home page
-      var st = D.createElement("style"); st.textContent = CSS; D.head.appendChild(st);
+      var st = D.createElement("style"); st.textContent = CSS + ME_CSS; D.head.appendChild(st);
       D.addEventListener("click", onClick);
       nameDevice();
       redraw();
