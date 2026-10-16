@@ -453,5 +453,26 @@ body.game-open{overflow:hidden}
   .dcol .tr{font-size:1rem}
   .dmodes button{font-size:1.05rem;padding:13px 8px}
 }
-/* "my picture" from the home-page kids fills the round avatar (16 Oct 2026) */
-.dav[src$=".webp"]{padding:0;object-fit:cover}
+/* the hint of the role modes (Listen / I answer / I ask) — the old rule above only knew all/you/memo */
+.dmhint[data-m="ans"] .dmh-ans,.dmhint[data-m="ask"] .dmh-ask{display:block}
+/* /say/: conversations by situation, one after another (16 Oct 2026) */
+.sayset header h1{display:flex;align-items:center;gap:.35em;flex-wrap:wrap}
+.sayset .sayic{width:1.15em;height:1.15em}
+.saynav{max-width:1080px;margin:0 auto 18px;display:flex;flex-wrap:wrap;gap:8px}
+.saynav a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border:2px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem}
+.saynav a:hover{border-color:#9EBBD2}
+.saynav a[aria-current="page"]{border-color:#1E8E52;background:#EFF9F2}
+.dlgset{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.dlgset > .dmodes{width:100%;max-width:none;margin:0}
+.dlgnav{display:flex;align-items:center;gap:10px;margin-top:18px;max-width:900px;margin-left:auto;margin-right:auto}
+.dlgnav button{flex:none;appearance:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font:inherit;font-size:1.8rem;line-height:1;font-weight:700;color:var(--ink);cursor:pointer}
+.dlgnav .dnext:not(:disabled){background:var(--ink);border-color:var(--ink);color:#fff}
+.dlgnav button:disabled{opacity:.3;cursor:default}
+.dsrc{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;border:2px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);text-decoration:none}
+.dsrc:hover{border-color:#9EBBD2}
+.dsrc .cover{flex:none}
+.dsl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25;font-size:.9rem;font-weight:700}
+.dsl .cjk{font-size:1em;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dles{color:var(--ink-soft);font-weight:600;font-size:.85rem}
+.dcount{flex:none;padding:6px 10px;border-radius:10px;background:var(--sky);color:var(--ink);font-size:.95rem;font-variant-numeric:tabular-nums}
+.dlgi .dlg{margin-bottom:0}
