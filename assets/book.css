@@ -401,3 +401,7 @@ body.game-open{overflow:hidden}
 @keyframes dpulse{50%{transform:scale(1.03)}}
 @media (max-width:560px){.rr{gap:0 4px}.rz{font-size:1.7rem}.rp{font-size:.8rem}.dav{width:36px;height:36px}.dlg .bub{padding:12px 38px 10px 14px}}
 @media (prefers-reduced-motion:reduce){.dlg.turn .dl.mine .bub{animation:none}}
+.rp{font-family:var(--py)}
+.rg{display:inline-flex;align-items:flex-end;white-space:nowrap}
+.rb.pu{min-width:0}
+.rb.pu .rz{margin-left:-2px}
