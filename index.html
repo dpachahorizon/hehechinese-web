@@ -17,6 +17,7 @@
 <script src="assets/lang.js?v=1"></script>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="assets/book.css?v=6">
+<link rel="stylesheet" href="assets/polka.css?v=1">
 <style>
   :root{
     --sky:#E9F1F8;
@@ -290,78 +291,19 @@
   .box .lead{margin:0 0 6px;color:var(--ink-soft);font-weight:600;line-height:1.4}
   .pick{border:3px solid #2C6FD1}
   .pick .lab2{color:#2C6FD1}
-  .btiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:0}
-  .btile{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none;color:inherit;background:#FBFDFF;
-    transition:border-color .15s,transform .15s,box-shadow .15s;min-height:112px}
-  a.btile:hover{border-color:#2C6FD1;transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,50,79,.08)}
-  .btile:focus-visible,.psheet:focus-visible,.pall:focus-visible,.nrow:focus-visible,.linkbtn:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
-  .btile .t{font-size:1.2rem}
-  .btile.nobook{border-style:dashed}
-  .btile .noico{width:60px;height:60px;border-radius:14px;background:var(--sky);display:flex;align-items:center;justify-content:center;flex:none}
-  .pick .missing{margin:12px 0 0;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
+  .pick .missing,.pk-home .missing{margin:12px 0 0;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
+  .pk-home .pk-miss{margin-top:6px}
+  .pick .lead{margin:0 0 22px}
+  .pk-nobook{margin:26px 0 0;padding-top:14px;border-top:2px solid #EEF3F8;font-weight:600;color:var(--ink-soft)}
+  .pk-nobook a{font-weight:700;color:var(--ink)}
   .linkbtn{appearance:none;border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;cursor:pointer}
-  /* 我的课本 · your books: one low row for every chosen book, in the book's colour like the header of its page (.bkbox in
-     book.css). --bk / --bkd (darker) / --bkg (12 % glow) are set per row by the script below. */
   .sechrow{display:flex;align-items:flex-end;gap:12px}
   .sechrow .sech{flex:1 1 auto;min-width:0;margin-left:0;margin-right:0}
-  .pillbtn{flex:none;appearance:none;border:2px solid var(--line);background:var(--paper);border-radius:999px;min-height:36px;padding:4px 16px;margin-bottom:5px;
-    font:inherit;font-weight:700;font-size:.92rem;color:var(--ink);cursor:pointer}
-  .pillbtn:hover,.addbtn:hover{border-color:#9EBBD2}
-  .mybooks{padding-bottom:8px}
-  .mygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  /* one low row per book: small cover | title + volume ... "All lessons ›" / the main button + "next" */
-  .myrow{--bk:var(--ink);--bkd:var(--ink);--bkg:rgba(22,50,79,.1);display:flex;align-items:center;gap:14px;min-width:0;box-sizing:border-box;
-    background:radial-gradient(circle at 100% 0,var(--bkg),rgba(255,255,255,0) 60%),#fff;border:3px solid var(--bk);border-radius:20px;padding:10px 14px 11px 12px}
-  .mrcover{flex:none;display:block;line-height:0}
-  .myrow .cover{font-size:5.8px;margin:3px 4px 3px 3px;transform:rotate(-4deg);box-shadow:0 5px 12px rgba(22,50,79,.28)}
-  .mrmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:8px}
-  .mrtop{display:flex;align-items:center;gap:10px;min-width:0}
-  .mrt{display:flex;align-items:center;gap:.25em;min-width:0;font-size:1.35rem;font-weight:700;line-height:1.15;white-space:nowrap;text-decoration:none;color:inherit}
-  .mrt .cjk{margin-left:-.3em}
-  .mrall{flex:none;margin-left:auto;font-size:.86rem;font-weight:700;color:var(--bk);white-space:nowrap;text-decoration:none;padding:4px 0}
-  .mrall:hover{text-decoration:underline}
-  .mrbtns{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;min-width:0}
-  /* the Chinese title is never cut: when the line is too narrow, "next" first drops to a line of its own, then only the Latin
-     part of the label (.lat) is shortened with an ellipsis */
-  .mrgo{flex:1 1 auto;min-width:0;max-width:100%;box-sizing:border-box;display:flex;align-items:center;gap:.45em;min-height:44px;padding:6px 16px 6px 8px;border-radius:999px;
-    background:var(--bk);color:#fff;font-weight:700;font-size:1.06rem;line-height:1.2;white-space:nowrap;text-decoration:none;box-shadow:0 3px 0 var(--bkd);transition:transform .1s,box-shadow .1s}
-  .mrgo:hover{filter:brightness(1.06)}
-  .mrgo:active{transform:translateY(2px);box-shadow:0 1px 0 var(--bkd)}
-  .mrplay{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;font-size:.78rem;padding-left:2px;box-sizing:border-box}
-  .mrgo .lat{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .mrgo .fix{flex:none}
-  .mrnext{flex:none;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;min-height:44px;padding:2px 12px;
-    border:2px solid var(--bk);border-radius:16px;background:#fff;color:var(--ink);font-weight:700;line-height:1.1;text-decoration:none;white-space:nowrap}
-  .mrnext:hover{background:#FFFBE6}
-  .mrnext small{font-size:.7rem;color:var(--ink-soft)}
-  .mrnext b{font-size:.98rem}
-  .myrow .short{display:none}
-  .myline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
-  .addbtn{appearance:none;font:inherit;font-weight:700;font-size:.95rem;color:var(--ink);background:none;border:2px dashed #9EBBD2;border-radius:999px;min-height:40px;padding:4px 16px;cursor:pointer}
-  .myline .missing{margin:0;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
-  .mymore{margin:10px 0 0;font-size:.92rem;font-weight:600}
-  .mrgo:focus-visible,.mrnext:focus-visible,.mrt:focus-visible,.mrall:focus-visible,.mrcover:focus-visible,.pillbtn:focus-visible,.addbtn:focus-visible,.brem:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
-  @media (max-width:640px){
-    .mygrid{grid-template-columns:minmax(0,1fr);gap:10px}
-    /* phone: small cover beside the title, the buttons under them across the whole row (room for the Chinese title) */
-    .myrow{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 10px;padding:9px 11px 11px 10px}
-    .mrmain{display:contents}
-    .mrbtns{grid-column:1 / -1}
-    .myrow .cover{font-size:3.8px;margin:2px 3px}
-    .mrt{font-size:1.25rem}
-    .myrow .full{display:none}
-    .myrow .short{display:inline}
-    .mrgo{font-size:1rem;padding:6px 13px 6px 7px;gap:.4em}
-    .mrplay{width:26px;height:26px;font-size:.7rem}
-    .mrnext{min-width:50px;padding:2px 9px}
-  }
-  @media (prefers-reduced-motion:reduce){ .mrgo{transition:none} }
-  /* choosing books (first visit, "Change", "+ Add a book"): a chosen book can be taken off the home page */
-  .btwrap{position:relative;display:flex}
-  .btwrap .btile{flex:1;min-width:0}
-  .btwrap.on .btile{border-color:#1E8E52;background:#F3FAF6;padding-bottom:40px}
-  .brem{position:absolute;left:14px;bottom:10px;appearance:none;font:inherit;font-weight:700;font-size:.82rem;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;min-height:28px;padding:1px 12px;cursor:pointer}
-  .bon{position:absolute;right:12px;top:10px;font-size:.75rem;font-weight:700;color:#1E8E52}
+  .pillbtn{flex:none;display:inline-flex;align-items:center;border:2px solid var(--line);background:var(--paper);border-radius:999px;min-height:40px;padding:4px 16px;margin-bottom:5px;
+    font:inherit;font-weight:700;font-size:.92rem;color:var(--ink);text-decoration:none;box-sizing:border-box}
+  .pillbtn:hover{border-color:#9EBBD2}
+  .pillbtn[hidden]{display:none}
+  .pillbtn:focus-visible,.linkbtn:focus-visible,.pk-nobook a:focus-visible,.psheet:focus-visible,.pall:focus-visible,.nrow:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
   /* this week + news side by side */
   .row2{display:flex;flex-wrap:wrap;gap:0 20px;align-items:flex-start;scroll-margin-top:80px}
   .row2 > .c1{flex:999 1 560px;min-width:0}
@@ -481,7 +423,7 @@
 
   <!-- Every section: its heading (.sech, assets/book.css) on the page background, then the content in its own form. -->
   <!-- 找课本 · Which book? — or, for a phone that already opened a lesson, "Your books" (localStorage hh-books, written by assets/book.js) -->
-  <div class="sechrow"><h2 class="sech" id="h-books" hidden></h2><button type="button" class="pillbtn" id="pchange" hidden></button></div>
+  <div class="sechrow"><h2 class="sech" id="h-books" hidden></h2><a class="pillbtn" id="pchange" href="books/" hidden></a></div>
   <section class="box pick" id="books" hidden></section>
 
   <!-- (the week frame and "New on the site" left the home page on 11 Oct 2026; #theme stays as an address for old links and as the
@@ -546,7 +488,8 @@
   <input name="book"><input name="lang"><input name="bot-field">
 </form>
 
-<script src="books/shelf.js?v=1"></script>
+<script src="books/shelf.js?v=2"></script>
+<script src="assets/polka.js?v=1"></script>
 <script src="say/sets.js?v=1"></script>
 <script>
 const CARDS = document.getElementById("cards");
@@ -652,109 +595,44 @@ try {
   window.addEventListener("hashchange", function(){ try { openFromHash(); } catch(e){} });
 } catch(e){}
 
-/* ---------- 找课本 · Which book? / 我的课本 · Your books ----------
-   localStorage hh-books (shared with assets/book.js): {<book id>: {l: last lesson, seen: [lessons opened on this device], t: time,
-   off: 1 = taken off this page}}. A book is "chosen" once its page or one of its lessons was opened. */
-function loadBooks(){ try { return JSON.parse(localStorage.getItem("hh-books") || "{}") || {}; } catch(e){ return {}; } }
-function saveBooks(o){ try { localStorage.setItem("hh-books", JSON.stringify(o)); } catch(e){} }
-function myBooks(){
-  const o = loadBooks(), out = [];
-  BOOKS.forEach(function(b){
-    const st = o[b.id];
-    if(!st || st.off) return;
-    const les = b.lessons.filter(function(l){ return l.id === st.l; })[0] || null;
-    out.push({book: b, lesson: les, seen: st.seen && st.seen.indexOf ? st.seen : (les ? [les.id] : []), t: st.t || 0});
-  });
-  out.sort(function(a, c){ return c.t - a.t; });
-  return out;
-}
-function chooseBook(id, on){
-  const o = loadBooks(), st = o[id] || {};
-  if(on){ delete st.off; if(!st.t) st.t = Date.now(); } else st.off = 1;
-  o[id] = st; saveBooks(o);
-}
-// the book's colour for its row: --bk, a darker --bkd (button shadow) and a 12 % glow
-function bkVars(c){
-  const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c || "");
-  if(!m) return "";
-  const r = parseInt(m[1], 16), g = parseInt(m[2], 16), b = parseInt(m[3], 16);
-  return "--bk:" + c + ";--bkd:rgb(" + Math.round(r * .74) + "," + Math.round(g * .74) + "," + Math.round(b * .74) + ");--bkg:rgba(" + r + "," + g + "," + b + ",.12)";
-}
-// one low row per chosen book (compact 我的课本): cover, title + volume, "All lessons ›"; the main button goes to the lesson the
-// phone remembers (or says "Start" with the first one), the small one next to it to the lesson after that
-function rowHtml(m){
-  const b = m.book, first = b.lessons[0], go = m.lesson || first;
-  const i = b.lessons.indexOf(go), next = m.lesson && i >= 0 ? b.lessons[i + 1] : null;
-  const url = "books/" + b.id + "/";
-  let h = '<div class="myrow" style="' + bkVars(b.color) + '">' +
-    '<a class="mrcover" href="' + url + '" data-book="' + b.id + '" tabindex="-1" aria-hidden="true">' + b.cover.xs + '</a>' +
-    '<div class="mrmain"><div class="mrtop"><a class="mrt" href="' + url + '" data-book="' + b.id + '"><span class="cjk" lang="zh-Hans">' + esc(b.zh) + '</span>' +
-      (b.vol ? '<span class="bkvol">' + esc(b.vol) + '</span>' : '') + '</a>' +
-    '<a class="mrall" href="' + url + '" data-book="' + b.id + '"><span class="full">' + esc(T({en:"All lessons", nl:"Alle lessen", pl:"Wszystkie lekcje", ru:"Все уроки"})) +
-      '</span><span class="short">' + esc(T({en:"lessons", nl:"lessen", pl:"lekcje", ru:"уроки"})) + '</span> ›</a></div>' +
-    '<div class="mrbtns"><a class="mrgo" href="' + url + go.id + '/" data-go="' + b.id + '" data-lesson="' + go.id + '" data-first="' + (m.lesson ? "" : "1") + '"><span class="mrplay" aria-hidden="true">▶</span>';
-  // a unit is named in words ("Unit 1"): the numeral 一 looks like a dash in the site's font; a lesson keeps its number
-  const num = '<span class="cjk">' + esc(go.no) + '</span>', zh = '<span class="cjk" lang="zh-Hans">' + esc(go.zh) + '</span>';
-  const startW = esc(T({en:"Start", nl:"Begin", pl:"Zacznij", ru:"Начать"}));
-  if(m.lesson) h += '<span class="lat">' + (go.unit ? esc(L4(go.label)) : '<span class="full">' + esc(L4(go.label)) + '</span><span class="short">' + num + '</span>') + '</span><span class="fix">· ' + zh + '</span>';
-  else if(go.unit) h += '<span class="lat">' + startW + ' · ' + esc(L4(go.label)) + '</span><span class="fix">· ' + zh + '</span>';
-  else h += '<span class="lat">' + startW + '</span><span class="fix">· ' + num + ' ' + zh + '</span>';
-  h += '</a>';
-  if(next) h += '<a class="mrnext" href="' + url + next.id + '/" data-next="' + b.id + '" data-lesson="' + next.id + '" title="' + esc(L4(next.label) + " · " + next.zh) + '" aria-label="' + esc(T({en:"Next", nl:"Verder", pl:"Dalej", ru:"Дальше"}) + ": " + L4(next.label) + " · " + next.zh) +
-            '"><small>' + esc(T({en:"next", nl:"verder", pl:"dalej", ru:"дальше"})) + '</small><b>' + (next.unit ? esc(L4(next.label)) : '<span class="cjk">' + esc(next.no) + '</span>') + ' ›</b></a>';
-  return h + '</div></div></div>';
-}
-let pickMode = "";          // "" = decide from localStorage, "choose" = show the tiles although a book is chosen
+/* ---------- 找课本 · Which book? / 我的课本 · Your books (16 Oct 2026, assets/polka.js) ----------
+   A phone with added books sees 我的课本: one tile per book with the scene of the lesson it remembers, the cover sticking out above
+   the tile; under it the book's name and "Next 5 ›". No limit on the number of books; "All books ›" and "+ Add a book" lead to the
+   shelf (/books/), the one place where books are added and removed. A first visit sees 找课本: the same shelf, smaller, with
+   "+ Add" under every cover. State: localStorage hh-books (assets/polka.js, assets/book.js). */
 function sechHtml(zh, text, count){
   return '<span class="cjk" lang="zh-Hans">' + esc(zh) + '</span><span class="sn">' + esc(text) + '</span>' + (count ? '<small>' + count + '</small>' : '');
 }
 function setHead(id, zh, text, count){ const h = document.getElementById(id); h.innerHTML = sechHtml(zh, text, count); h.hidden = false; }
 function renderPick(){
-  const box = document.getElementById("books"), pill = document.getElementById("pchange");
-  if(!BOOKS.length){ box.hidden = true; document.getElementById("h-books").hidden = true; pill.hidden = true; return; }
-  const chosen = myBooks(), mine = pickMode === "choose" ? [] : chosen;
-  const missing = '<span class="missing">' + esc(T({en:"Your book is not here?", nl:"Staat je boek er niet bij?", pl:"Nie ma Twojej książki?", ru:"Нет вашего учебника?"})) +
+  const box = document.getElementById("books"), pill = document.getElementById("pchange"), P = window.HH_POLKA;
+  if(!BOOKS.length || !P){ box.hidden = true; document.getElementById("h-books").hidden = true; pill.hidden = true; return; }
+  const missing = esc(T({en:"Your book is not here?", nl:"Staat je boek er niet bij?", pl:"Nie ma Twojej książki?", ru:"Нет вашего учебника?"})) +
        ' <button type="button" class="linkbtn" id="btell">' + esc(T({en:"Tell us which one", nl:"Laat weten welk boek", pl:"Napisz, której", ru:"Напишите, какого"})) + '</button> ' +
-       esc(T({en:"and we will add it.", nl:"en we voegen het toe.", pl:"— dodamy ją.", ru:"— мы его добавим."})) + '</span>';
-  let h = "";
-  if(mine.length){
-    // one low row for every chosen book, the last used first; at most three, the rest behind "and N more"
-    const more = BOOKS.length > mine.length, shown = mine.slice(0, 3), rest = mine.length - shown.length;
+       esc(T({en:"and we will add it.", nl:"en we voegen het toe.", pl:"— dodamy ją.", ru:"— мы его добавим."}));
+  if(P.mine().length){
     setHead("h-books", "我的课本", T({en:"Your books", nl:"Jouw boeken", pl:"Twoje książki", ru:"Ваши учебники"}));
-    pill.textContent = T({en:"Change", nl:"Wijzig", pl:"Zmień", ru:"Изменить"}); pill.hidden = false;
-    box.className = "mybooks";
-    h += '<div class="mygrid">' + shown.map(rowHtml).join("") + '</div>';
-    if(rest > 0) h += '<p class="mymore"><button type="button" class="linkbtn" data-add="1">' + esc(T({en:"and " + rest + " more", nl:"en nog " + rest, pl:"i jeszcze " + rest, ru:"и ещё " + rest})) + '</button></p>';
-    h += '<div class="myline">' + (more ? '<button type="button" class="addbtn" data-add="1">+ ' + esc(T({en:"Add a book", nl:"Boek toevoegen", pl:"Dodaj książkę", ru:"Добавить учебник"})) + '</button>' : '') + missing + '</div>';
+    pill.textContent = T({en:"All books", nl:"Alle boeken", pl:"Wszystkie książki", ru:"Все учебники"}) + " ›"; pill.hidden = false;
+    box.className = "pk-home";
+    box.innerHTML = '<div id="pktiles"></div><p class="missing pk-miss">' + missing + '</p>';
+    P.tiles(document.getElementById("pktiles"));
   } else {
     setHead("h-books", "找课本", T({en:"Which book is your child learning from?", nl:"Uit welk boek leert je kind?", pl:"Z której książki uczy się Twoje dziecko?", ru:"По какому учебнику занимается ребёнок?"}));
-    pill.textContent = chosen.length ? T({en:"Done", nl:"Klaar", pl:"Gotowe", ru:"Готово"}) : ""; pill.hidden = !chosen.length;
+    pill.hidden = true;
     box.className = "box pick";
-    const on = {}; chosen.forEach(function(m){ on[m.book.id] = 1; });
-    h += '<div class="btiles">';
-    BOOKS.forEach(function(b){
-      h += '<div class="btwrap' + (on[b.id] ? ' on' : '') + '"><a class="btile" href="books/' + b.id + '/" data-book="' + b.id + '">' + b.cover.xs + '<span class="titles"><span class="t cjk">' + esc(b.name) + '</span>' +
-           '<span class="s">' + esc(L4(b.meta)) + '</span></span></a>' +
-           (on[b.id] ? '<span class="bon" aria-hidden="true">✓</span><button type="button" class="brem" data-rem="' + b.id + '">' + esc(T({en:"Remove from this page", nl:"Van deze pagina halen", pl:"Usuń ze strony głównej", ru:"Убрать с этой страницы"})) + '</button>' : '') + '</div>';
-    });
-    h += '<a class="btile nobook" href="#topics" data-book="none"><span class="noico" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#16324F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.5c-.8.4-1.1 1-1.1 1.8M12 17h.01"/></svg></span>' +
-         '<span class="titles"><span class="t">' + esc(T({en:"No book", nl:"Geen boek", pl:"Bez książki", ru:"Без учебника"})) + '</span><span class="s">' +
-         esc(T({en:"Topics and games", nl:"Onderwerpen en spelletjes", pl:"Tematy i gry", ru:"Темы и игры"})) + '</span></span></a></div>' +
-         '<p class="missing">' + missing.replace(/^<span class="missing">/, "").replace(/<\/span>$/, "") + '</p>';
+    box.innerHTML = '<p class="lead">' + esc(T({en:"Add your child's books — they will show up here, with the last lesson on top. You can add several, e.g. for siblings.",
+                                               nl:"Voeg de boeken van je kind toe — ze verschijnen hier, met de laatste les bovenaan. Je kunt er meerdere toevoegen, bijv. voor broertjes en zusjes.",
+                                               pl:"Dodaj książki dziecka — pojawią się tu, z ostatnią lekcją na wierzchu. Możesz dodać kilka, np. dla rodzeństwa.",
+                                               ru:"Добавьте учебники ребёнка — они появятся здесь, с последним уроком наверху. Можно добавить несколько, например для братьев и сестёр."})) + '</p>' +
+      '<div id="pkhome" class="pk-home-shelf"></div>' +
+      '<p class="pk-nobook">' + esc(T({en:"No book?", nl:"Geen boek?", pl:"Bez książki?", ru:"Нет учебника?"})) + ' <a href="#topics" data-book="none">' +
+        esc(T({en:"Start with topics and games", nl:"Begin met onderwerpen en spelletjes", pl:"Zacznij od tematów i gier", ru:"Начните с тем и игр"})) + ' ↓</a></p>' +
+      '<p class="missing">' + missing + '</p>';
+    P.shelf(document.getElementById("pkhome"), {size: "s", from: "home", onChange: renderPick});
+    const nb = box.querySelector('[data-book="none"]');
+    if(nb) nb.addEventListener("click", function(){ track("book_pick", {book: "none", from: "home"}); });
   }
-  box.innerHTML = h;
   box.hidden = false;
-  pill.onclick = function(){ pickMode = pickMode === "choose" ? "" : "choose"; renderPick(); };
-  const each = function(sel, fn){ const els = box.querySelectorAll(sel); for(let i = 0; i < els.length; i++) els[i].addEventListener("click", fn); };
-  each("[data-book]", function(){
-    const id = this.getAttribute("data-book");
-    if(id !== "none") chooseBook(id, true);                  // opening a book = choosing it
-    track("book_pick", {book: id, from: "home"});
-  });
-  each("[data-add]", function(){ pickMode = "choose"; renderPick(); try { document.getElementById("h-books").scrollIntoView({block: "start"}); } catch(e){} });
-  each("[data-rem]", function(){ chooseBook(this.getAttribute("data-rem"), false); if(!myBooks().length) pickMode = ""; renderPick(); });
-  each("[data-go]", function(){ track("book_continue", {book: this.getAttribute("data-go"), lesson: this.getAttribute("data-lesson"), from: "home", first: !!this.getAttribute("data-first")}); });
-  each("[data-next]", function(){ track("book_next", {book: this.getAttribute("data-next"), lesson: this.getAttribute("data-lesson")}); });
   // "Your book is not here? Tell us which one" opens the shared box of assets/lang.js on "missing book"
   document.getElementById("btell").addEventListener("click", function(){ try { if(window.HH && HH.feedback) HH.feedback("ksiazka", "home"); } catch(e){} });
 }
