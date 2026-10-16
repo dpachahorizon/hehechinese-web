@@ -537,22 +537,25 @@
   }
 
   // ---------------------------------------------------------------- home: tile at the end of the games section
-  // home page: AI practice is not a game — a thin strip under the game cards (index.html draws #games .ggrid). Off: a button
-  // with a lock, "For parents: turn on" (opens the gate); on: the same strip with a green "Start".
+  // home page (17 Oct 2026, three card types): AI practice is a colour card (type B) in 玩一玩 — but ONLY when a parent has turned
+  // it on. Off = nothing about AI among the children's cards; turning it on lives in 家长 → "On this phone" (the gate of 11 Oct
+  // 2026 unchanged). The strip with "For parents: turn on" under the cards is gone (a grown-up's action in a child's place).
+  // The card's look is .gk / .gk.ai in index.html; html.ai-on (mark()) turns the last row into three cards.
   function tile(redo){
     if(!isHome) return;
-    var box = D.getElementById("games");
-    if(!box || !box.querySelector(".ggrid")) return;
-    var old = box.querySelector(".aistrip");
+    var box = D.getElementById("games"), grid = box && box.querySelector(".ggrid");
+    if(!grid) return;
+    var old = D.getElementById("ai");
     if(old && !redo) return;
     if(old) old.parentNode.removeChild(old);
-    var on = aiOn();
-    var d = D.createElement("div"); d.className = "aistrip" + (on ? " on" : " locked"); d.id = "ai";
-    d.innerHTML = '<span class="aimic" aria-hidden="true">' + MIC + '</span>' +
-      '<span class="aitxt"><b>' + esc(T(L.tileT)) + '</b> · ' + esc(T(L.stripS)) + '</span>' +
-      '<button type="button" class="aibtn">' + (on ? esc(T(L.tileGo)) : LOCK + '<span>' + esc(T(G.lockGo)) + '</span>') + '</button>';
-    d.querySelector(".aibtn").addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); openAI(); });
-    box.appendChild(d);
+    if(!aiOn()) return;
+    var d = D.createElement("button"); d.type = "button"; d.className = "gk ai"; d.id = "ai"; d.setAttribute("data-game", "ai");
+    d.innerHTML = '<span class="gkart" aria-hidden="true"><img src="img/home/obj-ai-1.webp" alt="" width="400" height="400" decoding="async" loading="lazy"></span>' +
+      '<span class="gkbody"><span class="gkt">' + esc(T(L.tileT)) + '</span><span class="gkzh" lang="zh-Hans">说中文</span>' +
+      '<span class="gkd">' + esc(T(L.tileS)) + '</span><span class="gkage">' + esc(T({en:"with a parent", nl:"met een ouder", pl:"z rodzicem", ru:"с родителем"})) + '</span></span>' +
+      '<span class="gkgo" aria-hidden="true" style="color:#6A4CC2"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span>';
+    d.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); track("ai_card", {}); openAI(); });
+    grid.appendChild(d);
   }
 
   // lesson pages open the panel from their own "AI practice" card (assets/book.js): the same way in as the tile on the home

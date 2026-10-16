@@ -359,7 +359,7 @@
   "use strict";
   try {
     var s = document.createElement("script");
-    s.src = "/assets/tutor.js?v=11";
+    s.src = "/assets/tutor.js?v=12";
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   } catch(e){}
