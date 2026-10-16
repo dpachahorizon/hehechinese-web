@@ -1,0 +1,36 @@
+{
+ "items": [
+  {
+   "id": "temat-jedzenie",
+   "n": 2,
+   "aspect": "3:4",
+   "size": "1K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, rosy cheeks, warm friendly palette. Do not copy its children, kite, lantern or layout. A happy child holding a pair of chopsticks above a bowl of white rice, surrounded by big friendly food: a red apple, a banana, a slice of watermelon, two steamed buns, a carrot and broccoli. Portrait poster composition: the main subject sits in the upper two thirds; the bottom third is calm, empty, plain soft peach (#FFE1C7) background with nothing drawn in it (space for a title). The whole picture has a plain flat soft peach (#FFE1C7) background edge to edge, no white border, no frame. Original drawing, not based on any existing character or book. No text, no letters, no numbers, no Chinese characters, no logos, no flags."
+  },
+  {
+   "id": "temat-napoje",
+   "n": 2,
+   "aspect": "3:4",
+   "size": "1K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, rosy cheeks, warm friendly palette. Do not copy its children, kite, lantern or layout. A happy child drinking a glass of milk with a straw, next to a glass of orange juice, a cup of tea with a little steam and a bottle of water. Portrait poster composition: the main subject sits in the upper two thirds; the bottom third is calm, empty, plain soft mint green (#D3F0E6) background with nothing drawn in it (space for a title). The whole picture has a plain flat soft mint green (#D3F0E6) background edge to edge, no white border, no frame. Original drawing, not based on any existing character or book. No text, no letters, no numbers, no Chinese characters, no logos, no flags."
+  },
+  {
+   "id": "temat-kraje",
+   "n": 2,
+   "aspect": "3:4",
+   "size": "1K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, rosy cheeks, warm friendly palette. Do not copy its children, kite, lantern or layout. A happy child hugging a big globe of the Earth, a small suitcase at their feet and a paper airplane flying above. Portrait poster composition: the main subject sits in the upper two thirds; the bottom third is calm, empty, plain soft sky blue (#D6EAF7) background with nothing drawn in it (space for a title). The whole picture has a plain flat soft sky blue (#D6EAF7) background edge to edge, no white border, no frame. Original drawing, not based on any existing character or book. No text, no letters, no numbers, no Chinese characters, no logos, no flags."
+  },
+  {
+   "id": "panda-sheet",
+   "n": 4,
+   "aspect": "4:3",
+   "size": "2K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, rosy cheeks, warm friendly palette. Do not copy its children, kite, lantern or layout. A character sheet of the same friendly giant panda cub mascot every time — chubby round body, big round head, black ears, black eye patches, black arms and legs, white belly, big shiny eyes, a happy open smile, shown in seven separate full-body poses: 1) running fast like in a race, one leg high, arms pumping, little speed lines behind; 2) talking cheerfully with one paw raised, a big empty white speech bubble next to its head; 3) listening with big orange headphones, one paw cupped behind an ear, eyes closed happily; 4) holding a giant yellow pencil and drawing a curvy line on a sheet of paper with four horizontal guide lines; 5) holding up a big blank white flash card with both paws, proud; 6) standing next to a small green school blackboard (blank), pointing at it with a stick like a teacher; 7) singing with eyes closed and mouth open, colourful music notes floating around it. Arrange the seven poses in two rows (four on top, three below), every pose clearly separated by wide empty space, nothing overlapping, nothing touching the picture edges, each pose about the same size. Pure plain white background everywhere, no ground shadows, no scenery. Original drawing, not based on any existing character or book. No text, no letters, no numbers, no Chinese characters, no logos, no flags."
+  }
+ ]
+}
