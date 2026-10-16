@@ -476,3 +476,140 @@ body.game-open{overflow:hidden}
 .dles{color:var(--ink-soft);font-weight:600;font-size:.85rem}
 .dcount{flex:none;padding:6px 10px;border-radius:10px;background:var(--sky);color:var(--ink);font-size:.95rem;font-variant-numeric:tabular-nums}
 .dlgi .dlg{margin-bottom:0}
+
+/* ---------- lesson header with the big scene ("Netflix" title page, Dave 16 Oct 2026) ----------
+   The lesson's scene (Real-ESRGAN x4 of the 1024 px original, 1400 / 800 px) fills the right ~62 % of the card and fades into white on
+   the left, where the kicker, title, pinyin, meaning and the buttons stand. Light, not dark: tone colours must stay readable.
+   ▶ = the lesson's Panda run, ♪ = the lesson's sounds (pinyin book). Phone: the scene on top over the full width, the text under it. */
+.ltbox.hero{position:relative;display:block;height:460px;padding:0;border:0;border-radius:28px;overflow:hidden;background:#fff;
+  box-shadow:0 1px 0 var(--line),0 10px 30px rgba(22,50,79,.08)}
+.ltbox.hero .chap{position:absolute;top:0;right:0;bottom:0;width:62%;height:auto;border-radius:0;cursor:default}
+.ltbox.hero .chap[data-snd]{cursor:pointer}
+.ltbox.hero .chap img{object-position:50% 45%}
+.ltbox.hero .chap::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.9) 9%,rgba(255,255,255,.45) 22%,rgba(255,255,255,0) 38%)}
+.ltbox.hero .lttxt{position:relative;z-index:1;width:46%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:0 0 0 44px}
+.ltbox.hero .lkick{font-size:.85rem;margin-bottom:6px}
+.ltbox.hero .ltitle{font-size:3.3rem;line-height:1.1}
+.ltbox.hero .lpy{font-size:1.5rem;margin-top:8px}
+.ltbox.hero .lmean{font-size:1.2rem;margin-top:4px}
+.hbtns{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.hbtn{appearance:none;display:inline-flex;align-items:center;gap:.55em;min-height:52px;padding:0 24px 0 8px;border-radius:999px;border:0;font:inherit;
+  font-weight:800;font-size:1.1rem;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 rgba(22,50,79,.14);transition:transform .12s}
+.hbtn:hover{transform:translateY(-2px)}
+.hbtn:active{transform:translateY(2px)}
+.hbtn:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.hbic{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:1rem}
+.hbic svg{margin-left:3px}
+.hplay{background:var(--bk);color:#fff}
+.hplay .hbic{background:#fff;color:var(--bk)}
+.hsnd{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line),0 4px 0 rgba(22,50,79,.08)}
+.hsnd .hbic{background:var(--sky)}
+@media (max-width:760px){
+  .ltbox.hero{height:auto;border-radius:22px;display:flex;flex-direction:column}
+  .ltbox.hero .chap{position:relative;order:-1;width:100%;height:auto;aspect-ratio:1 / 1;max-height:360px}
+  .ltbox.hero .chap::after{background:linear-gradient(0deg,#fff 0%,rgba(255,255,255,.7) 10%,rgba(255,255,255,0) 32%)}
+  .ltbox.hero .lttxt{width:auto;height:auto;padding:0 18px 18px;margin-top:-36px}
+  .ltbox.hero .ltitle{font-size:2.3rem}
+  .ltbox.hero .lpy{font-size:1.2rem}
+  .ltbox.hero .lmean{font-size:1.05rem}
+  .hbtns{margin-top:14px}
+  .hbtn{min-height:48px;font-size:1rem}
+}
+
+/* ---------- 玩一玩 on a lesson = the cards of the home page (.gk, same rules as index.html; 16 Oct 2026) ----------
+   Panda run and Listen and find are wide cards; AI practice stays a strip under them. */
+.playrow.gkrow{grid-template-columns:repeat(6,minmax(0,1fr));gap:44px 14px;padding-top:28px}
+.playrow.gkrow .playcard:not(.gk){grid-column:1 / -1}
+.playrow .gk{--c:#1E8E52;--c2:#146B3C;appearance:none;font:inherit;text-align:left;cursor:pointer;margin:0;border:0;position:relative;display:flex;flex-direction:column;
+  align-items:stretch;gap:0;min-width:0;min-height:236px;grid-column:span 2;padding:0;border-radius:24px;background:var(--c);color:#fff;text-decoration:none;
+  box-shadow:0 6px 0 var(--c2),0 12px 22px rgba(22,50,79,.16);transition:transform .12s,box-shadow .12s;isolation:isolate}
+.playrow .gk::before{content:"";position:absolute;inset:0;border-radius:24px;z-index:-1;overflow:hidden;
+  background:radial-gradient(circle at var(--cx,50%) var(--cy,28%),rgba(255,255,255,.2) 0 var(--cr,82px),rgba(255,255,255,0) calc(var(--cr,82px) + 1px)),
+             radial-gradient(circle at 88% 104%,rgba(0,0,0,.10) 0 24%,rgba(0,0,0,0) 25%)}
+.playrow .gk:hover{border:0;transform:translateY(-3px);box-shadow:0 9px 0 var(--c2),0 16px 26px rgba(22,50,79,.18)}
+.playrow .gk:active{transform:translateY(4px);box-shadow:0 2px 0 var(--c2),0 6px 12px rgba(22,50,79,.14)}
+.playrow .gk:focus-visible{outline:4px solid var(--glow);outline-offset:4px}
+.playrow .gk .gkart{position:relative;height:136px;margin-top:-16px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.playrow .gk .gkart img{height:150px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+.playrow .gk .gkbody{display:flex;flex-direction:column;gap:3px;padding:8px 16px 18px;flex:1 1 auto}
+.playrow .gk .gktag{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:rgba(255,255,255,.22);
+  font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px 3px;margin-bottom:4px}
+.playrow .gk .gktag svg{flex:none}
+.playrow .gk .gkt{font-size:1.32rem;font-weight:800;line-height:1.1}
+.playrow .gk .gkzh{font-family:var(--cjk);font-weight:700;font-size:1rem;opacity:.85}
+.playrow .gk .gkd{font-size:.93rem;font-weight:600;line-height:1.35;margin-top:4px;margin-bottom:10px;opacity:.95;padding-right:44px}
+.playrow .gk .grev{display:block;margin-top:4px;font-weight:800;color:#fff}
+.playrow .gk .gkgo{position:absolute;right:14px;bottom:16px;width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.playrow .gk .gkgo svg{margin-left:3px}
+.playrow .gk.wide{grid-column:span 3;flex-direction:row;min-height:200px;--cx:22%;--cy:58%;--cr:96px}
+.playrow .gk.wide .gkart{flex:0 0 44%;height:auto;margin:-30px 0 0;align-items:flex-end}
+.playrow .gk.wide .gkart img{height:calc(100% + 18px);max-height:250px}
+.playrow .gk.wide .gkbody{justify-content:center;padding:22px 18px 22px 4px}
+@media (max-width:760px){
+  .playrow.gkrow{grid-template-columns:minmax(0,1fr);gap:40px 12px}
+  .playrow .gk.wide{grid-column:1 / -1;--cr:70px;min-height:0}
+  .playrow .gk.wide .gkart{flex-basis:42%}
+  .playrow .gk.wide .gkart img{max-height:176px}
+  .playrow .gk.wide .gkbody{padding:18px 14px 18px 0}
+  .playrow .gk .gkt{font-size:1.12rem}
+  .playrow .gk .gkd{font-size:.86rem}
+  .playrow .gk .gkgo{width:36px;height:36px;right:10px;bottom:12px}
+  .playrow .gk .gktag{font-size:.66rem;padding:3px 8px 2px}
+}
+@media (prefers-reduced-motion:reduce){.playrow .gk,.hbtn{transition:none}.playrow .gk:hover,.hbtn:hover{transform:none}}
+
+/* ---------- A tiles (the three kinds of cards, 17 Oct 2026): book page lessons and the row of other lessons ----------
+   The scene over the whole tile, one dark fade at the bottom with the Chinese title and its meaning, badges only top left, one white
+   round ▶ bottom right — the same tile as 我的课本 on the home page (assets/polka.css .pk-tile). */
+.atile{position:relative;display:block;aspect-ratio:1 / 1;border-radius:22px;overflow:hidden;text-decoration:none;color:#fff;isolation:isolate;
+  background:var(--bk,#16324F);box-shadow:0 1px 2px rgba(22,50,79,.08),0 8px 18px rgba(22,50,79,.10);transition:transform .18s,box-shadow .18s}
+.atile:hover{color:#fff;transform:translateY(-4px);box-shadow:0 2px 4px rgba(22,50,79,.10),0 14px 28px rgba(22,50,79,.16)}
+.atile:focus-visible{outline:4px solid var(--glow);outline-offset:3px}
+.atimg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .35s}
+.atile:hover .atimg{transform:scale(1.04)}
+.atbs{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px}
+.atb,.atile .lhere{border-radius:999px;background:rgba(11,30,51,.72);color:#fff;font-size:.74rem;font-weight:700;padding:5px 10px 4px;line-height:1;white-space:nowrap}
+.atb.here,.atile .lhere{background:var(--bkd,var(--ink))}
+.atile .lhere{position:absolute;left:10px;top:38px;margin:0;z-index:2}
+.attx{position:absolute;left:0;right:0;bottom:0;padding:40% 60px 16px 14px;display:flex;flex-direction:column;gap:3px;
+  background:linear-gradient(to top,rgba(9,22,38,.86) 0,rgba(9,22,38,.6) 36%,rgba(9,22,38,0) 100%);text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.atzh{font-size:1.35rem;font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}   /* a long title wraps (二 lines), never "…" */
+.atzh.cjk{font-family:var(--cjk);letter-spacing:.04em}
+.atzh.py{font-family:var(--py)}
+.atm{font-size:.86rem;font-weight:700;opacity:.92;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.atgo{position:absolute;right:12px;bottom:14px;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--bk,#16324F);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.atgo svg{margin-left:3px}
+.atile.cur,.lessons .atile.last{box-shadow:0 0 0 4px var(--bk,var(--ink)),0 8px 18px rgba(22,50,79,.14)}
+.lessons{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.lessons .lcard.atile{display:block;padding:0;border:0;border-radius:22px}
+.leps .sech{align-items:center}
+.sechall{margin-left:auto;font-size:.88rem;font-weight:700;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--paper)}
+.sechall:hover{border-color:#9EBBD2}
+.eprow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 6px 14px;margin:0 -6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.eprow .atile{flex:none;width:196px;scroll-snap-align:start}
+.eprow .atzh{font-size:1.2rem}
+@media (max-width:600px){
+  .lessons{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .atile{border-radius:20px}
+  .attx{padding:40% 48px 12px 12px}
+  .atzh{font-size:1.15rem}
+  .atm{font-size:.78rem}
+  .atgo{width:34px;height:34px;right:10px;bottom:12px}
+  .eprow .atile{width:156px}
+  .eprow .atzh{font-size:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){.atile,.atimg{transition:none}.atile:hover{transform:none}.atile:hover .atimg{transform:none}}
+
+/* ---------- 说一说 and 写一写 side by side from ~1100 px (Dave, 17 Oct 2026): conversation ~55 %, writing ~45 % ---------- */
+@media (min-width:1100px){
+  .lduo{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:0 28px;max-width:1080px;margin:0 auto;align-items:start}
+  .lduo .wstage{width:100%;height:auto;aspect-ratio:1 / 1;max-width:300px}
+  .lduo .wside{flex-basis:100%}
+}
+
+/* B cards on a lesson (17 Oct 2026): no category pill; one short line on a computer, none on the phone; the age */
+.playrow .gk .gkage{align-self:flex-start;margin-top:auto;border-radius:999px;background:rgba(0,0,0,.16);color:#fff;font-size:.76rem;font-weight:800;padding:5px 10px 4px;line-height:1}
+@media (max-width:760px){ .playrow .gk .gkd{display:none} .playrow .gk .gkage{margin-top:10px} }

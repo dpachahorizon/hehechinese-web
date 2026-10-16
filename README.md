@@ -480,6 +480,15 @@ character from `books/strokes/u<code point>.json` — unmodified files of hanzi-
 from Arphic fonts, Arphic Public License: `books/strokes/ARPHICPL.TXT` must stay next to the data). Only the characters we
 teach are copied, by build-books.py, from `../HeHeChinese/03-materialy/ksiazki/strokes/`. Credits: /credits/ "Stroke order".
 
+### Lesson page and book page with the big scenes (16 October 2026)
+- **Lesson header** (`.ltbox.hero`, `assets/book.css`): the lesson's scene fills the right ~62 % of a 460 px card and fades into white on the left, where the kicker, title, pinyin, meaning and the buttons stand (light, not dark: tone colours must stay readable). Phone: the scene on top over the full width, the text under it. **▶ Play** = the lesson's Panda run (`/play/?book=…&set=…`), **♪ Listen** (pinyin book) = the lesson's sounds (`.hsnd[data-snd]`, same player as a tap on the scene). The ▶ left the row of shortcuts; the last shortcut is "Games" (#playbox).
+- **Scenes:** `books/img/ch-<run>-<lid>-<var>-xl.webp` (1400 px) + `-xm.webp` (800 px, `srcset`), ~40 KB / 20 KB. Made from the kept 1024 px originals with Real-ESRGAN x4plus-anime (ncnn, CPU, free) → 2048 px masters in `HeHeChinese/05-serwis-www/hero-scenki/up2048/` → `ksiazki/skrypty/rozdzialy_xl.py`. **New book:** after `rozdzialy.py` and `rozdzialy_l.py` add the keys to `hero-scenki/tool/map.json`, run `tool/batch_rev.py` (≈22 s a scene on the Mac), `rozdzialy_xl.py`, then `build-books.py`. Without the -xl files the header falls back to the 288 px picture.
+- **玩一玩 on a lesson** = the cards of the home page (`.playcard.gk.wide`, colours and pictures of Panda run and Listen and find as on the home page; rules in `book.css`, scoped to `.playrow` so the home page keeps its own copy in `index.html`). AI practice stays a strip under them.
+- **Other lessons** (`.leps`): a row of all lessons of the book as A tiles (`.atile`, 480 px scenes), this one marked ("You are here", no ▶), replacing previous · all · next. `assets/book.js` scrolls the row so the lesson before stays in view. Rybbit: `hero_play {page}`, `lesson_ep {page, to}`.
+- **Book page:** the lesson cards are A tiles too (`atile()` in `build-books.py`): scene over the whole tile, "Lesson N" top left, Chinese title + meaning on the dark fade, white ▶ bottom right. No "Write: … · Words: N" any more (parent data in a child's place, 17 Oct 2026). "You are here" = a badge under "Lesson N".
+- **Three kinds of cards (17 Oct 2026):** A = picture ("what": lessons, topics), B = colour ("how": 玩一玩, home and lesson — no category pill, age, one short line on a computer, none on a phone), C = white panel for adults. A new element gets one of the three.
+- **Wide screen:** from 1100 px 说一说 and 写一写 / 生字 stand side by side (`.lduo`, conversation ~55 %, writing ~45 %); a lesson with only one of them keeps the full width.
+
 ## Home page (new layout, October 2026)
 
 `index.html` renders, in this order: hero + one-line pitch (`content.json → tagline`) → **找课本 · Which book?** (books that work,
