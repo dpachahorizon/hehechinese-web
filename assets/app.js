@@ -472,7 +472,7 @@
   var drawing = 0, showHow = false, showUnblock = false, showMe = false;
   var ME_LIST = (function(){ var out = [], T = ["", "-light", "-medium-light", "-medium", "-medium-dark", "-dark"];
     ["girl", "boy", "child"].forEach(function(k){ T.forEach(function(t){ out.push(k + t); }); });
-    return out.concat(["cat-face", "rabbit-face", "fox", "dog-face"]); })();
+    return out.concat(["cat-face", "rabbit-face", "fox", "dog-face", "tiger-face", "koala"]); })();
   var ME_CSS = ".hh-me{width:34px;height:34px;margin-right:8px;vertical-align:middle}" +
     ".hh-megrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 4px}" +
     ".hh-megrid button{appearance:none;border:2px solid transparent;background:none;border-radius:12px;padding:4px;cursor:pointer;display:flex;justify-content:center}" +
