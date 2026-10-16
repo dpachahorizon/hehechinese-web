@@ -1,0 +1,36 @@
+{
+ "items": [
+  {
+   "id": "temat-liczby",
+   "n": 2,
+   "aspect": "3:4",
+   "size": "1K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, rosy cheeks, warm friendly palette. Do not copy its children, kite, lantern or layout. A happy child counting on their fingers, holding up three fingers, next to a small wooden abacus with colourful beads and a little stack of colourful toy blocks with dots on them (dots only, no digits). Portrait poster composition: the main subject sits in the upper two thirds; the bottom third is calm, empty, plain soft butter yellow (#FFF0B8) background with nothing drawn in it (space for a title). The whole picture has a plain flat soft butter yellow (#FFF0B8) background edge to edge, no white border, no frame. Original drawing, not based on any existing character or book. No text, no letters, no numbers, no digits, no Chinese characters, no logos, no flags."
+  },
+  {
+   "id": "temat-zwierzeta",
+   "n": 2,
+   "aspect": "3:4",
+   "size": "1K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, rosy cheeks, warm friendly palette. Do not copy its children, kite, lantern or layout. A happy child sitting and cuddling a puppy, with a cat, a rabbit, a little bird and a goldfish in a round bowl around them. No pandas. Portrait poster composition: the main subject sits in the upper two thirds; the bottom third is calm, empty, plain soft spring green (#DDF0C8) background with nothing drawn in it (space for a title). The whole picture has a plain flat soft spring green (#DDF0C8) background edge to edge, no white border, no frame. Original drawing, not based on any existing character or book. No text, no letters, no numbers, no digits, no Chinese characters, no logos, no flags."
+  },
+  {
+   "id": "temat-rodzina",
+   "n": 2,
+   "aspect": "3:4",
+   "size": "1K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, rosy cheeks, warm friendly palette. Do not copy its children, kite, lantern or layout. A happy Chinese family standing close together: grandma, grandpa, mum, dad, a big sister and a little brother, all smiling and waving. Portrait poster composition: the main subject sits in the upper two thirds; the bottom third is calm, empty, plain soft pink (#FBDDE4) background with nothing drawn in it (space for a title). The whole picture has a plain flat soft pink (#FBDDE4) background edge to edge, no white border, no frame. Original drawing, not based on any existing character or book. No text, no letters, no numbers, no digits, no Chinese characters, no logos, no flags."
+  },
+  {
+   "id": "temat-cialo",
+   "n": 2,
+   "aspect": "3:4",
+   "size": "1K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, rosy cheeks, warm friendly palette. Do not copy its children, kite, lantern or layout. A cheerful child standing, full body, touching the top of their head with one hand and pointing at their nose with the other, a big smile, standing on one foot playfully. Portrait poster composition: the main subject sits in the upper two thirds; the bottom third is calm, empty, plain soft lilac (#E6DDF7) background with nothing drawn in it (space for a title). The whole picture has a plain flat soft lilac (#E6DDF7) background edge to edge, no white border, no frame. Original drawing, not based on any existing character or book. No text, no letters, no numbers, no digits, no Chinese characters, no logos, no flags."
+  }
+ ]
+}
