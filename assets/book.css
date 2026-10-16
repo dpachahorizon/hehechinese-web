@@ -371,3 +371,85 @@ body.game-open{overflow:hidden}
 .psheet .s{font-size:.8rem;font-weight:600;color:var(--ink-soft)}
 .psheet .dl{margin-left:auto;font-weight:700;font-size:1.1rem}
 .psheet:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+
+/* 说一说 as a conversation (15 Oct 2026): bubbles, pinyin under each character, tap = play */
+.dlg{max-width:1080px;margin:0 auto 22px;display:flex;flex-direction:column;gap:14px}
+.dctl{display:flex;gap:10px;flex-wrap:wrap}
+.dbtn{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.dbtn.you{background:#2E7D32;border-color:#2E7D32;color:#fff}
+.dbtn:disabled{opacity:.5;cursor:default}
+.dl{display:flex;align-items:flex-end;gap:10px;width:100%;max-width:800px}
+.dl.r{flex-direction:row-reverse}
+.dav{width:44px;height:44px;flex:none;background:var(--paper);border:2px solid var(--line);border-radius:50%;padding:5px;box-sizing:border-box}
+.dcol{display:flex;flex-direction:column;max-width:calc(100% - 56px)}
+.dl.r .dcol{align-items:flex-end}
+.dlg .bub{margin:0;position:relative;display:block;text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:22px 22px 22px 6px;padding:14px 46px 12px 18px;font:inherit;cursor:pointer;color:var(--ink);transition:transform .12s,border-color .12s}
+.dl.r .bub{border-radius:22px 22px 6px 22px;background:#F1F8F1;border-color:#CFE5CF}
+.dlg .bub:hover{border-color:#9EBBD2;transform:translateY(-1px)}
+.dlg .bub.playing{border-color:var(--ink);box-shadow:0 0 0 4px var(--glow)}
+.bub .spk{position:absolute;right:14px;top:12px;font-size:1.05rem;opacity:.55}
+.rr{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 7px}
+.rb{display:inline-flex;flex-direction:column;align-items:center;min-width:1.15em}
+.rz{font-family:var(--cjk,inherit);font-size:2.4rem;line-height:1.15;font-weight:700}
+.rp{font-size:.95rem;font-weight:700;line-height:1.2;margin-top:2px}
+.rb.pu{min-width:.6em}
+.dcol .tr{font-size:.85rem;color:var(--ink-soft);margin:5px 8px 0}
+.bub .zh{font-size:1.8rem;font-weight:700;display:block}
+.dlg.turn .dl.mine .bub{border-style:dashed;animation:dpulse 1s ease-in-out infinite}
+.dlg.turn .dl.mine .bub .rr,.dlg.turn .dl.mine .tr{visibility:hidden}
+.dlg.turn .dl.mine .bub::after{content:"🎤";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem}
+@keyframes dpulse{50%{transform:scale(1.03)}}
+@media (max-width:560px){.rr{gap:0 4px}.rz{font-size:1.7rem}.rp{font-size:.8rem}.dav{width:36px;height:36px}.dlg .bub{padding:12px 38px 10px 14px}}
+@media (prefers-reduced-motion:reduce){.dlg.turn .dl.mine .bub{animation:none}}
+.rp{font-family:var(--py)}
+.rg{display:inline-flex;align-items:flex-end;white-space:nowrap}
+.rb.pu{min-width:0}
+.rb.pu .rz{margin-left:-2px}
+/* spacing (16 Oct): a bit more air under the buttons, less under the last bubble (its translation already adds some) */
+.dlg{gap:12px;margin-bottom:-12px}
+.dctl{margin-bottom:6px}
+/* your turn: record, then "You:" + "Model:" (16 Oct) */
+.dlg.turn .dl.mine .bub::after{content:none}
+.dlg.turn .dl.mine .bub{animation:none;border-color:#2E7D32}
+.drec{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:inherit;border-radius:inherit;padding:8px;cursor:default}
+.drec b{font-size:.95rem}
+.dbar{display:block;width:70%;height:6px;background:#DCEBDC;border-radius:3px;overflow:hidden}
+.dbar i{display:block;height:100%;width:100%;background:#2E7D32;transform-origin:left;transform:scaleX(1)}
+.drec.go .dbar i{animation:dshrink linear forwards}
+@keyframes dshrink{to{transform:scaleX(0)}}
+.drec .ddone{padding:4px 12px;font-size:.85rem}
+.dtag{font-size:.8rem;font-weight:700;color:#2E7D32;margin:0 8px 3px}
+/* 16 Oct, round 3: narrower talk, clauses wrap only after a comma, your turn shows the characters (pinyin behind a hint) */
+.dl{max-width:680px}
+.rcl{display:inline-flex;flex-wrap:nowrap;align-items:flex-end;gap:0 7px}
+.rr{row-gap:10px}
+@media (max-width:560px){.rcl{gap:0 4px;flex-wrap:wrap}}
+.dlg.turn .dl.mine .bub .rr{visibility:visible}
+.dlg.turn .dl.mine .rp{visibility:hidden}
+.dlg.turn .dl.mine.hint .rp{visibility:visible}
+.dlg.memo.turn .dl.mine .rz{visibility:hidden}
+.dlg.memo.turn .dl.mine.hint .rz{visibility:visible}
+.drec{position:static;inset:auto;background:none;padding:10px 0 0;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:8px 10px}
+.drec b{flex-basis:100%}
+.drec .dbar{flex:1 1 120px;width:auto}
+.dbtn.memo[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+/* three modes (16 Oct, round 4) */
+.dlg .dmodes{width:100%;max-width:none;margin:0}
+.dmodes button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;border-radius:12px;padding:10px 8px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.dmhint p{display:none;margin:0}
+.dmhint[data-m="all"] .dmh-all,.dmhint[data-m="you"] .dmh-you,.dmhint[data-m="memo"] .dmh-memo{display:block}
+.dlg .dmhint{margin-top:-4px}
+/* roles (16 Oct, round 5): your bubble shows the characters only; pinyin + translation come back with the check */
+.dlg.turn .dl.mine .tr{visibility:hidden}
+/* centred conversation + big screens / classroom board (16 Oct, round 6) */
+.dl{margin-left:auto;margin-right:auto}
+.dmhint{text-align:center}
+@media (min-width:1600px){
+  .dl{max-width:900px}
+  .rz{font-size:3.2rem}
+  .rp{font-size:1.2rem}
+  .dav{width:60px;height:60px}
+  .dcol{max-width:calc(100% - 72px)}
+  .dcol .tr{font-size:1rem}
+  .dmodes button{font-size:1.05rem;padding:13px 8px}
+}
