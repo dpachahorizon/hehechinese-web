@@ -16,7 +16,7 @@
 /words/game/       /dialogues/game/    301
 /words/game/index.html  /dialogues/game/  301
 
-# 《幼儿汉语》: one flat address per volume (/books/youer-hanyu-1/, -2/, -3/). The nested form with the volume as a folder
+# 《幼儿汉语》: one flat address per volume (/books/youer-hanyu-1/, -2/, -3/, -4/). The nested form with the volume as a folder
 # was written in a task note and may have been passed on — it lands on the same pages.
 /books/youer-hanyu/1     /books/youer-hanyu-1/          301
 /books/youer-hanyu/1/*   /books/youer-hanyu-1/:splat    301
@@ -24,6 +24,8 @@
 /books/youer-hanyu/2/*   /books/youer-hanyu-2/:splat    301
 /books/youer-hanyu/3     /books/youer-hanyu-3/          301
 /books/youer-hanyu/3/*   /books/youer-hanyu-3/:splat    301
+/books/youer-hanyu/4     /books/youer-hanyu-4/          301
+/books/youer-hanyu/4/*   /books/youer-hanyu-4/:splat    301
 
 # Push functions live in netlify/; the publish dir is the repo root, so hide build files.
 /node_modules/*      /404   404!
