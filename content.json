@@ -353,19 +353,13 @@
     }
   ],
   "games": {
-    "_note": "Heading and lead of 玩一玩 on the home page. The cards (ways to practise: run, talk, listen, pinyin, characters, review, songs) are GAMES in index.html; the AI practice strip is assets/tutor.js.",
+    "_note": "Heading of 玩一玩 on the home page (no lead since 17 Oct 2026: three card types, less grey text). The cards (ways to practise) are GAMES in index.html; the AI practice card (only when a parent has turned AI on) is assets/tutor.js.",
     "zh": "玩一玩",
     "title": {
       "en": "Test yourself",
       "nl": "Test jezelf",
       "pl": "Sprawdź się",
       "ru": "Проверь себя"
-    },
-    "sub": {
-      "en": "Pick how you want to practise: run, talk, listen, write or sing.",
-      "nl": "Kies hoe je wilt oefenen: rennen, praten, luisteren, schrijven of zingen.",
-      "pl": "Wybierz, jak chcesz ćwiczyć: biegać, mówić, słuchać, pisać albo śpiewać.",
-      "ru": "Выбери, как заниматься: бегать, говорить, слушать, писать или петь."
     }
   },
   "tagline": {

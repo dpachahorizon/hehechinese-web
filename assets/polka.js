@@ -150,12 +150,13 @@
              '<a class="pk-tile" href="' + url + go.id + '/" data-pkgo="' + b.id + '" data-lesson="' + go.id + '" data-first="' + (les ? "" : "1") + '" aria-label="' + esc(b.name + ", " + label + " " + go.zh) + '">' +
              (go.pic ? '<img class="pk-sc" src="' + esc(go.pic) + '" alt="" width="480" height="480" loading="lazy" decoding="async">' : '') +
              '<span class="pk-tx"><span class="pk-tt"><span class="pk-ln">' + esc(label) + '</span><span class="pk-lz' + (hasHan(go.zh) ? ' cjk" lang="zh-Hans' : ' py') + '">' + esc(go.zh) + '</span></span>' +
-             '<span class="pk-play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="#fff"/></svg></span></span>' +
+             (next ? '' : '<span class="pk-play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></span>') + '</span>' +
              (les ? '<span class="pk-prog" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' : '') + '</a>' +
-             '<div class="pk-u2"><a class="pk-bn" href="' + url + '" lang="zh-Hans">' + esc(shortName(b)) + '</a>' +
+             // type A (17 Oct 2026): one white round button on the tile = the NEXT lesson; the tile itself = the last one opened.
+             // The row under the tile (book name + "Next N ›") is gone: the cover sticker already says which book it is.
              (next ? '<a class="pk-nx" href="' + url + next.id + '/" data-pknext="' + b.id + '" data-lesson="' + next.id + '" aria-label="' + esc(T(W.next) + ": " + L4(next.label) + " · " + next.zh) + '">' +
-                     '<span>' + esc(T(W.next)) + '</span><span>' + esc(next.unit ? L4(next.label) : next.no) + '</span><span aria-hidden="true">›</span></a>' : '') +
-             '</div></div>';
+                     '<span>' + esc(next.unit ? L4(next.label) : next.no) + '</span><span aria-hidden="true">›</span></a>' : '') +
+             '</div>';
       }
       if(my.length < BOOKS.length)
         h += '<a class="pk-add" href="books/"><span class="pk-plus" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16324F" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><b>' + esc(T(W.addBook)) + '</b></a>';
