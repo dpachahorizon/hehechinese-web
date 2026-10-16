@@ -31,90 +31,142 @@
      "whole conversation": every line in turn.
      "your turn": the panda says its line, then the child's bubble records the child (microphone, max 6 s, "Done" stops it),
      then plays back first the child ("You:"), then the model clip ("Model:"). No microphone: 3 s pause, then the model. ---------- */
+  /* one conversation = make(section): play(mode, onEnd) / stop(). A lesson has one with its own bar; /say/ (.dlgset) has many under
+     one bar and goes on to the next conversation in the same mode (Dave, 16 Oct 2026). */
+  var stream = null;
+  function make(D){
+    var run = 0;
+    var lines = D.querySelectorAll(".dl"), btns = [];
+    var TX = {
+      you:  {en:"Your turn! Read it aloud", nl:"Jouw beurt! Lees het hardop", pl:"Teraz Ty! Przeczytaj na głos", ru:"Твоя очередь! Прочитай вслух"},
+      hint: {en:"💡 Hint", nl:"💡 Hint", pl:"💡 Podpowiedź", ru:"💡 Подсказка"},
+      done: {en:"✓ Done", nl:"✓ Klaar", pl:"✓ Gotowe", ru:"✓ Готово"},
+      me:   {en:"🗣 You:", nl:"🗣 Jij:", pl:"🗣 Ty:", ru:"🗣 Ты:"},
+      model:{en:"🔊 Model:", nl:"🔊 Voorbeeld:", pl:"🔊 Wzór:", ru:"🔊 Образец:"}
+    };
+    var playUrl = function(url, el, cb){
+      var a = new Audio(url), done = false;
+      var fin = function(){ if(done) return; done = true; if(el) el.classList.remove("playing"); cb(); };
+      if(el) el.classList.add("playing"); a.onended = fin; a.onerror = function(){ setTimeout(fin, 600); };
+      var pr = a.play(); if(pr && pr.catch) pr.catch(function(){ setTimeout(fin, 600); });
+    };
+    var one = function(el, cb){ playUrl("/" + el.getAttribute("data-k") + ".m4a?v=1", el, cb); };
+    var tag = function(ln, txt){ var c = ln.querySelector(".dtag"); if(!c){ c = document.createElement("span"); c.className = "dtag"; ln.querySelector(".dcol").insertBefore(c, ln.querySelector(".bub")); } c.textContent = txt || ""; c.hidden = !txt; };
+    var stop = function(){
+      run++; D.classList.remove("turn");
+      for(var j=0;j<lines.length;j++){ lines[j].classList.remove("mine"); lines[j].classList.remove("hint"); tag(lines[j], ""); var o = lines[j].querySelector(".drec"); if(o) o.parentNode.removeChild(o); }
+      for(var b=0;b<btns.length;b++) btns[b].setAttribute("aria-pressed", "false");
+    };
+    var getMic = function(cb){
+      if(stream){ cb(stream); return; }
+      try {
+        if(!navigator.mediaDevices || !window.MediaRecorder){ cb(null); return; }
+        navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){ stream = s; cb(s); }, function(){ cb(null); });
+      } catch(e){ cb(null); }
+    };
+    var record = function(ln, me, cb){            // cb(blobUrl or null)
+      var bub = ln.querySelector(".bub");
+      D.classList.add("turn"); ln.classList.add("mine");
+      var box = document.createElement("div"); box.className = "drec";
+      box.innerHTML = '<b>' + esc(t(TX.you)) + '</b><span class="dbar"><i></i></span><button type="button" class="dbtn ddone">' + esc(t(TX.done)) + '</button>';
+      box.addEventListener("click", function(ev){ ev.stopPropagation(); });
+      bub.appendChild(box);
+      var end = function(url){ ln.classList.remove("hint"); if(box.parentNode) box.parentNode.removeChild(box); D.classList.remove("turn"); ln.classList.remove("mine"); cb(url); };
+      getMic(function(s){
+        if(me !== run) return;
+        var bar = box.querySelector(".dbar i"), secs = s ? 6 : 3;
+        bar.style.animationDuration = secs + "s"; box.classList.add("go");
+        if(!s){ box.querySelector(".ddone").hidden = true; setTimeout(function(){ if(me === run) end(null); }, secs * 1000); return; }
+        var rec, chunks = [];
+        try { rec = new MediaRecorder(s); } catch(e){ setTimeout(function(){ if(me === run) end(null); }, 3000); return; }
+        rec.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
+        rec.onstop = function(){ if(me !== run) return; end(chunks.length ? URL.createObjectURL(new Blob(chunks, {type: rec.mimeType || "audio/webm"})) : null); };
+        var halt = function(){ try { if(rec.state === "recording") rec.stop(); } catch(e){} };
+        box.querySelector(".ddone").addEventListener("click", function(ev){ ev.stopPropagation(); halt(); });
+        rec.start(); setTimeout(halt, secs * 1000);
+      });
+    };
+    var avs = D.querySelectorAll(".dav");
+    var swap = function(on){                          // "I ask": the child takes the panda's place (pictures swap)
+      for(var k=0;k<avs.length;k++){ var a = avs[k], o = a.getAttribute("data-src") || a.getAttribute("src");
+        a.setAttribute("data-src", o); a.setAttribute("src", on ? (o.indexOf("panda") > -1 ? o.replace("panda", "girl") : o.replace("girl", "panda")) : o); }
+    };
+    var go = function(you, side, onEnd){
+      var me = run; 
+      var i = 0;
+      var next = function(){
+        if(me !== run) return;
+        if(i >= lines.length){ stop(); swap(false); if(onEnd) onEnd(); return; }
+        var ln = lines[i++], bub = ln.querySelector(".bub");
+        if(you && ln.classList.contains(side)){
+          record(ln, me, function(url){
+            if(me !== run) return;
+            var model = function(){ tag(ln, t(TX.model)); one(bub, function(){ tag(ln, ""); setTimeout(next, 600); }); };
+            if(url){ tag(ln, t(TX.me)); playUrl(url, bub, function(){ setTimeout(model, 300); }); } else model();
+          });
+        } else one(bub, function(){ setTimeout(next, 400); });
+      };
+      next();
+    };
+
+    var has = function(sd){ for(var j=0;j<lines.length;j++) if(lines[j].classList.contains(sd)) return true; return false; };
+      return {
+        stop: function(){ stop(); swap(false); },
+        play: function(m, onEnd){
+          stop(); swap(false);
+          var side = m === "ask" ? "l" : "r";
+          if(m !== "all" && !has(side)) side = side === "l" ? "r" : "l";   // one speaker only: "I ask" = "I speak"
+          if(m === "ask" && side === "l") swap(true);
+          go(m !== "all", side, onEnd);
+        }
+      };
+  }
+  function bar(btns, hint, onPick){
+    var reset = function(){ for(var b=0;b<btns.length;b++) btns[b].setAttribute("aria-pressed", "false"); };
+    for(var b=0;b<btns.length;b++) btns[b].addEventListener("click", function(){
+      var m = this.getAttribute("data-dlg"), was = this.getAttribute("aria-pressed") === "true";
+      reset(); if(hint) hint.setAttribute("data-m", m);
+      if(was){ onPick(""); return; }                     // a second tap on the running mode stops it
+      this.setAttribute("aria-pressed", "true");
+      onPick(m);
+    });
+    return reset;
+  }
   try {
-    var D = document.querySelector(".dlg"), run = 0, stream = null;
-    if(D){
-      var lines = D.querySelectorAll(".dl"), btns = D.querySelectorAll("[data-dlg]");
-      var TX = {
-        you:  {en:"Your turn! Read it aloud", nl:"Jouw beurt! Lees het hardop", pl:"Teraz Ty! Przeczytaj na głos", ru:"Твоя очередь! Прочитай вслух"},
-        hint: {en:"💡 Hint", nl:"💡 Hint", pl:"💡 Podpowiedź", ru:"💡 Подсказка"},
-        done: {en:"✓ Done", nl:"✓ Klaar", pl:"✓ Gotowe", ru:"✓ Готово"},
-        me:   {en:"🗣 You:", nl:"🗣 Jij:", pl:"🗣 Ty:", ru:"🗣 Ты:"},
-        model:{en:"🔊 Model:", nl:"🔊 Voorbeeld:", pl:"🔊 Wzór:", ru:"🔊 Образец:"}
+    var ds = document.querySelectorAll(".dlg");
+    for(var q=0;q<ds.length;q++) (function(D){
+      var own = D.querySelectorAll("[data-dlg]");
+      if(!own.length) return;
+      var c = make(D);
+      var reset = bar(own, D.querySelector(".dmhint"), function(m){ if(!m){ c.stop(); return; } c.play(m, function(){ reset(); }); });
+    })(ds[q]);
+  } catch(e){}
+  try {
+    var S = document.querySelector(".dlgset");
+    if(S){
+      var items = S.querySelectorAll(".dlgi"), cs = [], cur = 0, mode = "", gen = 0;
+      for(var q2=0;q2<items.length;q2++) cs.push(make(items[q2].querySelector(".dlg")));
+      var show = function(i){
+        cs[cur].stop(); cur = i;
+        for(var j=0;j<items.length;j++) items[j].hidden = j !== i;
       };
-      var playUrl = function(url, el, cb){
-        var a = new Audio(url), done = false;
-        var fin = function(){ if(done) return; done = true; if(el) el.classList.remove("playing"); cb(); };
-        if(el) el.classList.add("playing"); a.onended = fin; a.onerror = function(){ setTimeout(fin, 600); };
-        var pr = a.play(); if(pr && pr.catch) pr.catch(function(){ setTimeout(fin, 600); });
-      };
-      var one = function(el, cb){ playUrl("/" + el.getAttribute("data-k") + ".m4a?v=1", el, cb); };
-      var tag = function(ln, txt){ var c = ln.querySelector(".dtag"); if(!c){ c = document.createElement("span"); c.className = "dtag"; ln.querySelector(".dcol").insertBefore(c, ln.querySelector(".bub")); } c.textContent = txt || ""; c.hidden = !txt; };
-      var stop = function(){
-        run++; D.classList.remove("turn");
-        for(var j=0;j<lines.length;j++){ lines[j].classList.remove("mine"); lines[j].classList.remove("hint"); tag(lines[j], ""); var o = lines[j].querySelector(".drec"); if(o) o.parentNode.removeChild(o); }
-        for(var b=0;b<btns.length;b++) btns[b].setAttribute("aria-pressed", "false");
-      };
-      var getMic = function(cb){
-        if(stream){ cb(stream); return; }
-        try {
-          if(!navigator.mediaDevices || !window.MediaRecorder){ cb(null); return; }
-          navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){ stream = s; cb(s); }, function(){ cb(null); });
-        } catch(e){ cb(null); }
-      };
-      var record = function(ln, me, cb){            // cb(blobUrl or null)
-        var bub = ln.querySelector(".bub");
-        D.classList.add("turn"); ln.classList.add("mine");
-        var box = document.createElement("div"); box.className = "drec";
-        box.innerHTML = '<b>' + esc(t(TX.you)) + '</b><span class="dbar"><i></i></span><button type="button" class="dbtn ddone">' + esc(t(TX.done)) + '</button>';
-        box.addEventListener("click", function(ev){ ev.stopPropagation(); });
-        bub.appendChild(box);
-        var end = function(url){ ln.classList.remove("hint"); if(box.parentNode) box.parentNode.removeChild(box); D.classList.remove("turn"); ln.classList.remove("mine"); cb(url); };
-        getMic(function(s){
-          if(me !== run) return;
-          var bar = box.querySelector(".dbar i"), secs = s ? 6 : 3;
-          bar.style.animationDuration = secs + "s"; box.classList.add("go");
-          if(!s){ box.querySelector(".ddone").hidden = true; setTimeout(function(){ if(me === run) end(null); }, secs * 1000); return; }
-          var rec, chunks = [];
-          try { rec = new MediaRecorder(s); } catch(e){ setTimeout(function(){ if(me === run) end(null); }, 3000); return; }
-          rec.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
-          rec.onstop = function(){ if(me !== run) return; end(chunks.length ? URL.createObjectURL(new Blob(chunks, {type: rec.mimeType || "audio/webm"})) : null); };
-          var halt = function(){ try { if(rec.state === "recording") rec.stop(); } catch(e){} };
-          box.querySelector(".ddone").addEventListener("click", function(ev){ ev.stopPropagation(); halt(); });
-          rec.start(); setTimeout(halt, secs * 1000);
+      var start = function(){
+        var me = ++gen;
+        cs[cur].play(mode, function(){
+          if(me !== gen || !mode) return;
+          if(cur < items.length - 1){ setTimeout(function(){ if(me !== gen || !mode) return; show(cur + 1); start(); }, 1200); }
+          else { mode = ""; resetS(); }
         });
       };
-      var avs = D.querySelectorAll(".dav");
-      var swap = function(on){                          // "I ask": the child takes the panda's place (pictures swap)
-        for(var k=0;k<avs.length;k++){ var a = avs[k], o = a.getAttribute("data-src") || a.getAttribute("src");
-          a.setAttribute("data-src", o); a.setAttribute("src", on ? (o.indexOf("panda") > -1 ? o.replace("panda", "girl") : o.replace("girl", "panda")) : o); }
-      };
-      var go = function(you, side){
-        var me = run; 
-        var i = 0;
-        var next = function(){
-          if(me !== run) return;
-          if(i >= lines.length){ stop(); swap(false); return; }
-          var ln = lines[i++], bub = ln.querySelector(".bub");
-          if(you && ln.classList.contains(side)){
-            record(ln, me, function(url){
-              if(me !== run) return;
-              var model = function(){ tag(ln, t(TX.model)); one(bub, function(){ tag(ln, ""); setTimeout(next, 600); }); };
-              if(url){ tag(ln, t(TX.me)); playUrl(url, bub, function(){ setTimeout(model, 300); }); } else model();
-            });
-          } else one(bub, function(){ setTimeout(next, 400); });
-        };
-        next();
-      };
-      var hint = D.querySelector(".dmhint");
-      for(var b=0;b<btns.length;b++) btns[b].addEventListener("click", function(){
-        var m = this.getAttribute("data-dlg"), was = this.getAttribute("aria-pressed") === "true";
-        stop(); swap(false); if(hint) hint.setAttribute("data-m", m);
-        if(was) return;                                   // a second tap on the running mode stops it
-        this.setAttribute("aria-pressed", "true");
-        swap(m === "ask");
-        go(m !== "all", m === "ask" ? "l" : "r");
+      var resetS = bar(S.querySelectorAll(".dmodes [data-dlg]"), S.querySelector(".dmhint"), function(m){
+        gen++; mode = m; cs[cur].stop();
+        if(m){ start(); try { if(window.rybbit) rybbit.event("say_mode", {mode: m, page: location.pathname}); } catch(e){} }
       });
+      var jump = function(i){ gen++; show(i); if(mode) start(); };
+      var pvs = S.querySelectorAll(".dprev"), nxs = S.querySelectorAll(".dnext");
+      for(var k=0;k<pvs.length;k++) pvs[k].addEventListener("click", function(){ if(cur > 0) jump(cur - 1); });
+      for(var k2=0;k2<nxs.length;k2++) nxs[k2].addEventListener("click", function(){ if(cur < items.length - 1) jump(cur + 1); });
+      show(0);
     }
   } catch(e){}
 
