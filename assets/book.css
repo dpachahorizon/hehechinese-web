@@ -468,9 +468,11 @@ body.game-open{overflow:hidden}
 .dlgnav button{flex:none;appearance:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font:inherit;font-size:1.8rem;line-height:1;font-weight:700;color:var(--ink);cursor:pointer}
 .dlgnav .dnext:not(:disabled){background:var(--ink);border-color:var(--ink);color:#fff}
 .dlgnav button:disabled{opacity:.3;cursor:default}
-.dsrc{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 12px;border:2px solid var(--line);border-radius:16px;background:var(--paper);font-size:.88rem;font-weight:600;color:var(--ink-soft);text-decoration:none}
+.dsrc{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;border:2px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);text-decoration:none}
 .dsrc:hover{border-color:#9EBBD2}
 .dsrc .cover{flex:none}
-.dsl{display:flex;flex-direction:column;line-height:1.3;min-width:0}
-.dcount{color:var(--ink);font-size:.95rem}
+.dsl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25;font-size:.9rem;font-weight:700}
+.dsl .cjk{font-size:1em;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dles{color:var(--ink-soft);font-weight:600;font-size:.85rem}
+.dcount{flex:none;padding:6px 10px;border-radius:10px;background:var(--sky);color:var(--ink);font-size:.95rem;font-variant-numeric:tabular-nums}
 .dlgi .dlg{margin-bottom:0}
