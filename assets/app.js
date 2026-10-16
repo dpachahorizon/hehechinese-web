@@ -470,14 +470,15 @@
   }
 
   var drawing = 0, showHow = false, showUnblock = false, showMe = false;
-  var ME_LIST = (function(){ var out = [], T = ["", "-light", "-medium-light", "-medium", "-medium-dark", "-dark"];
-    ["girl", "boy", "child"].forEach(function(k){ T.forEach(function(t){ out.push(k + t); }); });
-    return out.concat(["cat-face", "rabbit-face", "fox", "dog-face", "tiger-face", "koala"]); })();
+  /* kids from the home-page picture (Asian children first, 16 Oct 2026), the neutral emoji child (default) and six animals */
+  var ME_LIST = ["kid-braids", "kid-boy-green", "kid-bob", "kid-boy-red", "kid-curls", "kid-glasses", "kid-pigtails", "child",
+                 "cat-face", "rabbit-face", "fox", "dog-face", "tiger-face", "koala"];
+  function meUrl(id){ return "/img/e/me/" + id + (id.indexOf("kid-") === 0 ? ".webp" : ".svg"); }
   var ME_CSS = ".hh-me{width:34px;height:34px;margin-right:8px;vertical-align:middle}" +
-    ".hh-megrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 4px}" +
+    ".hh-megrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0 4px}" +
     ".hh-megrid button{appearance:none;border:2px solid transparent;background:none;border-radius:12px;padding:4px;cursor:pointer;display:flex;justify-content:center}" +
     ".hh-megrid button:hover{background:#EEF4F9}.hh-megrid button[aria-pressed=true]{border-color:#1E8E52;background:#EFF9F2}" +
-    ".hh-megrid img{width:40px;height:40px}";
+    ".hh-megrid img{width:40px;height:40px;border-radius:50%}.hh-me{border-radius:50%}";
   function redraw(){
     try {
       var box = D.getElementById("hh-set"); if(!box) return;
@@ -490,9 +491,9 @@
         var name = ""; try { name = HH.langName ? HH.langName() : ""; } catch(e1){}
         h += line(tx("rLang"), "", "<span>" + esc(name) + '</span><button type="button" class="hh-pill" data-act="lang">' + tx("change") + "</button>");
         // 1b. my picture (16 Oct 2026): one tap on "Change" opens a grid; kept on this device only (hh-me)
-        var me = lsGet("hh-me") || "child";
-        h += line(tx("rMe"), tx("rMeS"), '<img class="hh-me" src="/img/e/me/' + esc(me) + '.svg" alt="" width="34" height="34"><button type="button" class="hh-pill" data-act="me" aria-expanded="' + (showMe ? "true" : "false") + '">' + tx("change") + "</button>",
-          showMe ? '<div class="hh-megrid">' + ME_LIST.map(function(id){ return '<button type="button" data-act="me-set" data-me="' + id + '" aria-pressed="' + (id === me ? "true" : "false") + '"><img src="/img/e/me/' + id + '.svg" alt="" width="40" height="40"></button>'; }).join("") + "</div>" : "");
+        var me = lsGet("hh-me") || "child"; if(ME_LIST.indexOf(me) < 0) me = "child";
+        h += line(tx("rMe"), tx("rMeS"), '<img class="hh-me" src="' + meUrl(me) + '" alt="" width="34" height="34"><button type="button" class="hh-pill" data-act="me" aria-expanded="' + (showMe ? "true" : "false") + '">' + tx("change") + "</button>",
+          showMe ? '<div class="hh-megrid">' + ME_LIST.map(function(id){ return '<button type="button" data-act="me-set" data-me="' + id + '" aria-pressed="' + (id === me ? "true" : "false") + '"><img src="' + meUrl(id) + '" alt="" width="40" height="40"></button>'; }).join("") + "</div>" : "");
         // 2. icon on the screen
         var ic = iconState();
         if(ic) h += line(tx("rIcon"), tx("rIconS"),

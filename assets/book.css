@@ -453,3 +453,5 @@ body.game-open{overflow:hidden}
   .dcol .tr{font-size:1rem}
   .dmodes button{font-size:1.05rem;padding:13px 8px}
 }
+/* "my picture" from the home-page kids fills the round avatar (16 Oct 2026) */
+.dav[src$=".webp"]{padding:0;object-fit:cover}
