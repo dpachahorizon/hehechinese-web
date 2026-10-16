@@ -474,7 +474,7 @@
      skin tones; the neutral emoji child (default) and six animals. Rows of 8 in the grid (the 8th: red hair, freckles). The neutral child is only the default, not in the grid. */
   var ME_LIST = ["asia-girl-light", "asia-girl-medium-light", "asia-girl-medium", "girl-light", "girl-medium-light", "girl-medium-dark", "girl-dark", "red-girl",
                  "asia-boy-light", "asia-boy-medium-light", "asia-boy-medium", "boy-light", "boy-medium-light", "boy-medium-dark", "boy-dark", "red-boy",
-                 "cat-face", "rabbit-face", "fox", "dog-face", "tiger-face", "koala"];
+                 "cat-face", "rabbit-face", "fox", "dog-face", "tiger-face", "koala", "monkey-face", "lion"];
   function meUrl(id){ return "/img/e/me/" + id + ".svg"; }
   var ME_CSS = ".hh-me{width:34px;height:34px;margin-right:8px;vertical-align:middle}" +
     ".hh-megrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:10px 0 4px}" +
