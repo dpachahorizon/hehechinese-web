@@ -472,15 +472,15 @@
   var drawing = 0, showHow = false, showUnblock = false, showMe = false;
   /* "my picture" (16 Oct 2026): girls and boys, East Asian first (black hair, almond eyes: Fluent Emoji edited), then other
      skin tones; the neutral emoji child (default) and six animals. Rows of 8 in the grid (the 8th: red hair, freckles). The neutral child is only the default, not in the grid. */
-  var ME_LIST = ["asia-girl-light", "asia-girl-medium-light", "asia-girl-medium", "girl-light", "girl-medium-light", "girl-medium-dark", "girl-dark", "red-girl",
-                 "asia-boy-light", "asia-boy-medium-light", "asia-boy-medium", "boy-light", "boy-medium-light", "boy-medium-dark", "boy-dark", "red-boy",
-                 "cat-face", "rabbit-face", "fox", "dog-face", "tiger-face", "koala", "monkey-face", "lion"];
+  var ME_LIST = ["asia-girl-light", "asia-girl-medium-light", "asia-girl-medium", "girl-light", "girl-medium-light", "girl-medium-dark", "girl-dark", "red-girl", "girl",
+                 "asia-boy-light", "asia-boy-medium-light", "asia-boy-medium", "boy-light", "boy-medium-light", "boy-medium-dark", "boy-dark", "red-boy", "boy",
+                 "cat-face", "rabbit-face", "fox", "dog-face", "tiger-face", "koala", "monkey-face", "lion", "unicorn"];
   function meUrl(id){ return "/img/e/me/" + id + ".svg"; }
   var ME_CSS = ".hh-me{width:34px;height:34px;margin-right:8px;vertical-align:middle}" +
-    ".hh-megrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:10px 0 4px}" +
-    ".hh-megrid button{appearance:none;border:2px solid transparent;background:none;border-radius:12px;padding:3px;cursor:pointer;display:flex;justify-content:center}" +
+    ".hh-megrid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:10px 0 4px}" +
+    ".hh-megrid button{appearance:none;border:2px solid transparent;background:none;border-radius:12px;padding:2px;cursor:pointer;display:flex;justify-content:center}" +
     ".hh-megrid button:hover{background:#EEF4F9}.hh-megrid button[aria-pressed=true]{border-color:#1E8E52;background:#EFF9F2}" +
-    ".hh-megrid img{width:32px;height:32px}";
+    ".hh-megrid img{width:30px;height:30px}";
   function redraw(){
     try {
       var box = D.getElementById("hh-set"); if(!box) return;
