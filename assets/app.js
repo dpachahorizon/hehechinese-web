@@ -470,12 +470,14 @@
   }
 
   var drawing = 0, showHow = false, showUnblock = false, showMe = false;
-  /* kids from the home-page picture (Asian children first, 16 Oct 2026), the neutral emoji child (default) and six animals */
-  var ME_LIST = ["kid-braids", "kid-boy-green", "kid-bob", "kid-boy-red", "kid-curls", "kid-glasses", "kid-pigtails", "child",
-                 "cat-face", "rabbit-face", "fox", "dog-face", "tiger-face", "koala"];
-  function meUrl(id){ return "/img/e/me/" + id + (id.indexOf("kid-") === 0 ? ".webp" : ".svg"); }
+  /* "my picture" (16 Oct 2026): girls and boys, East Asian first (black hair, almond eyes: Fluent Emoji edited), then other
+     skin tones; the neutral emoji child (default) and six animals. Rows of 7 in the grid. */
+  var ME_LIST = ["asia-girl-light", "asia-girl-medium-light", "asia-girl-medium", "girl-light", "girl-medium-light", "girl-medium-dark", "girl-dark",
+                 "asia-boy-light", "asia-boy-medium-light", "asia-boy-medium", "boy-light", "boy-medium-light", "boy-medium-dark", "boy-dark",
+                 "child", "cat-face", "rabbit-face", "fox", "dog-face", "tiger-face", "koala"];
+  function meUrl(id){ return "/img/e/me/" + id + ".svg"; }
   var ME_CSS = ".hh-me{width:34px;height:34px;margin-right:8px;vertical-align:middle}" +
-    ".hh-megrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;margin:10px 0 4px}" +
+    ".hh-megrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:10px 0 4px}" +
     ".hh-megrid button{appearance:none;border:2px solid transparent;background:none;border-radius:12px;padding:3px;cursor:pointer;display:flex;justify-content:center}" +
     ".hh-megrid button:hover{background:#EEF4F9}.hh-megrid button[aria-pressed=true]{border-color:#1E8E52;background:#EFF9F2}" +
     ".hh-megrid img{width:36px;height:36px;border-radius:50%}.hh-me{border-radius:50%}";

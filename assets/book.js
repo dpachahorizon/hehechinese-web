@@ -87,7 +87,7 @@
       var avs = D.querySelectorAll(".dav");
       /* "my picture" (chosen in the settings on the home page, localStorage hh-me; 16 Oct 2026): the child's bubbles show it */
       var ME = "/img/e/me/child.svg", PANDA = "/img/e/panda.svg";
-      try { var mid = localStorage.getItem("hh-me"); if(mid && /^[a-z-]{2,30}$/.test(mid) && ["girl","boy"].indexOf(mid.split("-")[0]) < 0) ME = "/img/e/me/" + mid + (mid.indexOf("kid-") === 0 ? ".webp" : ".svg"); } catch(e){}
+      try { var mid = localStorage.getItem("hh-me"); if(mid && /^[a-z-]{2,30}$/.test(mid) && mid.indexOf("kid-") !== 0) ME = "/img/e/me/" + mid + ".svg"; } catch(e){}
       for(var k0=0;k0<avs.length;k0++) if(avs[k0].closest(".dl.r")) avs[k0].setAttribute("src", ME);
       var swap = function(on){                          // "I ask": the child takes the panda's place (pictures swap)
         for(var k=0;k<avs.length;k++){ var right = !!avs[k].closest(".dl.r");
