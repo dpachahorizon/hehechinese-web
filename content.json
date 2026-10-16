@@ -82,7 +82,7 @@
       "href": "dialogues/",
       "status": "live",
       "hidden": true,
-      "_moved": "16.10.2026: a card in 玩一玩 (index.html → GAMES), not a topic"
+      "_moved": "16.10.2026: a card in 玩一玩 (index.html → GAMES), not a topic; later on 16.10 merged into Review (/dialogues/#znaki), no card of its own"
     },
     {
       "title": {
@@ -104,12 +104,12 @@
         "ru": "Все выученные иероглифы: карточки учительницы, звук и игра для повторения."
       },
       "icon": "字",
-      "href": "words/",
+      "href": "dialogues/#znaki",
       "status": "live",
       "emoji": "字",
       "zh": "学过的字",
       "hidden": true,
-      "_moved": "16.10.2026: a card in 玩一玩 (index.html → GAMES), not a topic"
+      "_moved": "16.10.2026: a card in 玩一玩 (index.html → GAMES), not a topic; later on 16.10 merged into Review (/dialogues/#znaki), no card of its own"
     },
     {
       "title": {
@@ -136,7 +136,7 @@
       "emoji": "🔤",
       "zh": "拼音",
       "hidden": true,
-      "_moved": "16.10.2026: a card in 玩一玩 (index.html → GAMES), not a topic"
+      "_moved": "16.10.2026: a card in 玩一玩 (index.html → GAMES), not a topic; later on 16.10 merged into Review (/dialogues/#znaki), no card of its own"
     },
     {
       "title": {
@@ -496,7 +496,7 @@
     },
     {
       "date": "2026-10-09",
-      "href": "words/",
+      "href": "dialogues/#znaki",
       "zh": "学过的字",
       "title": {
         "en": "Our characters",

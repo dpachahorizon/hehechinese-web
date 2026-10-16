@@ -5,7 +5,9 @@
                               dialogues: {dN: [ids]}, list: [[zh title, {en,nl,pl,ru} | null, [ids]]],
                               audio / audioBase (optional, per poster),
                               cards: [{crop: [x1,y1,x2,y2] | null, tint: "#hex", ids: [ids],
-                                       emoji (cards without a crop), hero: id (big character of an emoji card)}] }] }
+                                       emoji (cards without a crop), hero: id (big character of an emoji card)}],
+                              section: "znaki" (optional) = drawn in #zposters instead of #posters }] }
+   /dialogues/ (16 Oct 2026): the class posters go to #posters, the groups of characters (学过的字, once /words/) to #zposters.
    Cards (Oct 2026): the poster cut into its own cards, each card = the picture
    from the poster + "chips" (word / sentence buttons with sound) under or next to it.
    The whole poster is still there behind "The whole poster". Posters without
@@ -237,15 +239,21 @@
     return sec;
   }
 
-  var root = $("posters");
+  var root = $("posters"), roots = [root, $("zposters")].filter(Boolean);
+  function rootOf(p){ return p.section === "znaki" ? $("zposters") : root; }
   function renderAll(){
-    if(!root) return;
+    if(!roots.length) return;
     stopAll();
-    var open = {}, ds = root.querySelectorAll("details.whole");
-    for(var i=0;i<ds.length;i++) if(ds[i].open) open[ds[i].parentNode.id] = true;   // keep "whole poster" open across a language switch
-    root.innerHTML = "";
+    var open = {};
+    roots.forEach(function(r){
+      var ds = r.querySelectorAll("details.whole");
+      for(var i=0;i<ds.length;i++) if(ds[i].open) open[ds[i].parentNode.id] = true;   // keep "whole poster" open across a language switch
+      r.innerHTML = "";
+    });
     var lastTheme = null;
     (P.posters || []).forEach(function(p){
+      var root = rootOf(p);
+      if(!root) return;
       try {
         // review page (/dialogues/): posters are grouped by the class theme they belong to — its name and date are the section heading
         if(p.theme && p.theme.id !== lastTheme){
@@ -260,16 +268,18 @@
     });
   }
   renderAll();
-  function fitSoon(){ setTimeout(function(){ try { fitOverlays(root); } catch(e){} }, 30); }
+  function fitSoon(){ setTimeout(function(){ try { roots.forEach(function(r){ fitOverlays(r); }); } catch(e){} }, 30); }
   fitSoon();
   try {
     var rt = null;
     window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(fitSoon, 120); });
     window.addEventListener("load", fitSoon);
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitSoon);
-    if(root) root.addEventListener("toggle", fitSoon, true);
-    var imgs = root ? root.getElementsByTagName("img") : [];
-    for(var k=0;k<imgs.length;k++) imgs[k].addEventListener("load", fitSoon);
+    roots.forEach(function(r){
+      r.addEventListener("toggle", fitSoon, true);
+      var imgs = r.getElementsByTagName("img");
+      for(var k=0;k<imgs.length;k++) imgs[k].addEventListener("load", fitSoon);
+    });
   } catch(e){}
   // Deep link (dialogues/#p2): posters are drawn by script, so scroll once they exist.
   function jump(){
@@ -281,10 +291,10 @@
     }
   }
   // the same tile twice: no hashchange, so jump by hand
-  if(root) root.addEventListener("click", function(e){
+  roots.forEach(function(r){ r.addEventListener("click", function(e){
     var a = e.target && e.target.closest ? e.target.closest("a.ztile") : null;
     if(a && a.getAttribute("href") === location.hash){ e.preventDefault(); jump(); }
-  });
+  }); });
   setTimeout(jump, 80);
   try { window.addEventListener("hashchange", jump); } catch(e){}
 

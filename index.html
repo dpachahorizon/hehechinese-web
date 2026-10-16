@@ -202,6 +202,10 @@
   .gktag{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:rgba(255,255,255,.22);
     font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px 3px;margin-bottom:4px}
   .gktag svg{flex:none}
+  /* print:true = this page has an A4 PDF at its foot (打印): a small white chip beside the label (16 Oct 2026, word list on /dialogues/) */
+  .gktags{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+  .gktags .gktag{margin-bottom:0}
+  .gkpdf{display:inline-flex;align-items:center;gap:4px;border-radius:999px;background:#fff;color:var(--c2);font-size:.72rem;font-weight:800;padding:4px 9px 3px;line-height:1.15}
   .gkt{font-size:1.32rem;font-weight:800;line-height:1.1}
   .gkzh{font-family:var(--cjk);font-weight:700;font-size:1rem;opacity:.85}
   .gkd{font-size:.93rem;font-weight:600;line-height:1.35;margin-top:4px;opacity:.95}
@@ -775,6 +779,7 @@ const ICON = {
   review:'<path d="M4 5h16v11H4zM8 20h8M12 16v4"/>',
   songs:'<path d="M9 18V6l10-2v12M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM19 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z"/>'
 };
+const PRINTER = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>';
 function ico(k){ return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[k] + '</svg>'; }
 const GAMES = [
   {id:"run", wide:true, href:"play/", zh:"熊猫快跑", age:4, c:"#1E8E52", c2:"#146B3C", art:"img/home/panda-run-1.webp",
@@ -785,23 +790,20 @@ const GAMES = [
    tag:{en:"Speaking", nl:"Spreken", pl:"Mówienie", ru:"Говорим"},
    title:{en:"Say it", nl:"Zeg het", pl:"Powiedz to", ru:"Скажи"},
    text:{en:"Talk with the panda: listen, answer, ask.", nl:"Praat met de panda: luister, antwoord, vraag.", pl:"Rozmawiaj z pandą: słuchaj, odpowiadaj, pytaj.", ru:"Поговори с пандой: слушай, отвечай, спрашивай."}},
-  {id:"listen", zh:"听一听", age:4, c:"#11807A", c2:"#0B5B56", art:"img/home/obj-listen-1.webp", sheet:true,
+  {id:"listen", w3:true, zh:"听一听", age:4, c:"#11807A", c2:"#0B5B56", art:"img/home/obj-listen-1.webp", sheet:true,
    tag:{en:"Listening", nl:"Luisteren", pl:"Słuchanie", ru:"Слушаем"},
    title:{en:"Listen and find", nl:"Luister en zoek", pl:"Posłuchaj i znajdź", ru:"Послушай и найди"},
    text:{en:"Hear a word, tap the picture.", nl:"Hoor een woord, tik op het plaatje.", pl:"Usłysz słowo, dotknij obrazka.", ru:"Услышь слово, нажми на картинку."}},
-  {id:"pinyin", zh:"拼音", age:6, c:"#D6452F", c2:"#9C2E1E", art:"img/home/obj-pinyin-1.webp", sheet:true,
+  {id:"pinyin", w3:true, zh:"拼音", age:6, c:"#D6452F", c2:"#9C2E1E", art:"img/home/obj-pinyin-1.webp", sheet:true,
    sample:'<span class="t1">mā</span><span class="t2">má</span><span class="t3">mǎ</span><span class="t4">mà</span>',
    tag:{en:"Letters & tones", nl:"Letters en tonen", pl:"Litery i tony", ru:"Буквы и тоны"},
    title:{en:"Pinyin", nl:"Pinyin", pl:"Pinyin", ru:"Пиньинь"},
    text:{en:"Sounds, tones and writing letters.", nl:"Klanken, tonen en letters schrijven.", pl:"Dźwięki, tony i pisanie literek.", ru:"Звуки, тоны и письмо букв."}},
-  {id:"words", href:"words/", zh:"学过的字", age:5, c:"#7A4CC9", c2:"#56339A", art:"img/home/obj-words-1.webp",
-   tag:{en:"Characters", nl:"Karakters", pl:"Znaki", ru:"Иероглифы"},
-   title:{en:"Our characters", nl:"Onze karakters", pl:"Nasze znaki", ru:"Наши иероглифы"},
-   text:{en:"Every character from class: cards, sound, a game.", nl:"Alle karakters uit de les: kaarten, geluid, een spel.", pl:"Wszystkie znaki z lekcji: karty, dźwięk, gra.", ru:"Все иероглифы с уроков: карточки, звук, игра."}},
-  {id:"review", w3:true, href:"dialogues/", zh:"复习", age:4, c:"#D9711A", c2:"#9E4F0E", art:"img/home/obj-review-1.webp",
+  // 16 Oct 2026: "Our characters" is part of Review now (/dialogues/#znaki) — one card; the word list PDF is at its foot
+  {id:"review", wide:true, href:"dialogues/", zh:"复习", age:4, c:"#D9711A", c2:"#9E4F0E", art:"img/home/obj-review-1.webp", print:true,
    tag:{en:"From class", nl:"Uit de klas", pl:"Z klasy", ru:"С урока"},
    title:{en:"Review", nl:"Herhaling", pl:"Powtórka", ru:"Повторение"},
-   text:{en:"The teacher's posters and conversations, with sound.", nl:"De posters van de juf en gesprekjes, met geluid.", pl:"Plakaty nauczycielki i rozmowy, z dźwiękiem.", ru:"Плакаты учительницы и диалоги, со звуком."}},
+   text:{en:"The teacher's posters, conversations and every character from class, with sound.", nl:"De posters van de juf, gesprekjes en alle karakters uit de les, met geluid.", pl:"Plakaty nauczycielki, rozmowy i wszystkie znaki z lekcji, z dźwiękiem.", ru:"Плакаты учительницы, диалоги и все иероглифы с уроков, со звуком."}},
   {id:"songs", wide:true, soon:true, zh:"唱一唱", age:4, c:"#C9427C", c2:"#922D59", art:"img/home/obj-songs-1.webp",
    tag:{en:"Singing", nl:"Zingen", pl:"Śpiewanie", ru:"Поём"},
    title:{en:"Songs", nl:"Liedjes", pl:"Piosenki", ru:"Песни"},
@@ -811,7 +813,7 @@ const GAMES = [
 const LISTEN_SETS = [
   {id:"food", href:"food/#game", zh:"吃的", name:{en:"Food", nl:"Eten", pl:"Jedzenie", ru:"Еда"}, pics:["food/img/mi3fan4.png", "food/img/ping2guo3.png", "food/img/xiang1jiao1.png"]},
   {id:"drinks", href:"drinks/#game", zh:"喝的", name:{en:"Drinks", nl:"Drinken", pl:"Napoje", ru:"Напитки"}, pics:["drinks/img/cha2.png", "drinks/img/niu2nai3.png", "drinks/img/cheng2zhi1.png"]},
-  {id:"words", href:"words/game/#game", zh:"学过的字", name:{en:"Characters", nl:"Karakters", pl:"Znaki", ru:"Иероглифы"}, hz:["你", "好", "我"]}
+  {id:"words", href:"dialogues/game/#game", zh:"学过的字", name:{en:"Characters", nl:"Karakters", pl:"Znaki", ru:"Иероглифы"}, hz:["你", "好", "我"]}
 ];
 // Pinyin: the sound cards (with writing the letters) or the game (which tone? which syllable?)
 const PINYIN_SETS = [
@@ -829,7 +831,9 @@ function renderGames(gm){
   let h = '<div class="gb ggrid">';          // .ggrid: assets/tutor.js puts the AI strip after it
   GAMES.forEach(function(g, i){
     const inner = '<span class="gkart" aria-hidden="true"><img src="' + g.art + '" alt="" width="400" height="400" decoding="async"' + (i > 1 ? ' loading="lazy"' : '') + '></span>' +
-      '<span class="gkbody"><span class="gktag">' + ico(g.id) + esc(T(g.tag)) + '</span><span class="gkt">' + esc(T(g.title)) + '</span>' +
+      '<span class="gkbody">' + (g.print ? '<span class="gktags">' : '') + '<span class="gktag">' + ico(g.id) + esc(T(g.tag)) + '</span>' +
+      (g.print ? '<span class="gkpdf" title="' + esc(T({en:"A4 to print", nl:"A4 om te printen", pl:"A4 do druku", ru:"A4 для печати"})) + '">' + PRINTER + 'PDF</span></span>' : '') +
+      '<span class="gkt">' + esc(T(g.title)) + '</span>' +
       '<span class="gkzh" lang="zh-Hans">' + esc(g.zh) + '</span><span class="gkd">' + esc(T(g.text)) + '</span>' +
       (g.sample ? '<span class="gksample' + (g.sampleHz ? ' hz' : '') + '" aria-hidden="true">' + g.sample + '</span>' : '') +
       '<span class="gkage">' + esc(ageText(g.age)) + '</span></span>' +

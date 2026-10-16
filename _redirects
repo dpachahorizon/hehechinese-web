@@ -7,6 +7,15 @@
 /book2/            /books/youer-hanyu-2/   301
 /book2/index.html  /books/youer-hanyu-2/   301
 
+# 学过的字 · Our characters merged into 复习 · Review (16 Oct 2026). Only the pages: /words/audio/ and /words/img/ stay
+# where they are (book lessons and games use those clips and pictures). Netlify passes ?lang= on to the new address.
+/words             /dialogues/#znaki   301
+/words/            /dialogues/#znaki   301
+/words/index.html  /dialogues/#znaki   301
+/words/game        /dialogues/game/    301
+/words/game/       /dialogues/game/    301
+/words/game/index.html  /dialogues/game/  301
+
 # 《幼儿汉语》: one flat address per volume (/books/youer-hanyu-1/, -2/, -3/). The nested form with the volume as a folder
 # was written in a task note and may have been passed on — it lands on the same pages.
 /books/youer-hanyu/1     /books/youer-hanyu-1/          301

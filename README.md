@@ -192,7 +192,7 @@ Heading and lead ("Games with the words from this site. Tap and play.") come fro
   microsoft/fluentui-emoji; also in the `EMO` map of theme.js) on green with light lane stripes → `/play/`. Age 4+.
 - **Listen and find 听一听**: `img/e/ear.svg` on #FFF1D6. The card is a button: it opens a small sheet (from the bottom on a
   phone) with three picture tiles like the set choice of Panda run — Food / Drinks / Characters → `food/#game`,
-  `drinks/#game`, `words/game/#game`; the set played last is marked (localStorage `hh-listen-set`). Age 4+.
+  `drinks/#game`, `dialogues/game/#game` (once `words/game/`); the set played last is marked (localStorage `hh-listen-set`). Age 4+.
   Rybbit: `game_pick {game: "listen", set}`.
 - **Pinyin 拼音**: "mā má mǎ" in the tone colours (Andika) on #E6EEFF → `pinyin/game/#game`. Age 6+.
 - **AI practice is not in the grid**: `assets/tutor.js` adds a thin strip under the cards (grey ground, dashed border):
@@ -347,11 +347,17 @@ Netlify environment variables (all contexts): `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE
 Rybbit events: `app_install`, `push_on`, `push_off`. The publish dir is the repo root, so `_redirects` hides
 `node_modules/`, `netlify/` and `package*.json`.
 
-## Our characters (/words/, 学过的字) and character cards — October 2026
+## Our characters (学过的字, /dialogues/#znaki — /words/ until 16 Oct 2026) and character cards — October 2026
+
+**16 Oct 2026: merged into Review.** The characters are the section `#znaki` of `/dialogues/` (between `#lekcje` and
+`#druk`); the game is `/dialogues/game/`. `/words/` and `/words/game/` are 301 redirects (`_redirects`). The folders
+`words/audio/` and `words/img/` stay: book lessons, Panda run and the game use those clips and pictures. One generator:
+`build-theme-pages.py` (dialogues_page) loads `build-words-page.py` → `znaki()` for the section; `build-words-page.py` also
+writes the game. posters.js draws posters with `section: "znaki"` into `#zposters`.
 
 ```
-words/              every character learned in class, newest group first; total on top
-words/game/         theme.js "find the character" over all of them; filter = group
+words/              (no page any more) the store of the characters' clips and pictures
+dialogues/game/     theme.js "find the character" over all of them; filter = group (was words/game/)
 words/img/          the teacher's poster as WebP, versioned name (plakat-0808-v1.webp)
 words/audio/        c-<key> character · w-<key> 组词 words · s-<key> sentence (+ copies of /dialogues/ c-* clips for the game)
 ```
@@ -400,7 +406,7 @@ assets/runner.css
 ```
 
 `play/data.js` is made by `../HeHeChinese/05-serwis-www/gra-biegacz/build-runner.py`. It reads `window.PAGE`
-from the generated pages (`food/`, `drinks/`, `words/game/`, `pinyin/game/`) and from `countries/index.html`, so run it **after** their generators whenever words
+from the generated pages (`food/`, `drinks/`, `dialogues/game/`, `pinyin/game/`) and from `countries/index.html`, so run it **after** their generators whenever words
 change (`HEHE_WEB=<worktree>` builds into a worktree). A new word set = one line in `SETS` in that script.
 Sets: food, drinks, countries (pics/chars), words (chars/tone), pinyin (spell/tone). Modes: `pics` pictures on the
 lanes, `chars` characters, `spell` how the practised syllable is written (bēi / pēi / mēi — wrong ones are the real-pinyin
@@ -540,6 +546,15 @@ in content.json are unused). `#theme` is kept as an empty anchor for old links a
   (`REVIEW_ORDER`, `REVIEW_THEME` in build-theme-pages.py; posters.js draws the theme as a `.sech` heading).
 - Print sheets live only on the topic pages: section 打印 at the bottom of `/food/` and `/drinks/` (`PRINTS` in
   build-theme-pages.py copies PDFs and thumbnails to `/print/`; Rybbit `print_pdf`). Topic pages load `assets/book.css` too.
+- (16 Oct 2026) **All words from class** (`/print/hehechinese-all-words.pdf`): one word list — the characters (#znaki)
+  by group + the words of the class posters, oldest first, then the phrases — the sheet of 打印 (`#druk`) on `/dialogues/`
+  (`WORDLIST` in `PRINTS`). The Review card of 玩一玩 has `print:true` in `GAMES` (index.html) → a small "PDF" chip beside
+  its label. After a new lesson: `HEHE_WEB=<worktree> python3 HeHeChinese/03-materialy/eten-drinken/wydruki/skrypty/build_wordlist.py`
+  (PDF + thumbnail, then rebuilds /food/, /drinks/, /dialogues/ and /dialogues/game/).
+- (16 Oct 2026) **Review = one section for everything from the teacher**: `/dialogues/` has jump links 课 From class
+  (`#lekcje`) · 字 Characters (61) (`#znaki`) · 印 To print (`#druk`). On the home page 玩一玩 has no "Our characters" card
+  any more (its place is kept for a character-writing practice, a separate task); Listen and find → Characters opens
+  `/dialogues/game/#game`. Trening z AI: `/dialogues/` = the review list, `/dialogues/game/` = the characters.
 - Cards and pictures: see `../HeHeChinese/03-materialy/ksiazki/skrypty/slowa.py` (thing / action / part of a word / function word /
   idea). Word field 14 tells theme.js what a card shows instead of a plain picture; `PAGE.moreOptions` (lesson pages) and `set.more`
   (Panda run) are clear pictures from earlier lessons, used only as wrong answers when a lesson has few picture questions.
