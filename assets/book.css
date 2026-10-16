@@ -439,3 +439,5 @@ body.game-open{overflow:hidden}
 .dmhint p{display:none;margin:0}
 .dmhint[data-m="all"] .dmh-all,.dmhint[data-m="you"] .dmh-you,.dmhint[data-m="memo"] .dmh-memo{display:block}
 .dlg .dmhint{margin-top:-4px}
+/* roles (16 Oct, round 5): your bubble shows the characters only; pinyin + translation come back with the check */
+.dlg.turn .dl.mine .tr{visibility:hidden}

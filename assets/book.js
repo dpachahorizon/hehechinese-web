@@ -36,7 +36,7 @@
     if(D){
       var lines = D.querySelectorAll(".dl"), btns = D.querySelectorAll("[data-dlg]");
       var TX = {
-        you:  {en:"Your turn! Answer the panda", nl:"Jouw beurt! Antwoord de panda", pl:"Teraz Ty! Odpowiedz pandzie", ru:"Твоя очередь! Ответь панде"},
+        you:  {en:"Your turn! Read it aloud", nl:"Jouw beurt! Lees het hardop", pl:"Teraz Ty! Przeczytaj na głos", ru:"Твоя очередь! Прочитай вслух"},
         hint: {en:"💡 Hint", nl:"💡 Hint", pl:"💡 Podpowiedź", ru:"💡 Подсказка"},
         done: {en:"✓ Done", nl:"✓ Klaar", pl:"✓ Gotowe", ru:"✓ Готово"},
         me:   {en:"🗣 You:", nl:"🗣 Jij:", pl:"🗣 Ty:", ru:"🗣 Ты:"},
@@ -66,9 +66,8 @@
         var bub = ln.querySelector(".bub");
         D.classList.add("turn"); ln.classList.add("mine");
         var box = document.createElement("div"); box.className = "drec";
-        box.innerHTML = '<b>' + esc(t(TX.you)) + '</b><span class="dbar"><i></i></span><button type="button" class="dbtn dhint">' + esc(t(TX.hint)) + '</button><button type="button" class="dbtn ddone">' + esc(t(TX.done)) + '</button>';
+        box.innerHTML = '<b>' + esc(t(TX.you)) + '</b><span class="dbar"><i></i></span><button type="button" class="dbtn ddone">' + esc(t(TX.done)) + '</button>';
         box.addEventListener("click", function(ev){ ev.stopPropagation(); });
-        box.querySelector(".dhint").addEventListener("click", function(){ ln.classList.add("hint"); });
         bub.appendChild(box);
         var end = function(url){ ln.classList.remove("hint"); if(box.parentNode) box.parentNode.removeChild(box); D.classList.remove("turn"); ln.classList.remove("mine"); cb(url); };
         getMic(function(s){
@@ -85,14 +84,19 @@
           rec.start(); setTimeout(halt, secs * 1000);
         });
       };
-      var go = function(you){
+      var avs = D.querySelectorAll(".dav");
+      var swap = function(on){                          // "I ask": the child takes the panda's place (pictures swap)
+        for(var k=0;k<avs.length;k++){ var a = avs[k], o = a.getAttribute("data-src") || a.getAttribute("src");
+          a.setAttribute("data-src", o); a.setAttribute("src", on ? (o.indexOf("panda") > -1 ? o.replace("panda", "girl") : o.replace("girl", "panda")) : o); }
+      };
+      var go = function(you, side){
         var me = run; 
         var i = 0;
         var next = function(){
           if(me !== run) return;
-          if(i >= lines.length){ stop(); return; }
+          if(i >= lines.length){ stop(); swap(false); return; }
           var ln = lines[i++], bub = ln.querySelector(".bub");
-          if(you && ln.classList.contains("r")){
+          if(you && ln.classList.contains(side)){
             record(ln, me, function(url){
               if(me !== run) return;
               var model = function(){ tag(ln, t(TX.model)); one(bub, function(){ tag(ln, ""); setTimeout(next, 600); }); };
@@ -105,11 +109,11 @@
       var hint = D.querySelector(".dmhint");
       for(var b=0;b<btns.length;b++) btns[b].addEventListener("click", function(){
         var m = this.getAttribute("data-dlg"), was = this.getAttribute("aria-pressed") === "true";
-        stop(); if(hint) hint.setAttribute("data-m", m);
+        stop(); swap(false); if(hint) hint.setAttribute("data-m", m);
         if(was) return;                                   // a second tap on the running mode stops it
         this.setAttribute("aria-pressed", "true");
-        D.classList.toggle("memo", m === "memo");
-        go(m !== "all");
+        swap(m === "ask");
+        go(m !== "all", m === "ask" ? "l" : "r");
       });
     }
   } catch(e){}
