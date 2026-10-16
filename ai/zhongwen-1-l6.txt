@@ -11,7 +11,7 @@ Source: hehechinese.com. Simplified characters, pinyin with tone marks; 一 and 
 - 西 xī (west)
 - 生 shēng (life · to be born)
 - 吃饭 chī fàn (to eat (a meal))
-- 菜 cài (vegetables)
+- 菜 cài (vegetables · a dish (of food))
 - 咖啡 kā fēi (coffee)
 - 橙汁 chéng zhī (orange juice)
 - 香肠 xiāng cháng (sausage)

@@ -287,7 +287,7 @@ body.game-open{overflow:hidden}
   radial-gradient(circle at 30% 30%, #49C34D 0 34%, transparent 36%) 0 0/.62em .62em,
   radial-gradient(circle at 70% 75%, #1C8A2B 0 30%, transparent 32%) .31em .2em/.62em .62em, #2FA63A}
 .cv-youer .cv-panel{left:.5em;top:.5em;right:.5em;bottom:.5em;border-radius:.2em;background:var(--vol,#FFC928)}
-.cv-y1{--vol:#FFC928}.cv-y2{--vol:#F58BE2}.cv-y3{--vol:#A5EC4E}
+.cv-y1{--vol:#FFC928}.cv-y2{--vol:#F58BE2}.cv-y3{--vol:#A5EC4E}.cv-y4{--vol:#88C4F0}
 .cv-youer .cv-num{left:50%;top:1em;width:1.7em;height:1.05em;margin-left:-.85em;border-radius:50%;background:#FFEE4D;box-shadow:0 0 0 .07em #16324F;
   font:700 .95em/1.1 Georgia,"Times New Roman",serif;color:#16324F}
 .cv-youer .cv-num b{font-size:1em;line-height:1.1}
