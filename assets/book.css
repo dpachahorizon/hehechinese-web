@@ -408,3 +408,14 @@ body.game-open{overflow:hidden}
 /* spacing (16 Oct): a bit more air under the buttons, less under the last bubble (its translation already adds some) */
 .dlg{gap:12px;margin-bottom:-12px}
 .dctl{margin-bottom:6px}
+/* your turn: record, then "You:" + "Model:" (16 Oct) */
+.dlg.turn .dl.mine .bub::after{content:none}
+.dlg.turn .dl.mine .bub{animation:none;border-color:#2E7D32}
+.drec{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:inherit;border-radius:inherit;padding:8px;cursor:default}
+.drec b{font-size:.95rem}
+.dbar{display:block;width:70%;height:6px;background:#DCEBDC;border-radius:3px;overflow:hidden}
+.dbar i{display:block;height:100%;width:100%;background:#2E7D32;transform-origin:left;transform:scaleX(1)}
+.drec.go .dbar i{animation:dshrink linear forwards}
+@keyframes dshrink{to{transform:scaleX(0)}}
+.drec .ddone{padding:4px 12px;font-size:.85rem}
+.dtag{font-size:.8rem;font-weight:700;color:#2E7D32;margin:0 8px 3px}

@@ -27,19 +27,61 @@
     for(var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ say(this.getAttribute("data-k"), this); });
   } catch(e){}
 
-  /* ---------- 说一说 as a conversation: "whole conversation" plays every line in turn; "your turn" plays the
-     panda's lines and leaves the child's bubble empty for a few seconds, then plays it as the check ---------- */
+  /* ---------- 说一说 as a conversation (16 Oct 2026)
+     "whole conversation": every line in turn.
+     "your turn": the panda says its line, then the child's bubble records the child (microphone, max 6 s, "Done" stops it),
+     then plays back first the child ("You:"), then the model clip ("Model:"). No microphone: 3 s pause, then the model. ---------- */
   try {
-    var D = document.querySelector(".dlg"), run = 0;
+    var D = document.querySelector(".dlg"), run = 0, stream = null;
     if(D){
       var lines = D.querySelectorAll(".dl"), btns = D.querySelectorAll(".dbtn");
-      var one = function(el, cb){
-        var key = el.getAttribute("data-k"), a = new Audio("/" + key + ".m4a?v=1"), done = false;
-        var fin = function(){ if(done) return; done = true; el.classList.remove("playing"); cb(); };
-        el.classList.add("playing"); a.onended = fin; a.onerror = function(){ setTimeout(fin, 600); };
+      var TX = {
+        you:  {en:"Your turn! Answer the panda", nl:"Jouw beurt! Antwoord de panda", pl:"Teraz Ty! Odpowiedz pandzie", ru:"Твоя очередь! Ответь панде"},
+        done: {en:"✓ Done", nl:"✓ Klaar", pl:"✓ Gotowe", ru:"✓ Готово"},
+        me:   {en:"🗣 You:", nl:"🗣 Jij:", pl:"🗣 Ty:", ru:"🗣 Ты:"},
+        model:{en:"🔊 Model:", nl:"🔊 Voorbeeld:", pl:"🔊 Wzór:", ru:"🔊 Образец:"}
+      };
+      var playUrl = function(url, el, cb){
+        var a = new Audio(url), done = false;
+        var fin = function(){ if(done) return; done = true; if(el) el.classList.remove("playing"); cb(); };
+        if(el) el.classList.add("playing"); a.onended = fin; a.onerror = function(){ setTimeout(fin, 600); };
         var pr = a.play(); if(pr && pr.catch) pr.catch(function(){ setTimeout(fin, 600); });
       };
-      var stop = function(){ run++; D.classList.remove("turn"); for(var j=0;j<lines.length;j++) lines[j].classList.remove("mine"); for(var b=0;b<btns.length;b++) btns[b].disabled = false; };
+      var one = function(el, cb){ playUrl("/" + el.getAttribute("data-k") + ".m4a?v=1", el, cb); };
+      var tag = function(ln, txt){ var c = ln.querySelector(".dtag"); if(!c){ c = document.createElement("span"); c.className = "dtag"; ln.querySelector(".dcol").insertBefore(c, ln.querySelector(".bub")); } c.textContent = txt || ""; c.hidden = !txt; };
+      var stop = function(){
+        run++; D.classList.remove("turn");
+        for(var j=0;j<lines.length;j++){ lines[j].classList.remove("mine"); tag(lines[j], ""); var o = lines[j].querySelector(".drec"); if(o) o.parentNode.removeChild(o); }
+        for(var b=0;b<btns.length;b++) btns[b].disabled = false;
+      };
+      var getMic = function(cb){
+        if(stream){ cb(stream); return; }
+        try {
+          if(!navigator.mediaDevices || !window.MediaRecorder){ cb(null); return; }
+          navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){ stream = s; cb(s); }, function(){ cb(null); });
+        } catch(e){ cb(null); }
+      };
+      var record = function(ln, me, cb){            // cb(blobUrl or null)
+        var bub = ln.querySelector(".bub");
+        D.classList.add("turn"); ln.classList.add("mine");
+        var box = document.createElement("div"); box.className = "drec";
+        box.innerHTML = '<b>' + esc(t(TX.you)) + '</b><span class="dbar"><i></i></span><button type="button" class="dbtn ddone">' + esc(t(TX.done)) + '</button>';
+        bub.appendChild(box);
+        var end = function(url){ if(box.parentNode) box.parentNode.removeChild(box); D.classList.remove("turn"); ln.classList.remove("mine"); cb(url); };
+        getMic(function(s){
+          if(me !== run) return;
+          var bar = box.querySelector(".dbar i"), secs = s ? 6 : 3;
+          bar.style.animationDuration = secs + "s"; box.classList.add("go");
+          if(!s){ box.querySelector(".ddone").hidden = true; setTimeout(function(){ if(me === run) end(null); }, secs * 1000); return; }
+          var rec, chunks = [];
+          try { rec = new MediaRecorder(s); } catch(e){ setTimeout(function(){ if(me === run) end(null); }, 3000); return; }
+          rec.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
+          rec.onstop = function(){ if(me !== run) return; end(chunks.length ? URL.createObjectURL(new Blob(chunks, {type: rec.mimeType || "audio/webm"})) : null); };
+          var halt = function(){ try { if(rec.state === "recording") rec.stop(); } catch(e){} };
+          box.querySelector(".ddone").addEventListener("click", function(ev){ ev.stopPropagation(); halt(); });
+          rec.start(); setTimeout(halt, secs * 1000);
+        });
+      };
       var go = function(you){
         stop(); var me = run; for(var b=0;b<btns.length;b++) btns[b].disabled = true;
         var i = 0;
@@ -48,10 +90,12 @@
           if(i >= lines.length){ stop(); return; }
           var ln = lines[i++], bub = ln.querySelector(".bub");
           if(you && ln.classList.contains("r")){
-            D.classList.add("turn"); ln.classList.add("mine");
-            setTimeout(function(){ if(me !== run) return; D.classList.remove("turn"); ln.classList.remove("mine");
-              one(bub, function(){ setTimeout(next, 500); }); }, 4500);
-          } else one(bub, function(){ setTimeout(next, 500); });
+            record(ln, me, function(url){
+              if(me !== run) return;
+              var model = function(){ tag(ln, t(TX.model)); one(bub, function(){ tag(ln, ""); setTimeout(next, 600); }); };
+              if(url){ tag(ln, t(TX.me)); playUrl(url, bub, function(){ setTimeout(model, 300); }); } else model();
+            });
+          } else one(bub, function(){ setTimeout(next, 400); });
         };
         next();
       };
