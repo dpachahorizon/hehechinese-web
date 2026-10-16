@@ -475,10 +475,10 @@
                  "cat-face", "rabbit-face", "fox", "dog-face", "tiger-face", "koala"];
   function meUrl(id){ return "/img/e/me/" + id + (id.indexOf("kid-") === 0 ? ".webp" : ".svg"); }
   var ME_CSS = ".hh-me{width:34px;height:34px;margin-right:8px;vertical-align:middle}" +
-    ".hh-megrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0 4px}" +
-    ".hh-megrid button{appearance:none;border:2px solid transparent;background:none;border-radius:12px;padding:4px;cursor:pointer;display:flex;justify-content:center}" +
+    ".hh-megrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;margin:10px 0 4px}" +
+    ".hh-megrid button{appearance:none;border:2px solid transparent;background:none;border-radius:12px;padding:3px;cursor:pointer;display:flex;justify-content:center}" +
     ".hh-megrid button:hover{background:#EEF4F9}.hh-megrid button[aria-pressed=true]{border-color:#1E8E52;background:#EFF9F2}" +
-    ".hh-megrid img{width:40px;height:40px;border-radius:50%}.hh-me{border-radius:50%}";
+    ".hh-megrid img{width:36px;height:36px;border-radius:50%}.hh-me{border-radius:50%}";
   function redraw(){
     try {
       var box = D.getElementById("hh-set"); if(!box) return;
