@@ -405,3 +405,6 @@ body.game-open{overflow:hidden}
 .rg{display:inline-flex;align-items:flex-end;white-space:nowrap}
 .rb.pu{min-width:0}
 .rb.pu .rz{margin-left:-2px}
+/* spacing (16 Oct): a bit more air under the buttons, less under the last bubble (its translation already adds some) */
+.dlg{gap:12px;margin-bottom:-12px}
+.dctl{margin-bottom:6px}
