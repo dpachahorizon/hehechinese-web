@@ -1,0 +1,4 @@
+ai-tablet-1 gemini-3.1-flash-image 2K: ok
+ai-tablet-2 gemini-3.1-flash-image 2K: ok
+ai-tablet-3 gemini-3.1-flash-image 2K: ok
+ai-tablet-4 gemini-3.1-flash-image 2K: ok
