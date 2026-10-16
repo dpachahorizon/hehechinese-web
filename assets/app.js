@@ -480,7 +480,7 @@
     ".hh-megrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:10px 0 4px}" +
     ".hh-megrid button{appearance:none;border:2px solid transparent;background:none;border-radius:12px;padding:3px;cursor:pointer;display:flex;justify-content:center}" +
     ".hh-megrid button:hover{background:#EEF4F9}.hh-megrid button[aria-pressed=true]{border-color:#1E8E52;background:#EFF9F2}" +
-    ".hh-megrid img{width:32px;height:32px;border-radius:50%}.hh-me{border-radius:50%}";
+    ".hh-megrid img{width:32px;height:32px}";
   function redraw(){
     try {
       var box = D.getElementById("hh-set"); if(!box) return;
