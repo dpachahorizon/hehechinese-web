@@ -441,3 +441,15 @@ body.game-open{overflow:hidden}
 .dlg .dmhint{margin-top:-4px}
 /* roles (16 Oct, round 5): your bubble shows the characters only; pinyin + translation come back with the check */
 .dlg.turn .dl.mine .tr{visibility:hidden}
+/* centred conversation + big screens / classroom board (16 Oct, round 6) */
+.dl{margin-left:auto;margin-right:auto}
+.dmhint{text-align:center}
+@media (min-width:1600px){
+  .dl{max-width:900px}
+  .rz{font-size:3.2rem}
+  .rp{font-size:1.2rem}
+  .dav{width:60px;height:60px}
+  .dcol{max-width:calc(100% - 72px)}
+  .dcol .tr{font-size:1rem}
+  .dmodes button{font-size:1.05rem;padding:13px 8px}
+}
