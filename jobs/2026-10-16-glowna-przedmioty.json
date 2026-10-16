@@ -1,0 +1,12 @@
+{
+ "items": [
+  {
+   "id": "przedmioty",
+   "n": 4,
+   "aspect": "4:3",
+   "size": "2K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, warm friendly palette. Do not copy its children or layout. A sheet of six separate objects for a children's learning website: 1) two big overlapping speech bubbles, one white and one pale blue, both completely empty inside; 2) a pair of big round orange headphones; 3) a big yellow pencil lying diagonally on a sheet of white paper that has four thin horizontal guide lines, the paper otherwise empty; 4) a small stack of three white flash cards, slightly fanned, the top card completely blank; 5) a small green school blackboard on a wooden easel, the board completely blank, a piece of white chalk on its ledge; 6) a shiny retro microphone with colourful music notes floating around it. Arrange them in two rows of three, each object centred in its own area, every object clearly separated by wide empty space, nothing overlapping, nothing touching the picture edges, each object about the same size and big. No people, no animals, no hands. Pure plain white background everywhere, no ground shadows, no scenery. Original drawing. No text, no letters, no numbers, no Chinese characters, no logos."
+  }
+ ]
+}
