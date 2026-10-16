@@ -201,6 +201,9 @@ details.whole[open] > summary{margin-bottom:12px;background:var(--ink);border-co
 .gnav a{border:2px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;border-radius:999px;padding:6px 14px;font-weight:600;font-size:.92rem}
 .gnav a .cjk{font-family:var(--cjk);margin-right:.35em}
 .gnav a.play{background:#1E8E52;border-color:#1E8E52;color:#fff}
+/* /dialogues/ = Review (16 Oct 2026): jump links to its three parts — from class · characters (once /words/) · to print */
+.rsec{scroll-margin-top:72px}
+#znaki,#druk{margin-top:34px}
 .poster-block .when{display:inline-block;margin:0 0 4px;font-size:.85rem;font-weight:700;color:var(--ink-soft);background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:2px 12px}
 /* card pictures as SVG (Fluent Emoji): one big, several = a counting row */
 .pemo img{display:inline-block;width:64px;height:64px;vertical-align:middle;margin:1px}
