@@ -25,7 +25,9 @@
       "emoji": "🍎",
       "href": "food/",
       "status": "live",
-      "print": true
+      "print": true,
+      "key": "food",
+      "poster": "img/home/poster-food-1.webp"
     },
     {
       "title": {
@@ -51,7 +53,9 @@
       "emoji": "🥛",
       "href": "drinks/",
       "status": "live",
-      "print": true
+      "print": true,
+      "key": "drinks",
+      "poster": "img/home/poster-drinks-1.webp"
     },
     {
       "title": {
@@ -76,7 +80,9 @@
       "icon": "img/e/speech-balloon.svg",
       "emoji": "",
       "href": "dialogues/",
-      "status": "live"
+      "status": "live",
+      "hidden": true,
+      "_moved": "16.10.2026: a card in 玩一玩 (index.html → GAMES), not a topic"
     },
     {
       "title": {
@@ -101,7 +107,9 @@
       "href": "words/",
       "status": "live",
       "emoji": "字",
-      "zh": "学过的字"
+      "zh": "学过的字",
+      "hidden": true,
+      "_moved": "16.10.2026: a card in 玩一玩 (index.html → GAMES), not a topic"
     },
     {
       "title": {
@@ -126,7 +134,9 @@
       "href": "pinyin/",
       "status": "live",
       "emoji": "🔤",
-      "zh": "拼音"
+      "zh": "拼音",
+      "hidden": true,
+      "_moved": "16.10.2026: a card in 玩一玩 (index.html → GAMES), not a topic"
     },
     {
       "title": {
@@ -151,7 +161,61 @@
       "href": "countries/",
       "status": "live",
       "emoji": "🌍",
-      "zh": "国家"
+      "zh": "国家",
+      "key": "countries",
+      "poster": "img/home/poster-countries-1.webp"
+    },
+    {
+      "key": "numbers",
+      "title": {
+        "en": "Numbers",
+        "nl": "Getallen",
+        "pl": "Liczby",
+        "ru": "Числа"
+      },
+      "zh": "数字",
+      "status": "soon",
+      "poster": "img/home/poster-numbers-1.webp",
+      "_note": "placeholder poster until the page exists (Dave, 16.10.2026): set status live + href + chip when it is built"
+    },
+    {
+      "key": "animals",
+      "title": {
+        "en": "Animals",
+        "nl": "Dieren",
+        "pl": "Zwierzęta",
+        "ru": "Животные"
+      },
+      "zh": "动物",
+      "status": "soon",
+      "poster": "img/home/poster-animals-1.webp",
+      "_note": "placeholder poster until the page exists (Dave, 16.10.2026): set status live + href + chip when it is built"
+    },
+    {
+      "key": "family",
+      "title": {
+        "en": "Family",
+        "nl": "Familie",
+        "pl": "Rodzina",
+        "ru": "Семья"
+      },
+      "zh": "家人",
+      "status": "soon",
+      "poster": "img/home/poster-family-1.webp",
+      "_note": "placeholder poster until the page exists (Dave, 16.10.2026): set status live + href + chip when it is built"
+    },
+    {
+      "key": "body",
+      "title": {
+        "en": "Body",
+        "nl": "Lichaam",
+        "pl": "Ciało",
+        "ru": "Тело"
+      },
+      "zh": "身体",
+      "status": "soon",
+      "poster": "img/home/poster-body-1.webp",
+      "_note": "placeholder poster until the page exists (Dave, 16.10.2026): set status live + href + chip when it is built"
     },
     {
       "title": "Guess-along videos",
@@ -289,14 +353,19 @@
     }
   ],
   "games": {
-    "_note": "Heading and lead of 玩一玩 on the home page. The three game cards (Panda run, Listen and find, Pinyin) and the AI practice strip are drawn by index.html / assets/tutor.js.",
+    "_note": "Heading and lead of 玩一玩 on the home page. The cards (ways to practise: run, talk, listen, pinyin, characters, review, songs) are GAMES in index.html; the AI practice strip is assets/tutor.js.",
     "zh": "玩一玩",
-    "title": {"en": "Test yourself", "nl": "Test jezelf", "pl": "Sprawdź się", "ru": "Проверь себя"},
+    "title": {
+      "en": "Test yourself",
+      "nl": "Test jezelf",
+      "pl": "Sprawdź się",
+      "ru": "Проверь себя"
+    },
     "sub": {
-      "en": "Games with the words from this site. Tap and play.",
-      "nl": "Spelletjes met de woorden van deze site. Tik en speel.",
-      "pl": "Gry na słowach z tej strony. Dotknij i graj.",
-      "ru": "Игры со словами с этого сайта. Нажми и играй."
+      "en": "Pick how you want to practise: run, talk, listen, write or sing.",
+      "nl": "Kies hoe je wilt oefenen: rennen, praten, luisteren, schrijven of zingen.",
+      "pl": "Wybierz, jak chcesz ćwiczyć: biegać, mówić, słuchać, pisać albo śpiewać.",
+      "ru": "Выбери, как заниматься: бегать, говорить, слушать, писать или петь."
     }
   },
   "tagline": {
@@ -504,5 +573,6 @@
       }
     ]
   },
-  "_unused": "themes, news and print are not shown on the home page since 11 Oct 2026 (the week frame, 'New on the site' and the print section were removed); kept for reference."
+  "_unused": "themes, news and print are not shown on the home page since 11 Oct 2026 (the week frame, 'New on the site' and the print section were removed); kept for reference.",
+  "_topics": "items = 随时练 posters on the home page (subjects only). poster = full-bleed illustration 3:4 (img/home/, style of the hero picture, studio branch); the title is laid over it, no count or PDF chips (Dave, 16.10.2026). status soon = placeholder poster 'Soon'. updated = ISO date -> 'New' for 14 days. More than 6 visible topics: the home page rotates them daily (live first, the last opened one first) and adds 'More topics'."
 }
