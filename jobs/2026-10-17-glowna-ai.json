@@ -1,0 +1,12 @@
+{
+ "items": [
+  {
+   "id": "ai-tablet",
+   "n": 4,
+   "aspect": "1:1",
+   "size": "2K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, warm friendly palette. Do not copy its children or layout. One single object for a children's learning website: a friendly modern tablet computer standing upright, slightly tilted, with a rounded dark-navy frame; its screen shows a big colourful voice sound wave made of rounded vertical bars in green, orange, blue and red, on a pale screen; one small empty white speech bubble floats beside the top corner of the tablet. The object is centred and big, filling most of the picture, nothing touching the picture edges. No people, no animals, no hands, no robot, no face on the screen. Pure plain white background everywhere, no ground shadow, no scenery. Original drawing. No text, no letters, no numbers, no Chinese characters, no logos."
+  }
+ ]
+}
