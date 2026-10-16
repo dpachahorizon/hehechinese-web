@@ -453,3 +453,22 @@ body.game-open{overflow:hidden}
   .dcol .tr{font-size:1rem}
   .dmodes button{font-size:1.05rem;padding:13px 8px}
 }
+/* the hint of the role modes (Listen / I answer / I ask) — the old rule above only knew all/you/memo */
+.dmhint[data-m="ans"] .dmh-ans,.dmhint[data-m="ask"] .dmh-ask{display:block}
+/* /say/: conversations by situation, one after another (16 Oct 2026) */
+.sayset header h1{display:flex;align-items:center;gap:.35em;flex-wrap:wrap}
+.sayset .sayic{width:1.15em;height:1.15em}
+.saynav{max-width:1080px;margin:0 auto 18px;display:flex;flex-wrap:wrap;gap:8px}
+.saynav a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border:2px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem}
+.saynav a:hover{border-color:#9EBBD2}
+.saynav a[aria-current="page"]{border-color:#1E8E52;background:#EFF9F2}
+.dlgset{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.dlgset > .dmodes{width:100%;max-width:none;margin:0}
+.dlgnav{display:flex;align-items:center;justify-content:center;gap:16px}
+.dlgnav button{appearance:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font:inherit;font-size:1.6rem;line-height:1;font-weight:700;color:var(--ink);cursor:pointer}
+.dlgnav button:disabled{opacity:.35;cursor:default}
+.dcount{font-weight:700;color:var(--ink-soft);min-width:4.5em;text-align:center}
+.dsrc{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 10px;font-size:.88rem;font-weight:600;color:var(--ink-soft);text-decoration:none}
+.dsrc:hover{text-decoration:underline}
+.dsrc .cover{flex:none}
+.dlgi .dlg{margin-bottom:0}

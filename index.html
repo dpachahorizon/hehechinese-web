@@ -175,6 +175,10 @@
   .gsheet h3 .cjk{font-family:var(--cjk);color:var(--ink-soft);font-size:.9em;margin-left:.35em}
   .gsheet p{margin:0 0 12px;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
   .gsx{position:absolute;right:12px;top:12px;appearance:none;border:0;width:36px;height:36px;border-radius:50%;background:var(--sky);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+  .gart.say{background:#E3F0FA;gap:4px;padding:10px 4px}
+  .gart.say img{width:30%;max-width:64px;height:auto}
+  .gart.say img:nth-child(2){width:22%;max-width:44px;margin-bottom:34px}
+  .gsets.says{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));max-height:62vh;overflow:auto}
   .gsets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .gset{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;border:3px solid var(--line);border-radius:18px;padding:12px 6px 10px;background:#fff;text-decoration:none;color:var(--ink)}
   .gset:hover{border-color:#9EBBD2}
@@ -459,6 +463,7 @@
 </form>
 
 <script src="books/shelf.js?v=1"></script>
+<script src="say/sets.js?v=1"></script>
 <script>
 const CARDS = document.getElementById("cards");
 const BOOKS = window.HH_BOOKS || [];
@@ -687,6 +692,13 @@ const GAMES = [
          pl:"Słyszysz słowo – biegniesz do właściwego obrazka. Jedzenie, napoje, kraje, znaki, pinyin.",
          ru:"Слышишь слово — бежишь к нужной картинке. Еда, напитки, страны, иероглифы, пиньинь."},
    art:'<span class="gart run" aria-hidden="true"><img src="img/e/panda.svg" alt="" width="120" height="120" decoding="async"></span>'},
+  {id:"say", wide:true, zh:"说一说", age:5,
+   title:{en:"Say it", nl:"Zeg het", pl:"Powiedz to", ru:"Скажи"},
+   text:{en:"Short conversations from the books, one after another. Listen, answer the panda or ask it.",
+         nl:"Korte gesprekken uit de boeken, de een na de ander. Luister, antwoord de panda of stel zelf de vraag.",
+         pl:"Krótkie rozmowy z książek, jedna po drugiej. Słuchaj, odpowiadaj pandzie albo sam pytaj.",
+         ru:"Короткие диалоги из учебников, один за другим. Слушай, отвечай панде или спрашивай сам."},
+   art:'<span class="gart say" aria-hidden="true"><img src="img/e/panda.svg" alt="" width="54" height="54" decoding="async"><img src="img/e/speech-balloon.svg" alt="" width="44" height="44" decoding="async"><img src="img/e/girl.svg" alt="" width="54" height="54" decoding="async"></span>'},
   {id:"listen", zh:"听一听", age:4,
    title:{en:"Listen and find", nl:"Luister en zoek", pl:"Posłuchaj i znajdź", ru:"Послушай и найди"},
    text:{en:"Hear a word, tap the picture.", nl:"Hoor een woord, tik op het plaatje.", pl:"Usłysz słowo, dotknij obrazka.", ru:"Услышь слово, нажми на картинку."},
@@ -709,31 +721,40 @@ function renderGames(gm){
   setHead("h-games", gm.zh || "玩一玩", T(gm.title || {en:"Games", nl:"Spelletjes", pl:"Gry", ru:"Игры"}));
   const gn = document.getElementById("n-games");
   gn.textContent = gm.sub ? T(gm.sub) : ""; gn.hidden = !gm.sub;
-  const PLAY = T({en:"▶ Play", nl:"▶ Speel", pl:"▶ Graj", ru:"▶ Играть"});
+  const PLAY = T({en:"▶ Play", nl:"▶ Speel", pl:"▶ Graj", ru:"▶ Играть"}), TALK = T({en:"▶ Talk", nl:"▶ Praat", pl:"▶ Mów", ru:"▶ Говори"});
   let h = '<div class="ggrid">';
   GAMES.forEach(function(g){
     const inner = g.art + '<span class="gbody"><span class="gt">' + esc(T(g.title)) + '</span><span class="gz" lang="zh-Hans">' + esc(g.zh) + '</span>' +
-      '<span class="gd">' + esc(T(g.text)) + '</span><span class="gend"><span class="gage">' + esc(ageText(g.age)) + '</span><span class="gbtn">' + esc(PLAY) + '</span></span></span>';
+      '<span class="gd">' + esc(T(g.text)) + '</span><span class="gend"><span class="gage">' + esc(ageText(g.age)) + '</span><span class="gbtn">' + esc(g.id === "say" ? TALK : PLAY) + '</span></span></span>';
     h += g.href ? '<a class="gc' + (g.wide ? ' wide' : '') + '" href="' + g.href + '" data-game="' + g.id + '">' + inner + '</a>'
-                : '<button type="button" class="gc" data-game="' + g.id + '" data-sheet="1" aria-haspopup="dialog">' + inner + '</button>';
+                : '<button type="button" class="gc' + (g.wide ? ' wide' : '') + '" data-game="' + g.id + '" data-sheet="' + g.id + '" aria-haspopup="dialog">' + inner + '</button>';
   });
   const keep = box.querySelector(".aistrip");          // the AI strip of assets/tutor.js survives a redraw (language switch)
   box.innerHTML = h + '</div>';
   if(keep) box.appendChild(keep);
   box.hidden = false;
-  const sh = box.querySelector("[data-sheet]");
-  if(sh) sh.addEventListener("click", function(){ try { listenSheet(sh); } catch(e){} });
+  const shs = box.querySelectorAll("[data-sheet]");
+  for(let i = 0; i < shs.length; i++) shs[i].addEventListener("click", function(){ try { listenSheet(this, this.getAttribute("data-sheet")); } catch(e){} });
 }
-function listenSheet(opener){
+// "Say it": the situations come from say/sets.js (build-books.py); "All" is the last tile
+function saySets(){
+  return (window.HH_SAY || []).map(function(st){
+    return {id: st.id || "all", href: "say/" + (st.id ? st.id + "/" : ""), zh: st.zh, n: st.n,
+            name: {en: st.name[0], nl: st.name[1], pl: st.name[2], ru: st.name[3]}, icon: "img/e/" + st.icon + ".svg"};
+  });
+}
+function listenSheet(opener, kind){
   if(document.querySelector(".gsbg")) return;
-  let last = ""; try { last = localStorage.getItem("hh-listen-set") || ""; } catch(e){}
-  const g = GAMES[1], bg = document.createElement("div");
+  const say = kind === "say", KEY = say ? "hh-say-set" : "hh-listen-set", SETS = say ? saySets() : LISTEN_SETS;
+  let last = ""; try { last = localStorage.getItem(KEY) || ""; } catch(e){}
+  const g = GAMES.filter(function(x){ return x.id === (say ? "say" : "listen"); })[0], bg = document.createElement("div");
   bg.className = "gsbg";
   let h = '<div class="gsheet" role="dialog" aria-modal="true" aria-labelledby="gs-h"><button type="button" class="gsx" aria-label="' +
           esc(T({en:"Close", nl:"Sluiten", pl:"Zamknij", ru:"Закрыть"})) + '">✕</button><h3 id="gs-h">' + esc(T(g.title)) + '<span class="cjk" lang="zh-Hans">' + esc(g.zh) + '</span></h3><p>' +
-          esc(T({en:"Pick what to play with:", nl:"Kies waarmee je speelt:", pl:"Wybierz, czym gramy:", ru:"Выбери, с чем играем:"})) + '</p><div class="gsets">';
-  LISTEN_SETS.forEach(function(st){
-    const pv = st.pics ? st.pics.map(function(p){ return '<img src="' + p + '" alt="" width="32" height="32" decoding="async">'; }).join("")
+          esc(T(say ? {en:"What do you want to talk about?", nl:"Waarover wil je praten?", pl:"O czym chcesz porozmawiać?", ru:"О чём хочешь поговорить?"}
+                   : {en:"Pick what to play with:", nl:"Kies waarmee je speelt:", pl:"Wybierz, czym gramy:", ru:"Выбери, с чем играем:"})) + '</p><div class="gsets' + (say ? ' says' : '') + '">';
+  SETS.forEach(function(st){
+    const pv = st.icon ? '<img src="' + st.icon + '" alt="" width="34" height="34" decoding="async">' : st.pics ? st.pics.map(function(p){ return '<img src="' + p + '" alt="" width="32" height="32" decoding="async">'; }).join("")
                        : st.hz.map(function(c){ return '<span class="hz">' + esc(c) + '</span>'; }).join("");
     h += '<a class="gset" href="' + st.href + '" data-set="' + st.id + '"' + (st.id === last ? ' aria-current="true"' : '') + '><span class="pv" aria-hidden="true">' + pv + '</span>' +
          '<span class="zh" lang="zh-Hans">' + esc(st.zh) + '</span><span class="nm">' + esc(T(st.name)) + '</span></a>';
@@ -748,8 +769,8 @@ function listenSheet(opener){
   const tiles = bg.querySelectorAll(".gset");
   for(let i = 0; i < tiles.length; i++) tiles[i].addEventListener("click", function(){
     const id = this.getAttribute("data-set");
-    try { localStorage.setItem("hh-listen-set", id); } catch(e){}
-    track("game_pick", {game: "listen", set: id});
+    try { localStorage.setItem(KEY, id); } catch(e){}
+    track("game_pick", {game: say ? "say" : "listen", set: id});
   });
   try { (bg.querySelector('.gset[aria-current="true"]') || tiles[0]).focus(); } catch(e){}
 }
