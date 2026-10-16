@@ -146,12 +146,9 @@
     if(S){
       var items = S.querySelectorAll(".dlgi"), cs = [], cur = 0, mode = "", gen = 0;
       for(var q2=0;q2<items.length;q2++) cs.push(make(items[q2].querySelector(".dlg")));
-      var cnt = S.querySelector(".dcount b"), pv = S.querySelector(".dprev"), nx = S.querySelector(".dnext");
       var show = function(i){
         cs[cur].stop(); cur = i;
         for(var j=0;j<items.length;j++) items[j].hidden = j !== i;
-        if(cnt) cnt.textContent = i + 1;
-        pv.disabled = i === 0; nx.disabled = i === items.length - 1;
       };
       var start = function(){
         var me = ++gen;
@@ -166,8 +163,9 @@
         if(m){ start(); try { if(window.rybbit) rybbit.event("say_mode", {mode: m, page: location.pathname}); } catch(e){} }
       });
       var jump = function(i){ gen++; show(i); if(mode) start(); };
-      pv.addEventListener("click", function(){ if(cur > 0) jump(cur - 1); });
-      nx.addEventListener("click", function(){ if(cur < items.length - 1) jump(cur + 1); });
+      var pvs = S.querySelectorAll(".dprev"), nxs = S.querySelectorAll(".dnext");
+      for(var k=0;k<pvs.length;k++) pvs[k].addEventListener("click", function(){ if(cur > 0) jump(cur - 1); });
+      for(var k2=0;k2<nxs.length;k2++) nxs[k2].addEventListener("click", function(){ if(cur < items.length - 1) jump(cur + 1); });
       show(0);
     }
   } catch(e){}
