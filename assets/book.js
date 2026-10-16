@@ -391,7 +391,7 @@
      On the book page the picture sits inside the link of the lesson card: a tap on the picture plays, the rest of the card opens
      the lesson. "Listen, this is who lives here." */
   try {
-    var pics = document.querySelectorAll(".chap[data-snd]"), seq = null;
+    var pics = document.querySelectorAll(".chap[data-snd],.hsnd[data-snd]"), seq = null;   // .hsnd = ♪ Listen in the lesson header
     var playAll = function(list, i){
       if(i >= list.length) return;
       try { if(seq) seq.pause(); } catch(e){}
@@ -402,6 +402,18 @@
       ev.preventDefault(); ev.stopPropagation();
       playAll(this.getAttribute("data-snd").split(" "), 0);
       try { if(window.HH && HH.track) HH.track("chapter_sounds", {page: location.pathname}); } catch(e){}
+    });
+  } catch(e){}
+
+  /* ---------- lesson header and the row of other lessons (16 Oct 2026): the row shows this lesson; Rybbit hero_play, lesson_ep ---------- */
+  try {
+    var row = document.querySelector(".eprow"), cur = row && row.querySelector(".ep.cur");
+    if(row && cur && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, cur.offsetLeft - row.offsetLeft - cur.offsetWidth - 14);   // the lesson before stays in view
+    var hp = document.querySelector(".hplay");
+    if(hp) hp.addEventListener("click", function(){ try { if(window.HH && HH.track) HH.track("hero_play", {page: location.pathname}); } catch(e){} });
+    var eps = document.querySelectorAll(".eprow .ep:not(.cur)");
+    for(var ei = 0; ei < eps.length; ei++) eps[ei].addEventListener("click", function(){
+      try { if(window.HH && HH.track) HH.track("lesson_ep", {page: location.pathname, to: this.getAttribute("href")}); } catch(e){}
     });
   } catch(e){}
 

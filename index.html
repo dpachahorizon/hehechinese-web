@@ -22,7 +22,7 @@ try { if(/^#msg-/.test(location.hash || "")) location.replace("/news/" + locatio
 <script src="assets/lang.js?v=1"></script>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="assets/book.css?v=6">
-<link rel="stylesheet" href="assets/polka.css?v=1">
+<link rel="stylesheet" href="assets/polka.css?v=2">
 <style>
   :root{
     --sky:#E9F1F8;
@@ -342,6 +342,45 @@ try { if(/^#msg-/.test(location.hash || "")) location.replace("/news/" + locatio
   .print .next{margin:12px 0 0;font-size:.88rem;font-weight:600;color:var(--ink-soft)}
   .box[id],.theme,#games{scroll-margin-top:80px}
   @media (max-width:640px){ .box,.theme{padding:16px 16px 18px;border-radius:20px} .btile{min-height:0} }
+
+  /* ---------- three card types (17 Oct 2026, Dave: „róbmy jak proponujesz”) ----------
+     Every card that leads somewhere is one of three kinds; a new element takes one of them, never a fourth.
+     A · picture = WHAT (a lesson, a topic): full-bleed picture, one dark scrim at the foot, badges top left only, one white round
+         button bottom right, the progress bar on the bottom edge. Empty places ("Add a book", "More topics") keep the shape, plain light
+         fill, no dashed line.
+     B · colour = HOW (玩一玩): the colour card with one object; no category pill (the object says it), one line of text on a
+         computer and none on a phone; the age and the PDF chip stay.
+     C · panel = for grown-ups (白, thin line): 家长, 找课本, /news/. */
+  .tpnew{right:auto;left:10px}
+  .tp.more{border:0;background:#DCE8F2;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+  .tp.more:hover{background:#D2E2EF}
+  .pick{border:2px solid var(--line)}
+  .pick .lead{margin:0 0 18px}
+  .pk-nobook{margin:22px 0 0}
+  .pk-nobook .pk-sep{margin:0 .6em;color:#A9BDCF}
+  .pk-nobook .linkbtn{color:var(--ink)}
+  .gktags{margin-bottom:6px}
+  /* one line of text on a computer: the texts are written short (17 Oct 2026), nothing is cut off */
+  @media (max-width:760px){ .gk .gkd{display:none} .gk .gkbody{gap:2px} .gk .gksample{margin-top:8px} .gkage{margin-top:10px} }
+  /* the AI card (assets/tutor.js, only when a parent has turned AI on): with it, the last row is three cards — Review, Songs, AI */
+  .gk.ai{--c:#6A4CC2;--c2:#4A3391}          /* violet: the one card colour not taken yet; the tablet frame is navy */
+  @media (min-width:761px){
+    .ai-on .gk.last,.gk.ai{grid-column:span 2;flex-direction:column;min-height:236px;--cx:50%;--cy:28%;--cr:82px}
+    .ai-on .gk.last .gkart,.gk.ai .gkart{flex:none;height:136px;margin:-16px 0 0;align-items:flex-end}
+    .ai-on .gk.last .gkart img,.gk.ai .gkart img{height:150px;max-height:none}
+    .ai-on .gk.last .gkbody,.gk.ai .gkbody{justify-content:flex-start;padding:8px 16px 18px}
+  }
+  @media (max-width:760px){ .ai-on .gk.last.soon,.gk.ai{grid-column:span 1;flex-direction:column} .ai-on .gk.last.soon .gkart,.gk.ai .gkart{flex:none;height:100px;margin:-14px 0 0} .ai-on .gk.last.soon .gkart img,.gk.ai .gkart img{height:110px;max-height:none} .ai-on .gk.last.soon .gkbody,.gk.ai .gkbody{padding:6px 12px 16px} }
+  /* C · 家长: one row pattern in all three panels (icon · text · action), no yellow sub-cards */
+  .pmsgs{justify-content:flex-start;gap:0}
+  .pmsgs .pmsg{flex:none;max-height:none}
+  .pmsg{background:none;border:0;border-top:1px solid #E8EEF4;border-radius:0;padding:9px 0;min-height:34px;box-sizing:content-box}
+  .pmsg:first-child{border-top:0;padding-top:2px}
+  .pmsg:hover{transform:none;box-shadow:none;border-color:#E8EEF4}
+  .pmsg:hover .pt b{text-decoration:underline}
+  .pmsg .pe{width:28px;height:28px;border-radius:8px;background:#F3F7FB}
+  .pmsg .pe img{width:18px;height:18px}
+  .pmsg .pgo{color:var(--ink-soft)}
 </style>
 </head>
 <body>
@@ -373,7 +412,7 @@ try { if(/^#msg-/.test(location.hash || "")) location.replace("/news/" + locatio
        Card 2 "Write to us": three tiles that open the box "Report a problem or idea" (assets/lang.js) on the right kind.
        Card 3 "Privacy": four promises + a link to /privacy/. Icons are Fluent Emoji SVGs from img/e/ (no text emoji). -->
   <h2 class="sech" id="ustawienia"><span class="cjk" lang="zh-Hans">家长</span><span class="sn" data-en="For parents" data-nl="Voor ouders" data-pl="Dla rodziców" data-ru="Для родителей">For parents</span></h2>
-  <p class="secnote plead" data-html data-en="&lt;b&gt;Teachers and parents shape this site.&lt;/b&gt; A teacher&#x27;s note got the &lt;a href=&quot;food/#w-bo1cai4&quot;&gt;spinach&lt;/a&gt; picture replaced; a parent&#x27;s message made AI practice parent-only. Tell us what to fix – we read every message." data-nl="&lt;b&gt;Leerkrachten en ouders veranderen deze site.&lt;/b&gt; Na een opmerking van een juf vervingen we het plaatje van de &lt;a href=&quot;food/#w-bo1cai4&quot;&gt;spinazie&lt;/a&gt;; na een bericht van een ouder gaat Oefenen met AI alleen aan met toestemming van een volwassene. Schrijf wat beter kan – we lezen elk bericht." data-pl="&lt;b&gt;Tę stronę zmieniają nauczyciele i rodzice.&lt;/b&gt; Po uwadze nauczycielki wymieniliśmy obrazek &lt;a href=&quot;food/#w-bo1cai4&quot;&gt;szpinaku&lt;/a&gt;, a po wiadomości od rodzica Trening z AI włącza się tylko za zgodą dorosłego. Napisz, co poprawić – czytamy każdą wiadomość." data-ru="&lt;b&gt;Этот сайт меняют учителя и родители.&lt;/b&gt; После замечания учительницы мы заменили картинку &lt;a href=&quot;food/#w-bo1cai4&quot;&gt;шпината&lt;/a&gt;, а после сообщения от родителя тренировка с AI включается только с согласия взрослого. Напишите, что исправить, — мы читаем каждое сообщение."><b>Teachers and parents shape this site.</b> A teacher's note got the <a href="food/#w-bo1cai4">spinach</a> picture replaced; a parent's message made AI practice parent-only. Tell us what to fix – we read every message.</p>
+  <p class="secnote plead" data-en="Teachers and parents shape this site — tell us what to fix." data-nl="Leerkrachten en ouders veranderen deze site — laat weten wat beter kan." data-pl="Tę stronę zmieniają nauczyciele i rodzice — napisz, co poprawić." data-ru="Этот сайт меняют учителя и родители — напишите, что исправить.">Teachers and parents shape this site — tell us what to fix.</p>
   <div class="pcols">
     <section class="pbox" id="hh-app" aria-labelledby="p-h1">
       <h3 id="p-h1"><span class="pic s" aria-hidden="true"><img src="img/e/gear.svg" alt="" width="20" height="20" decoding="async"></span><span id="hh-dev" data-en="On this phone" data-nl="Op deze telefoon" data-pl="Na tym telefonie" data-ru="На этом телефоне">On this phone</span></h3>
@@ -419,7 +458,7 @@ try { if(/^#msg-/.test(location.hash || "")) location.replace("/news/" + locatio
 </form>
 
 <script src="books/shelf.js?v=2"></script>
-<script src="assets/polka.js?v=1"></script>
+<script src="assets/polka.js?v=2"></script>
 <script src="say/sets.js?v=1"></script>
 <script>
 const CARDS = document.getElementById("cards");
@@ -470,32 +509,33 @@ function renderPick(){
     setHead("h-books", "我的课本", T({en:"Your books", nl:"Jouw boeken", pl:"Twoje książki", ru:"Ваши учебники"}));
     pill.textContent = T({en:"All books", nl:"Alle boeken", pl:"Wszystkie książki", ru:"Все учебники"}) + " ›"; pill.hidden = false;
     box.className = "pk-home";
-    box.innerHTML = '<div id="pktiles"></div><p class="missing pk-miss">' + missing + '</p>';
+    box.innerHTML = '<div id="pktiles"></div>';         // "missing book" lives in 家长 → Write to us (17 Oct 2026)
     P.tiles(document.getElementById("pktiles"));
   } else {
     setHead("h-books", "找课本", T({en:"Which book is your child learning from?", nl:"Uit welk boek leert je kind?", pl:"Z której książki uczy się Twoje dziecko?", ru:"По какому учебнику занимается ребёнок?"}));
     pill.hidden = true;
     box.className = "box pick";
-    box.innerHTML = '<p class="lead">' + esc(T({en:"Add your child's books — they will show up here, with the last lesson on top. You can add several, e.g. for siblings.",
-                                               nl:"Voeg de boeken van je kind toe — ze verschijnen hier, met de laatste les bovenaan. Je kunt er meerdere toevoegen, bijv. voor broertjes en zusjes.",
-                                               pl:"Dodaj książki dziecka — pojawią się tu, z ostatnią lekcją na wierzchu. Możesz dodać kilka, np. dla rodzeństwa.",
-                                               ru:"Добавьте учебники ребёнка — они появятся здесь, с последним уроком наверху. Можно добавить несколько, например для братьев и сестёр."})) + '</p>' +
+    box.innerHTML = '<p class="lead">' + esc(T({en:"Add your child's books — their latest lesson will show up here.",
+                                               nl:"Voeg de boeken van je kind toe — hier verschijnt dan de laatste les.",
+                                               pl:"Dodaj książki dziecka — tu pojawi się jego ostatnia lekcja.",
+                                               ru:"Добавьте учебники ребёнка — здесь появится последний урок."})) + '</p>' +
       '<div id="pkhome" class="pk-home-shelf"></div>' +
       '<p class="pk-nobook">' + esc(T({en:"No book?", nl:"Geen boek?", pl:"Bez książki?", ru:"Нет учебника?"})) + ' <a href="#topics" data-book="none">' +
-        esc(T({en:"Start with topics and games", nl:"Begin met onderwerpen en spelletjes", pl:"Zacznij od tematów i gier", ru:"Начните с тем и игр"})) + ' ↓</a></p>' +
-      '<p class="missing">' + missing + '</p>';
+        esc(T({en:"Start with topics and games", nl:"Begin met onderwerpen en spelletjes", pl:"Zacznij od tematów i gier", ru:"Начните с тем и игр"})) + ' ↓</a>' +
+        '<span class="pk-sep" aria-hidden="true">·</span>' + missing + '</p>';
     P.shelf(document.getElementById("pkhome"), {size: "s", from: "home", onChange: renderPick});
     const nb = box.querySelector('[data-book="none"]');
     if(nb) nb.addEventListener("click", function(){ track("book_pick", {book: "none", from: "home"}); });
   }
   box.hidden = false;
   // "Your book is not here? Tell us which one" opens the shared box of assets/lang.js on "missing book"
-  document.getElementById("btell").addEventListener("click", function(){ try { if(window.HH && HH.feedback) HH.feedback("ksiazka", "home"); } catch(e){} });
+  const bt = document.getElementById("btell");
+  if(bt) bt.addEventListener("click", function(){ try { if(window.HH && HH.feedback) HH.feedback("ksiazka", "home"); } catch(e){} });
 }
 
 /* ---------- 新 · New on the site ---------- */
 // 玩一玩: ways to practise (16 Oct 2026). Each card is a link, or a button that opens a small sheet (which words / which situation /
-// cards or game). Heading and lead come from content.json → games; AI practice is the strip that assets/tutor.js adds under the cards.
+// cards or game). Heading and lead come from content.json → games; AI practice is a card that assets/tutor.js adds to the grid when a parent has turned it on.
 // art = one object that is that way of learning (img/home/obj-*, cut out of one generated sheet, real Chinese written on it by
 // HeHeChinese/05-serwis-www/strona-glowna/cut-objects.py); the panda only on Panda run, the one game where she is the hero.
 const ICON = {
@@ -517,7 +557,7 @@ const GAMES = [
   {id:"say", wide:true, zh:"说一说", age:5, c:"#2C6FD1", c2:"#1F4F99", art:"img/home/obj-say-1.webp", sheet:true,
    tag:{en:"Speaking", nl:"Spreken", pl:"Mówienie", ru:"Говорим"},
    title:{en:"Say it", nl:"Zeg het", pl:"Powiedz to", ru:"Скажи"},
-   text:{en:"Talk with the panda: listen, answer, ask.", nl:"Praat met de panda: luister, antwoord, vraag.", pl:"Rozmawiaj z pandą: słuchaj, odpowiadaj, pytaj.", ru:"Поговори с пандой: слушай, отвечай, спрашивай."}},
+   text:{en:"Talk with the panda.", nl:"Praat met de panda.", pl:"Rozmawiaj z pandą.", ru:"Поговори с пандой."}},
   {id:"listen", w3:true, zh:"听一听", age:4, c:"#11807A", c2:"#0B5B56", art:"img/home/obj-listen-1.webp", sheet:true,
    tag:{en:"Listening", nl:"Luisteren", pl:"Słuchanie", ru:"Слушаем"},
    title:{en:"Listen and find", nl:"Luister en zoek", pl:"Posłuchaj i znajdź", ru:"Послушай и найди"},
@@ -528,11 +568,11 @@ const GAMES = [
    title:{en:"Pinyin", nl:"Pinyin", pl:"Pinyin", ru:"Пиньинь"},
    text:{en:"Sounds, tones and writing letters.", nl:"Klanken, tonen en letters schrijven.", pl:"Dźwięki, tony i pisanie literek.", ru:"Звуки, тоны и письмо букв."}},
   // 16 Oct 2026: "Our characters" is part of Review now (/dialogues/#znaki) — one card; the word list PDF is at its foot
-  {id:"review", wide:true, href:"dialogues/", zh:"复习", age:4, c:"#D9711A", c2:"#9E4F0E", art:"img/home/obj-review-1.webp", print:true,
+  {id:"review", wide:true, last:true, href:"dialogues/", zh:"复习", age:4, c:"#D9711A", c2:"#9E4F0E", art:"img/home/obj-review-1.webp", print:true,
    tag:{en:"From class", nl:"Uit de klas", pl:"Z klasy", ru:"С урока"},
    title:{en:"Review", nl:"Herhaling", pl:"Powtórka", ru:"Повторение"},
-   text:{en:"The teacher's posters, conversations and every character from class, with sound.", nl:"De posters van de juf, gesprekjes en alle karakters uit de les, met geluid.", pl:"Plakaty nauczycielki, rozmowy i wszystkie znaki z lekcji, z dźwiękiem.", ru:"Плакаты учительницы, диалоги и все иероглифы с уроков, со звуком."}},
-  {id:"songs", wide:true, soon:true, zh:"唱一唱", age:4, c:"#C9427C", c2:"#922D59", art:"img/home/obj-songs-1.webp",
+   text:{en:"Posters, talks and characters from class.", nl:"Posters, gesprekjes en karakters uit de klas.", pl:"Plakaty, rozmowy i znaki z klasy.", ru:"Плакаты, диалоги и иероглифы с уроков."}},
+  {id:"songs", wide:true, last:true, soon:true, zh:"唱一唱", age:4, c:"#C9427C", c2:"#922D59", art:"img/home/obj-songs-1.webp",
    tag:{en:"Singing", nl:"Zingen", pl:"Śpiewanie", ru:"Поём"},
    title:{en:"Songs", nl:"Liedjes", pl:"Piosenki", ru:"Песни"},
    text:{en:"Songs made of the words from the lessons.", nl:"Liedjes met de woorden uit de lessen.", pl:"Piosenki ze słów z lekcji.", ru:"Песни из слов с уроков."}}
@@ -556,25 +596,23 @@ function renderGames(gm){
   const gn = document.getElementById("n-games");
   gn.textContent = gm.sub ? T(gm.sub) : ""; gn.hidden = !gm.sub;
   const GO = '<span class="gkgo" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span>';
-  let h = '<div class="gb ggrid">';          // .ggrid: assets/tutor.js puts the AI strip after it
+  let h = '<div class="gb ggrid">';          // .ggrid: assets/tutor.js adds the AI card to it
   GAMES.forEach(function(g, i){
     const inner = '<span class="gkart" aria-hidden="true"><img src="' + g.art + '" alt="" width="400" height="400" decoding="async"' + (i > 1 ? ' loading="lazy"' : '') + '></span>' +
-      '<span class="gkbody">' + (g.print ? '<span class="gktags">' : '') + '<span class="gktag">' + ico(g.id) + esc(T(g.tag)) + '</span>' +
-      (g.print ? '<span class="gkpdf" title="' + esc(T({en:"A4 to print", nl:"A4 om te printen", pl:"A4 do druku", ru:"A4 для печати"})) + '">' + PRINTER + 'PDF</span></span>' : '') +
+      '<span class="gkbody">' +
+      (g.print ? '<span class="gktags"><span class="gkpdf" title="' + esc(T({en:"A4 to print", nl:"A4 om te printen", pl:"A4 do druku", ru:"A4 для печати"})) + '">' + PRINTER + 'PDF</span></span>' : '') +
       '<span class="gkt">' + esc(T(g.title)) + '</span>' +
       '<span class="gkzh" lang="zh-Hans">' + esc(g.zh) + '</span><span class="gkd">' + esc(T(g.text)) + '</span>' +
       (g.sample ? '<span class="gksample' + (g.sampleHz ? ' hz' : '') + '" aria-hidden="true">' + g.sample + '</span>' : '') +
       '<span class="gkage">' + esc(ageText(g.age)) + '</span></span>' +
       (g.soon ? '<span class="gksoon">' + esc(T({en:"Soon", nl:"Binnenkort", pl:"Wkrótce", ru:"Скоро"})) + '</span>' : GO.replace('class="gkgo"', 'class="gkgo" style="color:' + g.c + '"'));
-    const cls = 'gk' + (g.wide ? ' wide' : '') + (g.soon ? ' soon' : '') + (g.w3 ? ' w3' : '');
+    const cls = 'gk' + (g.wide ? ' wide' : '') + (g.soon ? ' soon' : '') + (g.w3 ? ' w3' : '') + (g.last ? ' last' : '');
     const st = ' style="--c:' + g.c + ';--c2:' + g.c2 + '"';
     h += g.soon ? '<div class="' + cls + '"' + st + ' aria-disabled="true">' + inner + '</div>'
        : g.href ? '<a class="' + cls + '"' + st + ' href="' + g.href + '" data-game="' + g.id + '">' + inner + '</a>'
                 : '<button type="button" class="' + cls + '"' + st + ' data-game="' + g.id + '" data-sheet="' + g.id + '" aria-haspopup="dialog">' + inner + '</button>';
   });
-  const keep = box.querySelector(".aistrip");          // the AI strip of assets/tutor.js survives a redraw (language switch)
-  box.innerHTML = h + '</div>';
-  if(keep) box.appendChild(keep);
+  box.innerHTML = h + '</div>';                          // the AI card (assets/tutor.js) comes back by itself (MutationObserver)
   box.hidden = false;
   const shs = box.querySelectorAll("[data-sheet]");
   for(let i = 0; i < shs.length; i++) shs[i].addEventListener("click", function(){ try { listenSheet(this, this.getAttribute("data-sheet")); } catch(e){} });
