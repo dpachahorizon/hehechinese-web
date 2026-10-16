@@ -540,6 +540,12 @@ in content.json are unused). `#theme` is kept as an empty anchor for old links a
   (`REVIEW_ORDER`, `REVIEW_THEME` in build-theme-pages.py; posters.js draws the theme as a `.sech` heading).
 - Print sheets live only on the topic pages: section 打印 at the bottom of `/food/` and `/drinks/` (`PRINTS` in
   build-theme-pages.py copies PDFs and thumbnails to `/print/`; Rybbit `print_pdf`). Topic pages load `assets/book.css` too.
+- (16 Oct 2026) **All words from class** (`/print/hehechinese-all-words.pdf`): one word list — the characters of `/words/`
+  by group + the words of `/dialogues/` by poster, oldest first, then the phrases — first (and only) sheet of 打印 on
+  `/dialogues/` and `/words/` (`WORDLIST` in `PRINTS`; `build-words-page.py` calls `btp.print_section("words")`). The
+  "Our characters" card of 玩一玩 has `print:true` in `GAMES` (index.html) → a small "PDF" chip beside its label.
+  After a new lesson: `HEHE_WEB=<worktree> python3 HeHeChinese/03-materialy/eten-drinken/wydruki/skrypty/build_wordlist.py`
+  (PDF + thumbnail, then rebuilds /food/, /drinks/, /dialogues/ and /words/).
 - Cards and pictures: see `../HeHeChinese/03-materialy/ksiazki/skrypty/slowa.py` (thing / action / part of a word / function word /
   idea). Word field 14 tells theme.js what a card shows instead of a plain picture; `PAGE.moreOptions` (lesson pages) and `set.more`
   (Panda run) are clear pictures from earlier lessons, used only as wrong answers when a lesson has few picture questions.

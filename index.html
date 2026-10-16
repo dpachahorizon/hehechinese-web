@@ -202,6 +202,10 @@
   .gktag{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:rgba(255,255,255,.22);
     font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px 3px;margin-bottom:4px}
   .gktag svg{flex:none}
+  /* print:true = this page has an A4 PDF at its foot (打印): a small white chip beside the label (16 Oct 2026, word list on /words/) */
+  .gktags{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+  .gktags .gktag{margin-bottom:0}
+  .gkpdf{display:inline-flex;align-items:center;gap:4px;border-radius:999px;background:#fff;color:var(--c2);font-size:.72rem;font-weight:800;padding:4px 9px 3px;line-height:1.15}
   .gkt{font-size:1.32rem;font-weight:800;line-height:1.1}
   .gkzh{font-family:var(--cjk);font-weight:700;font-size:1rem;opacity:.85}
   .gkd{font-size:.93rem;font-weight:600;line-height:1.35;margin-top:4px;opacity:.95}
@@ -775,6 +779,7 @@ const ICON = {
   review:'<path d="M4 5h16v11H4zM8 20h8M12 16v4"/>',
   songs:'<path d="M9 18V6l10-2v12M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM19 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z"/>'
 };
+const PRINTER = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>';
 function ico(k){ return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[k] + '</svg>'; }
 const GAMES = [
   {id:"run", wide:true, href:"play/", zh:"熊猫快跑", age:4, c:"#1E8E52", c2:"#146B3C", art:"img/home/panda-run-1.webp",
@@ -794,7 +799,7 @@ const GAMES = [
    tag:{en:"Letters & tones", nl:"Letters en tonen", pl:"Litery i tony", ru:"Буквы и тоны"},
    title:{en:"Pinyin", nl:"Pinyin", pl:"Pinyin", ru:"Пиньинь"},
    text:{en:"Sounds, tones and writing letters.", nl:"Klanken, tonen en letters schrijven.", pl:"Dźwięki, tony i pisanie literek.", ru:"Звуки, тоны и письмо букв."}},
-  {id:"words", href:"words/", zh:"学过的字", age:5, c:"#7A4CC9", c2:"#56339A", art:"img/home/obj-words-1.webp",
+  {id:"words", href:"words/", zh:"学过的字", age:5, c:"#7A4CC9", c2:"#56339A", art:"img/home/obj-words-1.webp", print:true,
    tag:{en:"Characters", nl:"Karakters", pl:"Znaki", ru:"Иероглифы"},
    title:{en:"Our characters", nl:"Onze karakters", pl:"Nasze znaki", ru:"Наши иероглифы"},
    text:{en:"Every character from class: cards, sound, a game.", nl:"Alle karakters uit de les: kaarten, geluid, een spel.", pl:"Wszystkie znaki z lekcji: karty, dźwięk, gra.", ru:"Все иероглифы с уроков: карточки, звук, игра."}},
@@ -829,7 +834,9 @@ function renderGames(gm){
   let h = '<div class="gb ggrid">';          // .ggrid: assets/tutor.js puts the AI strip after it
   GAMES.forEach(function(g, i){
     const inner = '<span class="gkart" aria-hidden="true"><img src="' + g.art + '" alt="" width="400" height="400" decoding="async"' + (i > 1 ? ' loading="lazy"' : '') + '></span>' +
-      '<span class="gkbody"><span class="gktag">' + ico(g.id) + esc(T(g.tag)) + '</span><span class="gkt">' + esc(T(g.title)) + '</span>' +
+      '<span class="gkbody">' + (g.print ? '<span class="gktags">' : '') + '<span class="gktag">' + ico(g.id) + esc(T(g.tag)) + '</span>' +
+      (g.print ? '<span class="gkpdf" title="' + esc(T({en:"A4 to print", nl:"A4 om te printen", pl:"A4 do druku", ru:"A4 для печати"})) + '">' + PRINTER + 'PDF</span></span>' : '') +
+      '<span class="gkt">' + esc(T(g.title)) + '</span>' +
       '<span class="gkzh" lang="zh-Hans">' + esc(g.zh) + '</span><span class="gkd">' + esc(T(g.text)) + '</span>' +
       (g.sample ? '<span class="gksample' + (g.sampleHz ? ' hz' : '') + '" aria-hidden="true">' + g.sample + '</span>' : '') +
       '<span class="gkage">' + esc(ageText(g.age)) + '</span></span>' +
