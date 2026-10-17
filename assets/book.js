@@ -44,8 +44,9 @@
       me:   {en:"🗣 You:", nl:"🗣 Jij:", pl:"🗣 Ty:", ru:"🗣 Ты:"},
       model:{en:"🔊 Model:", nl:"🔊 Voorbeeld:", pl:"🔊 Wzór:", ru:"🔊 Образец:"}
     };
+    var curA = null;                                 // the clip playing now: stop() silences it (a new mode never talks over the old one)
     var playUrl = function(url, el, cb){
-      var a = new Audio(url), done = false;
+      var a = new Audio(url), done = false; curA = a;
       var fin = function(){ if(done) return; done = true; if(el) el.classList.remove("playing"); cb(); };
       if(el) el.classList.add("playing"); a.onended = fin; a.onerror = function(){ setTimeout(fin, 600); };
       var pr = a.play(); if(pr && pr.catch) pr.catch(function(){ setTimeout(fin, 600); });
@@ -54,6 +55,8 @@
     var tag = function(ln, txt){ var c = ln.querySelector(".dtag"); if(!c){ c = document.createElement("span"); c.className = "dtag"; ln.querySelector(".dcol").insertBefore(c, ln.querySelector(".bub")); } c.textContent = txt || ""; c.hidden = !txt; };
     var stop = function(){
       run++; D.classList.remove("turn");
+      try { if(curA){ curA.onended = null; curA.onerror = null; curA.pause(); curA = null; } } catch(e){}
+      var pl = D.querySelectorAll(".playing"); for(var pi=0;pi<pl.length;pi++) pl[pi].classList.remove("playing");
       for(var j=0;j<lines.length;j++){ lines[j].classList.remove("mine"); lines[j].classList.remove("hint"); tag(lines[j], ""); var o = lines[j].querySelector(".drec"); if(o) o.parentNode.removeChild(o); }
       for(var b=0;b<btns.length;b++) btns[b].setAttribute("aria-pressed", "false");
     };
@@ -105,7 +108,7 @@
         if(you && ln.classList.contains(side)){
           record(ln, me, function(url){
             if(me !== run) return;
-            var model = function(){ tag(ln, t(TX.model)); one(bub, function(){ tag(ln, ""); setTimeout(next, 600); }); };
+            var model = function(){ if(me !== run) return; tag(ln, t(TX.model)); one(bub, function(){ tag(ln, ""); setTimeout(next, 600); }); };
             if(url){ tag(ln, t(TX.me)); playUrl(url, bub, function(){ setTimeout(model, 300); }); } else model();
           });
         } else one(bub, function(){ setTimeout(next, 400); });
@@ -125,12 +128,12 @@
         }
       };
   }
-  function bar(btns, hint, onPick){
+  function bar(btns, hint, onPick, idle){
     var reset = function(){ for(var b=0;b<btns.length;b++) btns[b].setAttribute("aria-pressed", "false"); };
     for(var b=0;b<btns.length;b++) btns[b].addEventListener("click", function(){
       var m = this.getAttribute("data-dlg"), was = this.getAttribute("aria-pressed") === "true";
       reset(); if(hint) hint.setAttribute("data-m", m);
-      if(was){ onPick(""); return; }                     // a second tap on the running mode stops it
+      if(was && !(idle && idle())){ onPick(""); return; }   // a second tap on the running mode stops it (on /say/, between two conversations, it plays this one again)
       this.setAttribute("aria-pressed", "true");
       onPick(m);
     });
@@ -145,34 +148,46 @@
       var reset = bar(own, D.querySelector(".dmhint"), function(m){ if(!m){ c.stop(); return; } c.play(m, function(){ reset(); }); });
     })(ds[q]);
   } catch(e){}
-  try {
+  /* /say/: one conversation at a time (Dave, 17 Oct 2026; replaces "goes on to the next one by itself" from 16 Oct). When a
+     conversation ends, the mode stays chosen and › turns into "Next ›" and pulses; one tap opens the next conversation and
+     plays it in the same mode. The mode button tapped again between two conversations plays this one again.
+     Own function scope: a "var cur" elsewhere in this file once overwrote this one and every mode button stopped (17 Oct 2026). */
+  try { (function(){
     var S = document.querySelector(".dlgset");
-    if(S){
-      var items = S.querySelectorAll(".dlgi"), cs = [], cur = 0, mode = "", gen = 0;
-      for(var q2=0;q2<items.length;q2++) cs.push(make(items[q2].querySelector(".dlg")));
-      var show = function(i){
-        cs[cur].stop(); cur = i;
-        for(var j=0;j<items.length;j++) items[j].hidden = j !== i;
-      };
-      var start = function(){
-        var me = ++gen;
-        cs[cur].play(mode, function(){
-          if(me !== gen || !mode) return;
-          if(cur < items.length - 1){ setTimeout(function(){ if(me !== gen || !mode) return; show(cur + 1); start(); }, 1200); }
-          else { mode = ""; resetS(); }
-        });
-      };
-      var resetS = bar(S.querySelectorAll(".dmodes [data-dlg]"), S.querySelector(".dmhint"), function(m){
-        gen++; mode = m; cs[cur].stop();
-        if(m){ start(); try { if(window.rybbit) rybbit.event("say_mode", {mode: m, page: location.pathname}); } catch(e){} }
+    if(!S) return;
+    var items = S.querySelectorAll(".dlgi"), cs = [], cur = 0, mode = "", gen = 0, busy = false;
+    var NEXT = {en:"Next", nl:"Volgende", pl:"Dalej", ru:"Дальше"};
+    for(var q2=0;q2<items.length;q2++) cs.push(make(items[q2].querySelector(".dlg")));
+    if(!cs.length) return;
+    var ready = function(on){                       // the conversation is over: wait for the child
+      if(on) S.classList.add("dready"); else S.classList.remove("dready");
+      var nb = items[cur].querySelector(".dnext");
+      if(nb) nb.innerHTML = on ? '<span class="dnl">' + esc(t(NEXT)) + '</span> ›' : "›";
+    };
+    var show = function(i){
+      cs[cur].stop(); ready(false); busy = false; cur = i;
+      for(var j=0;j<items.length;j++) items[j].hidden = j !== i;
+    };
+    var start = function(){
+      var me = ++gen; busy = true; ready(false);
+      cs[cur].play(mode, function(){
+        if(me !== gen) return;
+        busy = false;
+        if(cur < items.length - 1) ready(true);
+        else { mode = ""; resetS(); }
       });
-      var jump = function(i){ gen++; show(i); if(mode) start(); };
-      var pvs = S.querySelectorAll(".dprev"), nxs = S.querySelectorAll(".dnext");
-      for(var k=0;k<pvs.length;k++) pvs[k].addEventListener("click", function(){ if(cur > 0) jump(cur - 1); });
-      for(var k2=0;k2<nxs.length;k2++) nxs[k2].addEventListener("click", function(){ if(cur < items.length - 1) jump(cur + 1); });
-      show(0);
-    }
-  } catch(e){}
+    };
+    var resetS = bar(S.querySelectorAll(".dmodes [data-dlg]"), S.querySelector(".dmhint"), function(m){
+      gen++; mode = m; cs[cur].stop(); busy = false; ready(false);
+      if(m){ start(); try { if(window.rybbit) rybbit.event("say_mode", {mode: m, page: location.pathname}); } catch(e){} }
+    }, function(){ return !busy; });
+    var jump = function(i){ gen++; show(i); if(mode) start(); };
+    var pvs = S.querySelectorAll(".dprev"), nxs = S.querySelectorAll(".dnext");
+    for(var k=0;k<pvs.length;k++) pvs[k].addEventListener("click", function(){ if(cur > 0) jump(cur - 1); });
+    for(var k2=0;k2<nxs.length;k2++) nxs[k2].addEventListener("click", function(){ if(cur < items.length - 1) jump(cur + 1); });
+    if(window.HH && HH.on) HH.on(function(){ if(S.classList.contains("dready")) ready(true); });   // "Next" in the new language
+    show(0);
+  })(); } catch(e){}
 
   /* ---------- "Listen and find" opens as a full-screen layer over the lesson (theme.js, PAGE.overlay); ✕, Esc or the dark edge close it ---------- */
   try {
@@ -192,7 +207,7 @@
     for(var j=0;j<os.length;j++) os[j].addEventListener("click", openGame);
     // the third card opens the site's AI practice panel (assets/tutor.js); on a lesson page its scope is this lesson
     var as = document.querySelectorAll('[data-open="ai"]');
-    for(var q=0;q<as.length;q++) as[q].addEventListener("click", function(ev){
+    for(var qa=0;qa<as.length;qa++) as[qa].addEventListener("click", function(ev){
       try { ev.stopPropagation(); if(window.HH && HH.tutorOpen) HH.tutorOpen(); } catch(e){}
     });
     if(ov){
@@ -234,7 +249,7 @@
 
   /* ---------- characters and writing: one strip; a tap plays the character, shows what it means and puts it in the writing box.
      Stroke order: Hanzi Writer (MIT), loaded when the section comes near the screen; data /books/strokes/ (Arphic Public License). ---------- */
-  try {
+  try { (function(){                                  // own scope for row / cur (see /say/ above)
     var row = document.getElementById("zirow"), CH = (L && L.chars) || [];
     if(row && CH.length){
       var stage = document.getElementById("wstage"), info = document.getElementById("winfo");
@@ -326,7 +341,7 @@
       }
       if(window.HH && HH.on) HH.on(drawInfo);
     }
-  } catch(e){}
+  })(); } catch(e){}
 
   /* ---------- your books: last lesson of each book ----------
      localStorage hh-books = {<book id>: {l: last lesson, seen: [lessons opened on this device], t: time, off: 1 = taken off the
@@ -411,8 +426,9 @@
 
   /* ---------- lesson header and the row of other lessons (16 Oct 2026): the row shows this lesson; Rybbit hero_play, lesson_ep ---------- */
   try {
-    var row = document.querySelector(".eprow"), cur = row && row.querySelector(".ep.cur");
-    if(row && cur && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, cur.offsetLeft - row.offsetLeft - cur.offsetWidth - 14);   // the lesson before stays in view
+    // own names: "var row"/"var cur" here used to overwrite the writing box and the /say/ player (17 Oct 2026)
+    var erow = document.querySelector(".eprow"), ecur = erow && erow.querySelector(".ep.cur");
+    if(erow && ecur && erow.scrollWidth > erow.clientWidth) erow.scrollLeft = Math.max(0, ecur.offsetLeft - erow.offsetLeft - ecur.offsetWidth - 14);   // the lesson before stays in view
     var hp = document.querySelector(".hplay");
     if(hp) hp.addEventListener("click", function(){ try { if(window.HH && HH.track) HH.track("hero_play", {page: location.pathname}); } catch(e){} });
     var eps = document.querySelectorAll(".eprow .ep:not(.cur)");
@@ -429,11 +445,11 @@
   try {
     var AL = L && L.also, AB = L && L.alsoBooks;
     if(AL && AB){
-      var mine = {}; try { mine = JSON.parse(localStorage.getItem("hh-books") || "{}") || {}; } catch(e){}
+      var myb = {}; try { myb = JSON.parse(localStorage.getItem("hh-books") || "{}") || {}; } catch(e){}
       var knownIn = function(hz){
         var out = [], list = AL[hz] || [];
         for(var i=0;i<list.length;i++){
-          var bid = list[i][0], lid = list[i][1], m = mine[bid], b = AB[bid];
+          var bid = list[i][0], lid = list[i][1], m = myb[bid], b = AB[bid];
           if(!m || m.off || !b) continue;
           var seen = (m.seen && m.seen.slice) ? m.seen : [], ord = b.order || [];
           if(seen.indexOf(lid) >= 0 || (m.l && ord.indexOf(lid) >= 0 && ord.indexOf(lid) <= ord.indexOf(m.l))) out.push(list[i]);
