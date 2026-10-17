@@ -464,6 +464,13 @@ body.game-open{overflow:hidden}
 .saynav a[aria-current="page"]{border-color:#1E8E52;background:#EFF9F2}
 .dlgset{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .dlgset > .dmodes{width:100%;max-width:none;margin:0}
+/* /say/: the lesson's scene above the conversation (17 Oct 2026). Phone: cropped across the width, 120 px;
+   from 601 px a card of 480 x 190 px in the middle, nothing around it (Dave, 11:20: no wide banner, no blur) */
+.dscene{position:relative;max-width:900px;height:120px;margin:0 auto 16px;border-radius:16px;overflow:hidden;background:var(--sky)}
+.dscene img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+@media (min-width:601px){
+.dscene{width:min(100%,480px);height:190px;margin-bottom:18px;box-shadow:0 8px 24px rgba(22,50,79,.18),0 1px 3px rgba(22,50,79,.16)}
+}
 .dlgnav{display:flex;align-items:center;gap:10px;margin-top:18px;max-width:900px;margin-left:auto;margin-right:auto}
 .dlgnav button{flex:none;appearance:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font:inherit;font-size:1.8rem;line-height:1;font-weight:700;color:var(--ink);cursor:pointer}
 .dlgnav .dnext:not(:disabled){background:var(--ink);border-color:var(--ink);color:#fff}
@@ -471,6 +478,7 @@ body.game-open{overflow:hidden}
 .dsrc{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;border:2px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);text-decoration:none}
 .dsrc:hover{border-color:#9EBBD2}
 .dsrc .cover{flex:none}
+.dsl .cjk.brk{margin-left:-.5em}
 .dsl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25;font-size:.9rem;font-weight:700}
 .dsl .cjk{font-size:1em;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dles{color:var(--ink-soft);font-weight:600;font-size:.85rem}
