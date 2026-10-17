@@ -659,3 +659,12 @@ body.game-open{overflow:hidden}
   .bku .lessons{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px}
   .bku[data-span="1"] .lessons{grid-template-columns:minmax(0,1fr) !important}
 }
+
+/* ---------- 《汉语拼音》 lesson (17 Oct 2026): big sound cards; 拼音 | 写字母 side by side from ~1100 px ---------- */
+.sndrow.sndbig{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+.sndrow.sndbig .snd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:132px;padding:10px 8px;border-radius:22px;
+  font-family:var(--py);text-decoration:none;line-height:1.1}
+.sndrow.sndbig .snd b{font-size:2.6rem;font-weight:700}
+.sndrow.sndbig .snd small{font-size:.8rem;font-weight:600;color:#6B7C8F}
+@media (min-width:1100px){ .lduo.lduo-py{grid-template-columns:minmax(0,42fr) minmax(0,58fr)} }
+@media (max-width:600px){ .sndrow.sndbig{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px} .sndrow.sndbig .snd{min-height:104px} .sndrow.sndbig .snd b{font-size:2.1rem} }
