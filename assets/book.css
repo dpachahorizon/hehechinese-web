@@ -465,15 +465,15 @@ body.game-open{overflow:hidden}
 .dlgset{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .dlgset > .dmodes{width:100%;max-width:none;margin:0}
 /* /say/: a thin band with the lesson's scene above the conversation (17 Oct 2026). Phone: cropped across the width;
-   from 601 px the whole scene in the middle, the same scene blurred on both sides (Dave, 17 Oct 2026) */
+   from 601 px a sharp card with the scene in the middle, on the same scene blurred; light, macOS/iOS style (Dave, 17 Oct 2026) */
 .dscene{position:relative;max-width:900px;height:120px;margin:0 auto 16px;border-radius:16px;overflow:hidden;background:var(--sky)}
 .dscene img{display:block}
 .dscene .dsbg{display:none}
 .dscene .dsfg{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 @media (min-width:601px){
-.dscene{height:150px;border-radius:20px}
-.dscene .dsbg{display:block;position:absolute;left:-60px;top:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(32px);opacity:.55}
-.dscene .dsfg{position:absolute;left:50%;top:0;width:min(64%,380px);transform:translateX(-50%);-webkit-mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent)}
+.dscene{height:160px;border-radius:20px}
+.dscene .dsbg{display:block;position:absolute;left:-60px;top:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(32px) saturate(1.3);opacity:.6}
+.dscene .dsfg{position:absolute;left:50%;top:14px;height:calc(100% - 28px);width:min(60%,380px);transform:translateX(-50%);border-radius:12px;box-shadow:0 8px 24px rgba(22,50,79,.22),0 1px 3px rgba(22,50,79,.18)}
 }
 .dlgnav{display:flex;align-items:center;gap:10px;margin-top:18px;max-width:900px;margin-left:auto;margin-right:auto}
 .dlgnav button{flex:none;appearance:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font:inherit;font-size:1.8rem;line-height:1;font-weight:700;color:var(--ink);cursor:pointer}
