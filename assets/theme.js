@@ -20,6 +20,7 @@
      moreOptions (optional): words of earlier lessons, used only as WRONG answers in the picture game when the page has too few
        picture questions of its own (the right answer always comes from the page).
      moreChars (optional): the same for the character game, when the page has fewer than four words of its own (book lessons).
+     mix (optional, pinyin cards): the plan asks all own words plus review words up to rounds, shuffled together (see plan()).
      Word field 15 (optional, book lessons): 1 = a word of an EARLIER lesson that is asked here too, because the lesson has fewer
        than six words of its own ("Lesson 5 + review of lessons 3–4", build-books.py).
      rounds (optional, default 10): the MOST rounds of a game. A game asks every word at most once (plan, made at the start), so it
@@ -324,9 +325,12 @@
   // the plan of a game: every word at most once, so the game is as long as the page has words, up to ROUNDS — no fixed number of
   // rounds that a small lesson can only fill by asking the same two words in turn. The lesson's own words first, review words
   // (w[15], earlier lessons) fill the rest; the same character twice (他 in two words) is still two different words.
+  // PAGE.mix (pinyin cards): the card's own words are all asked and the neighbours' words fill up to ROUNDS, in one shuffle —
+  // so the child cannot tell from the round number whose letter the answer is.
   function plan(pl){
     var own = [], rev = [], seen = {};
     for(var i = 0; i < pl.length; i++){ if(seen[pl[i][0]]) continue; seen[pl[i][0]] = 1; (pl[i][15] ? rev : own).push(pl[i]); }
+    if(P.mix) return shuffle(own.concat(shuffle(rev).slice(0, Math.max(0, ROUNDS - own.length)))).slice(0, ROUNDS);
     return shuffle(shuffle(own).concat(shuffle(rev)).slice(0, ROUNDS));
   }
   function nextRound(){
