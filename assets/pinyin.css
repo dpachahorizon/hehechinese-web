@@ -2,26 +2,36 @@
 .wrap{max-width:1080px;margin:0 auto}
 
 /* ---------- board ---------- */
-.tabs{max-width:1080px;margin:6px auto 18px;display:flex;flex-wrap:wrap;gap:8px}
-.tabs button{border:2px solid var(--line);background:var(--paper);color:var(--ink);font-size:.98rem;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:baseline;gap:.4em}
-.tabs button .cjk{font-family:var(--cjk);font-weight:700}
-.tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.tabs button:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
-.fam-block{max-width:1080px;margin:0 auto 18px}
-.fam-block h2{margin:0 0 8px;font-size:.95rem;font-weight:700;color:var(--ink-soft);display:flex;gap:.5em;align-items:baseline}
-.fam-block h2 .cjk{font-family:var(--cjk);color:var(--ink)}
-.letters{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
-.lt{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1/1;border:2px solid var(--line);background:var(--paper);border-radius:18px;text-decoration:none;color:var(--ink);font-weight:700;font-size:2.3rem;line-height:1;position:relative}
+/* jump pills: scroll to a section (ids initials / finals / whole — the old tab names, links still work) */
+.jump{max-width:1080px;margin:6px auto 22px;display:flex;flex-wrap:wrap;gap:8px}
+.jump a{border:2px solid var(--line);background:var(--paper);color:var(--ink);font-size:.98rem;font-weight:700;padding:9px 16px;border-radius:999px;text-decoration:none;display:inline-flex;align-items:baseline;gap:.4em}
+.jump a .cjk{font-family:var(--cjk);font-weight:700}
+.jump a i,.board-h i,.lt i{font-style:normal;font-family:var(--ui)}
+.jump a i{color:var(--ink-soft);font-weight:600;font-size:.86em}
+.jump a:hover{border-color:#9EBBD2}
+.jump a:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+/* sections: one table, like the 拼音表 on the classroom wall */
+.board{max-width:1080px;margin:0 auto 30px;scroll-margin-top:84px}
+.board-h{margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line);font-size:1.35rem;font-weight:800;color:var(--ink);display:flex;gap:.5em;align-items:baseline}
+.board-h .cjk{font-family:var(--cjk)}
+.board-h i{color:var(--ink-soft);font-weight:600;font-size:.75em}
+.board .note{max-width:none;margin:-4px 0 12px}
+.fam-block{margin:0 0 14px}
+.fam-block h3{margin:0 0 8px;font-size:.95rem;font-weight:700;color:var(--ink-soft);display:flex;gap:.5em;align-items:baseline}
+.fam-block h3 .cjk{font-family:var(--cjk);color:var(--ink)}
+.fam-block h3 i{font-style:normal;font-family:var(--ui);font-weight:600;color:#9EBBD2}
+.fam-block.extra{margin-top:22px;padding-top:14px;border-top:2px dashed var(--line)}
+.fam-block.extra .note{margin:0 0 10px;font-size:.9rem}
+/* every card the same: one grid, one letter size — initials in the school rows (b p m f · d t n l · …) */
+.letters{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
+.lt{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1/1;border:2px solid var(--line);background:var(--paper);border-radius:18px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.9rem;line-height:1;position:relative;letter-spacing:-.01em}
+.lt i{position:absolute;right:7px;bottom:6px;font-size:.68rem;font-weight:700;color:#9EBBD2;line-height:1}
 .lt:hover{border-color:#9EBBD2}
 .lt:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
-.lt.long{font-size:1.75rem}
 .lt.soon{border-style:dashed;color:#A9BCCB;background:transparent;cursor:default}
 .lt.soon::after{content:"";position:absolute;right:8px;top:8px;width:7px;height:7px;border-radius:50%;background:#CFDEEA}
+@media (min-width:560px){.letters{gap:10px;grid-template-columns:repeat(auto-fill,minmax(86px,1fr))}.lt{font-size:2rem}.lt i{font-size:.72rem}}
 .note{max-width:1080px;margin:-4px auto 18px;font-size:.88rem;color:var(--ink-soft)}
-.builder{max-width:1080px;margin:26px auto 0;border:2px dashed var(--line);border-radius:20px;padding:16px 20px;color:var(--ink-soft);display:flex;gap:14px;align-items:center}
-.builder .blk{display:flex;gap:4px;font-weight:700;font-size:1.3rem;color:#A9BCCB}
-.builder .blk span{border:2px dashed #CFDEEA;border-radius:10px;padding:2px 9px}
-.builder b{color:var(--ink)}
 
 /* ---------- card ---------- */
 .hero{max-width:1080px;margin:0 auto 14px;background:var(--paper);border:2px solid var(--line);border-radius:24px;padding:18px 14px 16px;text-align:center}
@@ -71,9 +81,9 @@
 .wip{max-width:1080px;margin:-6px auto 16px;font-size:.9rem;color:var(--ink-soft)}
 
 /* letters and tone marks in the pinyin font (see theme.css --py) */
-.letter,.tone,.lt,.chips a,.step small,.builder .blk{font-family:var(--py)}
+.letter,.tone,.lt,.chips a,.step small{font-family:var(--py)}
 /* board: link to the mixed game (pinyin/game/) */
-.playall{max-width:1080px;margin:0 auto 16px;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;
+.playall{max-width:1080px;margin:8px auto 16px;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;
   background:#FFF6DC;border:2px solid #F2B630;color:var(--ink);text-decoration:none;line-height:1.35;transition:transform .15s,box-shadow .15s}
 .playall:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,50,79,.08)}
 .playall:focus-visible{outline:3px solid #FFD76B;outline-offset:3px}
