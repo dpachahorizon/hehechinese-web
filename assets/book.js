@@ -275,6 +275,23 @@
           x.send();
         } catch(e){}
       };
+      /* Hanzi Writer clips each thick brush line to the stroke outline with clip-path="url("<page address>#mask-N")". Older
+         browsers (Samsung TV, Tizen: Samsung Internet 4, 17 Oct 2026) do not resolve a full address there, so the clip is lost
+         and the character shows as fat crooked brush lines. A same-page reference url(#mask-N) works everywhere (no <base>). */
+      var clipFix = function(){
+        try {
+          if(!stage || document.querySelector("base")) return;
+          var cl = stage.querySelectorAll("[clip-path]");
+          for(var ci = 0; ci < cl.length; ci++){
+            var cv = cl[ci].getAttribute("clip-path") || "", cm = /^url\(\s*["']?[^#"')]*#([^"')\s]+)["']?\s*\)$/.exec(cv);
+            if(cm && cv !== "url(#" + cm[1] + ")") cl[ci].setAttribute("clip-path", "url(#" + cm[1] + ")");
+          }
+        } catch(e){}
+      };
+      try {
+        if(stage && window.MutationObserver)
+          new MutationObserver(clipFix).observe(stage, {childList: true, subtree: true, attributes: true, attributeFilter: ["clip-path"]});
+      } catch(e){}
       var m4 = function(a){ return t({en: a[0], nl: a[1] || a[0], pl: a[2] || a[0], ru: a[3] || a[0]}); };
       var drawInfo = function(){
         var d = CH[cur], h = "";
@@ -302,6 +319,7 @@
               strokeColor: "#16324F", outlineColor: "#D5E1EC", radicalColor: "#16324F", drawingColor: "#D6452F", highlightColor: "#1E8E52",
               strokeAnimationSpeed: 0.9, delayBetweenStrokes: 280, drawingWidth: 22, showHintAfterMisses: 2, charDataLoader: loadChar
             });
+            clipFix(); setTimeout(clipFix, 300); setTimeout(clipFix, 1500);   // also where MutationObserver is missing
             if(animate) writer.animateCharacter();
             if(then) then();
           } catch(e){}
