@@ -1,28 +1,9 @@
-/* /pinyin/ — board tabs and the card hero (big letter + tone row).
+/* /pinyin/ — the card hero (big letter + tone row).  The board (pinyin/index.html) is plain HTML: one page,
+   pills that scroll to #initials / #finals / #whole.
    The word grid and the game on a card come from theme.js (loaded before this file).
-   Board:  <nav class="tabs"> buttons with data-tab, sections with data-panel; state in the URL hash.
    Card:   #letter and .tone buttons carry data-k = audio key; playing goes through window.HHsay. */
 (function(){
   "use strict";
-
-  /* ---------- board tabs ---------- */
-  var tabs = document.querySelectorAll("[data-tab]");
-  if(tabs.length){
-    var show = function(id){
-      var ok = false, i;
-      for(i = 0; i < tabs.length; i++) if(tabs[i].getAttribute("data-tab") === id) ok = true;
-      if(!ok) id = tabs[0].getAttribute("data-tab");
-      for(i = 0; i < tabs.length; i++) tabs[i].setAttribute("aria-pressed", String(tabs[i].getAttribute("data-tab") === id));
-      var ps = document.querySelectorAll("[data-panel]");
-      for(i = 0; i < ps.length; i++) ps[i].hidden = ps[i].getAttribute("data-panel") !== id;
-      return id;
-    };
-    for(var i = 0; i < tabs.length; i++) tabs[i].addEventListener("click", function(){
-      var id = show(this.getAttribute("data-tab"));
-      try { history.replaceState(null, "", "#" + id); } catch(e){}
-    });
-    show((location.hash || "").replace("#", ""));
-  }
 
   /* ---------- card: letter + tones ---------- */
   function play(el){
