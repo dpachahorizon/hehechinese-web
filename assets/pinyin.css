@@ -81,3 +81,43 @@
 .pa-ico{font-size:2rem;line-height:1;flex:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .pa-go{margin-left:auto;font-size:1.4rem;font-weight:700;color:#9A6A00;flex:none}
 @media (prefers-reduced-motion:reduce){.playall{transition:none}.playall:hover{transform:none}}
+
+/* ---------- cards: Learn / Read / Speak (17 Oct 2026) ----------
+   The same switch as on the book lessons. The rules are a copy of assets/book.css (.wmodes … body.wm-speak), because the pinyin
+   pages do not load book.css; change both together. Learn: pinyin on the card from the start. Read: only the character — the picture
+   and the name are a quiet "?" until a tap. Speak: picture and name — the character is a "?" until a tap. */
+.wmodes{max-width:1080px;margin:0 auto 8px;display:flex;gap:4px;padding:4px;background:var(--paper);border:2px solid var(--line);border-radius:16px}
+.wmodes button{flex:1 1 0;min-width:0;appearance:none;font:inherit;font-size:.95rem;font-weight:700;color:var(--ink);background:transparent;border:0;border-radius:12px;
+  min-height:48px;padding:4px 6px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.wmodes button svg{width:22px;height:22px;flex:none}
+.wmodes button:hover{background:#EEF4F9}
+.wmodes button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.wmodes button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+@media (max-width:360px){.wmodes button{font-size:.86rem;gap:5px}.wmodes button svg{width:19px;height:19px}}
+.wmhint{max-width:1080px;margin:0 auto 10px}
+.wmhint .secnote{display:none;margin:0;font-size:.88rem;font-weight:600;color:var(--ink-soft);line-height:1.4}
+body:not(.wm-read):not(.wm-speak) .wmh-learn,body.wm-read .wmh-read,body.wm-speak .wmh-speak{display:block}
+body:not(.wm-read):not(.wm-speak) #grid .tile .pinyin{opacity:1;transform:none}
+body.wm-read .tile:not(.on) .pic,body.wm-speak .tile:not(.on) .hanzi{position:relative}
+body.wm-read .tile:not(.on) .pic > *,body.wm-read .tile:not(.on) .en{visibility:hidden}
+body.wm-read .tile:not(.on) .pic::after,body.wm-speak .tile:not(.on) .hanzi::after{content:"?";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:3.2rem;height:3.2rem;border-radius:14px;background:var(--sky);color:#A9BFD2;font:700 1.5rem/3.2rem var(--ui);text-align:center}
+body.wm-speak .tile:not(.on) .hanzi{color:transparent;min-width:3.2rem;min-height:3.2rem}
+body.wm-speak .tile:not(.on) .hanzi::after{width:100%;min-width:3.2rem;height:100%}
+/* unlike the lessons, Speak keeps the name on the card: the poster pictures (clothes, swim) are not clear without it (Dave, 17 Oct 2026) */
+
+/* ---------- under the cards: the game (always open) and 写字母, one under the other; side by side from ~1100 px ---------- */
+.pyh2{font-size:1.15rem;margin:0 0 8px;font-weight:700;color:var(--ink-soft);display:flex;gap:.45em;align-items:baseline}
+.pyh2 .cjk{font-family:var(--cjk);color:var(--ink);font-size:1.15em}
+/* one hint line under each heading, the same height as the tip of 写字母 (letters.js .lw-tip), so the two white boxes start level */
+.pyhint{margin:0 0 8px;color:var(--ink-soft);font-size:.92rem}
+.pyduo{max-width:1080px;margin:26px auto 0}
+.pyduo > section{margin:0 0 26px}
+.pyduo .game{margin:0}
+.pyduo .letw .lw-pad{max-width:none}
+@media (min-width:1100px){
+  .pyduo{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:0 28px;align-items:start}
+  .pyduo > section{margin:0}
+  .pyduo .opts.tone-opts{max-width:none}
+  .pyduo .tone-opts .opt{min-height:96px}
+}

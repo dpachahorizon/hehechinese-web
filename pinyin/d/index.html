@@ -17,7 +17,7 @@
 <script src="../../assets/lang.js?v=1"></script>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="../../assets/theme.css?v=3">
-<link rel="stylesheet" href="../../assets/pinyin.css?v=8">
+<link rel="stylesheet" href="../../assets/pinyin.css?v=9">
 </head>
 <body>
 <div id="card">
@@ -25,20 +25,19 @@
 <section class="hero" aria-label="sound">
 <div class="hero-row"><a class="step prev" href="../f/" aria-label="previous">‹<small>f</small></a><button class="letter" id="letter" type="button" data-k="say-d" data-aria-en="hear d" data-aria-nl="luister naar d" data-aria-pl="posłuchaj d" data-aria-ru="послушать d">d<span class="spk" aria-hidden="true">🔊</span></button><a class="step next" href="../t/" aria-label="next">›<small>t</small></a></div>
 <nav class="chips" aria-label="family"><a href="../d/" aria-current="page">d</a><a href="../t/">t</a><a href="../n/">n</a><a href="../l/">l</a></nav>
-<p class="lede"><span data-en="Tap the letter to hear it. Then say each word that starts with d, and tap to check." data-nl="Tik op de letter om hem te horen. Zeg dan elk woord met d en tik om te controleren." data-pl="Dotknij litery, żeby ją usłyszeć. Potem powiedz każde słowo z d i dotknij, żeby sprawdzić." data-ru="Нажми на букву, чтобы её услышать. Потом скажи каждое слово с d и нажми, чтобы проверить.">Tap the letter to hear it. Then say each word that starts with d, and tap to check.</span></p>
+<p class="lede"><span data-en="Tap the letter to hear it. Every word below starts with d." data-nl="Tik op de letter om hem te horen. Elk woord hieronder begint met d." data-pl="Dotknij litery, żeby ją usłyszeć. Każde słowo niżej zaczyna się na d." data-ru="Нажми на букву, чтобы её услышать. Каждое слово ниже начинается с d.">Tap the letter to hear it. Every word below starts with d.</span></p>
 </section>
-<div class="bar">
-  <span class="seg" role="group" aria-label="Mode">
-    <button type="button" data-mode="learn" aria-pressed="true">学 <span data-en="Learn" data-nl="Leren" data-pl="Nauka" data-ru="Учим">Learn</span></button>
-    <button type="button" data-mode="game" aria-pressed="false">听 <span data-en="Game" data-nl="Spel" data-pl="Gra" data-ru="Игра">Game</span></button>
-  </span>
-  <button class="ctl" id="guess" type="button" aria-pressed="false">Hide names</button>
-</div>
+<div class="wmodes" id="wmodes" role="group"><button type="button" data-wm="learn" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><rect x="7.5" y="6.5" width="9" height="6" rx="1.5" fill="currentColor" stroke="none" opacity=".35"/><path d="M8 16h8M9.5 18.5h5"/></svg><span data-en="Learn" data-nl="Leren" data-pl="Uczę się" data-ru="Учусь">Learn</span></button><button type="button" data-wm="read" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg><span data-en="Read" data-nl="Lezen" data-pl="Czytam" data-ru="Читаю">Read</span></button><button type="button" data-wm="speak" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H11l-4.5 3.5v-3.5h-2A1.5 1.5 0 0 1 3 15V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.6"/></svg><span data-en="Speak" data-nl="Spreken" data-pl="Mówię" data-ru="Говорю">Speak</span></button></div>
+<div class="wmhint"><p class="secnote wmh-learn" data-en="Tap a card to hear it." data-nl="Tik op een kaart om het te horen." data-pl="Dotknij karty, żeby usłyszeć." data-ru="Нажми на карточку, чтобы услышать.">Tap a card to hear it.</p><p class="secnote wmh-read" data-en="Read the character and say what it means. Tap to check." data-nl="Lees het teken en zeg wat het betekent. Tik om te controleren." data-pl="Przeczytaj znak i powiedz, co znaczy. Dotknij, żeby sprawdzić." data-ru="Прочитай иероглиф и скажи, что он значит. Нажми, чтобы проверить.">Read the character and say what it means. Tap to check.</p><p class="secnote wmh-speak" data-en="Say the word in Chinese. Tap to check." data-nl="Zeg het woord in het Chinees. Tik om te controleren." data-pl="Powiedz słowo po chińsku. Dotknij, żeby sprawdzić." data-ru="Скажи слово по-китайски. Нажми, чтобы проверить.">Say the word in Chinese. Tap to check.</p></div>
 <nav class="filters" id="filters" aria-label="Filter" hidden></nav>
 <section class="pattern" id="pattern" hidden></section>
 <main class="grid" id="grid"></main>
-<section class="game" id="game" hidden></section>
-<section class="letwrap" style="max-width:1080px;margin:22px auto 0"><h2 style="font-size:1.15rem;margin:0 0 6px"><span class="cjk" lang="zh-Hans">写字母</span> · <span data-en="Write the letter" data-nl="Schrijf de letter" data-pl="Napisz literę" data-ru="Напиши букву">Write the letter</span></h2><div class="letw" data-letters="d" data-keys="d" data-audio="../audio/"></div></section>
+<div class="pyduo">
+<section class="pygame"><h2 class="pyh2"><span class="cjk" lang="zh-Hans">听一听</span> · <span data-en="Game" data-nl="Spel" data-pl="Gra" data-ru="Игра">Game</span></h2>
+<p class="pyhint" data-en="Hear a word, tap the answer." data-nl="Hoor een woord, tik op het antwoord." data-pl="Usłysz słowo, dotknij odpowiedzi." data-ru="Услышь слово, нажми на ответ.">Hear a word, tap the answer.</p>
+<section class="game" id="game"></section></section>
+<section class="letwrap"><h2 class="pyh2"><span class="cjk" lang="zh-Hans">写字母</span> · <span data-en="Write the letter" data-nl="Schrijf de letter" data-pl="Napisz literę" data-ru="Напиши букву">Write the letter</span></h2><div class="letw" data-letters="d" data-keys="d" data-audio="../audio/"></div></section>
+</div>
 <div class="legend">
   <span data-en="Pinyin colours show the tone:" data-nl="De kleur van de pinyin laat de toon zien:" data-pl="Kolor pinyinu pokazuje ton:" data-ru="Цвет пиньиня показывает тон:">Pinyin colours show the tone:</span>
   <span class="t1"><b>mā</b> <span data-en="1st" data-nl="1e" data-pl="1." data-ru="1-й">1st</span></span><span class="t2"><b>má</b> <span data-en="2nd" data-nl="2e" data-pl="2." data-ru="2-й">2nd</span></span>
@@ -50,8 +49,8 @@
 <script>
 window.PAGE = {"audio": true, "audioV": "1", "audioBase": "../audio/", "imgBase": "../img/", "rounds": 8, "options": 4, "cats": [], "words": [["dou4zi5", "豆子", [["dòu", 4], ["zi", 5]], "beans", "bonen", "🫘", "", "d_dou4zi5.webp", "fasola", 0, "фасоль", ["tòu", "lòu"]], ["ji1dan4", "鸡蛋", [["jī", 1], ["dàn", 4]], "egg", "ei", "🥚", "", "d_ji1dan4.webp", "jajko", 1, "яйцо", ["tàn", "nàn", "làn"]], ["dao1", "刀", [["dāo", 1]], "knife", "mes", "🔪", "", "d_dao1.webp", "nóż", null, "нож", ["tāo", "nāo", "lāo"]], ["di2zi5", "笛子", [["dí", 2], ["zi", 5]], "flute", "fluit", "🪈", "", "d_di2zi5.webp", "flet", 0, "флейта", ["tí", "ní", "lí"]], ["deng1", "灯", [["dēng", 1]], "lamp", "lamp", "💡", "", "d_deng1.webp", "lampa", null, "лампа", ["tēng", "nēng", "lēng"]], ["du2shu1", "读书", [["dú", 2], ["shū", 1]], "read", "lezen", "📖", "", "d_du2shu1.webp", "czytać", 0, "читать", ["tú", "nú", "lú"]]], "sentences": [], "kinds": ["spell"]};
 </script>
-<script src="../../assets/theme.js?v=5"></script>
-<script src="../../assets/pinyin.js?v=8"></script>
+<script src="../../assets/theme.js?v=6"></script>
+<script src="../../assets/pinyin.js?v=9"></script>
 <script src="../../assets/letters.js?v=1"></script>
 </body>
 </html>

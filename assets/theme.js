@@ -31,7 +31,10 @@
                                wrong answers come from w[11] (real pinyin only, made by build-pinyin-pages.py);
                      "fin"   = the same, but the FINAL of the syllable is hidden (b? → bái / béi …), wrong answers from w[16]
                                (book lessons of finals, build-books.py; w[15] is then 0 or 1). }
-   Two modes: Learn (tap a tile to hear it) and Game. */
+   Two modes: Learn (tap a tile to hear it) and Game — pages with [data-mode] buttons (food, drinks, countries, pinyin/game).
+   Pages with no [data-mode] and a #game box (the pinyin cards, Oct 2026): the game is always open on the page, under the cards,
+   and the cards have the three-way switch of the book lessons (#wmodes: Learn / Read / Speak, body.wm-*; the lessons themselves
+   keep theirs in assets/book.js, which runs there instead — PAGE.overlay). */
 (function(){
   "use strict";
   var P = window.PAGE || {};
@@ -140,7 +143,7 @@
       b.type = "button"; b.className = "filt"; b.setAttribute("data-v", value);
       b.setAttribute("aria-pressed", String(value === current));
       b.innerHTML = label;
-      b.addEventListener("click", function(){ current = value; syncFilters(); renderGrid(); if(mode === "game") showStart(); });
+      b.addEventListener("click", function(){ current = value; syncFilters(); renderGrid(); if(mode === "game" || (OPEN && !g.live)) showStart(); });
       box.appendChild(b);
     }
     btn(esc(t(UI.all)), "all");
@@ -199,8 +202,10 @@
     fin:   {zh:"听一听，选一选", title:UI.findS, intro:UI.introF, label:UI.kindF},
     tone:  {zh:"听一听，第几声", title:UI.findT, intro:UI.introT, label:UI.kindT}
   };
-  var g = { round:0, score:0, target:null, first:true, kind:KINDS[0], busy:false, plan:[] };
+  var g = { round:0, score:0, target:null, first:true, kind:KINDS[0], busy:false, plan:[], live:false };
   function gameBox(){ return $("game"); }
+  // the game is always open on this page (no Learn / Game buttons): it shows its start box as soon as the page loads
+  var OPEN = !P.overlay && !document.querySelector("[data-mode]") && !!gameBox();
   function showStart(){
     var box = gameBox(), K = KIND[g.kind];
     var seg = "";
@@ -220,7 +225,7 @@
   function track(name, extra){
     try { if(window.HH && HH.track){ var p = {page: location.pathname, kind: g.kind}; for(var k in extra) p[k] = extra[k]; HH.track(name, p); } } catch(e){}
   }
-  function startGame(){ g.round = 0; g.score = 0; g.plan = plan(gamePool()); track("game_start", {rounds: g.plan.length}); nextRound(); }
+  function startGame(){ g.round = 0; g.score = 0; g.live = true; g.plan = plan(gamePool()); track("game_start", {rounds: g.plan.length}); nextRound(); }
   /* ---- pinyin helpers for "tone" and "spell" ---- */
   var MARK = {a:"āáǎà", e:"ēéěè", i:"īíǐì", o:"ōóǒò", u:"ūúǔù", "ü":"ǖǘǚǜ"};
   var PLAIN = {};
@@ -378,6 +383,7 @@
   }
   function finish(){
     var n = g.plan.length, pct = n ? g.score / n : 0;
+    g.live = false;
     track("game_done", {score: g.score, rounds: n});
     var stars = pct >= 0.9 ? "★★★" : pct >= 0.6 ? "★★" : "★";
     gameBox().innerHTML = '<div class="done"><div class="stars">' + stars + '</div>' +
@@ -407,7 +413,7 @@
     $("grid").hidden = m !== "learn";
     $("pattern").hidden = m !== "learn" || !S.length;
     gameBox().hidden = m !== "game";
-    $("guess").hidden = m !== "learn";
+    if($("guess")) $("guess").hidden = m !== "learn";
     var pr = ["print", "printnote", "printbox"];           // 打印 at the bottom of a topic page
     for(var pi = 0; pi < pr.length; pi++){ var pe = $(pr[pi]); if(pe) pe.hidden = m !== "learn"; }
     if(m === "game") showStart();
@@ -423,6 +429,31 @@
   try { renderPattern(); } catch(e){}
   var ms = document.querySelectorAll("[data-mode]");
   for(var i=0;i<ms.length;i++) ms[i].addEventListener("click", function(){ setMode(this.getAttribute("data-mode")); });
+  if(OPEN) showStart();
+  /* #wmodes — Learn / Read / Speak for the cards (the same switch as on the book lessons; the mode is kept for the session
+     under the same key, so a child who chose "Speak" on a lesson finds it on the pinyin cards too). Not on lessons: book.js. */
+  try { (function(){
+    var wm = $("wmodes"); if(!wm || P.overlay) return;
+    var wbtns = wm.querySelectorAll("[data-wm]"), wcur = "";
+    function setWm(m, keep){
+      if(m !== "read" && m !== "speak") m = "learn";
+      wcur = m;
+      document.body.classList.remove("wm-learn", "wm-read", "wm-speak");
+      document.body.classList.add("wm-" + m);
+      for(var i=0;i<wbtns.length;i++) wbtns[i].setAttribute("aria-pressed", String(wbtns[i].getAttribute("data-wm") === m));
+      var on = document.querySelectorAll("#grid .tile.on");               // cards opened before the switch close again
+      for(var k=0;k<on.length;k++) on[k].classList.remove("on");
+      if(!keep){ try { sessionStorage.setItem("hh-words-mode", m); } catch(e){} }
+    }
+    for(var w0=0;w0<wbtns.length;w0++) wbtns[w0].addEventListener("click", function(){
+      var m = this.getAttribute("data-wm");
+      if(m === wcur) return;
+      setWm(m);
+      try { if(window.HH && HH.track) HH.track("words_mode", {mode: wcur, page: location.pathname}); } catch(e){}
+    });
+    var saved = ""; try { saved = sessionStorage.getItem("hh-words-mode") || ""; } catch(e){}
+    setWm(saved, true);
+  })(); } catch(e){}
   var hidden = false;
   function labelGuess(){ var gb = $("guess"); if(gb) gb.textContent = t(hidden ? UI.show : UI.hide); }
   if($("guess")) $("guess").addEventListener("click", function(){
@@ -439,9 +470,12 @@
     try { buildFilters(); } catch(e){}
     try { renderPattern(); } catch(e){}
     labelGuess(); labelNote();
-    if(mode === "game") showStart();
+    if(mode === "game" || (OPEN && !g.live)) showStart();
   });
-  if(location.hash === "#game" && gameBox()) setMode("game");     // a lesson without a game (too few words) has no #game
+  if(location.hash === "#game" && gameBox()){                      // a lesson without a game (too few words) has no #game
+    if(OPEN){ try { gameBox().scrollIntoView({block: "start"}); } catch(e){} }
+    else setMode("game");
+  }
   // a link to one word, e.g. /food/#w-bo1cai4 (the home page links to the spinach card): bring its tile into view and mark it
   try {
     var wm = /^#w-([A-Za-z0-9_\/-]+)$/.exec(location.hash || "");

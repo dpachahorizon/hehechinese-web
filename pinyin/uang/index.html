@@ -17,7 +17,7 @@
 <script src="../../assets/lang.js?v=1"></script>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="../../assets/theme.css?v=3">
-<link rel="stylesheet" href="../../assets/pinyin.css?v=8">
+<link rel="stylesheet" href="../../assets/pinyin.css?v=9">
 </head>
 <body>
 <div id="card">
@@ -26,20 +26,19 @@
 <div class="hero-row"><a class="step prev" href="../iang/" aria-label="previous">‹<small>iang</small></a><button class="letter long" id="letter" type="button" data-k="say-uang" data-aria-en="hear uang" data-aria-nl="luister naar uang" data-aria-pl="posłuchaj uang" data-aria-ru="послушать uang">uang<span class="spk" aria-hidden="true">🔊</span></button><a class="step next" href="../iong/" aria-label="next">›<small>iong</small></a></div>
 <div class="tones"><button class="tone t1" type="button" data-k="tone-uang-1">uāng<small data-en="1st" data-nl="1e" data-pl="1." data-ru="1-й">1st</small></button><button class="tone t2" type="button" data-k="tone-uang-2">uáng<small data-en="2nd" data-nl="2e" data-pl="2." data-ru="2-й">2nd</small></button><button class="tone t3" type="button" data-k="tone-uang-3">uǎng<small data-en="3rd" data-nl="3e" data-pl="3." data-ru="3-й">3rd</small></button><button class="tone t4" type="button" data-k="tone-uang-4">uàng<small data-en="4th" data-nl="4e" data-pl="4." data-ru="4-й">4th</small></button></div>
 <nav class="chips" aria-label="family"><a href="../ia/">ia</a><a href="../ua/">ua</a><a href="../uo/">uo</a><a href="../uai/">uai</a><a href="../iao/">iao</a><a href="../ian/">ian</a><a href="../uan/">uan</a><a href="../van/">üan</a><a href="../iang/">iang</a><a href="../uang/" aria-current="page">uang</a><a href="../iong/">iong</a></nav>
-<p class="lede"><span data-en="Tap the sound, then the four tones. Each word below practises one tone — say it, then tap to check." data-nl="Tik op de klank en dan op de vier tonen. Elk woord hieronder oefent één toon — zeg het en tik om te controleren." data-pl="Dotknij dźwięku, potem czterech tonów. Każde słowo niżej ćwiczy jeden ton — powiedz je i dotknij, żeby sprawdzić." data-ru="Нажми на звук, потом на четыре тона. Каждое слово ниже тренирует один тон — скажи его и нажми, чтобы проверить.">Tap the sound, then the four tones. Each word below practises one tone — say it, then tap to check.</span></p>
+<p class="lede"><span data-en="Tap the sound, then the four tones. Each word below practises one tone." data-nl="Tik op de klank en dan op de vier tonen. Elk woord hieronder oefent één toon." data-pl="Dotknij dźwięku, potem czterech tonów. Każde słowo niżej ćwiczy jeden ton." data-ru="Нажми на звук, потом на четыре тона. Каждое слово ниже тренирует один тон.">Tap the sound, then the four tones. Each word below practises one tone.</span></p>
 </section>
-<div class="bar">
-  <span class="seg" role="group" aria-label="Mode">
-    <button type="button" data-mode="learn" aria-pressed="true">学 <span data-en="Learn" data-nl="Leren" data-pl="Nauka" data-ru="Учим">Learn</span></button>
-    <button type="button" data-mode="game" aria-pressed="false">听 <span data-en="Game" data-nl="Spel" data-pl="Gra" data-ru="Игра">Game</span></button>
-  </span>
-  <button class="ctl" id="guess" type="button" aria-pressed="false">Hide names</button>
-</div>
+<div class="wmodes" id="wmodes" role="group"><button type="button" data-wm="learn" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><rect x="7.5" y="6.5" width="9" height="6" rx="1.5" fill="currentColor" stroke="none" opacity=".35"/><path d="M8 16h8M9.5 18.5h5"/></svg><span data-en="Learn" data-nl="Leren" data-pl="Uczę się" data-ru="Учусь">Learn</span></button><button type="button" data-wm="read" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg><span data-en="Read" data-nl="Lezen" data-pl="Czytam" data-ru="Читаю">Read</span></button><button type="button" data-wm="speak" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H11l-4.5 3.5v-3.5h-2A1.5 1.5 0 0 1 3 15V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.6"/></svg><span data-en="Speak" data-nl="Spreken" data-pl="Mówię" data-ru="Говорю">Speak</span></button></div>
+<div class="wmhint"><p class="secnote wmh-learn" data-en="Tap a card to hear it." data-nl="Tik op een kaart om het te horen." data-pl="Dotknij karty, żeby usłyszeć." data-ru="Нажми на карточку, чтобы услышать.">Tap a card to hear it.</p><p class="secnote wmh-read" data-en="Read the character and say what it means. Tap to check." data-nl="Lees het teken en zeg wat het betekent. Tik om te controleren." data-pl="Przeczytaj znak i powiedz, co znaczy. Dotknij, żeby sprawdzić." data-ru="Прочитай иероглиф и скажи, что он значит. Нажми, чтобы проверить.">Read the character and say what it means. Tap to check.</p><p class="secnote wmh-speak" data-en="Say the word in Chinese. Tap to check." data-nl="Zeg het woord in het Chinees. Tik om te controleren." data-pl="Powiedz słowo po chińsku. Dotknij, żeby sprawdzić." data-ru="Скажи слово по-китайски. Нажми, чтобы проверить.">Say the word in Chinese. Tap to check.</p></div>
 <nav class="filters" id="filters" aria-label="Filter" hidden></nav>
 <section class="pattern" id="pattern" hidden></section>
 <main class="grid" id="grid"></main>
-<section class="game" id="game" hidden></section>
-<section class="letwrap" style="max-width:1080px;margin:22px auto 0"><h2 style="font-size:1.15rem;margin:0 0 6px"><span class="cjk" lang="zh-Hans">写字母</span> · <span data-en="Write the letter" data-nl="Schrijf de letter" data-pl="Napisz literę" data-ru="Напиши букву">Write the letter</span></h2><div class="letw" data-letters="uang" data-keys="uang" data-audio="../audio/"></div></section>
+<div class="pyduo">
+<section class="pygame"><h2 class="pyh2"><span class="cjk" lang="zh-Hans">听一听</span> · <span data-en="Game" data-nl="Spel" data-pl="Gra" data-ru="Игра">Game</span></h2>
+<p class="pyhint" data-en="Hear a word, tap the answer." data-nl="Hoor een woord, tik op het antwoord." data-pl="Usłysz słowo, dotknij odpowiedzi." data-ru="Услышь слово, нажми на ответ.">Hear a word, tap the answer.</p>
+<section class="game" id="game"></section></section>
+<section class="letwrap"><h2 class="pyh2"><span class="cjk" lang="zh-Hans">写字母</span> · <span data-en="Write the letter" data-nl="Schrijf de letter" data-pl="Napisz literę" data-ru="Напиши букву">Write the letter</span></h2><div class="letw" data-letters="uang" data-keys="uang" data-audio="../audio/"></div></section>
+</div>
 <div class="legend">
   <span data-en="Pinyin colours show the tone:" data-nl="De kleur van de pinyin laat de toon zien:" data-pl="Kolor pinyinu pokazuje ton:" data-ru="Цвет пиньиня показывает тон:">Pinyin colours show the tone:</span>
   <span class="t1"><b>mā</b> <span data-en="1st" data-nl="1e" data-pl="1." data-ru="1-й">1st</span></span><span class="t2"><b>má</b> <span data-en="2nd" data-nl="2e" data-pl="2." data-ru="2-й">2nd</span></span>
@@ -51,8 +50,8 @@
 <script>
 window.PAGE = {"audio": true, "audioV": "1", "audioBase": "../audio/", "imgBase": "../img/", "rounds": 8, "options": 4, "cats": [], "words": [["kuang1", "筐", [["kuāng", 1]], "basket", "mand", "🧺", "", "uang_kuang1.webp", "kosz", null, "корзина", ["guāng", "huāng"]], ["shuang1shou3", "双手", [["shuāng", 1], ["shǒu", 3]], "both hands", "twee handen", "🙌", "", "uang_shuang1shou3.webp", "obie ręce", 0, "обе руки", ["zhuāng", "chuāng"]], ["chuang2", "床", [["chuáng", 2]], "bed", "bed", "🛏️", "", "uang_chuang2.webp", "łóżko", null, "кровать", ["zhuáng", "shuáng"]], ["huang2se4", "黄色", [["huáng", 2], ["sè", 4]], "yellow", "geel", "💛", "", "uang_huang2se4.webp", "żółty", 0, "жёлтый", ["guáng", "kuáng"]], ["liang2shuang3", "凉爽", [["liáng", 2], ["shuǎng", 3]], "cool", "koel", "🌬️", "", "uang_liang2shuang3.webp", "chłodno", 1, "прохладно", ["zhuǎng", "chuǎng"]], ["guang3kuo4", "广阔", [["guǎng", 3], ["kuò", 4]], "wide, vast", "weids", "🌄", "", "uang_guang3kuo4.webp", "rozległy", 0, "просторный", ["kuǎng", "huǎng"]], ["kuang4shi2", "矿石", [["kuàng", 4], ["shí", 2]], "ore, mineral", "erts", "🪨", "", "uang_kuang4shi2.webp", "ruda", 0, "руда", ["guàng", "huàng"]], ["jian4zhuang4", "健壮", [["jiàn", 4], ["zhuàng", 4]], "strong", "sterk", "💪", "", "uang_jian4zhuang4.webp", "silny", 1, "сильный", ["chuàng", "shuàng"]]], "sentences": [], "kinds": ["tone"]};
 </script>
-<script src="../../assets/theme.js?v=5"></script>
-<script src="../../assets/pinyin.js?v=8"></script>
+<script src="../../assets/theme.js?v=6"></script>
+<script src="../../assets/pinyin.js?v=9"></script>
 <script src="../../assets/letters.js?v=1"></script>
 </body>
 </html>
