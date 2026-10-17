@@ -109,6 +109,8 @@ body.wm-speak .tile:not(.on) .hanzi::after{width:100%;min-width:3.2rem;height:10
 /* ---------- under the cards: the game (always open) and 写字母, one under the other; side by side from ~1100 px ---------- */
 .pyh2{font-size:1.15rem;margin:0 0 8px;font-weight:700;color:var(--ink-soft);display:flex;gap:.45em;align-items:baseline}
 .pyh2 .cjk{font-family:var(--cjk);color:var(--ink);font-size:1.15em}
+/* one hint line under each heading, the same height as the tip of 写字母 (letters.js .lw-tip), so the two white boxes start level */
+.pyhint{margin:0 0 8px;color:var(--ink-soft);font-size:.92rem}
 .pyduo{max-width:1080px;margin:26px auto 0}
 .pyduo > section{margin:0 0 26px}
 .pyduo .game{margin:0}
