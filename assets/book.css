@@ -472,7 +472,7 @@ body.game-open{overflow:hidden}
 .dscene .dsfg{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 @media (min-width:601px){
 .dscene{height:150px;border-radius:20px}
-.dscene .dsbg{display:block;position:absolute;left:-24px;top:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(16px);opacity:.55}
+.dscene .dsbg{display:block;position:absolute;left:-60px;top:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(32px);opacity:.55}
 .dscene .dsfg{position:absolute;left:50%;top:0;width:min(64%,380px);transform:translateX(-50%);-webkit-mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent)}
 }
 .dlgnav{display:flex;align-items:center;gap:10px;margin-top:18px;max-width:900px;margin-left:auto;margin-right:auto}
