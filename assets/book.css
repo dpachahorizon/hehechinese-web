@@ -613,3 +613,49 @@ body.game-open{overflow:hidden}
 /* B cards on a lesson (17 Oct 2026): no category pill; one short line on a computer, none on the phone; the age */
 .playrow .gk .gkage{align-self:flex-start;margin-top:auto;border-radius:999px;background:rgba(0,0,0,.16);color:#fff;font-size:.76rem;font-weight:800;padding:5px 10px 4px;line-height:1}
 @media (max-width:760px){ .playrow .gk .gkd{display:none} .playrow .gk .gkage{margin-top:10px} }
+
+/* ---------- book page = series page (17 Oct 2026) ----------
+   The scene of the lesson the child is on fills the right half of the header and fades into white (assets/book.js swaps it to the
+   lesson the phone remembers; first visit: lesson 1). Left: the cover as a sticker, title, one grey line of counts, the main button in
+   two lines ("▶ Back to lesson 3" + the Chinese title). Phone: the scene on top, the cover overlapping its lower left corner. */
+.bkbox.bkhero{position:relative;display:block;min-height:440px;padding:0;border:0;border-radius:28px;overflow:hidden;background:#fff;
+  box-shadow:0 1px 0 var(--line),0 10px 30px rgba(22,50,79,.08)}
+.bkhero .bkscene{position:absolute;top:0;right:0;bottom:0;width:50%;display:block;background:var(--sky)}
+.bkhero .bkscene img{width:100%;height:100%;object-fit:cover;display:block}
+.bkhero .bkscene::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.9) 9%,rgba(255,255,255,.4) 24%,rgba(255,255,255,0) 40%)}
+.bknow{position:absolute;right:16px;bottom:16px;z-index:1;border-radius:999px;background:rgba(11,30,51,.78);color:#fff;font-size:.85rem;font-weight:700;padding:7px 14px 6px;line-height:1.1}
+.bkhero .bkin{position:relative;z-index:1;display:flex;align-items:center;gap:34px;width:60%;min-height:440px;box-sizing:border-box;padding:36px 0 36px 40px}
+.bkhero .bkin > .cover{flex:none;font-size:24px;margin:0;transform:rotate(-4deg);box-shadow:0 0 0 4px #fff,0 16px 30px rgba(22,50,79,.3)}
+.bkhero .bktx{min-width:0}
+.bkline{margin:8px 0 0;font-size:.95rem;font-weight:700;color:var(--ink-soft)}
+.bkhero .bkgo{flex-direction:column;align-items:flex-start;gap:2px;margin-top:22px;padding:12px 26px 13px;border-radius:22px}
+.bkhero .bkgo .bkgot{font-size:.9rem;opacity:.92}
+.bkhero .bkgo .cjk{font-size:1.45rem;line-height:1.2}
+/* lessons: 4 columns; a unit is as wide as its lessons, so short units stand side by side */
+.bkunits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 18px;align-items:start}
+.bkunits .lessons{gap:18px}
+.bku[data-span="1"] .sech,.bku[data-span="2"] .sech{flex-direction:column;align-items:flex-start;gap:2px;min-height:3.3em}
+@media (max-width:900px){
+  .bkhero .bkin{width:64%;gap:22px;padding-left:28px}
+  .bkhero .bkin > .cover{font-size:17px}
+  .bkhero .bkscene{width:44%}
+}
+@media (max-width:760px){
+  .bkbox.bkhero{min-height:0;border-radius:22px;display:flex;flex-direction:column}
+  .bkhero .bkscene{position:relative;width:100%;aspect-ratio:4 / 3;max-height:300px}
+  .bkhero .bkscene::after{background:linear-gradient(0deg,#fff 0%,rgba(255,255,255,.6) 12%,rgba(255,255,255,0) 34%)}
+  .bknow{top:12px;bottom:auto;right:12px;font-size:.78rem}
+  .bkhero .bkin{display:block;width:auto;min-height:0;padding:0 16px 18px;margin-top:-120px}
+  .bkhero .bkin > .cover{display:block;font-size:11px;margin-left:4px}
+  .bkhero .bktx{padding-top:14px}
+  .bkhero .bktitle{font-size:1.6rem}
+  .bkhero .bkgo{display:flex;width:auto;box-sizing:border-box}
+}
+@media (max-width:600px){
+  .bkunits{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+  .bku{grid-column:span 2 !important}
+  .bku[data-span="1"]{grid-column:span 1 !important}
+  .bku .lessons{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px}
+  .bku[data-span="1"] .lessons{grid-template-columns:minmax(0,1fr) !important}
+}
