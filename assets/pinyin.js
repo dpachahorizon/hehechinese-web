@@ -87,7 +87,8 @@
       try { window.scrollTo(0, 0); } catch(e){}
       if(window.HH){ HH.reset(); HH.apply(); }
       window.__pySwap = true;
-      load(srcOf("theme.js"), function(){ load(srcOf("pinyin.js"), function(){}); });
+      // letters.js too: without it the new card's 写字母 box stayed empty until a full page load (刘老师, 17 Oct 2026)
+      load(srcOf("theme.js"), function(){ load(srcOf("pinyin.js"), function(){ load(srcOf("letters.js"), function(){}); }); });
       var l = document.getElementById("letter");
       if(push && l && window.__pyAudio && !window.__pyAudio.paused){
         l.classList.add("playing"); setTimeout(function(){ l.classList.remove("playing"); }, 900);

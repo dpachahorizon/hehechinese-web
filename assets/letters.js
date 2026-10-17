@@ -35,7 +35,8 @@
     var letters = (box.getAttribute("data-letters") || "").split(/\s+/).filter(Boolean);
     var keys = (box.getAttribute("data-keys") || "").split(/\s+/).filter(Boolean);
     var abase = box.getAttribute("data-audio") || "";
-    if(!letters.length) return;
+    if(!letters.length || box.getAttribute("data-lw")) return;   // the script may run again after a card swap (pinyin.js): set each box up once
+    box.setAttribute("data-lw", "1");
     var tip = box.getAttribute("data-tip") !== "0";        // a book lesson says it in the note under its heading already
     box.innerHTML = (tip ? '<p class="lw-tip"></p>' : '') + (letters.length > 1 ? '<div class="lw-pick" role="group"></div>' : '') +
       '<div class="lw-pad"><canvas width="1120" height="560"></canvas></div>' +
