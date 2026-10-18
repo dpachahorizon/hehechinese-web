@@ -372,7 +372,7 @@
     {
       "id": "features-2026-10",
       "date": "2026-10-18",
-      "thumb": "features-2026-10-g",
+      "thumb": "features-2026-10-h",
       "title": {
         "en": "Four things that are easy to miss",
         "nl": "Vier dingen die je makkelijk mist",
@@ -459,7 +459,7 @@
     {
       "id": "redesign-2026-10",
       "date": "2026-10-14",
-      "thumb": "redesign-2026-10-g",
+      "thumb": "redesign-2026-10-h",
       "title": {
         "en": "New look: before and after",
         "nl": "Nieuwe look: voor en na",
@@ -511,7 +511,7 @@
     {
       "id": "welcome-2026-10",
       "date": "2026-10-10",
-      "thumb": "welcome-2026-10-g",
+      "thumb": "welcome-2026-10-h",
       "title": {
         "en": "Why this site exists",
         "nl": "Waarom deze site bestaat",
@@ -537,12 +537,12 @@
         },
         {
           "after": 5,
-          "img": "nastepcy",
+          "img": "nastepcy-m",
           "caption": {
-            "en": "Our two small successors: Spark (Helena) and Cloud (Henryk)",
-            "nl": "Onze twee kleine opvolgers: Vonkje (Helena) en Wolkje (Henryk)",
-            "pl": "Nasi mali następcy: Iskierka (Helena) i Chmurka (Henryk)",
-            "ru": "Наши маленькие последователи: Искорка (Хелена) и Облачко (Хенрик)"
+            "en": "Our two small successors: Cloud (Henryk) and Spark (Helena)",
+            "nl": "Onze twee kleine opvolgers: Wolkje (Henryk) en Vonkje (Helena)",
+            "pl": "Nasi mali następcy: Chmurka (Henryk) i Iskierka (Helena)",
+            "ru": "Наши маленькие последователи: Облачко (Хенрик) и Искорка (Хелена)"
           }
         }
       ]
