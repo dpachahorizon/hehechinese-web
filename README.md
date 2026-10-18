@@ -410,6 +410,12 @@ bok choy for /food/ (they all shared one 🥬 before). Copies of the picked file
 A word is spoken, three pictures (or characters) come down three lanes, the panda runs into the right one
 (tap a lane, swipe, or ← →). Stars to catch between words. No game over: a mistake makes the panda trip,
 slows the run, shows the right word and brings it back later. 15 words per run, then a review screen.
+After a mistake (18 Oct 2026, for children who can't read yet) the hint is a picture, not text: the wrong thing is knocked
+aside, the right one flies up (an HTML copy `#rfly`, above the panel) and lands in the panel as a big tile with a green
+CSS tick (picture / character / syllable in its tone colour), the word, pinyin and meaning small under it; the right lane
+is green on the ground while the panel shows (3.2 s; the next word waits for it, the pace after a right answer is
+unchanged). When the word comes back its right thing glows for its first second in sight; after two mistakes all the way
+down. Test: `../HeHeChinese/05-serwis-www/push/testy/test-panda.mjs` (headless Chrome, a bot runs into the wrong lane).
 
 ```
 play/index.html    menu (word set + Pictures / Characters) and the full-screen stage

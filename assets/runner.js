@@ -38,7 +38,6 @@
     again:  {en:"Again", nl:"Nog eens", pl:"Jeszcze raz", ru:"Ещё раз"},
     tip:    {en:"Tap a lane or swipe", nl:"Tik op een baan of veeg", pl:"Dotknij toru albo przesuń palcem", ru:"Нажми на дорожку или проведи пальцем"},
     tipKeys:{en:"← → or tap a lane", nl:"← → of klik op een baan", pl:"← → albo kliknij tor", ru:"← → или нажми на дорожку"},
-    was:    {en:"This one:", nl:"Deze was het:", pl:"To było to:", ru:"Вот это:"},
     great:  {en:"Great!", nl:"Super!", pl:"Super!", ru:"Отлично!"},
     good:   {en:"Well done!", nl:"Goed zo!", pl:"Brawo!", ru:"Молодец!"},
     keep:   {en:"Keep going!", nl:"Ga zo door!", pl:"Tak trzymaj!", ru:"Не сдавайся!"},
@@ -175,6 +174,10 @@
 
   /* ---------------- game state ---------------- */
   var N_WORDS = 15, SPAWN = 9.5, PD = 1.25, V0 = 2.0, VMAX = 3.6, SAY_D = SPAWN + 2.2, QUIET = 1.7;
+  var TRIP = 0.7, TRIP_V = 0.35, REV_OK = 1700, REV_BAD = 3200, FLY_T = 0.6;
+  // after a mistake the next word waits until the picture panel is gone: the panda trips (TRIP s at TRIP_V speed), then runs
+  // on; QUIET_BAD is the distance (in seconds at full speed) that makes the next word come 0.2 s after the panel hides
+  var QUIET_BAD = REV_BAD / 1000 + 0.2 - TRIP * (1 - TRIP_V);
   var G = null, cv, cx, W = 0, H = 0, DPR = 1, raf = 0, last = 0;
 
   // the words of a run: every word once, so a small lesson is a short run (Dave, 15 Oct 2026) — a word answered wrong still comes back
@@ -191,7 +194,8 @@
     var q = runPlan(p);
     G = {set: s, kind: kind, pool: p, queue: q, total: q.length, done: 0, firstOk: 0, stars: 0, res: {}, order: [],
          dist: 0, v: V0, lane: 0, px: 0, objs: [], nextWordZ: SPAWN + 2.2 + 2.5, streak: 0, cleared: 0, time: 0, endAt: 0, lastLanes: [],
-         trip: 0, hop: 0, runT: 0, current: null, finished: false, paused: false, tipRows: 2, fly: []};
+         trip: 0, hop: 0, runT: 0, current: null, finished: false, paused: false, tipRows: 2, fly: [],
+         retry: {}, hint: null};
     for(var i=0;i<q.length;i++) loadClip(q[i][5]);
     for(var j=0;j<p.length;j++) img(p[j][4]);
     if(kind === "pics" && s.more) for(var mj=0;mj<s.more.length;mj++) img(s.more[mj][4]);
@@ -241,7 +245,7 @@
       if(G.kind === "pics" && picks.length && alike(pk, picks[0])) continue;      // two look-alike pictures never share a row
       picks.push(pk);
     }
-    var tl = targetLane(), row = {type: "row", z: z, word: w, said: false, done: false, items: []}, k = 0;
+    var tl = targetLane(), row = {type: "row", z: z, word: w, said: false, done: false, items: [], hint: G.retry[w[0]] || 0, seenT: -1}, k = 0;
     for(var l=-1;l<=1;l++) row.items.push({lane: l, w: l === tl ? w : (picks[k++] || null), target: l === tl, gone: false, knock: 0});
     G.objs.push(row);
     G.current = row;
@@ -262,7 +266,7 @@
       var b = bare(sy[0]), tones = shuffle([1, 2, 3, 4].filter(function(x){ return x !== sy[1]; }));
       opts = [[withTone(b, tones[0]), tones[0]], [withTone(b, tones[1]), tones[1]]];
     }
-    var tl = targetLane(), row = {type: "row", z: z, word: w, said: false, done: false, items: []}, k = 0;
+    var tl = targetLane(), row = {type: "row", z: z, word: w, said: false, done: false, items: [], hint: G.retry[w[0]] || 0, seenT: -1}, k = 0;
     for(var l=-1;l<=1;l++){
       var o = l === tl ? [sy[0], sy[1]] : opts[k++];
       row.items.push({lane: l, w: w, label: o[0], tone: o[1], target: l === tl, gone: false, knock: 0});
@@ -301,7 +305,7 @@
   function run(){ if(!raf){ last = 0; raf = requestAnimationFrame(frame); } }
 
   function step(dt){
-    var v = G.v * (G.trip > 0 ? 0.35 : 1);
+    var v = G.v * (G.trip > 0 ? TRIP_V : 1);
     G.dist += v * dt; G.runT += dt * (0.6 + v / 3); G.time += dt;
     if(G.trip > 0) G.trip = Math.max(0, G.trip - dt);
     if(G.hop > 0) G.hop = Math.max(0, G.hop - dt);
@@ -315,6 +319,7 @@
       var o = G.objs[i], d = z2d(o.z);
       if(o.type === "row"){
         if(!o.said && d <= SAY_D){ o.said = true; say(o.word); showTip(); showAsk(o.word); }
+        if(o.seenT < 0 && d <= SPAWN + 0.5) o.seenT = G.time;          // the row comes into sight (draw() starts at this depth)
         if(!o.done && d <= PD) resolve(o);
         for(var k=0;k<o.items.length;k++) if(o.items[k].knock) o.items[k].knock += dt;
       } else if(o.type === "star"){
@@ -323,7 +328,7 @@
       }
       if(d < 0.35) G.objs.splice(i, 1);
     }
-    for(var f=G.fly.length-1;f>=0;f--){ G.fly[f].t += dt; if(G.fly[f].t > 0.6) G.fly.splice(f, 1); }
+    for(var f=G.fly.length-1;f>=0;f--){ G.fly[f].t += dt; if(G.fly[f].t > FLY_T){ if(G.fly[f].land) landed(); G.fly.splice(f, 1); } }
     if(!G.queue.length && G.current && G.current.done && G.time >= G.endAt && !G.finished) finish();
   }
 
@@ -344,17 +349,17 @@
       sfxGood(); reveal(w, true); setTimeout(function(){ say(w); }, 250);
     } else {
       if(hit) hit.knock = 0.001;
-      if(tgt) tgt.glow = true;
       G.res[w[0]] = false;
-      G.streak = 0; G.trip = 0.7;
+      G.retry[w[0]] = (G.retry[w[0]] || 0) + 1;      // when it comes back: 1 = a glow for the first second, 2+ = all the way down
+      G.streak = 0; G.trip = TRIP;
       G.v = Math.max(V0, G.v - 0.45);
       var at = Math.min(G.queue.length, 3);           // the word comes back a little later
       G.queue.splice(at, 0, w);
-      sfxBad(); reveal(w, false); setTimeout(function(){ say(w); }, 350);
+      sfxBad(); reveal(w, false, tgt); setTimeout(function(){ say(w); }, 350);
     }
     $("rprog").textContent = G.cleared + "/" + G.total;
-    // the next word is heard QUIET seconds after this one, whatever the speed
-    G.nextWordZ = row.z + (SAY_D - PD) + G.v * QUIET;
+    // the next word is heard QUIET seconds after this one, whatever the speed (after a mistake: when the panel is gone)
+    G.nextWordZ = row.z + (SAY_D - PD) + G.v * (hit && hit.target ? QUIET : QUIET_BAD);
     if(G.queue.length) spawnStars(row.z + 2.4);
     else G.endAt = G.time + 1.8;
   }
@@ -379,17 +384,64 @@
     }
     a.innerHTML = (w[4] ? '<img src="' + esc(w[4]) + '" alt="" width="64" height="64">' : '') +
       '<div class="tx"><div class="hz">' + hz + '</div><div class="py">' + py + '</div></div>';
-    a.hidden = false; $("rreveal").hidden = true;
+    a.hidden = false; hideReveal();
+  }
+  // the thing as it stands on the lane, as HTML: picture in a white circle, character tile, or the syllable in its tone colour
+  function tileHtml(w){
+    var ts, c = G.kind === "pics" && w[4] ? "pic" + ((G.set.aspect || 1) > 1.05 ? " flag" : "") : G.kind === "chars" || G.kind === "pics" ? "chr n" + Math.min(3, w[1].length) : "syl";
+    var inner = c.indexOf("pic") === 0 ? '<img src="' + esc(w[4]) + '" alt="">' :
+      c === "syl" ? (ts = tsyl(w), '<span style="color:' + (TONE_C[ts[1]] || "#16324F") + '">' + esc(ts[0]) + '</span>') : '<span>' + esc(w[1]) + '</span>';
+    // h0: height of the thing on the lane, as a share of its size there (thing(): circle 1, character tile 0.9, syllable 0.72)
+    return {c: c, h: inner, h0: c.indexOf("pic") === 0 ? 1 : c === "syl" ? 0.72 : 0.9};
   }
   var revT = 0;
-  function reveal(w, ok){
+  function hideReveal(){ clearTimeout(revT); $("rreveal").hidden = true; flyEl(false); if(G) G.hint = null; }
+  // ok: the word and its pinyin. A mistake: the right thing itself flies up from its lane (tgt) and lands in a big tile with a
+  // green tick, the word and pinyin smaller under it; its lane stays green on the ground until the panel goes
+  function reveal(w, ok, tgt){
     $("rask").hidden = true;
-    var r = $("rreveal");
+    hideReveal();
+    var r = $("rreveal"), tl = ok ? null : tileHtml(w);
     r.className = "rreveal" + (ok ? "" : " bad");
-    r.innerHTML = (ok ? "" : '<div class="lbl">' + esc(t(UI.was)) + '</div>') +
+    r.innerHTML = (ok ? "" : '<div class="rtile ' + tl.c + (tgt ? ' wait' : '') + '">' + tl.h + '<i class="rok"></i></div>') +
       '<div class="hz">' + esc(w[1]) + '</div><div class="py">' + pyHtml(w) + '</div><div class="mn">' + esc(nm(w[3])) + '</div>';
     r.hidden = false;
-    clearTimeout(revT); revT = setTimeout(function(){ r.hidden = true; }, ok ? 1700 : 2400);
+    if(!ok && tgt){
+      G.hint = {lane: tgt.lane};
+      if(tgt.w){
+        tgt.gone = true;
+        var sz = LW * 0.86 * S(PD);
+        G.fly.push({w: w, it: tgt, x: sx(tgt.lane, PD), y: sy(PD) - sz * 0.62, sz: sz * tl.h0, t: 0, land: true});
+        var f = flyEl(true); if(f){ f.className = "rfly rtile " + tl.c; f.innerHTML = tl.h; }
+      }
+    }
+    revT = setTimeout(hideReveal, ok ? REV_OK : REV_BAD);
+  }
+  // the flying copy is HTML above the panel (a canvas drawing would pass under the panel); its path is the G.fly one
+  function flyEl(on){
+    var f = $("rfly");
+    if(!f && on){ try { f = document.createElement("div"); f.id = "rfly"; $("rstage").appendChild(f); } catch(e){ return null; } }
+    if(f) f.hidden = !on;
+    return f;
+  }
+  function landed(){
+    flyEl(false);
+    try { var el = $("rreveal").getElementsByClassName("rtile")[0]; if(el) el.className = el.className.replace(/\s*wait/, "") + " in"; } catch(e){}
+  }
+  function drawFlyEl(fl){
+    var f = $("rfly"), r = $("rreveal");
+    if(!f || f.hidden || r.hidden) return;
+    try {
+      var tile = r.getElementsByClassName("rtile")[0]; if(!tile) return;
+      var sr = $("rstage").getBoundingClientRect(), tr = tile.getBoundingClientRect();
+      var u = Math.min(1, fl.t / FLY_T), e = u * (2 - u);
+      var tx = tr.left - sr.left + tr.width / 2, ty = tr.top - sr.top + tr.height / 2;
+      var x = fl.x + (tx - fl.x) * e, y = fl.y + (ty - fl.y) * e - Math.sin(u * Math.PI) * 60;
+      var k0 = fl.sz / (tr.height || 104), k = k0 + (1 - k0) * e;
+      f.style.width = tr.width + "px"; f.style.height = tr.height + "px";
+      var tf = "translate(" + (x - tr.width * k / 2).toFixed(1) + "px," + (y - tr.height * k / 2).toFixed(1) + "px) scale(" + k.toFixed(3) + ")";
+      f.style.webkitTransform = tf; f.style.transform = tf;
+    } catch(e2){}
   }
   function showTip(){
     var tp = $("rtip");
@@ -439,6 +491,8 @@
         cx.beginPath(); cx.moveTo(sx(lx-wd, z1), sy(z1)); cx.lineTo(sx(lx+wd, z1), sy(z1)); cx.lineTo(sx(lx+wd, z2), sy(z2)); cx.lineTo(sx(lx-wd, z2), sy(z2)); cx.closePath(); cx.fill();
       }
     }
+    // after a mistake: the right lane is green on the ground while the panel shows (under the things and the panda)
+    if(G.hint) laneHint(G.hint.lane);
     // things by depth (far first): bamboo, stars, rows, panda
     var list = [], b0 = Math.floor(G.dist / 2.2);
     for(var k=b0;k<b0+12;k++){
@@ -456,10 +510,19 @@
     for(var q=0;q<list.length;q++) list[q].f.apply(null, list[q].a);
     // collected item flying up
     for(var f=0;f<G.fly.length;f++){
-      var fl = G.fly[f], u = fl.t / 0.6, tx = W - 70, ty = 34;
+      if(G.fly[f].land){ drawFlyEl(G.fly[f]); continue; }
+      var fl = G.fly[f], u = fl.t / FLY_T, tx = W - 70, ty = 34;
       var fx = fl.x + (tx - fl.x) * u, fy = fl.y + (ty - fl.y) * u - Math.sin(u*Math.PI) * 60, sz = LW * 0.75 * (1 - u*0.6);
       cx.globalAlpha = 1 - u*0.5; thing(fl.w, fx, fy, sz, false, fl.it); cx.globalAlpha = 1;
     }
+  }
+  function laneHint(lane){
+    var d0 = 0.6, d1 = 7, hw = 0.42, g;
+    try { g = cx.createLinearGradient(0, sy(d0), 0, sy(d1)); g.addColorStop(0, "rgba(46,184,104,.42)"); g.addColorStop(1, "rgba(46,184,104,0)"); } catch(e){ g = "rgba(46,184,104,.3)"; }
+    cx.fillStyle = g;
+    cx.beginPath(); cx.moveTo(sx(lane - hw, d0), sy(d0)); cx.lineTo(sx(lane + hw, d0), sy(d0)); cx.lineTo(sx(lane + hw, d1), sy(d1)); cx.lineTo(sx(lane - hw, d1), sy(d1)); cx.closePath(); cx.fill();
+    var sz = LW * 0.86 * S(PD);
+    ell(sx(lane, PD), sy(PD), sz * 0.55, sz * 0.16, "rgba(30,142,82,.55)");
   }
   function cloud(x, y, r){ ell(x, y, r*1.6, r*0.8, "rgba(255,255,255,.9)"); ell(x - r*1.1, y + r*0.2, r, r*0.6, "rgba(255,255,255,.9)"); ell(x + r*1.2, y + r*0.25, r*1.1, r*0.6, "rgba(255,255,255,.9)"); }
   function bamboo(lx, d, k){
@@ -489,13 +552,18 @@
     if(it.knock){ var u = Math.min(1, it.knock / 0.5); x += it.lane * sz * 2.5 * u + (it.lane === 0 ? sz*2*u : 0); base -= Math.sin(u*Math.PI) * sz; cx.globalAlpha = 1 - u; }
     var bob = Math.sin(G.runT * 3 + it.lane) * sz * 0.04;
     ell(x, base, sz*0.42, sz*0.11, "rgba(0,0,0,.14)");
-    thing(it.w, x, base - sz*0.62 + bob, sz, it.glow && row.done, it);
+    thing(it.w, x, base - sz*0.62 + bob, sz, it.target ? hintGlow(row) : 0, it);
     cx.globalAlpha = 1;
+  }
+  // a word back after a mistake: its right thing glows for the first second in sight (fading); after two mistakes all the way down
+  function hintGlow(row){
+    if(!row.hint || row.done || row.seenT < 0) return 0;
+    return row.hint >= 2 ? 1 : Math.max(0, 1 - (G.time - row.seenT) / 1.0);
   }
   var TONE_C = ["#7A8794", "#E8871E", "#1E8E52", "#2C6FD1", "#D6452F", "#7A8794"];
   function thing(w, x, y, sz, glow, it){
     var pic = G.kind === "pics" ? img(w[4]) : null;
-    if(glow){ ell(x, y, sz*0.62, sz*0.62, "rgba(255,215,107,.85)"); }
+    if(glow > 0){ var a0 = cx.globalAlpha; cx.globalAlpha = a0 * glow; ell(x, y, sz*0.62, sz*0.62, "rgba(255,215,107,.85)"); cx.globalAlpha = a0; }
     if(it && it.label){
       // never wider than the lane: long syllables (zhuāng) get a smaller font instead
       var maxW = sz / 0.86 * 0.94, fs = sz * 0.42, F = 'px "Andika","Baloo 2",system-ui,sans-serif';
@@ -614,7 +682,7 @@
     audioInit(G.queue[0] && G.queue[0][5]);
     for(var i=0;i<G.queue.length;i++) loadClip(G.queue[i][5]);
     $("rstage").hidden = false; document.body.className += " rplaying";
-    $("rend").hidden = true; $("rstage").className = "rstage"; $("rpause").hidden = true; $("rask").hidden = true; $("rreveal").hidden = true;
+    $("rend").hidden = true; $("rstage").className = "rstage"; $("rpause").hidden = true; $("rask").hidden = true; hideReveal();
     $("rstars").textContent = "0"; $("rprog").textContent = "0/" + G.total;
     $("rsayt").textContent = t(UI.again);
     layout(); draw();
@@ -625,6 +693,7 @@
   function stop(){
     G && (G.finished = true);
     if(raf){ cancelAnimationFrame(raf); raf = 0; }
+    hideReveal();
     $("rstage").hidden = true; document.body.className = document.body.className.replace(/\s*rplaying/g, "");
   }
   function pause(){ if(!G || G.finished || G.paused) return; G.paused = true; $("rpause").hidden = false; }
@@ -649,7 +718,7 @@
     }
     h += '</div><div class="acts"><button type="button" class="rstart" id="ragain">' + esc(t(UI.replay)) + '</button>' +
       '<button type="button" class="ghost" id="rmenu2">' + esc(t(UI.menu)) + '</button></div>';
-    var e = $("rend"); e.innerHTML = h; e.hidden = false; $("rstage").className = "rstage ended"; $("rreveal").hidden = true; $("rask").hidden = true; $("rtip").hidden = true;
+    var e = $("rend"); e.innerHTML = h; e.hidden = false; $("rstage").className = "rstage ended"; hideReveal(); $("rask").hidden = true; $("rtip").hidden = true;
     var bs = e.getElementsByClassName("w");
     for(var k=0;k<bs.length;k++) bs[k].onclick = function(){ say(all[+this.getAttribute("data-i")]); };
     $("ragain").onclick = start;
