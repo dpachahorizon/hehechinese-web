@@ -46,6 +46,15 @@
 /news/
   Cache-Control: public, max-age=0, must-revalidate
 
+# Pictures of the news (new file name for a changed picture)
+/news/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Moderation of the comments: not for search engines
+/news/admin/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex, nofollow
+
 # Theme pages (吃和喝 and later themes)
 /food/audio/*
   Cache-Control: public, max-age=31536000, immutable

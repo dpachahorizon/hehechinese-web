@@ -443,12 +443,14 @@ try { if(/^#msg-/.test(location.hash || "")) location.replace("/news/" + locatio
 <!-- Netlify Forms finds forms only in static HTML at deploy time. These hidden twins register the "translation mistake" form
      that assets/lang.js opens on every page, and the "missing book" form of this page. Keep the field names in sync. -->
 <!-- Netlify Forms: the hidden twin of the "Report a problem or idea" box (assets/lang.js) — keep the field names in sync.
-     rodzaj = tlumaczenie | ksiazka | wiadomosc. -->
+     rodzaj = tlumaczenie | ksiazka | wiadomosc | komentarz (comments on /news/, sent by netlify/functions/comments.mjs:
+     item = title of the message, who = name, widocznosc = public/private, zatwierdz = link to the review page). -->
 <form name="tlumaczenie" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input type="hidden" name="form-name" value="tlumaczenie">
   <input name="rodzaj"><input name="page"><input name="lang"><input name="item"><input name="current">
   <textarea name="suggestion"></textarea><input name="who">
   <input name="book"><textarea name="message"></textarea><input name="email"><input name="bot-field">
+  <input name="widocznosc"><input name="zatwierdz">
 </form>
 <!-- "ksiazka" is no longer used (missing books go to the form above, rodzaj = ksiazka, since Oct 2026). The definition stays
      so that the old submissions remain visible in Netlify. -->

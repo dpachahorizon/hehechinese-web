@@ -297,7 +297,7 @@ it from the Privacy card of 家长 · For parents.
 ## Top bar: 和合中文 in the middle, messages on /news/ (16 October 2026)
 
 The home page has no banner any more (the hero banner of 8 Oct and its collapsed strip of 10 Oct are gone). `assets/lang.js`
-puts **和合中文** in the exact middle of the top bar on every page, with the slogan "We learn Chinese together, and in tune."
+puts **和合中文** in the exact middle of the top bar on every page, with the slogan "Together and in tune, we learn Chinese."
 under it (4 languages, from 1000 px). It is a plain link to **/news/** — nothing folds open. The h1 of the home page stays
 visually hidden for search engines and screen readers.
 
@@ -317,6 +317,26 @@ visually hidden for search engines and screen readers.
 - Rybbit: `news_open {from: home | bar}` (tap on 和合中文), `msg_open {id}` (a message opened by hand); `banner_open/close` are gone.
 - Picture: NightCafe, Nano Banana 2, 16:9 — source JPG and `make-hero.py` in `../HeHeChinese/05-serwis-www/hero/`.
   A new picture = new number (`hero-kids-2`), never overwrite.
+
+## News: a gallery of posts, a page per post, comments (18 October 2026)
+
+- **Generated** by `../HeHeChinese/05-serwis-www/news/build-news.py` (`HEHE_WEB=<repo> python3 build-news.py`) from
+  `content.json → messages`: `news/index.html` = gallery (cards of type A: picture, date, title, red "New" until read) and
+  at the bottom **关于 · About** (和合中文, slogan, tagline, picture of the children — the old banner); `news/<id>/index.html` =
+  one post: picture, text, screenshots, comments, other posts. Static text in four languages (data-*), own `<title>`,
+  description, canonical and `og:image` (English) for search and link previews. Do not edit these pages by hand.
+- A message: `id`, `date`, `thumb` (→ `news/img/thumb-<thumb>-480-1.webp`, `-960-1.webp`, 16:9, and `og-<thumb>-1.jpg`,
+  1200×630), `title`, `body` (paragraphs: blank line), optional `parts`: `{"kind":"pair","img":…}` → `<img>-before|after-<lang>-1.webp`,
+  `{"kind":"shot","img":…,"text":…}` → `<img>-<lang>-1.webp` (540×1052, phone screenshot 390×760 at 2×, Playwright).
+- Behaviour: `assets/news.js` (badges, `/news/#msg-<id>` → `/news/<id>/`, screenshots in the page language, tap = big
+  picture, comments); looks: `assets/news.css`.
+- **Comments** (`netlify/functions/comments.mjs`, `/api/comments`, Netlify Blobs `comments` / `comments-preview`): text, optional
+  name, e-mail (required, never public), public or private, optional "e-mail me about new comments". **A public comment shows
+  only after the admin publishes it**; a private one never shows. The admin hears of each comment through the form
+  `tlumaczenie` (rodzaj = `komentarz`, posted by the function) with a link to a review page (GET shows, the button POSTs).
+  Everything else: `/news/admin/` (admin token = `PUSH_ADMIN_TOKEN` or `COMMENTS_SECRET`, kept in localStorage on that device).
+- E-mails to commenters only with `BREVO_API_KEY` + `BREVO_SENDER` in Netlify; otherwise the admin page shows a mailto link.
+- Rybbit: `comment_send {id, vis}`, `news_zoom {img}`. Privacy: /privacy/#comments.
 
 ## 家长 · For parents (home page) — settings, "Write to us", privacy (12 October 2026)
 
