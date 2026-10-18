@@ -370,6 +370,143 @@
   },
   "messages": [
     {
+      "id": "redesign-2026-10",
+      "date": "2026-10-18",
+      "title": {
+        "en": "New look: before and after",
+        "nl": "Nieuwe look: voor en na",
+        "pl": "Nowa odsłona: przed i po",
+        "ru": "Новый вид: до и после"
+      },
+      "body": {
+        "en": "Over the past weeks we watched how children use the site and read your messages. The lesson was simple: children look for pictures, not text. So in the last few days the site got a new look: every lesson has a big picture and a ▶ Play button, your books wait at the top of the home page, and there is much less text. Along the way we fixed many small things the children kept running into.\n\nBelow are three pages, before and after. Tell us in a comment what works and what doesn't — we read everything. — a dad",
+        "nl": "De afgelopen weken keken we hoe kinderen de site gebruiken en lazen we jullie berichten. De les was simpel: kinderen zoeken plaatjes, geen tekst. Daarom kreeg de site de afgelopen dagen een nieuwe look: elke les heeft een grote tekening en een knop ▶ Spelen, je boeken staan bovenaan de startpagina en er is veel minder tekst. Ondertussen hebben we veel kleine dingen verbeterd waar kinderen tegenaan liepen.\n\nHieronder drie pagina's, voor en na. Laat in een reactie weten wat werkt en wat niet — we lezen alles. — een vader",
+        "pl": "Przez ostatnie tygodnie patrzyliśmy, jak dzieci korzystają ze strony, i czytaliśmy Wasze wiadomości. Wniosek był prosty: dzieci szukają obrazków, nie tekstu. Dlatego w ostatnich dniach strona dostała nowy wygląd: każda lekcja ma duży obrazek i przycisk ▶ Graj, Twoje książki czekają na górze strony głównej, a tekstu jest dużo mniej. Przy okazji poprawiliśmy wiele drobiazgów, na które trafiały dzieci.\n\nPoniżej trzy strony przed i po. Napisz w komentarzu, co działa, a co nie — czytamy wszystko. — tata",
+        "ru": "Последние недели мы смотрели, как дети пользуются сайтом, и читали ваши сообщения. Вывод простой: дети ищут картинки, а не текст. Поэтому в последние дни сайт получил новый вид: у каждого урока большая картинка и кнопка ▶ Играть, ваши учебники ждут вверху главной страницы, а текста стало гораздо меньше. Заодно мы исправили много мелочей, на которые натыкались дети.\n\nНиже три страницы — до и после. Напишите в комментарии, что работает, а что нет, — мы читаем всё. — папа"
+      },
+      "parts": [
+        {
+          "kind": "pair",
+          "img": "redesign-home",
+          "href": "/",
+          "title": {
+            "en": "Home page",
+            "nl": "Startpagina",
+            "pl": "Strona główna",
+            "ru": "Главная страница"
+          }
+        },
+        {
+          "kind": "pair",
+          "img": "redesign-lesson",
+          "href": "/books/zhongwen-1/l3/",
+          "title": {
+            "en": "Lesson page",
+            "nl": "Lespagina",
+            "pl": "Strona lekcji",
+            "ru": "Страница урока"
+          }
+        },
+        {
+          "kind": "pair",
+          "img": "redesign-book",
+          "href": "/books/zhongwen-1/",
+          "title": {
+            "en": "Book page",
+            "nl": "Boekpagina",
+            "pl": "Strona książki",
+            "ru": "Страница учебника"
+          }
+        }
+      ]
+    },
+    {
+      "id": "features-2026-10",
+      "date": "2026-10-18",
+      "title": {
+        "en": "Four things that are easy to miss",
+        "nl": "Vier dingen die je makkelijk mist",
+        "pl": "Cztery rzeczy, które łatwo przeoczyć",
+        "ru": "Четыре вещи, которые легко пропустить"
+      },
+      "body": {
+        "en": "Almost everyone who visits plays Panda run. We love that. But there is more on the site, and some of it is easy to miss. Here are four things worth opening together with your child. — a dad",
+        "nl": "Bijna iedereen die hier komt, speelt Pandarun. Daar zijn we blij mee. Maar er staat meer op de site, en sommige dingen mis je makkelijk. Hier zijn er vier die de moeite waard zijn om samen met je kind te openen. — een vader",
+        "pl": "Prawie wszyscy, którzy tu zaglądają, grają w Biegnij, panda! Bardzo nas to cieszy. Na stronie jest jednak więcej i część rzeczy łatwo przeoczyć. Oto cztery, które warto otworzyć razem z dzieckiem. — tata",
+        "ru": "Почти все, кто сюда заходит, играют в «Беги, панда!». Нас это очень радует. Но на сайте есть и другое, и кое-что легко пропустить. Вот четыре вещи, которые стоит открыть вместе с ребёнком. — папа"
+      },
+      "parts": [
+        {
+          "kind": "shot",
+          "img": "feat-modes",
+          "href": "/books/zhongwen-1/l3/#words",
+          "title": {
+            "en": "Lesson words, three ways",
+            "nl": "Woorden van de les, op drie manieren",
+            "pl": "Słowa z lekcji na trzy sposoby",
+            "ru": "Слова урока тремя способами"
+          },
+          "text": {
+            "en": "On every lesson, above the word cards. Learn: the character, pinyin and sound. Read: only the character — your child reads, then taps to check. Speak: the picture and the meaning — your child says it in Chinese.",
+            "nl": "In elke les, boven de woordkaarten. Leren: het karakter, pinyin en geluid. Lezen: alleen het karakter — je kind leest en tikt dan om te controleren. Spreken: het plaatje en de betekenis — je kind zegt het in het Chinees.",
+            "pl": "Na każdej lekcji, nad kartami słów. Uczę się: znak, pinyin i nagranie. Czytam: sam znak — dziecko czyta, potem stuka i sprawdza. Mówię: obrazek i znaczenie — dziecko mówi po chińsku.",
+            "ru": "На каждом уроке, над карточками слов. Учусь: иероглиф, пиньинь и звук. Читаю: только иероглиф — ребёнок читает, потом нажимает и проверяет. Говорю: картинка и значение — ребёнок говорит по-китайски."
+          }
+        },
+        {
+          "kind": "shot",
+          "img": "feat-say",
+          "href": "/say/",
+          "title": {
+            "en": "说一说 Say it: short conversations",
+            "nl": "说一说 Zeg het: korte gesprekken",
+            "pl": "说一说 Powiedz to: krótkie rozmowy",
+            "ru": "说一说 Скажи: короткие разговоры"
+          },
+          "text": {
+            "en": "Conversations from all the books, sorted by situation. Listen: the whole conversation. I answer: the panda asks, your child answers out loud and then hears their own recording next to the model. I ask: the other way round.",
+            "nl": "Gesprekken uit alle boeken, per situatie. Luisteren: het hele gesprek. Ik antwoord: de panda vraagt, je kind antwoordt hardop en hoort daarna de eigen opname naast het voorbeeld. Ik vraag: andersom.",
+            "pl": "Rozmowy ze wszystkich książek, ułożone według sytuacji. Słucham: cała rozmowa. Odpowiadam: panda pyta, dziecko odpowiada na głos, a potem słyszy swoje nagranie obok wzoru. Pytam: odwrotnie.",
+            "ru": "Разговоры из всех учебников, по ситуациям. Слушаю: весь разговор. Отвечаю: панда спрашивает, ребёнок отвечает вслух, а потом слышит свою запись рядом с образцом. Спрашиваю: наоборот."
+          }
+        },
+        {
+          "kind": "shot",
+          "img": "feat-write",
+          "href": "/books/zhongwen-1/l3/#chars",
+          "title": {
+            "en": "写一写 Writing characters",
+            "nl": "写一写 Karakters schrijven",
+            "pl": "写一写 Pisanie znaków",
+            "ru": "写一写 Пишем иероглифы"
+          },
+          "text": {
+            "en": "Tap a character: you hear it and see how it is written, stroke by stroke. Then your child traces it with a finger on the screen.",
+            "nl": "Tik op een karakter: je hoort het en ziet hoe het geschreven wordt, streek voor streek. Daarna trekt je kind het met een vinger over op het scherm.",
+            "pl": "Dotknij znaku: usłyszysz go i zobaczysz, jak się go pisze, kreska po kresce. Potem dziecko rysuje go palcem na ekranie.",
+            "ru": "Нажмите на иероглиф: вы услышите его и увидите, как он пишется, черта за чертой. Потом ребёнок обводит его пальцем на экране."
+          }
+        },
+        {
+          "kind": "shot",
+          "img": "feat-pinyin",
+          "href": "/pinyin/",
+          "title": {
+            "en": "The pinyin chart 拼音表",
+            "nl": "De pinyintabel 拼音表",
+            "pl": "Tablica pinyinu 拼音表",
+            "ru": "Таблица пиньиня 拼音表"
+          },
+          "text": {
+            "en": "All the sounds in the order of the school chart. Each sound has its own card with words, recordings, writing the letters and a game.",
+            "nl": "Alle klanken in de volgorde van de schooltabel. Elke klank heeft een eigen kaart met woorden, opnames, letters schrijven en een spel.",
+            "pl": "Wszystkie dźwięki w kolejności szkolnej tablicy. Każdy ma własną kartę ze słowami, nagraniami, pisaniem liter i grą.",
+            "ru": "Все звуки в порядке школьной таблицы. У каждого звука своя карточка со словами, записями, письмом букв и игрой."
+          }
+        }
+      ]
+    },
+    {
       "id": "welcome-2026-10",
       "date": "2026-10-10",
       "title": {

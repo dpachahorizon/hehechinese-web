@@ -274,7 +274,7 @@ it from the Privacy card of 家长 · For parents.
 ## Top bar: 和合中文 in the middle, messages on /news/ (16 October 2026)
 
 The home page has no banner any more (the hero banner of 8 Oct and its collapsed strip of 10 Oct are gone). `assets/lang.js`
-puts **和合中文** in the exact middle of the top bar on every page, with the slogan "We learn Chinese together, and in tune."
+puts **和合中文** in the exact middle of the top bar on every page, with the slogan "Together and in tune, we learn Chinese."
 under it (4 languages, from 1000 px). It is a plain link to **/news/** — nothing folds open. The h1 of the home page stays
 visually hidden for search engines and screen readers.
 
@@ -294,6 +294,23 @@ visually hidden for search engines and screen readers.
 - Rybbit: `news_open {from: home | bar}` (tap on 和合中文), `msg_open {id}` (a message opened by hand); `banner_open/close` are gone.
 - Picture: NightCafe, Nano Banana 2, 16:9 — source JPG and `make-hero.py` in `../HeHeChinese/05-serwis-www/hero/`.
   A new picture = new number (`hero-kids-2`), never overwrite.
+
+## News: pictures and comments (18 October 2026)
+
+- **Pictures in a message**: optional `parts` in `content.json → messages[]`. `{"kind":"pair","img":"redesign-home","title":{…},"href":"/"}`
+  shows `/news/img/<img>-before-<lang>-1.webp` next to `…-after-<lang>-1.webp` (Before / Now); `{"kind":"shot","img":"feat-say",
+  "title":{…},"text":{…},"href":"/say/"}` shows `/news/img/<img>-<lang>-1.webp` with a sentence. One picture per language,
+  540×1052 webp (phone screenshot 390×760 at 2×, made with Playwright). Tap = big picture. `body` may have paragraphs (blank line).
+- **Comments** under every message: `netlify/functions/comments.mjs` (`/api/comments`), Netlify Blobs store `comments`
+  (production) / `comments-preview` (branches). Text, optional name, e-mail (required, never public), public or private,
+  optional "e-mail me about new comments". **A public comment shows only after the admin publishes it**; a private one never shows.
+- The admin hears of each comment through the form `tlumaczenie` (rodzaj = `komentarz`, posted by the function), so the usual
+  Netlify e-mail arrives — with a link to a review page (Publish / Delete; GET only shows, the button POSTs, so mail scanners
+  change nothing). All comments, replies, hide and delete: `/news/admin/` (asks once for the admin token = `PUSH_ADMIN_TOKEN`,
+  or `COMMENTS_SECRET` if set; kept in localStorage `hh-admin-token` on that device only).
+- E-mails to commenters (new comment under the same message, the admin's reply; each with a stop link) go out only when
+  `BREVO_API_KEY` and `BREVO_SENDER` are set in Netlify. Without them nothing is sent; the admin page shows the address as mailto.
+- Rybbit: `comment_send {id, vis}`, `news_zoom {img}`. Privacy: /privacy/#comments.
 
 ## 家长 · For parents (home page) — settings, "Write to us", privacy (12 October 2026)
 

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Komentarze · admin · héhéChinese</title>
+<style>
+  /* Moderation of the comments under /news/ (18 Oct 2026). Only for the site's admin: every call needs the admin token
+     (PUSH_ADMIN_TOKEN / COMMENTS_SECRET in Netlify), which is typed once and kept on this device only. */
+  body{font-family:system-ui,-apple-system,sans-serif;background:#E9F1F8;color:#16324F;margin:0;padding:20px 14px 60px}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-size:1.4rem;margin:0 0 4px} .sub{color:#5A748C;margin:0 0 16px;font-size:.92rem}
+  .card{background:#fff;border:2px solid #CFDEEA;border-radius:16px;padding:14px;margin:0 0 10px}
+  .card.pending{border-color:#E8871E} .card.private{border-color:#9B8AC4}
+  .meta{font-size:.85rem;color:#5A748C;margin:0 0 6px} .meta b{color:#16324F}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:6px;color:#fff}
+  .tag.pending{background:#E8871E} .tag.published{background:#1E8E52} .tag.private{background:#7A66B3}
+  .txt{white-space:pre-wrap;margin:0 0 8px;line-height:1.45;overflow-wrap:anywhere}
+  .rep{border-left:3px solid #1E8E52;padding-left:10px;margin:0 0 8px;white-space:pre-wrap}
+  button{font:inherit;font-weight:700;font-size:.9rem;border-radius:999px;padding:7px 14px;margin:4px 6px 0 0;cursor:pointer;border:2px solid #16324F;background:#fff;color:#16324F}
+  button.go{background:#16324F;color:#fff} button.no{border-color:#E3B4AE;color:#B03A2E}
+  textarea,input{font:inherit;width:100%;box-sizing:border-box;border:2px solid #CFDEEA;border-radius:10px;padding:8px 10px;margin-top:6px}
+  textarea{min-height:70px} .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .note{font-size:.85rem;color:#5A748C} .err{color:#B03A2E;font-weight:700}
+  a{color:#16324F}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Komentarze</h1>
+  <p class="sub">Publiczne pokazują się na /news/ dopiero po „Opublikuj”. Prywatne widzisz tylko tutaj i w mailu z formularza.</p>
+  <div id="login" class="card" hidden>
+    <p>Token admina (ten sam co do powiadomień push, w Pęku kluczy jako <code>hehechinese-push</code>). Zostaje tylko na tym urządzeniu.</p>
+    <div class="row"><input id="tok" type="password" autocomplete="off"><button class="go" id="save">Zapisz</button></div>
+    <p class="err" id="lerr"></p>
+  </div>
+  <p class="note" id="mailstate"></p>
+  <div id="list"></div>
+  <p class="note"><button id="out">Wyloguj to urządzenie</button></p>
+</div>
+<script>
+(function(){
+  "use strict";
+  var KEY = "hh-admin-token", tok = "";
+  try { tok = localStorage.getItem(KEY) || ""; } catch(e){}
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function api(method, body){
+    return fetch("/api/comments/admin", {method: method, headers: {"Authorization": "Bearer " + tok, "Content-Type": "application/json"},
+      body: body ? JSON.stringify(body) : undefined}).then(function(r){
+        if(r.status === 401){ showLogin("Zły token."); throw new Error("401"); }
+        return r.json();
+      });
+  }
+  function showLogin(msg){ $("login").hidden = false; $("lerr").textContent = msg || ""; $("list").innerHTML = ""; }
+  $("save").onclick = function(){ tok = $("tok").value.trim(); try { localStorage.setItem(KEY, tok); } catch(e){} $("login").hidden = true; load(); };
+  $("out").onclick = function(){ try { localStorage.removeItem(KEY); } catch(e){} tok = ""; showLogin(); };
+  var ALL = [];
+  function load(){
+    if(!tok) return showLogin();
+    api("GET").then(function(d){
+      ALL = d.comments || [];
+      $("mailstate").textContent = d.mail ? "Maile do komentujących: włączone (Brevo)." :
+        "Maile do komentujących: wyłączone (brak BREVO_API_KEY / BREVO_SENDER w Netlify) — odpowiedź zapisze się na stronie, maila wyślij sam (link przy adresie).";
+      draw();
+    }).catch(function(){});
+  }
+  function draw(){
+    if(!ALL.length){ $("list").innerHTML = '<div class="card">Na razie brak komentarzy.</div>'; return; }
+    var order = {pending: 0, private: 1, published: 2};
+    var list = ALL.slice().sort(function(a, b){ return (order[a.status] - order[b.status]) || (a.created < b.created ? 1 : -1); });
+    $("list").innerHTML = list.map(function(c){
+      var st = c.status, lab = st === "pending" ? "czeka" : st === "private" ? "prywatny" : "na stronie";
+      var mail = "mailto:" + encodeURIComponent(c.email) + "?subject=" + encodeURIComponent("héhéChinese");
+      return '<div class="card ' + st + '" data-id="' + esc(c.id) + '">' +
+        '<p class="meta"><span class="tag ' + st + '">' + lab + '</span><b>' + esc(c.name || "(bez imienia)") + '</b> · <a href="' + esc(mail) + '">' + esc(c.email) + '</a> · ' +
+          esc(c.lang) + ' · ' + esc(c.created.slice(0, 16).replace("T", " ")) + ' · <a href="/news/#msg-' + esc(c.msg) + '">' + esc(c.msg) + '</a>' + (c.notify ? ' · chce powiadomień' : '') + '</p>' +
+        '<p class="txt">' + esc(c.text) + '</p>' +
+        (c.reply ? '<div class="rep"><b>Twoja odpowiedź:</b> ' + esc(c.reply) + '</div>' : '') +
+        '<div>' + (st === "pending" ? '<button class="go" data-a="publish">Opublikuj</button>' : '') +
+          (st === "published" ? '<button data-a="hide">Ukryj</button>' : '') +
+          '<button data-a="replyopen">' + (c.reply ? "Zmień odpowiedź" : "Odpowiedz") + '</button><button class="no" data-a="delete">Usuń</button></div>' +
+        '<div class="rbox" hidden><textarea placeholder="' + (c.vis === "public" ? "Odpowiedź pokaże się pod komentarzem na stronie i pójdzie mailem." : "Odpowiedź pójdzie mailem (komentarz prywatny — na stronie jej nie widać).") + '">' + esc(c.reply || "") + '</textarea>' +
+          '<button class="go" data-a="reply">Zapisz odpowiedź</button></div>' +
+        '</div>';
+    }).join("");
+  }
+  $("list").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-a]"); if(!b) return;
+    var card = b.closest(".card"), id = card.getAttribute("data-id"), a = b.getAttribute("data-a");
+    if(a === "replyopen"){ card.querySelector(".rbox").hidden = false; card.querySelector("textarea").focus(); return; }
+    if(a === "delete" && !confirm("Usunąć ten komentarz na zawsze?")) return;
+    var body = {action: a, id: id};
+    if(a === "reply") body.reply = card.querySelector("textarea").value;
+    b.disabled = true;
+    api("POST", body).then(function(d){
+      if(a === "reply" && d.ok) alert(d.mailed ? "Zapisane i wysłane mailem." : "Zapisane. Mail nie poszedł (Brevo nie jest ustawione) — napisz ręcznie.");
+      load();
+    }).catch(function(){ b.disabled = false; });
+  });
+  load();
+})();
+</script>
+</body>
+</html>
