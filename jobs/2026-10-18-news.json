@@ -1,0 +1,28 @@
+{
+ "items": [
+  {
+   "id": "news-welcome",
+   "n": 2,
+   "aspect": "16:9",
+   "size": "1K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, rosy cheeks, warm friendly palette. Do not copy its children, kite, lantern or layout. A friendly dad sitting on a sofa between two young children, a girl about seven and a younger boy, all three looking together at a tablet and smiling, the girl pointing at the screen; a cosy living room with plants, a bookshelf and a red paper lantern, warm evening light. Wide landscape illustration that fills the whole picture edge to edge, with a real background setting and warm light. The characters are big and placed in the upper two thirds; the lowest quarter shows only simple, calm scenery (floor, table, grass or sky) with nothing important there, because a title will be laid over it. Original drawing, not based on any existing character or book. No text, no letters, no numbers, no digits, no Chinese characters, no logos, no flags, no border, no frame."
+  },
+  {
+   "id": "news-redesign",
+   "n": 2,
+   "aspect": "16:9",
+   "size": "1K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, rosy cheeks, warm friendly palette. Do not copy its children, kite, lantern or layout. Two happy children repainting a giant tablet standing on the floor like an easel: one rolls bright fresh colour over the screen with a big paint roller, the other adds colourful picture shapes with a brush; paint pots and drips of colour on a covered floor; a bright, sunny art room. Wide landscape illustration that fills the whole picture edge to edge, with a real background setting and warm light. The characters are big and placed in the upper two thirds; the lowest quarter shows only simple, calm scenery (floor, table, grass or sky) with nothing important there, because a title will be laid over it. Original drawing, not based on any existing character or book. No text, no letters, no numbers, no digits, no Chinese characters, no logos, no flags, no border, no frame."
+  },
+  {
+   "id": "news-features",
+   "n": 2,
+   "aspect": "16:9",
+   "size": "1K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, rosy cheeks, warm friendly palette. Do not copy its children, kite, lantern or layout. A curious child kneeling and looking through a big magnifying glass at an open treasure chest; out of the chest float a speech bubble, a calligraphy brush with a drop of ink, a small cuddly panda toy, a music note and colourful sparkles; a cosy attic room with soft light from a round window. Wide landscape illustration that fills the whole picture edge to edge, with a real background setting and warm light. The characters are big and placed in the upper two thirds; the lowest quarter shows only simple, calm scenery (floor, table, grass or sky) with nothing important there, because a title will be laid over it. Original drawing, not based on any existing character or book. No text, no letters, no numbers, no digits, no Chinese characters, no logos, no flags, no border, no frame."
+  }
+ ]
+}
