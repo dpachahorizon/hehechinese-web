@@ -75,17 +75,29 @@
     for(var i=0;i<els.length;i++){ if(on) els[i].classList.add("playing"); else els[i].classList.remove("playing"); }
   }
   function stopAll(){
+    try { if(window.HH && HH.sayStop) HH.sayStop(); } catch(e){}
     for(var k in clips){ try { clips[k].pause(); clips[k].onended = null; } catch(e){} mark(clips[k].hhId, false); }
     seq = null;
   }
   function playIds(ids, poster){
     if(!audioOn(poster)) return;
     stopAll();
-    var list = [], base = baseOf(poster);
+    var list = [], base = baseOf(poster), whole = false;
     ids.forEach(function(id){
-      if(id.charAt(0) === "@" && poster && poster.dialogues) list = list.concat(poster.dialogues[id.slice(1)] || []);
+      if(id.charAt(0) === "@" && poster && poster.dialogues){ whole = true; list = list.concat(poster.dialogues[id.slice(1)] || []); }
       else list.push(id);
     });
+    // Chinese → meaning → Chinese; a dialogue: every line with its meaning, then the whole dialogue in Chinese (assets/say.js)
+    try {
+      if(list.length && window.HH && HH.sayTr){
+        var lines = list.map(function(id){
+          var it = I[id];
+          return {zh: base + id + ".m4a?v=" + (P.audioV || "1"), tr: it && it[0] !== "chars" && it[3] ? t(it[3]) : "",
+                  on: function(on){ mark(id, on); }};
+        });
+        if(HH.sayTr({id: base + ids.join(","), lines: lines, whole: whole || lines.length > 1})) return;
+      }
+    } catch(e){}
     var token = {}; seq = token;
     (function next(i){
       if(seq !== token || i >= list.length) return;

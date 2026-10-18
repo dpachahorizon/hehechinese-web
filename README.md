@@ -62,6 +62,29 @@ add the row to DATA in `countries/index.html`, and bump `AUDIO_V` there —
 otherwise browsers keep the old clip for a year. `AUDIO_ENABLED = false`
 in the same file switches all sound off without touching anything else.
 
+### Translation after the Chinese clip (`assets/say.js`, `native/`) — 18 October 2026
+
+A tap on a word, character, sentence or conversation line plays **Chinese → 350 ms → the meaning in the language of
+the page → 500 ms → Chinese**. A whole conversation ("Listen" on lessons and /say/, "▶ Play the dialogue" on Powtórka):
+every line Chinese → meaning, then the whole conversation once more in Chinese. The same card again (while it plays or
+up to 3 s after) = Chinese only; another card stops everything at once.
+
+- Setting: 家长 → "On this phone" → **Translation in audio** (on by default), localStorage `hh-audio` = `zn` | `zh`.
+- Never in games, on the /pinyin/ cards and syllables, songs and AI practice (those players never call say.js).
+  "Read" / "Speak" modes: the translation comes with the tap that reveals the card, as the Chinese does.
+- `assets/say.js` (loaded by lang.js) plays the whole chain on ONE audio element started by the tap (iPhone, WebViews);
+  a step that will not play ends the chain = Chinese only. The pages hand it the Chinese clip and the text they SHOW:
+  theme.js (`sayT`, `HHsayT`), book.js (生字, sentences, conversation lines, "Listen"), posters.js, countries/.
+  Setting off = the page plays its own Chinese clip exactly as before.
+- Clips: `native/<lang>/<sha1(voice|rate|spoken text)[:10]>.m4a`, map shown text → clip in `native/<lang>.json`, both
+  written by `../HeHeChinese/03-materialy/native/skrypty/make-audio-native.py` (run it after the page generators; it reads
+  the meanings from the built pages — nothing new is translated). A corrected text = a new file name: no `AUDIO_V`.
+  Spoken forms: automatic cleaning (brackets, "·", "/", "…"), corrections in `say_native.py`; review lists and files in
+  `../HeHeChinese/03-materialy/native/przeglad/`.
+- Voices: native male Azure voices (contrast with Xiaoxiao): PL `pl-PL-MarekNeural`. EN / NL / RU follow after the PL test;
+  until a language has clips the row says "only in Chinese for now".
+- Test: `../HeHeChinese/05-serwis-www/push/testy/test-say.mjs`.
+
 ## book2 — words from the textbook
 
 Source of truth: `../HeHeChinese/03-materialy/youer-hanyu-2/skrypty/words_v2.py`

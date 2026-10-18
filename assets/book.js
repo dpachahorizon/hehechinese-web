@@ -9,11 +9,26 @@
   function t(v){ try { return window.HH ? HH.t(v) : v.en; } catch(e){ return v.en; } }
   function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
-  /* ---------- sound ---------- */
+  /* ---------- sound ----------
+     tr = the meaning shown next to it: with tr the tap plays Chinese → meaning → Chinese (assets/say.js, unless turned off) */
   var clips = {};
-  function say(key, el){
+  function trOf(el){                                // the translation line of a sentence / conversation bubble, in the page language
     try {
-      if(window.HHsay && window.PAGE){ window.HHsay(key, el); return; }
+      var c = el.parentNode && el.parentNode.querySelector(".tr");
+      if(!c) return "";
+      var v = c.getAttribute("data-" + ((window.HH && HH.lang) || "en"));
+      return v != null && v !== "" ? v : c.textContent;
+    } catch(e){ return ""; }
+  }
+  function say(key, el, tr){
+    try {
+      if(window.HHsay && window.PAGE){ if(tr != null && window.HHsayT) window.HHsayT(key, el, tr); else window.HHsay(key, el); return; }
+      try { if(window.HH && HH.sayStop) HH.sayStop(); } catch(e){}
+      if(tr != null && window.HH && HH.sayTr){
+        var url = "/" + key + ".m4a?v=1";
+        for(var k0 in clips){ try { clips[k0].pause(); } catch(e){} }
+        if(HH.sayTr({id: url, lines: [{zh: url, tr: tr, on: el ? function(on){ if(on) el.classList.add("playing"); else el.classList.remove("playing"); } : null}]})) return;
+      }
       var a = clips[key];
       if(!a){ a = new Audio("/" + key + ".m4a?v=1"); a.preload = "auto"; clips[key] = a; }
       for(var k in clips){ if(clips[k] !== a){ try { clips[k].pause(); } catch(e){} } }
@@ -24,7 +39,7 @@
   }
   try {
     var bs = document.querySelectorAll(".says .say[data-k]");
-    for(var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ say(this.getAttribute("data-k"), this); });
+    for(var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ say(this.getAttribute("data-k"), this, trOf(this)); });
   } catch(e){}
 
   /* ---------- 说一说 as a conversation (16 Oct 2026)
@@ -33,9 +48,9 @@
      then plays back first the child ("You:"), then the model clip ("Model:"). No microphone: 3 s pause, then the model. ---------- */
   /* one conversation = make(section): play(mode, onEnd) / stop(). A lesson has one with its own bar; /say/ (.dlgset) has many under
      one bar and goes on to the next conversation in the same mode (Dave, 16 Oct 2026). */
-  var stream = null;
+  var stream = null, dlgN = 0;
   function make(D){
-    var run = 0;
+    var run = 0, did = "dlg" + (++dlgN);
     var lines = D.querySelectorAll(".dl"), btns = [];
     var TX = {
       you:  {en:"Your turn! Read it aloud", nl:"Jouw beurt! Lees het hardop", pl:"Teraz Ty! Przeczytaj na głos", ru:"Твоя очередь! Прочитай вслух"},
@@ -55,6 +70,7 @@
     var tag = function(ln, txt){ var c = ln.querySelector(".dtag"); if(!c){ c = document.createElement("span"); c.className = "dtag"; ln.querySelector(".dcol").insertBefore(c, ln.querySelector(".bub")); } c.textContent = txt || ""; c.hidden = !txt; };
     var stop = function(){
       run++; D.classList.remove("turn");
+      try { if(window.HH && HH.sayStop) HH.sayStop(); } catch(e){}
       try { if(curA){ curA.onended = null; curA.onerror = null; curA.pause(); curA = null; } } catch(e){}
       var pl = D.querySelectorAll(".playing"); for(var pi=0;pi<pl.length;pi++) pl[pi].classList.remove("playing");
       for(var j=0;j<lines.length;j++){ lines[j].classList.remove("mine"); lines[j].classList.remove("hint"); tag(lines[j], ""); var o = lines[j].querySelector(".drec"); if(o) o.parentNode.removeChild(o); }
@@ -101,6 +117,15 @@
     var go = function(you, side, onEnd){
       var me = run; 
       var i = 0;
+      // "Listen": every line Chinese → its meaning, then the whole conversation again in Chinese (assets/say.js; off = as before)
+      if(!you && window.HH && HH.sayTr){
+        var ls = [];
+        for(var q=0;q<lines.length;q++) (function(bub){
+          ls.push({zh: "/" + bub.getAttribute("data-k") + ".m4a?v=1", tr: trOf(bub),
+                   on: function(on){ if(on) bub.classList.add("playing"); else bub.classList.remove("playing"); }});
+        })(lines[q].querySelector(".bub"));
+        if(HH.sayTr({id: did, lines: ls, whole: true, onEnd: function(){ if(me !== run) return; stop(); swap(false); if(onEnd) onEnd(); }})) return;
+      }
       var next = function(){
         if(me !== run) return;
         if(i >= lines.length){ stop(); swap(false); if(onEnd) onEnd(); return; }
@@ -304,7 +329,7 @@
                         (d.part.from ? ' <span class="wpfrom">(' + esc(m4(d.part.from)) + ')</span>' : '') + '</button>';
         info.innerHTML = h + '</div>';
         var pb = info.querySelector(".wpart");
-        if(pb) pb.addEventListener("click", function(){ say(this.getAttribute("data-k"), this); });
+        if(pb) pb.addEventListener("click", function(){ say(this.getAttribute("data-k"), this, m4(CH[cur].part.m)); });
       };
       var draw = function(animate, then){
         var d = CH[cur];
@@ -329,7 +354,7 @@
         cur = i;
         for(var k=0;k<tiles.length;k++) tiles[k].setAttribute("aria-pressed", String(k === i));
         drawInfo();
-        if(byTap){ say(CH[i].k, tiles[i]); draw(true); }
+        if(byTap){ say(CH[i].k, tiles[i], m4(CH[i].m)); draw(true); }
       };
       for(var z=0;z<tiles.length;z++) tiles[z].addEventListener("click", function(){ pick(+this.getAttribute("data-i"), true); });
       if(wplay) wplay.addEventListener("click", function(){
@@ -432,6 +457,7 @@
     var playAll = function(list, i){
       if(i >= list.length) return;
       try { if(seq) seq.pause(); } catch(e){}
+      try { if(!i && window.HH && HH.sayStop) HH.sayStop(); } catch(e){}
       seq = new Audio(list[i]); seq.onended = function(){ setTimeout(function(){ playAll(list, i + 1); }, 250); };
       try { var pr = seq.play(); if(pr && pr.catch) pr.catch(function(){}); } catch(e){}
     };
