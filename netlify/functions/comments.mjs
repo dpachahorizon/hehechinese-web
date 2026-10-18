@@ -116,7 +116,7 @@ async function notifyOthers(store, origin, rec) {
     const ok = await sendMail(r.email, L("newSubj", lang) + titleOf(list, rec.msg, lang), [
       { text: L("newHead", lang) },
       { text: (rec.name ? rec.name + ": " : "") + rec.text.slice(0, 600) },
-      { text: L("open", lang), href: origin + "/news/?lang=" + lang + "#msg-" + rec.msg },
+      { text: L("open", lang), href: origin + "/news/" + rec.msg + "/?lang=" + lang },
       { text: L("stop", lang), href: origin + "/api/comments/unsub?id=" + encodeURIComponent(r.id) + "&sig=" + sign("unsub", r.id) },
       { text: L("sign", lang) },
     ]);
@@ -130,7 +130,7 @@ async function tellAdmin(origin, rec, list) {
   if (globalThis.__HH_TEST_FORM__) return globalThis.__HH_TEST_FORM__(rec);
   const review = origin + "/api/comments/review?id=" + encodeURIComponent(rec.id) + "&sig=" + sign("review", rec.id);
   const data = {
-    "form-name": "tlumaczenie", rodzaj: "komentarz", page: "/news/#msg-" + rec.msg, lang: rec.lang,
+    "form-name": "tlumaczenie", rodzaj: "komentarz", page: "/news/" + rec.msg + "/", lang: rec.lang,
     item: titleOf(list, rec.msg, "en"), message: rec.text, who: rec.name, email: rec.email,
     widocznosc: rec.vis === "public" ? "publiczny – czeka na zatwierdzenie" : "prywatny",
     zatwierdz: rec.vis === "public" ? review : "",
@@ -226,7 +226,7 @@ export default async (req) => {
 <div class="q">${esc(rec.text)}</div>
 <form method="POST">${hidden}${rec.vis === "public" && rec.status !== "published" ? '<button class="go" name="action" value="publish">Opublikuj</button>' : ""}
 <button class="no" name="action" value="delete">Usuń</button></form>
-<p class="m"><a href="/news/#msg-${esc(rec.msg)}">Zobacz na stronie</a> · <a href="/news/admin/">Wszystkie komentarze ›</a></p>`);
+<p class="m"><a href="/news/${esc(rec.msg)}/">Zobacz na stronie</a> · <a href="/news/admin/">Wszystkie komentarze ›</a></p>`);
   }
 
   // ----- stop e-mails -----
@@ -272,7 +272,7 @@ Bez maili o nowych komentarzach pod tą wiadomością.<br>Больше не пр
           const lang = LANGS.includes(rec.lang) ? rec.lang : "en";
           mailed = await sendMail(rec.email, L("replySubj", lang), [
             { text: L("replyHead", lang) }, { text: reply }, { text: "› " + rec.text.slice(0, 400) },
-            { text: L("open", lang), href: origin + "/news/?lang=" + lang + "#msg-" + rec.msg }, { text: L("sign", lang) },
+            { text: L("open", lang), href: origin + "/news/" + rec.msg + "/?lang=" + lang }, { text: L("sign", lang) },
           ]);
         }
         return json({ ok: true, mailed, comment: rec });

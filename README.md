@@ -295,21 +295,24 @@ visually hidden for search engines and screen readers.
 - Picture: NightCafe, Nano Banana 2, 16:9 — source JPG and `make-hero.py` in `../HeHeChinese/05-serwis-www/hero/`.
   A new picture = new number (`hero-kids-2`), never overwrite.
 
-## News: pictures and comments (18 October 2026)
+## News: a gallery of posts, a page per post, comments (18 October 2026)
 
-- **Pictures in a message**: optional `parts` in `content.json → messages[]`. `{"kind":"pair","img":"redesign-home","title":{…},"href":"/"}`
-  shows `/news/img/<img>-before-<lang>-1.webp` next to `…-after-<lang>-1.webp` (Before / Now); `{"kind":"shot","img":"feat-say",
-  "title":{…},"text":{…},"href":"/say/"}` shows `/news/img/<img>-<lang>-1.webp` with a sentence. One picture per language,
-  540×1052 webp (phone screenshot 390×760 at 2×, made with Playwright). Tap = big picture. `body` may have paragraphs (blank line).
-- **Comments** under every message: `netlify/functions/comments.mjs` (`/api/comments`), Netlify Blobs store `comments`
-  (production) / `comments-preview` (branches). Text, optional name, e-mail (required, never public), public or private,
-  optional "e-mail me about new comments". **A public comment shows only after the admin publishes it**; a private one never shows.
-- The admin hears of each comment through the form `tlumaczenie` (rodzaj = `komentarz`, posted by the function), so the usual
-  Netlify e-mail arrives — with a link to a review page (Publish / Delete; GET only shows, the button POSTs, so mail scanners
-  change nothing). All comments, replies, hide and delete: `/news/admin/` (asks once for the admin token = `PUSH_ADMIN_TOKEN`,
-  or `COMMENTS_SECRET` if set; kept in localStorage `hh-admin-token` on that device only).
-- E-mails to commenters (new comment under the same message, the admin's reply; each with a stop link) go out only when
-  `BREVO_API_KEY` and `BREVO_SENDER` are set in Netlify. Without them nothing is sent; the admin page shows the address as mailto.
+- **Generated** by `../HeHeChinese/05-serwis-www/news/build-news.py` (`HEHE_WEB=<repo> python3 build-news.py`) from
+  `content.json → messages`: `news/index.html` = gallery (cards of type A: picture, date, title, red "New" until read) and
+  at the bottom **关于 · About** (和合中文, slogan, tagline, picture of the children — the old banner); `news/<id>/index.html` =
+  one post: picture, text, screenshots, comments, other posts. Static text in four languages (data-*), own `<title>`,
+  description, canonical and `og:image` (English) for search and link previews. Do not edit these pages by hand.
+- A message: `id`, `date`, `thumb` (→ `news/img/thumb-<thumb>-480-1.webp`, `-960-1.webp`, 16:9, and `og-<thumb>-1.jpg`,
+  1200×630), `title`, `body` (paragraphs: blank line), optional `parts`: `{"kind":"pair","img":…}` → `<img>-before|after-<lang>-1.webp`,
+  `{"kind":"shot","img":…,"text":…}` → `<img>-<lang>-1.webp` (540×1052, phone screenshot 390×760 at 2×, Playwright).
+- Behaviour: `assets/news.js` (badges, `/news/#msg-<id>` → `/news/<id>/`, screenshots in the page language, tap = big
+  picture, comments); looks: `assets/news.css`.
+- **Comments** (`netlify/functions/comments.mjs`, `/api/comments`, Netlify Blobs `comments` / `comments-preview`): text, optional
+  name, e-mail (required, never public), public or private, optional "e-mail me about new comments". **A public comment shows
+  only after the admin publishes it**; a private one never shows. The admin hears of each comment through the form
+  `tlumaczenie` (rodzaj = `komentarz`, posted by the function) with a link to a review page (GET shows, the button POSTs).
+  Everything else: `/news/admin/` (admin token = `PUSH_ADMIN_TOKEN` or `COMMENTS_SECRET`, kept in localStorage on that device).
+- E-mails to commenters only with `BREVO_API_KEY` + `BREVO_SENDER` in Netlify; otherwise the admin page shows a mailto link.
 - Rybbit: `comment_send {id, vis}`, `news_zoom {img}`. Privacy: /privacy/#comments.
 
 ## 家长 · For parents (home page) — settings, "Write to us", privacy (12 October 2026)

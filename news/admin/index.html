@@ -75,7 +75,7 @@
       var mail = "mailto:" + encodeURIComponent(c.email) + "?subject=" + encodeURIComponent("héhéChinese");
       return '<div class="card ' + st + '" data-id="' + esc(c.id) + '">' +
         '<p class="meta"><span class="tag ' + st + '">' + lab + '</span><b>' + esc(c.name || "(bez imienia)") + '</b> · <a href="' + esc(mail) + '">' + esc(c.email) + '</a> · ' +
-          esc(c.lang) + ' · ' + esc(c.created.slice(0, 16).replace("T", " ")) + ' · <a href="/news/#msg-' + esc(c.msg) + '">' + esc(c.msg) + '</a>' + (c.notify ? ' · chce powiadomień' : '') + '</p>' +
+          esc(c.lang) + ' · ' + esc(c.created.slice(0, 16).replace("T", " ")) + ' · <a href="/news/' + esc(c.msg) + '/">' + esc(c.msg) + '</a>' + (c.notify ? ' · chce powiadomień' : '') + '</p>' +
         '<p class="txt">' + esc(c.text) + '</p>' +
         (c.reply ? '<div class="rep"><b>Twoja odpowiedź:</b> ' + esc(c.reply) + '</div>' : '') +
         '<div>' + (st === "pending" ? '<button class="go" data-a="publish">Opublikuj</button>' : '') +

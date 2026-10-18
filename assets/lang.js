@@ -77,7 +77,7 @@
      ("吃和喝 · This week's theme", "拼音 · Pinyin") becomes a clear "‹ back" button above the title. */
   var HOME_TXT = { en: "Home", nl: "Start", pl: "Start", ru: "Главная" };
   function isHome(){ return /^\/(index\.html)?$/.test(location.pathname); }
-  function isNews(){ return /^\/news\/?(index\.html)?$/.test(location.pathname); }
+  function isNews(){ return /^\/news(\/|$)/.test(location.pathname); }
 
   /* 和合中文 · News (/news/): messages from content.json → messages. Read ids in localStorage hh-msg-read (as in the old
      banner); the list of ids and titles is kept for the session (sessionStorage hh-news), so a page fetches content.json
