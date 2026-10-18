@@ -31,6 +31,17 @@
 .lt.soon{border-style:dashed;color:#A9BCCB;background:transparent;cursor:default}
 .lt.soon::after{content:"";position:absolute;right:8px;top:8px;width:7px;height:7px;border-radius:50%;background:#CFDEEA}
 @media (min-width:560px){.letters{gap:10px;grid-template-columns:repeat(auto-fill,minmax(86px,1fr))}.lt{font-size:2rem}.lt i{font-size:.72rem}}
+/* wide screens: the wall-chart layout — 声母表 on the left (4 × 7, the school rows), 韵母表 on the right, 整体认读音节表 along the bottom */
+@media (min-width:1180px){
+  .boards{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:320px 1fr;column-gap:28px;align-items:start}
+  .boards .board{max-width:none;margin:0 0 26px}
+  .boards #initials{grid-column:1}
+  .boards #finals{grid-column:2}
+  .boards #whole{grid-column:1/-1}
+  .boards .letters{gap:8px;grid-template-columns:repeat(auto-fill,74px)}
+  .boards #whole .letters{grid-template-columns:repeat(8,74px)}
+  .boards .lt{font-size:1.65rem;letter-spacing:-.02em}
+}
 .note{max-width:1080px;margin:-4px auto 18px;font-size:.88rem;color:var(--ink-soft)}
 
 /* ---------- card ---------- */
