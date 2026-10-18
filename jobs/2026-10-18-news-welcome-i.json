@@ -1,0 +1,12 @@
+{
+ "items": [
+  {
+   "id": "news-welcome-i",
+   "n": 3,
+   "aspect": "16:9",
+   "size": "1K",
+   "ref": "ref/family-logo2-style.jpg",
+   "prompt": "The attached image has three parts. LEFT part: ONLY a style reference — draw in exactly that flat vector children's-book style (clean dark outlines, smooth flat colours with gentle soft shading, rosy cheeks, warm friendly palette); do not copy its children, kite or layout. MIDDLE part: a photo of a real family in their real room; draw THESE three people as friendly cartoon characters, clearly recognisable, but IGNORE the clothes the children wear in the photo, and SWAP the two children's places compared with the photo. RIGHT part: the logo of the site — a smaller yellow figure on the LEFT and a taller purple figure on the RIGHT, close together; the children echo this arrangement. Composition: the dad sits behind and between the children at a table, his arms around them, smiling; the boy Henryk (4 years old, small, round face, short messy blond hair) is on the LEFT, in a YELLOW hoodie (#F0B22D) with a blue-and-white cloud on the front, leaning into his sister; the girl Helena (7 years old, blonde hair with a fringe pulled back in a little ponytail, small earrings) is on the RIGHT, a little taller, in a PURPLE hoodie (#8B57C6) with a yellow lightning bolt on the front. The dad: round friendly face, short light-brown hair thinning on top, black rectangular glasses, light stubble, dark brown T-shirt. All three look together at a tablet on the table and smile. Keep the room exactly as in the photo, NOT mirrored: on the LEFT side a white desk with a computer monitor and white storage boxes and a black office chair, a white desk lamp, framed pictures on the wall; on the RIGHT side a white bookshelf full of colourful children's books and a brown teddy bear; warm light. Wide landscape illustration that fills the whole picture edge to edge; the characters are big and placed in the upper two thirds; the lowest quarter shows only the calm table top, because a title will be laid over it. No text, no letters, no numbers, no Chinese characters, no logos, no border, no frame."
+  }
+ ]
+}
