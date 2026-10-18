@@ -1,0 +1,6 @@
+news-welcome-1 gemini-3.1-flash-image 1K: ok
+news-welcome-2 gemini-3.1-flash-image 1K: ok
+news-redesign-1 gemini-3.1-flash-image 1K: ok
+news-redesign-2 gemini-3.1-flash-image 1K: ok
+news-features-1 gemini-3.1-flash-image 1K: ok
+news-features-2 gemini-3.1-flash-image 1K: ok
