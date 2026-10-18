@@ -370,57 +370,6 @@
   },
   "messages": [
     {
-      "id": "redesign-2026-10",
-      "date": "2026-10-18",
-      "title": {
-        "en": "New look: before and after",
-        "nl": "Nieuwe look: voor en na",
-        "pl": "Nowa odsłona: przed i po",
-        "ru": "Новый вид: до и после"
-      },
-      "body": {
-        "en": "Over the past weeks we watched how children use the site and read your messages. The lesson was simple: children look for pictures, not text. So in the last few days the site got a new look: every lesson has a big picture and a ▶ Play button, your books wait at the top of the home page, and there is much less text. Along the way we fixed many small things the children kept running into.\n\nBelow are three pages, before and after. Tell us in a comment what works and what doesn't — we read everything. — a dad",
-        "nl": "De afgelopen weken keken we hoe kinderen de site gebruiken en lazen we jullie berichten. De les was simpel: kinderen zoeken plaatjes, geen tekst. Daarom kreeg de site de afgelopen dagen een nieuwe look: elke les heeft een grote tekening en een knop ▶ Spelen, je boeken staan bovenaan de startpagina en er is veel minder tekst. Ondertussen hebben we veel kleine dingen verbeterd waar kinderen tegenaan liepen.\n\nHieronder drie pagina's, voor en na. Laat in een reactie weten wat werkt en wat niet — we lezen alles. — een vader",
-        "pl": "Przez ostatnie tygodnie patrzyliśmy, jak dzieci korzystają ze strony, i czytaliśmy Wasze wiadomości. Wniosek był prosty: dzieci szukają obrazków, nie tekstu. Dlatego w ostatnich dniach strona dostała nowy wygląd: każda lekcja ma duży obrazek i przycisk ▶ Graj, Twoje książki czekają na górze strony głównej, a tekstu jest dużo mniej. Przy okazji poprawiliśmy wiele drobiazgów, na które trafiały dzieci.\n\nPoniżej trzy strony przed i po. Napisz w komentarzu, co działa, a co nie — czytamy wszystko. — tata",
-        "ru": "Последние недели мы смотрели, как дети пользуются сайтом, и читали ваши сообщения. Вывод простой: дети ищут картинки, а не текст. Поэтому в последние дни сайт получил новый вид: у каждого урока большая картинка и кнопка ▶ Играть, ваши учебники ждут вверху главной страницы, а текста стало гораздо меньше. Заодно мы исправили много мелочей, на которые натыкались дети.\n\nНиже три страницы — до и после. Напишите в комментарии, что работает, а что нет, — мы читаем всё. — папа"
-      },
-      "parts": [
-        {
-          "kind": "pair",
-          "img": "redesign-home",
-          "href": "/",
-          "title": {
-            "en": "Home page",
-            "nl": "Startpagina",
-            "pl": "Strona główna",
-            "ru": "Главная страница"
-          }
-        },
-        {
-          "kind": "pair",
-          "img": "redesign-lesson",
-          "href": "/books/zhongwen-1/l3/",
-          "title": {
-            "en": "Lesson page",
-            "nl": "Lespagina",
-            "pl": "Strona lekcji",
-            "ru": "Страница урока"
-          }
-        },
-        {
-          "kind": "pair",
-          "img": "redesign-book",
-          "href": "/books/zhongwen-1/",
-          "title": {
-            "en": "Book page",
-            "nl": "Boekpagina",
-            "pl": "Strona książki",
-            "ru": "Страница учебника"
-          }
-        }
-      ]
-    },
-    {
       "id": "features-2026-10",
       "date": "2026-10-18",
       "title": {
@@ -502,6 +451,57 @@
             "nl": "Alle klanken in de volgorde van de schooltabel. Elke klank heeft een eigen kaart met woorden, opnames, letters schrijven en een spel.",
             "pl": "Wszystkie dźwięki w kolejności szkolnej tablicy. Każdy ma własną kartę ze słowami, nagraniami, pisaniem liter i grą.",
             "ru": "Все звуки в порядке школьной таблицы. У каждого звука своя карточка со словами, записями, письмом букв и игрой."
+          }
+        }
+      ]
+    },
+    {
+      "id": "redesign-2026-10",
+      "date": "2026-10-14",
+      "title": {
+        "en": "New look: before and after",
+        "nl": "Nieuwe look: voor en na",
+        "pl": "Nowa odsłona: przed i po",
+        "ru": "Новый вид: до и после"
+      },
+      "body": {
+        "en": "Over the past weeks we watched how children use the site and read your messages. The lesson was simple: children look for pictures, not text. So in the last few days the site got a new look: every lesson has a big picture and a ▶ Play button, your books wait at the top of the home page, and there is much less text. Along the way we fixed many small things the children kept running into.\n\nBelow are three pages, before and after. Tell us in a comment what works and what doesn't — we read everything. — a dad",
+        "nl": "De afgelopen weken keken we hoe kinderen de site gebruiken en lazen we jullie berichten. De les was simpel: kinderen zoeken plaatjes, geen tekst. Daarom kreeg de site de afgelopen dagen een nieuwe look: elke les heeft een grote tekening en een knop ▶ Spelen, je boeken staan bovenaan de startpagina en er is veel minder tekst. Ondertussen hebben we veel kleine dingen verbeterd waar kinderen tegenaan liepen.\n\nHieronder drie pagina's, voor en na. Laat in een reactie weten wat werkt en wat niet — we lezen alles. — een vader",
+        "pl": "Przez ostatnie tygodnie patrzyliśmy, jak dzieci korzystają ze strony, i czytaliśmy Wasze wiadomości. Wniosek był prosty: dzieci szukają obrazków, nie tekstu. Dlatego w ostatnich dniach strona dostała nowy wygląd: każda lekcja ma duży obrazek i przycisk ▶ Graj, Twoje książki czekają na górze strony głównej, a tekstu jest dużo mniej. Przy okazji poprawiliśmy wiele drobiazgów, na które trafiały dzieci.\n\nPoniżej trzy strony przed i po. Napisz w komentarzu, co działa, a co nie — czytamy wszystko. — tata",
+        "ru": "Последние недели мы смотрели, как дети пользуются сайтом, и читали ваши сообщения. Вывод простой: дети ищут картинки, а не текст. Поэтому в последние дни сайт получил новый вид: у каждого урока большая картинка и кнопка ▶ Играть, ваши учебники ждут вверху главной страницы, а текста стало гораздо меньше. Заодно мы исправили много мелочей, на которые натыкались дети.\n\nНиже три страницы — до и после. Напишите в комментарии, что работает, а что нет, — мы читаем всё. — папа"
+      },
+      "parts": [
+        {
+          "kind": "pair",
+          "img": "redesign-home",
+          "href": "/",
+          "title": {
+            "en": "Home page",
+            "nl": "Startpagina",
+            "pl": "Strona główna",
+            "ru": "Главная страница"
+          }
+        },
+        {
+          "kind": "pair",
+          "img": "redesign-lesson",
+          "href": "/books/zhongwen-1/l3/",
+          "title": {
+            "en": "Lesson page",
+            "nl": "Lespagina",
+            "pl": "Strona lekcji",
+            "ru": "Страница урока"
+          }
+        },
+        {
+          "kind": "pair",
+          "img": "redesign-book",
+          "href": "/books/zhongwen-1/",
+          "title": {
+            "en": "Book page",
+            "nl": "Boekpagina",
+            "pl": "Strona książki",
+            "ru": "Страница учебника"
           }
         }
       ]
