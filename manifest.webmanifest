@@ -12,9 +12,9 @@
   "theme_color": "#FFFFFF",
   "categories": ["education", "kids"],
   "icons": [
-    { "src": "/icons/hh-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/hh-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/hh-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "/icons/hh-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/icons/hh2-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/hh2-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/hh2-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/hh2-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

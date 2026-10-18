@@ -58,8 +58,8 @@ self.addEventListener("push", function(event){
   var title = d.title || "héhéChinese";
   var opts = {
     body: d.body || "",
-    icon: "/icons/hh-192.png",
-    badge: "/icons/hh-badge-96.png",
+    icon: "/icons/hh2-192.png",
+    badge: "/icons/hh2-badge-96.png",
     data: {url: d.url || "/"}
   };
   if(d.tag){ opts.tag = d.tag; opts.renotify = true; }

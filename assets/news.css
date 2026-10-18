@@ -101,3 +101,9 @@ h1.sech{margin-top:18px}
 .cmsg.bad{color:#C0392B}
 .cdone{background:#EAF6EF;border-radius:14px;padding:12px 14px;font-weight:700}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.nsay .nstory{display:inline-block;margin-top:10px}
+/* a picture inside the text of a post (content.json → messages[].inline) */
+.post .pfig{margin:4px 0 18px}
+.post .pfig img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#DCE8F2}
+.post .pfig figcaption{margin-top:6px;font-size:.85rem;font-weight:600;color:var(--ink-soft);text-align:center;line-height:1.35}
+.post .pfig figcaption .cjk{font-weight:700}
