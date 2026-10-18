@@ -242,7 +242,7 @@
     bar.className = "sitebar";
     var a = document.createElement("a");
     a.className = "home" + (isHome() ? " on-home" : ""); a.href = "/";
-    a.innerHTML = '<img src="/img/logo-mark.png" alt="" width="28" height="28"><span class="hname"><b>héhé</b>Chinese</span><span class="home-lab"></span>';
+    a.innerHTML = '<img src="/img/logo-mark-2.png" alt="" width="28" height="28"><span class="hname"><b>héhé</b>Chinese</span><span class="home-lab"></span>';
     a.setAttribute("aria-label", "héhéChinese — home");
     bar.appendChild(a);
     var mid = document.createElement("a");
