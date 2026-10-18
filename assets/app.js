@@ -297,6 +297,12 @@
     rMeS:     {en:"in the talks with the panda", nl:"in de gesprekjes met de panda", pl:"w rozmowach z pandą", ru:"в разговорах с пандой"},
     rLang:    {en:"Language of the site", nl:"Taal van de site", pl:"Język strony", ru:"Язык сайта"},
     change:   {en:"Change", nl:"Wijzig", pl:"Zmień", ru:"Изменить"},
+    /* translation after the Chinese clip (assets/say.js, 18 Oct 2026); NL and RU to be checked */
+    rTr:      {en:"Translation in audio", nl:"Vertaling bij geluid", pl:"Tłumaczenie w nagraniach", ru:"Перевод в озвучке"},
+    rTrOn:    {en:"in Chinese, then in English", nl:"in het Chinees, daarna in het Nederlands", pl:"po chińsku, potem po polsku", ru:"по-китайски, потом по-русски"},
+    rTrOff:   {en:"only in Chinese", nl:"alleen in het Chinees", pl:"tylko po chińsku", ru:"только по-китайски"},
+    rTrSoon:  {en:"only in Chinese for now: English is coming", nl:"voorlopig alleen in het Chinees: Nederlands komt eraan",
+               pl:"na razie tylko po chińsku: polski już niedługo", ru:"пока только по-китайски: русский скоро будет"},
     rIcon:    {en:"Icon on the screen", nl:"Icoon op het scherm", pl:"Ikona na ekranie", ru:"Иконка на экране"},
     rIconS:   {en:"opens like an app", nl:"opent als een app", pl:"otwiera się jak aplikacja", ru:"открывается как приложение"},
     add:      {en:"Add", nl:"Toevoegen", pl:"Dodaj", ru:"Добавить"},
@@ -492,6 +498,11 @@
         // 1. language of the site: the current one + "Change" (opens the switch in the top bar)
         var name = ""; try { name = HH.langName ? HH.langName() : ""; } catch(e1){}
         h += line(tx("rLang"), "", "<span>" + esc(name) + '</span><button type="button" class="hh-pill" data-act="lang">' + tx("change") + "</button>");
+        // 1a. translation after the Chinese clip (assets/say.js): a switch, on by default; the grey line names the current language
+        if(HH.audioOn){
+          var tr = HH.audioOn(), has = HH.audioHas ? HH.audioHas() : undefined;
+          h += line(tx("rTr"), tx(!tr ? "rTrOff" : has === false ? "rTrSoon" : "rTrOn"), toggle(tr, tr ? "tr-off" : "tr-on", tx("rTr"), false));
+        }
         // 1b. my picture (16 Oct 2026): one tap on "Change" opens a grid; kept on this device only (hh-me)
         var me = lsGet("hh-me") || "child"; if(me !== "child" && ME_LIST.indexOf(me) < 0) me = "child";
         h += line(tx("rMe"), tx("rMeS"), '<img class="hh-me" src="' + meUrl(me) + '" alt="" width="34" height="34"><button type="button" class="hh-pill" data-act="me" aria-expanded="' + (showMe ? "true" : "false") + '">' + tx("change") + "</button>",
@@ -543,6 +554,7 @@
     else if(act === "me-set"){ e.preventDefault(); var id = el.getAttribute("data-me"); if(ME_LIST.indexOf(id) > -1){ lsSet("hh-me", id); track("settings_toggle", {what: "me", on: true}); } showMe = false; redraw(); }
     else if(act === "lang"){ e.preventDefault(); setTimeout(function(){ try { if(HH.langOpen) HH.langOpen(); } catch(e4){} }, 0); }      // after this click has finished: the page-wide click listener closes the switch
     else if(act === "copy"){ e.preventDefault(); copyLink(el); }
+    else if(act === "tr-on" || act === "tr-off"){ e.preventDefault(); var on = act === "tr-on"; try { if(HH.audioSet) HH.audioSet(on); } catch(e5){} track("settings_toggle", {what: "audio", on: on}); redraw(); }
     else if(act === "push-on"){ e.preventDefault(); track("settings_toggle", {what: "push", on: true}); enablePush(); }
     else if(act === "push-off"){ e.preventDefault(); track("settings_toggle", {what: "push", on: false}); disablePush(); }
     else if(act === "ai-on" || act === "ai-off"){ e.preventDefault(); track("settings_toggle", {what: "ai", on: act === "ai-on"}); try { if(HH.aiAct) HH.aiAct(act); } catch(e3){} }
@@ -574,6 +586,7 @@
       var st = D.createElement("style"); st.textContent = CSS + ME_CSS; D.head.appendChild(st);
       D.addEventListener("click", onClick);
       nameDevice();
+      HH._sayReady = function(){ redraw(); };      // assets/say.js arrives (or knows its clips) after this list: draw the row again
       redraw();
     } catch(e){}
   }

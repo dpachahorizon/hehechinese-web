@@ -281,7 +281,7 @@ DATA.forEach(function(row){
 
   b.addEventListener("click", function(){
     b.className = "tile on";
-    try { say(hanzi, key); } catch(e){}
+    try { say(hanzi, key, nameOf(row)); } catch(e){}
   });
   grid.appendChild(b);
 });
@@ -361,8 +361,17 @@ function speak(text){
   } catch(e){}
 }
 
-function say(hanzi, key){
+function say(hanzi, key, name){
   if(!AUDIO_ENABLED) return;
+  // Chinese → the country's name in the language of the page → Chinese (assets/say.js; the parent can turn it off)
+  try {
+    if(window.HH && HH.sayTr){
+      if(TTS) TTS.cancel();
+      for(const k in clips){ try { clips[k].pause(); } catch(e){} }
+      const url = "audio/" + key + ".m4a?v=" + AUDIO_V;
+      if(HH.sayTr({id: url, lines: [{zh: url, tr: name}]})) return;
+    }
+  } catch(e){}
   let a = clips[key];
   if(!a){
     try { a = new Audio("audio/" + key + ".m4a?v=" + AUDIO_V); }

@@ -87,6 +87,7 @@
   function say(key, el){
     if(!P.audio) return;
     var a = clips[key];
+    try { if(window.HH && HH.sayStop) HH.sayStop(); } catch(e){}
     try {
       if(!a){ a = new Audio((P.audioBase || "audio/") + key + ".m4a?v=" + (P.audioV || "1")); a.preload = "auto"; clips[key] = a; }
       for(var k in clips){ if(clips[k] !== a){ try { clips[k].pause(); } catch(e){} } }
@@ -94,6 +95,21 @@
       if(el){ el.classList.add("playing"); a.onended = function(){ el.classList.remove("playing"); }; }
       var pr = a.play(); if(pr && pr.catch) pr.catch(function(){});
     } catch(e){}
+  }
+
+  /* A tap on a card or a sentence: Chinese → meaning in the language of the page → Chinese (assets/say.js), when the parent
+     has not turned it off. Games and the /pinyin/ cards (sounds, no meaning to say) keep say() = Chinese only. */
+  var NO_TR = /^\/pinyin\//.test(location.pathname);
+  function sayT(key, el, tr){
+    if(!P.audio) return;
+    try {
+      if(!NO_TR && window.HH && HH.sayTr){
+        var url = (P.audioBase || "audio/") + key + ".m4a?v=" + (P.audioV || "1");
+        for(var k in clips){ try { clips[k].pause(); } catch(e){} }
+        if(HH.sayTr({id: url, lines: [{zh: url, tr: tr, on: el ? function(on){ if(on) el.classList.add("playing"); else el.classList.remove("playing"); } : null}]})) return;
+      }
+    } catch(e){}
+    say(key, el);
   }
 
   /* ---------- pieces ---------- */
@@ -177,7 +193,7 @@
         '<span class="hanzi" data-n="' + w[1].length + '">' + hanziHtml(w) + '</span>' +
         '<span class="pinyin">' + pinyinHtml(w[2], w[9]) + '</span>' +
         '<span class="en">' + esc(meaning(w)) + '</span>';
-      b.addEventListener("click", function(){ b.classList.add("on"); say(w[0]); });
+      b.addEventListener("click", function(){ b.classList.add("on"); sayT(w[0], null, meaning(w)); });
       g.appendChild(b);
     });
   }
@@ -191,7 +207,11 @@
     });
     box.innerHTML = h;
     var bs = box.querySelectorAll(".say");
-    for(var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ say(this.getAttribute("data-k"), this); });
+    for(var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){
+      var k = this.getAttribute("data-k"), tr = "";
+      for(var j=0;j<S.length;j++) if(S[j][0] === k) tr = t({en:S[j][2], nl:S[j][3], pl:S[j][4], ru:S[j][5]});
+      sayT(k, this, tr);
+    });
   }
 
   /* ---------- game ---------- */
@@ -425,6 +445,7 @@
   }
 
   window.HHsay = say;   // pinyin cards play their big letter through the same player
+  window.HHsayT = sayT; // book lessons: 生字, sentences and conversation lines with the translation (assets/book.js)
   window.HHmode = setMode;
 
   /* ---------- boot: tiles first, so nothing else can stop them ---------- */
