@@ -1,0 +1,3 @@
+hehe-erxian-1 gemini-3.1-flash-image 1K: ok
+hehe-erxian-2 gemini-3.1-flash-image 1K: ok
+hehe-erxian-3 gemini-3.1-flash-image 1K: ok
