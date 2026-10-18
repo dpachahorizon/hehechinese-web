@@ -77,14 +77,14 @@
      ("吃和喝 · This week's theme", "拼音 · Pinyin") becomes a clear "‹ back" button above the title. */
   var HOME_TXT = { en: "Home", nl: "Start", pl: "Start", ru: "Главная" };
   function isHome(){ return /^\/(index\.html)?$/.test(location.pathname); }
-  function isNews(){ return /^\/news\/?(index\.html)?$/.test(location.pathname); }
+  function isNews(){ return /^\/news(\/|$)/.test(location.pathname); }
 
   /* 和合中文 · News (/news/): messages from content.json → messages. Read ids in localStorage hh-msg-read (as in the old
      banner); the list of ids and titles is kept for the session (sessionStorage hh-news), so a page fetches content.json
      at most once per visit — the home page and /news/ hand over their own copy with HH.newsSet. A red badge on 和合中文
      counts unread messages on every page; on the home page a small tip under it names the newest unread one (max. 3 visits). */
-  var SLOGAN = { en: "We learn Chinese together, and in tune.", nl: "We leren samen Chinees, in harmonie.",
-                 pl: "Uczymy się chińskiego razem i w zgodzie.", ru: "Учим китайский вместе и в ладу." };
+  var SLOGAN = { en: "Together and in tune, we learn Chinese.", nl: "Samen en in harmonie leren we Chinees.",
+                 pl: "Razem i w zgodzie uczymy się chińskiego.", ru: "Вместе и в ладу учим китайский." };
   var NEWS_T = { en: "News", nl: "Nieuws", pl: "Aktualności", ru: "Новости" };
   var UNREAD_T = { en: "unread: ", nl: "ongelezen: ", pl: "nieprzeczytane: ", ru: "непрочитанных: " };
   var READ_T = { en: "read it", nl: "lees het", pl: "przeczytaj", ru: "читать" };
