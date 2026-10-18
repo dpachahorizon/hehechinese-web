@@ -81,8 +81,9 @@ up to 3 s after) = Chinese only; another card stops everything at once.
   the meanings from the built pages — nothing new is translated). A corrected text = a new file name: no `AUDIO_V`.
   Spoken forms: automatic cleaning (brackets, "·", "/", "…"), corrections in `say_native.py`; review lists and files in
   `../HeHeChinese/03-materialy/native/przeglad/`.
-- Voices: native male Azure voices (contrast with Xiaoxiao): PL `pl-PL-MarekNeural`. EN / NL / RU follow after the PL test;
-  until a language has clips the row says "only in Chinese for now".
+- Voices: native male Azure voices only, never the multilingual ones (contrast with Xiaoxiao; Dave, 18 Oct 2026):
+  EN `en-GB-RyanNeural`, NL `nl-NL-MaartenNeural`, PL `pl-PL-MarekNeural`, RU `ru-RU-DmitryNeural`. A language without clips
+  plays Chinese only and the row says "only in Chinese for now".
 - Test: `../HeHeChinese/05-serwis-www/push/testy/test-say.mjs`.
 
 ## book2 — words from the textbook
