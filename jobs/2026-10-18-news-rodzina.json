@@ -1,0 +1,28 @@
+{
+ "items": [
+  {
+   "id": "news-welcome-fam",
+   "n": 3,
+   "aspect": "16:9",
+   "size": "1K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, rosy cheeks, warm friendly palette. Do not copy its children, kite, lantern or layout. Three people sitting close together behind a table with an open laptop: in the middle a friendly dad in his late thirties with short, slightly messy light-brown hair that is thin on top, black rectangular glasses, clean-shaven round face and a warm small smile, wearing a plain dark brown T-shirt, hugging both children; on his left a girl about eight with straight blond hair with a fringe, tied back, blue eyes and tiny earrings, wearing a pink zip-up hoodie, holding a pencil and a small notebook; on his right a boy about five with short tousled blond hair, blue eyes and a cheeky smile, wearing a plain red hoodie. All three smile at the viewer. Behind them a white wall, a white bookshelf full of colourful children's books, a white desk lamp and a teddy bear on a shelf; a light, sunny room. Wide landscape illustration that fills the whole picture edge to edge, with a real background setting and warm light. The characters are big and placed in the upper two thirds; the lowest quarter shows only simple, calm scenery (floor, table or rug) with nothing important there, because a title will be laid over it. The same three people must look consistent: keep their hair, glasses and clothes exactly as described. Original drawing, not based on any existing character or book. No text, no letters, no numbers, no digits, no Chinese characters, no logos, no flags, no border, no frame."
+  },
+  {
+   "id": "news-redesign-fam",
+   "n": 3,
+   "aspect": "16:9",
+   "size": "1K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, rosy cheeks, warm friendly palette. Do not copy its children, kite, lantern or layout. Two children repainting a giant tablet standing on the floor like an easel: a girl about eight with straight blond hair with a fringe, tied back, blue eyes and tiny earrings, wearing a pink zip-up hoodie rolls bright fresh colour over the screen with a big paint roller, and a boy about five with short tousled blond hair, blue eyes and a cheeky smile, wearing a plain red hoodie adds colourful picture shapes (a sun, a house, a cat) with a brush; paint pots and drips of colour on a covered floor; a bright, sunny art room. Wide landscape illustration that fills the whole picture edge to edge, with a real background setting and warm light. The characters are big and placed in the upper two thirds; the lowest quarter shows only simple, calm scenery (floor, table or rug) with nothing important there, because a title will be laid over it. The same three people must look consistent: keep their hair, glasses and clothes exactly as described. Original drawing, not based on any existing character or book. No text, no letters, no numbers, no digits, no Chinese characters, no logos, no flags, no border, no frame."
+  },
+  {
+   "id": "news-features-fam",
+   "n": 3,
+   "aspect": "16:9",
+   "size": "1K",
+   "ref": "ref/hero-style.jpg",
+   "prompt": "Use the attached picture ONLY as a style reference: draw in exactly the same flat vector children's-book style — clean dark outlines, smooth flat colours with gentle soft shading, rosy cheeks, warm friendly palette. Do not copy its children, kite, lantern or layout. In a cosy attic room with soft light from a round window, a girl about eight with straight blond hair with a fringe, tied back, blue eyes and tiny earrings, wearing a pink zip-up hoodie kneels and looks through a big magnifying glass at an open treasure chest, and next to her a boy about five with short tousled blond hair, blue eyes and a cheeky smile, wearing a plain red hoodie holds up a small cuddly panda toy he has just found; out of the chest float a speech bubble, a calligraphy brush with a drop of ink, a music note and colourful sparkles. Wide landscape illustration that fills the whole picture edge to edge, with a real background setting and warm light. The characters are big and placed in the upper two thirds; the lowest quarter shows only simple, calm scenery (floor, table or rug) with nothing important there, because a title will be laid over it. The same three people must look consistent: keep their hair, glasses and clothes exactly as described. Original drawing, not based on any existing character or book. No text, no letters, no numbers, no digits, no Chinese characters, no logos, no flags, no border, no frame."
+  }
+ ]
+}
