@@ -308,11 +308,13 @@ try { if(/^#msg-/.test(location.hash || "")) location.replace("/news/" + locatio
   .brow .cover{font-size:6.4px}
   .shelf .note{margin:10px 0 0;font-size:.88rem;font-weight:600;color:var(--ink-soft);line-height:1.45}
   /* about */
-  /* 家长 · For parents: lead + three white cards (1.1fr 1fr 1fr; one under the other on a phone) */
+  /* 家长 · For parents: two equal columns like the game cards above — settings left, "Write to us" over "Privacy" right (one under the other on a phone) */
   .plead{margin-bottom:12px}                  /* size, weight and colour: .secnote, like the note under every other heading */
   .plead b{color:var(--ink);font-weight:700}
   .plead a{color:inherit;font-weight:700}
-  .pcols{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px;align-items:stretch}
+  .pcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+  .pside{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .pside .pbox:first-child{flex:1 1 auto}   /* "Write to us" takes the spare height; its tiles grow up to 84px */
   .pbox{display:flex;flex-direction:column;gap:10px;min-width:0;background:#fff;border:2px solid #D5DFEA;border-radius:22px;padding:16px 18px}
   .pbox h3{margin:0;font-size:1.1rem;line-height:1.2;display:flex;align-items:center;gap:9px}
   .pbox h3 .pic{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px}
@@ -328,12 +330,12 @@ try { if(/^#msg-/.test(location.hash || "")) location.replace("/news/" + locatio
   .pmsg .pt small{font-size:.78rem;font-weight:600;color:#7A8794}
   .pmsg .pgo{flex:none;color:#C08A1E;font-size:1.25rem;font-weight:700}
   .pprom{list-style:none;margin:0;padding:0}
-  .pprom li{box-sizing:content-box;display:flex;gap:10px;align-items:center;min-height:34px;padding:9px 0;border-top:1px solid #E8EEF4;line-height:1.25}
-  .pprom li:first-child{border-top:0;padding-top:2px}
+  .pprom li{display:flex;gap:10px;align-items:center;min-height:26px;padding:4px 0;line-height:1.25}   /* short promises, read at a glance: no rules, tight rows */
+  .pprom li:first-child{padding-top:0}
   .pprom li b{display:block;font-weight:700;font-size:.95rem}
   .pprom li small{display:block;font-size:.78rem;font-weight:600;color:#7A8794}
   .pck{flex:none;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#E3F5EA;color:#1E8E52}
-  .pmore{margin-top:auto;padding-top:6px;font-weight:700;font-size:.94rem;color:#1E8E52;text-decoration:none}
+  .pmore{margin-top:auto;padding-top:2px;font-weight:700;font-size:.94rem;color:#1E8E52;text-decoration:none}
   .pmore:hover{text-decoration:underline}
   .pmsg:focus-visible,.pmore:focus-visible,.plead a:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
   #ustawienia{scroll-margin-top:80px}
@@ -418,8 +420,8 @@ try { if(/^#msg-/.test(location.hash || "")) location.replace("/news/" + locatio
   <!-- 家长 · For parents: the last section before the foot. It replaces 关于 (About) and 手机上 (On your phone) since 12 Oct 2026.
        Card 1 "On this phone": the list #hh-set is drawn by assets/app.js (language, icon on the screen, notifications, AI practice);
        app.js also renames the card and the line "Settings stay on your phone" for a tablet or a computer (#hh-dev, #hh-stay).
-       Card 2 "Write to us": three tiles that open the box "Report a problem or idea" (assets/lang.js) on the right kind.
-       Card 3 "Privacy": four promises + a link to /privacy/. Icons are Fluent Emoji SVGs from img/e/ (no text emoji). -->
+       Right column, card 2 "Write to us": three tiles that open the box "Report a problem or idea" (assets/lang.js) on the right kind.
+       Right column, card 3 "Privacy" (under card 2): four promises + a link to /privacy/. Icons are Fluent Emoji SVGs from img/e/ (no text emoji). -->
   <h2 class="sech" id="ustawienia"><span class="cjk" lang="zh-Hans">家长</span><span class="sn" data-en="For parents" data-nl="Voor ouders" data-pl="Dla rodziców" data-ru="Для родителей">For parents</span></h2>
   <p class="secnote plead" data-en="Teachers and parents shape this site — tell us what to fix." data-nl="Leerkrachten en ouders veranderen deze site — laat weten wat beter kan." data-pl="Tę stronę zmieniają nauczyciele i rodzice — napisz, co poprawić." data-ru="Этот сайт меняют учителя и родители — напишите, что исправить.">Teachers and parents shape this site — tell us what to fix.</p>
   <div class="pcols">
@@ -427,6 +429,7 @@ try { if(/^#msg-/.test(location.hash || "")) location.replace("/news/" + locatio
       <h3 id="p-h1"><span class="pic s" aria-hidden="true"><img src="img/e/gear.svg" alt="" width="20" height="20" decoding="async"></span><span id="hh-dev" data-en="On this phone" data-nl="Op deze telefoon" data-pl="Na tym telefonie" data-ru="На этом телефоне">On this phone</span></h3>
       <ul class="hh-list" id="hh-set"></ul>
     </section>
+    <div class="pside">
     <section class="pbox" aria-labelledby="p-h2">
       <h3 id="p-h2"><span class="pic m" aria-hidden="true"><img src="img/e/envelope.svg" alt="" width="20" height="20" decoding="async"></span><span data-en="Write to us" data-nl="Schrijf ons" data-pl="Napisz do nas" data-ru="Напишите нам">Write to us</span></h3>
       <div class="pmsgs">
@@ -445,6 +448,7 @@ try { if(/^#msg-/.test(location.hash || "")) location.replace("/news/" + locatio
       </ul>
       <a class="pmore" href="privacy/"><span data-en="All about privacy" data-nl="Alles over privacy" data-pl="Wszystko o prywatności" data-ru="Всё о конфиденциальности">All about privacy</span> ›</a>
     </section>
+    </div>
   </div>
   <p id="foot" class="loaderr" hidden></p>      <!-- only when content.json cannot be read -->
 </div>
