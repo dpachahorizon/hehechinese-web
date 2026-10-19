@@ -125,3 +125,5 @@ h1.sech{margin-top:18px}
 }
 .nsay .sl{font-weight:700;font-size:1.22rem;line-height:1.25;margin-top:6px}
 @media (min-width:700px){ .nsay .sl{font-size:1.55rem} }   /* the mission line bigger and bolder (Dave, 19.10) */
+.nsay .sl{margin-top:20px}
+@media (min-width:700px){ .nsay .sl{margin-top:32px} }   /* the mission and its paragraph sit in the middle between the name above and the children below (19.10) */
