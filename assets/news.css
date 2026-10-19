@@ -107,3 +107,10 @@ h1.sech{margin-top:18px}
 .post .pfig img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#DCE8F2}
 .post .pfig figcaption{margin-top:6px;font-size:.85rem;font-weight:600;color:var(--ink-soft);text-align:center;line-height:1.35}
 .post .pfig figcaption .cjk{font-weight:700}
+/* 和合中文 with pinyin over each character and a word-for-word gloss under it (19 Oct 2026) */
+.nsay .hzr{margin:0 auto 8px;display:flex;justify-content:center;gap:4px}
+.nsay .zc{display:flex;flex-direction:column;align-items:center;min-width:4.6em}
+.nsay .zp{font-family:"Andika",var(--ui);font-size:1rem;font-weight:700;line-height:1.1}
+.nsay .zz{font-family:var(--cjk);font-weight:700;font-size:2.4rem;line-height:1.15;color:var(--ink)}
+.nsay .zg{font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--ink-soft);line-height:1.2;margin-top:2px}
+@media (min-width:700px){ .nsay .zz{font-size:3rem} .nsay .zp{font-size:1.1rem} .nsay .zg{font-size:.72rem} .nsay .zc{min-width:5.4em} }
