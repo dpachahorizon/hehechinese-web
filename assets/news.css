@@ -33,7 +33,7 @@ h1.sech{margin-top:18px}
 .ncard.here{outline:3px solid #fff;outline-offset:-3px}
 
 /* ---------- about (the old banner, now at the bottom of the list) ---------- */
-.nhead{background:#D7EBF9;border:0;border-radius:20px;overflow:hidden;margin:0;box-shadow:0 2px 0 rgba(22,50,79,.08),0 8px 22px rgba(22,50,79,.10)}   /* like the post cards; the colour = the sky of the picture */
+.nhead{background:linear-gradient(180deg,#B3D4EE 0%,#C9E2F5 35%,#D7EBF9 62%);border:2px solid var(--line);border-radius:24px;overflow:hidden;margin:0}   /* as on 18.10 (border, no shadow); darker blue at the top for contrast with the page, ending in the sky colour of the picture (#D7EBF9) so it has no edge */
 .nsay{padding:20px 22px 12px;text-align:center}
 .nsay .hz{margin:0;font-family:var(--cjk);font-weight:700;font-size:2rem;line-height:1.2;letter-spacing:.06em}
 .nsay .py{display:block;font-family:"Andika",var(--ui);font-size:.95rem;font-weight:700;color:var(--ink-soft);letter-spacing:.02em}
