@@ -33,13 +33,13 @@ h1.sech{margin-top:18px}
 .ncard.here{outline:3px solid #fff;outline-offset:-3px}
 
 /* ---------- about (the old banner, now at the bottom of the list) ---------- */
-.nhead{background:#D6EAF7;border:2px solid var(--line);border-radius:24px;overflow:hidden;max-width:720px;margin:0 auto}
+.nhead{background:linear-gradient(180deg,#B3D4EE 0%,#C9E2F5 35%,#D7EBF9 62%);border:2px solid var(--line);border-radius:24px;overflow:hidden;margin:0}   /* as on 18.10 (border, no shadow); darker blue at the top for contrast with the page, ending in the sky colour of the picture (#D7EBF9) so it has no edge */
 .nsay{padding:20px 22px 12px;text-align:center}
 .nsay .hz{margin:0;font-family:var(--cjk);font-weight:700;font-size:2rem;line-height:1.2;letter-spacing:.06em}
 .nsay .py{display:block;font-family:"Andika",var(--ui);font-size:.95rem;font-weight:700;color:var(--ink-soft);letter-spacing:.02em}
 .nsay .t1{color:#E8871E} .nsay .t2{color:#1E8E52}
 .nsay .sl{display:block;margin-top:4px;font-size:1.12rem;font-weight:600;line-height:1.3;text-wrap:balance}
-.nsay .tg{display:block;max-width:52ch;margin:6px auto 0;font-size:.95rem;font-weight:600;line-height:1.4;color:#34506B;text-wrap:balance}
+.nsay .tg{display:block;max-width:60ch;margin:6px auto 0;font-size:.95rem;font-weight:600;line-height:1.4;color:#34506B;text-wrap:balance}
 .kids{display:block;width:100%;height:auto;aspect-ratio:2.4/1;object-fit:cover;object-position:50% 100%}
 @media (min-width:700px){ .nsay{padding:24px 40px 14px} .nsay .hz{font-size:2.5rem} .nsay .sl{font-size:1.25rem} .kids{aspect-ratio:3/1} }
 
@@ -101,9 +101,29 @@ h1.sech{margin-top:18px}
 .cmsg.bad{color:#C0392B}
 .cdone{background:#EAF6EF;border-radius:14px;padding:12px 14px;font-weight:700}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.nsay .nstory{display:inline-block;margin-top:10px}
+.nsay .nstory{display:inline-block;margin:8px 0 4px;font-size:.9rem;font-weight:700;color:var(--ink);text-decoration:none;background:#fff;border:2px solid var(--line);border-radius:999px;padding:5px 14px}
+.nsay .nstory:hover{border-color:var(--ink)}   /* a white pill (Dave, 19.10), so it does not look like the capitals under the characters */
 /* a picture inside the text of a post (content.json → messages[].inline) */
 .post .pfig{margin:4px 0 18px}
 .post .pfig img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#DCE8F2}
 .post .pfig figcaption{margin-top:6px;font-size:.85rem;font-weight:600;color:var(--ink-soft);text-align:center;line-height:1.35}
 .post .pfig figcaption .cjk{font-weight:700}
+/* 和合中文 with pinyin over each character and a word-for-word gloss under it (19 Oct 2026) */
+.nsay .hzr{margin:0 auto 8px;display:flex;justify-content:center;gap:4px}
+.nsay .zc{display:flex;flex-direction:column;align-items:center;min-width:4.6em}
+.nsay .zp{font-family:"Andika",var(--ui);font-size:1rem;font-weight:700;line-height:1.1}
+.nsay .zz{font-family:var(--cjk);font-weight:700;font-size:2.4rem;line-height:1.15;color:var(--ink)}
+.nsay .zg{font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--ink-soft);line-height:1.2;margin-top:2px}
+@media (min-width:700px){ .nsay .zz{font-size:3rem} .nsay .zp{font-size:1.1rem} .nsay .zg{font-size:.72rem} .nsay .zc{min-width:5.4em} }
+
+/* About on a wide screen (19.10, second try — Dave): one column as on the phone, as wide as the post cards; the text wider
+   (fewer lines), the children smaller and never cropped, the box has the colour of their sky, so the picture has no visible edge */
+@media (min-width:960px){
+  .nsay{padding:30px 48px 6px}
+  .nsay .tg{max-width:78ch;font-size:1rem;line-height:1.55}
+  .kids{width:min(100%,620px);margin:0 auto;aspect-ratio:2.4/1;height:auto;object-fit:cover;object-position:50% 100%;}
+}
+.nsay .sl{font-weight:700;font-size:1.22rem;line-height:1.25;margin-top:6px}
+@media (min-width:700px){ .nsay .sl{font-size:1.55rem} }   /* the mission line bigger and bolder (Dave, 19.10) */
+.nsay .sl{margin-top:20px}
+@media (min-width:700px){ .nsay .sl{margin-top:32px} }   /* the mission and its paragraph sit in the middle between the name above and the children below (19.10) */
