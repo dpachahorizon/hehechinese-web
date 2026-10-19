@@ -33,7 +33,7 @@ h1.sech{margin-top:18px}
 .ncard.here{outline:3px solid #fff;outline-offset:-3px}
 
 /* ---------- about (the old banner, now at the bottom of the list) ---------- */
-.nhead{background:#D6EAF7;border:2px solid var(--line);border-radius:24px;overflow:hidden;margin:0}
+.nhead{background:#D7EBF9;border:0;border-radius:20px;overflow:hidden;margin:0;box-shadow:0 2px 0 rgba(22,50,79,.08),0 8px 22px rgba(22,50,79,.10)}   /* like the post cards; the colour = the sky of the picture */
 .nsay{padding:20px 22px 12px;text-align:center}
 .nsay .hz{margin:0;font-family:var(--cjk);font-weight:700;font-size:2rem;line-height:1.2;letter-spacing:.06em}
 .nsay .py{display:block;font-family:"Andika",var(--ui);font-size:.95rem;font-weight:700;color:var(--ink-soft);letter-spacing:.02em}
@@ -117,11 +117,11 @@ h1.sech{margin-top:18px}
 @media (min-width:700px){ .nsay .zz{font-size:3rem} .nsay .zp{font-size:1.1rem} .nsay .zg{font-size:.72rem} .nsay .zc{min-width:5.4em} }
 
 /* About on a wide screen (19.10, second try — Dave): one column as on the phone, as wide as the post cards; the text wider
-   (fewer lines), the children smaller and never cropped, their side edges fading into the box */
+   (fewer lines), the children smaller and never cropped, the box has the colour of their sky, so the picture has no visible edge */
 @media (min-width:960px){
   .nsay{padding:30px 48px 6px}
   .nsay .tg{max-width:78ch;font-size:1rem;line-height:1.55}
-  .kids{width:min(100%,620px);margin:0 auto;aspect-ratio:2.4/1;height:auto;object-fit:cover;object-position:50% 100%;
-    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);
-    mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%)}
+  .kids{width:min(100%,620px);margin:0 auto;aspect-ratio:2.4/1;height:auto;object-fit:cover;object-position:50% 100%;}
 }
+.nsay .sl{font-weight:700;font-size:1.22rem;line-height:1.25;margin-top:6px}
+@media (min-width:700px){ .nsay .sl{font-size:1.55rem} }   /* the mission line bigger and bolder (Dave, 19.10) */
