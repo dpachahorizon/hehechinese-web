@@ -172,7 +172,28 @@
   }
 
   /* ---------- learn ---------- */
+  /* The generators write the cards into #grid as plain HTML (robots that run no JavaScript see the words, 23 Oct 2026;
+     HeHeChinese/05-serwis-www/seo/seo_tiles.py draws them exactly as below). Such a grid is taken over, never drawn again:
+     a tap gets its sound, a filter only hides cards, the language switch relabels them (data-en… / data-aria-…, assets/lang.js). */
+  var PRE = !!document.querySelector("#grid .tile[data-w]");
+  function tap(b, w){ b.addEventListener("click", function(){ b.classList.add("on"); sayT(w[0], null, meaning(w)); }); }
+  function adoptGrid(){
+    var byKey = {}, show = {}, i;
+    W.forEach(function(w){ if(!byKey[w[0]]) byKey[w[0]] = w; });
+    pool().forEach(function(w){ show[w[0]] = 1; });
+    var ts = $("grid").querySelectorAll(".tile[data-w]"), seen = {};
+    for(i = 0; i < ts.length; i++){
+      var b = ts[i], w = byKey[b.getAttribute("data-w")];
+      if(!w) continue;
+      if(!b.getAttribute("data-on")){ b.setAttribute("data-on", "1"); tap(b, w); }
+      b.hidden = !show[w[0]];
+      if(!b.hidden) seen[w[6]] = 1;
+    }
+    var hs = $("grid").querySelectorAll(".ghead[data-c]");
+    for(i = 0; i < hs.length; i++) hs[i].hidden = !seen[hs[i].getAttribute("data-c")];
+  }
   function renderGrid(){
+    if(PRE){ adoptGrid(); return; }
     var g = $("grid"); g.innerHTML = "";
     var lastCat = null;
     pool().forEach(function(w){
@@ -193,7 +214,7 @@
         '<span class="hanzi" data-n="' + w[1].length + '">' + hanziHtml(w) + '</span>' +
         '<span class="pinyin">' + pinyinHtml(w[2], w[9]) + '</span>' +
         '<span class="en">' + esc(meaning(w)) + '</span>';
-      b.addEventListener("click", function(){ b.classList.add("on"); sayT(w[0], null, meaning(w)); });
+      tap(b, w);
       g.appendChild(b);
     });
   }
@@ -491,6 +512,7 @@
   function labelNote(){ if(!P.audio){ var n = $("audionote"); if(n) n.textContent = t(UI.soon); } }
   labelNote();
   if(window.HH) HH.on(function(){
+    if(PRE){ var op = document.querySelectorAll("#grid .tile.on"); for(var oi = 0; oi < op.length; oi++) op[oi].classList.remove("on"); }   // as a redraw did
     renderGrid();
     try { buildFilters(); } catch(e){}
     try { renderPattern(); } catch(e){}
