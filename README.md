@@ -41,6 +41,9 @@ git commit -m "what changed"
 git push
 ```
 
+Before the commit of a paczka: run the page generators, then `../HeHeChinese/05-serwis-www/seo/build-sitemap.py`
+(sitemap.xml + llms.txt, see "Search engines and AI assistants" at the end). After a deploy to `main`: IndexNow.
+
 Netlify builds from `main` and publishes in about 20 seconds. Only changed
 files are uploaded. Every deploy is kept, so any of them can be republished
 from Netlify → Deploys if something breaks.
@@ -669,3 +672,28 @@ A song made from the words of one lesson. While it is tested the page is **hidde
 - Rybbit: `song_play {id, take}` when a version starts from the beginning (not on resume).
 - Test: `push/testy/test-songs.mjs` (4 languages, the buttons, the hiding).
 
+
+## Search engines and AI assistants (SEO, 23 October 2026)
+
+Goal: a parent who asks Google, Bing or ChatGPT about one textbook lesson ("Youer Hanyu 1 lesson 3", "幼儿汉语 第一册 第三课")
+lands on our lesson page.
+
+- **Word cards are plain HTML.** The generators (`build-books.py`, `build-theme-pages.py`, `build-words-page.py`,
+  `build-pinyin-pages.py`) write the cards into `<main id="grid">` through `../HeHeChinese/05-serwis-www/seo/seo_tiles.py`,
+  which mirrors `renderGrid()` in `assets/theme.js`. theme.js finds the cards and takes them over (sound, Learn / Read / Speak,
+  filters hide cards) instead of drawing them again; meanings and labels switch language through `data-en…` / `data-aria-…`
+  like any static text. Robots that run no JavaScript (OAI-SearchBot, PerplexityBot, ClaudeBot) now see every word.
+  Change the card markup in theme.js → change seo_tiles.py too. Not covered: `/countries/` (its own script, DATA by hand).
+- **Titles** of book and lesson pages: `Youer Hanyu 1 · Lesson 3 · 谢谢 — 幼儿汉语 第一册 第三课 | héhéChinese` (pinyin name of the
+  book as on its cover + 第N课 / 第N单元), English meta description. **JSON-LD** in their `<head>`: a `LearningResource`
+  (`teaches` = the words) that `isPartOf` the printed `Book` — publisher 暨南大学出版社, compiler and ISBN only as printed in
+  our PDFs (`SEO_BOOK` in build-books.py).
+- **`robots.txt`** (by hand): everything open, the AI robots named, closed: `/netlify/`, `/.netlify/`, `/stats/`,
+  `/news/admin/`, the noindex previews (`/books/okladki/`, `/books/ilustracje/`, `/songs/zw1-l6/`). A robot with its own group
+  reads only that group — repeat new Disallow lines there.
+- **`sitemap.xml` and `llms.txt`** are written by `../HeHeChinese/05-serwis-www/seo/build-sitemap.py` from the built pages.
+  Run it **at the end of every paczka**, after the page generators: `HEHE_WEB=<worktree> python3 build-sitemap.py`.
+- **IndexNow**: key file `/c5bf7778b523680f2b6e0785bb67b904.txt` (not a secret). After a deploy to `main` is live:
+  `node ../HeHeChinese/05-serwis-www/seo/indexnow.mjs <commit before the merge> main` (or `--all`; `--dry` to look first).
+- Tests: `push/testy/test-bez-js.mjs <dir>` (every card readable without scripts), `push/testy/test-seo.mjs <dir>`
+  (robots, sitemap, llms.txt, key file, JSON-LD, titles, descriptions).

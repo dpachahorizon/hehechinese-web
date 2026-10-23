@@ -1,0 +1,32 @@
+# hehechinese.com — every page is open to search engines and AI assistants (23 Oct 2026).
+# Closed: build files, server functions, statistics, the comments admin and preview pages that carry noindex.
+# A robot named in its own group below reads only that group, so the Disallow lines are repeated there.
+
+User-agent: *
+Allow: /
+Disallow: /netlify/
+Disallow: /.netlify/
+Disallow: /stats/
+Disallow: /news/admin/
+Disallow: /books/okladki/
+Disallow: /books/ilustracje/
+Disallow: /songs/zw1-l6/
+
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Google-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /netlify/
+Disallow: /.netlify/
+Disallow: /stats/
+Disallow: /news/admin/
+Disallow: /books/okladki/
+Disallow: /books/ilustracje/
+Disallow: /songs/zw1-l6/
+
+Sitemap: https://hehechinese.com/sitemap.xml
