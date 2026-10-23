@@ -1,0 +1,28 @@
+{
+ "items": [
+  {
+   "id": "guide-hero",
+   "n": 2,
+   "aspect": "16:9",
+   "size": "2K",
+   "prompt": "The attached picture is ONLY a style reference and a character reference: draw a NEW scene in exactly that soft hand-drawn children's-book style (thin warm grey-brown ink outlines, gentle watercolour-like washes and soft shading, rosy cheeks, warm cream light, misty sage-green tones); do not copy its cloud, mountains, sparkles or layout. The same two children appear: the girl Helena (7 years old, blonde hair pulled back in a little ponytail, small earrings), a little taller, and her brother Henryk (4 years old, small, round face, short messy blond hair). Helena wears a PURPLE hoodie (#8B57C6) with a yellow lightning bolt on the front; Henryk wears a YELLOW hoodie (#F0B22D) with a blue-and-white cloud on the front. A cosy family kitchen in the morning: the two children and their dad sit together at a wooden kitchen table and look at a tablet propped up on the table, all three laughing. The dad is an ordinary adult seen from behind and a little from the side (we see his back, shoulder and the back of his head, not his face), in a plain grey sweater; he is learning too: he holds an open notebook and a pencil. Helena sits on the left, Henryk on the right kneeling on his chair, leaning in. On the table: mugs, a bowl of fruit, a small potted plant. Through the window behind them, soft misty green hills. The people are in the middle of the picture with calm space around them, so the image can be cropped a little at the top and bottom. Fills the whole picture edge to edge with a real background and warm light. No text, no letters, no numbers, no digits, no Chinese characters, no writing on any screen, page or object, no logos, no border, no frame.",
+   "ref": "ref/guide-style.jpg"
+  },
+  {
+   "id": "guide-ear",
+   "n": 2,
+   "aspect": "4:3",
+   "size": "1K",
+   "prompt": "The attached picture is ONLY a style reference and a character reference: draw a NEW scene in exactly that soft hand-drawn children's-book style (thin warm grey-brown ink outlines, gentle watercolour-like washes and soft shading, rosy cheeks, warm cream light, misty sage-green tones); do not copy its cloud, mountains, sparkles or layout. The same two children appear: the girl Helena (7 years old, blonde hair pulled back in a little ponytail, small earrings), a little taller, and her brother Henryk (4 years old, small, round face, short messy blond hair). Helena wears a PURPLE hoodie (#8B57C6) with a yellow lightning bolt on the front; Henryk wears a YELLOW hoodie (#F0B22D) with a blue-and-white cloud on the front. Helena stands and sings happily, mouth open, one hand raised like she is following a melody; Henryk sits on the grass beside her and listens with his eyes closed and a big smile, a hand cupped behind his ear. Above them float a few music notes in exactly four colours: orange (#E8871E), green (#1E8E52), blue (#2C6FD1) and red (#D6452F), rising in a gentle wavy line like a melody. A soft green meadow on a hill, misty sage-green mountains far behind, pale warm sky. Fills the whole picture edge to edge with a real background and warm light. No text, no letters, no numbers, no digits, no Chinese characters, no writing on any screen, page or object, no logos, no border, no frame.",
+   "ref": "ref/guide-style.jpg"
+  },
+  {
+   "id": "guide-evening",
+   "n": 2,
+   "aspect": "4:3",
+   "size": "1K",
+   "prompt": "The attached picture is ONLY a style reference and a character reference: draw a NEW scene in exactly that soft hand-drawn children's-book style (thin warm grey-brown ink outlines, gentle watercolour-like washes and soft shading, rosy cheeks, warm cream light, misty sage-green tones); do not copy its cloud, mountains, sparkles or layout. The same two children appear: the girl Helena (7 years old, blonde hair pulled back in a little ponytail, small earrings), a little taller, and her brother Henryk (4 years old, small, round face, short messy blond hair). It is evening, just before bedtime. Helena wears PURPLE pyjamas (#8B57C6) with a small yellow lightning bolt; Henryk wears YELLOW pyjamas (#F0B22D) with a small blue-and-white cloud. The two children sit close together on a soft sofa under a blanket, holding a tablet together and smiling sleepily at it; Henryk holds a small teddy bear and leans on Helena's shoulder. A small table lamp next to the sofa gives warm golden light; the rest of the cosy living room is in soft dusk blue; through the window a deep blue evening sky, a crescent moon and a few stars over dark misty hills. Calm, quiet and warm. Fills the whole picture edge to edge with a real background and warm light. No text, no letters, no numbers, no digits, no Chinese characters, no writing on any screen, page or object, no logos, no border, no frame.",
+   "ref": "ref/guide-style.jpg"
+  }
+ ]
+}
