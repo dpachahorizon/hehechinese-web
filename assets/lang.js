@@ -417,6 +417,7 @@
     privacy:{en:"Privacy", nl:"Privacy", pl:"Prywatność", ru:"Конфиденциальность"},
     settings:{en:"Settings", nl:"Instellingen", pl:"Ustawienia", ru:"Настройки"},
     credits:{en:"Credits", nl:"Verantwoording", pl:"Źródła", ru:"Источники"},
+    guide:  {en:"Parents' guide", nl:"Gids voor ouders", pl:"Poradnik dla rodziców", ru:"Советы родителям"},   // /guide/ (English for now)
     icons:  {en:"Icons: Magnific (Flaticon)", nl:"Iconen: Magnific (Flaticon)", pl:"Ikony: Magnific (Flaticon)", ru:"Иконки: Magnific (Flaticon)"},   // the attribution Magnific asks for: in the footer of the page, with a link
     // one small grey line on every page
     pub:    {en:"We show the lesson words, not pages from the books, and we are not connected to the publishers.",
@@ -602,7 +603,7 @@
 
   /* The foot of every page.
      Home page: the section 家长 · For parents already holds settings, "Write to us" and privacy, so only one thin line follows it:
-       "héhéChinese · We show the lesson words, not pages from the books … · Credits".
+       "héhéChinese · We show the lesson words, not pages from the books … · Parents' guide · Credits".
      Every other page: a centred row of three pills — "Report a problem or idea" (dark, the one that stands out), "Privacy",
        "Settings" (-> /#ustawienia) — and the same line under it. Icons are small inline SVGs, no emoji. */
   var ICO = {
@@ -639,6 +640,9 @@
       p.appendChild(document.createTextNode(" · "));
       var ic = lab(document.createElement("a"), T.icons); ic.href = "https://www.magnific.com"; ic.target = "_blank"; ic.rel = "noopener";
       p.appendChild(ic);
+      p.appendChild(document.createTextNode(" · "));
+      var g = lab(document.createElement("a"), T.guide); g.href = "/guide/";
+      p.appendChild(g);
       p.appendChild(document.createTextNode(" · "));
       var c = lab(document.createElement("a"), T.credits); c.href = "/credits/";
       p.appendChild(c);
