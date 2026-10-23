@@ -1,0 +1,6 @@
+guide-hero-1 gemini-3.1-flash-image 2K: ok
+guide-hero-2 gemini-3.1-flash-image 2K: ok
+guide-ear-1 gemini-3.1-flash-image 1K: ok
+guide-ear-2 gemini-3.1-flash-image 1K: ok
+guide-evening-1 gemini-3.1-flash-image 1K: ok
+guide-evening-2 gemini-3.1-flash-image 1K: ok
