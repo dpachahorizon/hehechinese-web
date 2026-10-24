@@ -26,7 +26,7 @@
     var early = document.createElement("style");
     early.textContent =
       "body{padding-top:84px!important}" +
-      "a.crumb:has(img[src*=\"logo-mark\"]){display:none!important}" +
+      "html a.crumb.crumb:has(img[src*=\"logo-mark\"]){display:none!important}" +
       "html a.crumb.crumb{display:inline-flex!important;align-items:center;gap:.35em;margin:0 0 12px!important;padding:7px 16px 7px 12px;" +
       "border:2px solid #CFDEEA;border-radius:999px;background:#fff;color:#16324F!important;font-size:.95rem!important;font-weight:700!important;text-decoration:none}" +
       "html a.crumb.crumb::before{content:\"\\2039\";font-size:1.3em;line-height:.8;margin-right:.1em}";
