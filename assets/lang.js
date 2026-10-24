@@ -9,6 +9,29 @@
    The switcher is added to every page, fixed top-right: closed = name of the current language, a tap slides open all four. */
 (function(){
   "use strict";
+  // Noto Sans SC: assets/fonts-sc.css (~185 KB of @font-face rules, HeHeChinese/05-serwis-www/build-fonts.py) is added here as a
+  // stylesheet inserted by script, which does not hold up the first paint the way a <link> in the <head> does (paczka seo-2, 24 Oct 2026).
+  // Until it arrives Chinese shows in the system font, then switches to Noto Sans SC like every font-display: swap font.
+  try {
+    if(!document.querySelector('link[href^="/assets/fonts-sc.css"]')){
+      var fsc = document.createElement("link"); fsc.rel = "stylesheet"; fsc.href = "/assets/fonts-sc.css?v=1"; document.head.appendChild(fsc);
+    }
+  } catch(e){}
+  // The room for the top bar and the look of the "‹" back button, from the very start (paczka seo-2, 24 Oct 2026). The bar and the
+  // buttons are drawn on DOMContentLoaded, which waits for the scripts at the bottom of a page; on a slow phone the page was painted
+  // before that and then everything jumped 84 px down (Lighthouse: layout shift 0.16 on lesson pages). Every a.crumb becomes a back
+  // button in tidyCrumbs() (the one with the logo is removed), so the rules apply to a.crumb as soon as it is parsed ("html a.crumb.crumb":
+  // this style comes before the page's own CSS, so it is one step more specific than the a.crumb.back it replaces).
+  try {
+    var early = document.createElement("style");
+    early.textContent =
+      "body{padding-top:84px!important}" +
+      "html a.crumb.crumb:has(img[src*=\"logo-mark\"]){display:none!important}" +
+      "html a.crumb.crumb{display:inline-flex!important;align-items:center;gap:.35em;margin:0 0 12px!important;padding:7px 16px 7px 12px;" +
+      "border:2px solid #CFDEEA;border-radius:999px;background:#fff;color:#16324F!important;font-size:.95rem!important;font-weight:700!important;text-decoration:none}" +
+      "html a.crumb.crumb::before{content:\"\\2039\";font-size:1.3em;line-height:.8;margin-right:.1em}";
+    document.head.appendChild(early);
+  } catch(e){}
   var LANGS = ["en", "nl", "pl", "ru"], KEY = "hh-lang", listeners = [];
   var NAMES = { en: "English", nl: "Nederlands", pl: "Polski", ru: "Русский" };
   // "picked" = the visitor chose a language themselves (switcher) or came back with one stored earlier.
@@ -199,11 +222,7 @@
       ".langs button:hover{color:#16324F;background:#EEF4F9}" +
       ".langs button[aria-pressed=\"true\"]{background:#16324F;color:#fff}" +
       ".langs button:focus-visible,.lcur:focus-visible,.sitebar .home:focus-visible,a.crumb.back:focus-visible{outline:3px solid #FFD76B;outline-offset:2px}" +
-      "a.crumb.back{display:inline-flex!important;align-items:center;gap:.35em;margin:0 0 12px!important;padding:7px 16px 7px 12px;" +
-      "border:2px solid #CFDEEA;border-radius:999px;background:#fff;color:#16324F!important;font-size:.95rem!important;font-weight:700!important;text-decoration:none}" +
-      "a.crumb.back::before{content:\"\\2039\";font-size:1.3em;line-height:.8;margin-right:.1em}" +
       "a.crumb.back:hover{border-color:#9EBBD2}" +
-      "body{padding-top:84px!important}" +
       /* 和合中文 in the middle of the bar = the link to /news/ (16 Oct 2026; it replaced the banner of the home page).
          Truly centred (absolute), so both sides get narrower step by step: slogan only from 1000 px, the long label of the
          AI button only from 1400 px, the "Home" label only from 761 px; on a phone the logo, the language and AI are icons. */

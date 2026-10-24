@@ -13,16 +13,19 @@
 <meta name="apple-mobile-web-app-title" content="héhéChinese">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>héhéChinese · 和合中文 – Kids learning Chinese, lesson by lesson</title>
-<meta name="description" content="They practise at their own pace, so they can talk to each other in Chinese. The words from the lessons in your child's textbook, each with a recording and a picture, plus games, writing characters and short conversations. Free, no ads, no accounts, checked by a teacher.">
+<link rel="preload" href="/fonts/baloo-2-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Free Mandarin practice for children: the words of each lesson of their textbook with pinyin, audio and pictures, plus games and writing. No ads.">
+<link rel="canonical" href="https://hehechinese.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="héhéChinese · 和合中文">
 <meta property="og:title" content="héhéChinese · 和合中文 – Kids learning Chinese, lesson by lesson">
-<meta property="og:description" content="They practise at their own pace, so they can talk to each other in Chinese. Free, checked by a teacher.">
+<meta property="og:description" content="Free Mandarin practice for children: the words of each lesson of their textbook with pinyin, audio and pictures, plus games and writing. No ads.">
 <meta property="og:url" content="https://hehechinese.com/">
 <meta property="og:image" content="https://hehechinese.com/news/img/og-welcome-2026-10-j-1.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hehechinese.com/#website","name":"héhéChinese","alternateName":"和合中文","url":"https://hehechinese.com/","inLanguage":["en","nl","pl","ru"],"publisher":{"@id":"https://hehechinese.com/#organization"}},{"@type":"Organization","@id":"https://hehechinese.com/#organization","name":"héhéChinese","alternateName":"和合中文","url":"https://hehechinese.com/","logo":"https://hehechinese.com/icons/hh2-512.png","description":"Free Mandarin practice for young children, lesson by lesson from their own textbook."}]}</script>
 <script>
 /* Messages left the home page for /news/ (16 Oct 2026). An old link to a message (/#msg-<id>, sent in push notifications)
    lands on the same message there. */
@@ -401,21 +404,28 @@ try { if(/^#msg-/.test(location.hash || "")) location.replace("/news/" + locatio
     <h1 class="vh" id="title">héhéChinese · 和合中文</h1>
   </header>
 
-  <!-- Every section: its heading (.sech, assets/book.css) on the page background, then the content in its own form. -->
+  <!-- Every section: its heading (.sech, assets/book.css) on the page background, then the content in its own form.
+       Between the "home:…" comment markers: written by HeHeChinese/05-serwis-www/strona-glowna/build-home.py (paczka seo-2, 24 Oct 2026),
+       so that the books, topics and games are in the HTML for robots and phones without JavaScript. Do not edit them here. -->
   <!-- 找课本 · Which book? — or, for a phone that already opened a lesson, "Your books" (localStorage hh-books, written by assets/book.js) -->
-  <div class="sechrow"><h2 class="sech" id="h-books" hidden></h2><a class="pillbtn" id="pchange" href="books/" hidden></a></div>
-  <section class="box pick" id="books" hidden></section>
+  <!-- home:books -->
+  <div class="sechrow"><h2 class="sech" id="h-books"><span class="cjk" lang="zh-Hans">找课本</span><span class="sn" data-en="Which book is your child learning from?" data-nl="Uit welk boek leert je kind?" data-pl="Z której książki uczy się Twoje dziecko?" data-ru="По какому учебнику занимается ребёнок?">Which book is your child learning from?</span></h2><a class="pillbtn" id="pchange" href="books/" hidden></a></div>
+  <section class="box pick" id="books" data-mode="static"><p class="lead"><span data-en="Add your child's books — their latest lesson will show up here." data-nl="Voeg de boeken van je kind toe — hier verschijnt dan de laatste les." data-pl="Dodaj książki dziecka — tu pojawi się jego ostatnia lekcja." data-ru="Добавьте учебники ребёнка — здесь появится последний урок.">Add your child's books — their latest lesson will show up here.</span></p><div id="pkhome" class="pk-home-shelf pk-s"><div class="pk-lvls"><section class="pk-lvl"><h3 class="pk-lh"><span class="cjk" lang="zh-Hans">幼儿园</span><span data-en="Preschool" data-nl="Kleuters" data-pl="Przedszkole" data-ru="Детский сад">Preschool</span><span class="sn" data-en="ages 4–6" data-nl="4–6 jaar" data-pl="4–6 lat" data-ru="4–6 лет">ages 4–6</span></h3><div class="pk-shelf"><div class="pk-slot" style="--bk:#CC7000"><a class="pk-bk" href="/books/youer-hanyu-1/" aria-label="《幼儿汉语》 1"><span class="cover cv-s cv-youer cv-y1" role="img" aria-label="《幼儿汉语》 1"><span class="cv-panel"></span><span class="cv-num">1</span><span class="cv-latin">YOUER HANYU</span><span class="cv-title">幼儿汉语</span><span class="cv-art"><img src="/books/img/cover-yh1-a-260.webp" srcset="/books/img/cover-yh1-a-260.webp 260w, /books/img/cover-yh1-a.webp 520w" sizes="126px" alt="" decoding="async"></span></span></a><div class="pk-under"><button type="button" class="pk-tg" data-pktg="youer-hanyu-1" aria-pressed="false" aria-label="Add: 《幼儿汉语》 1" data-aria-en="Add: 《幼儿汉语》 1" data-aria-nl="Toevoegen: 《幼儿汉语》 1" data-aria-pl="Dodaj: 《幼儿汉语》 1" data-aria-ru="Добавить: 《幼儿汉语》 1"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-en="Add" data-nl="Toevoegen" data-pl="Dodaj" data-ru="Добавить">Add</span></button></div></div><div class="pk-slot" style="--bk:#D64CC0"><a class="pk-bk" href="/books/youer-hanyu-2/" aria-label="《幼儿汉语》 2"><span class="cover cv-s cv-youer cv-y2" role="img" aria-label="《幼儿汉语》 2"><span class="cv-panel"></span><span class="cv-num">2</span><span class="cv-latin">YOUER HANYU</span><span class="cv-title">幼儿汉语</span><span class="cv-art"><img src="/books/img/cover-yh2-a-260.webp" srcset="/books/img/cover-yh2-a-260.webp 260w, /books/img/cover-yh2-a.webp 520w" sizes="126px" alt="" decoding="async"></span></span></a><div class="pk-under"><button type="button" class="pk-tg" data-pktg="youer-hanyu-2" aria-pressed="false" aria-label="Add: 《幼儿汉语》 2" data-aria-en="Add: 《幼儿汉语》 2" data-aria-nl="Toevoegen: 《幼儿汉语》 2" data-aria-pl="Dodaj: 《幼儿汉语》 2" data-aria-ru="Добавить: 《幼儿汉语》 2"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-en="Add" data-nl="Toevoegen" data-pl="Dodaj" data-ru="Добавить">Add</span></button></div></div><div class="pk-slot" style="--bk:#588F14"><a class="pk-bk" href="/books/youer-hanyu-3/" aria-label="《幼儿汉语》 3"><span class="cover cv-s cv-youer cv-y3" role="img" aria-label="《幼儿汉语》 3"><span class="cv-panel"></span><span class="cv-num">3</span><span class="cv-latin">YOUER HANYU</span><span class="cv-title">幼儿汉语</span><span class="cv-art"><img src="/books/img/cover-yh3-a-260.webp" srcset="/books/img/cover-yh3-a-260.webp 260w, /books/img/cover-yh3-a.webp 504w" sizes="126px" alt="" decoding="async"></span></span></a><div class="pk-under"><button type="button" class="pk-tg" data-pktg="youer-hanyu-3" aria-pressed="false" aria-label="Add: 《幼儿汉语》 3" data-aria-en="Add: 《幼儿汉语》 3" data-aria-nl="Toevoegen: 《幼儿汉语》 3" data-aria-pl="Dodaj: 《幼儿汉语》 3" data-aria-ru="Добавить: 《幼儿汉语》 3"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-en="Add" data-nl="Toevoegen" data-pl="Dodaj" data-ru="Добавить">Add</span></button></div></div><div class="pk-slot" style="--bk:#2F86C9"><a class="pk-bk" href="/books/youer-hanyu-4/" aria-label="《幼儿汉语》 4"><span class="cover cv-s cv-youer cv-y4" role="img" aria-label="《幼儿汉语》 4"><span class="cv-panel"></span><span class="cv-num">4</span><span class="cv-latin">YOUER HANYU</span><span class="cv-title">幼儿汉语</span><span class="cv-art"><img src="/books/img/cover-yh4-a-260.webp" srcset="/books/img/cover-yh4-a-260.webp 260w, /books/img/cover-yh4-a.webp 520w" sizes="126px" alt="" decoding="async"></span></span></a><div class="pk-under"><button type="button" class="pk-tg" data-pktg="youer-hanyu-4" aria-pressed="false" aria-label="Add: 《幼儿汉语》 4" data-aria-en="Add: 《幼儿汉语》 4" data-aria-nl="Toevoegen: 《幼儿汉语》 4" data-aria-pl="Dodaj: 《幼儿汉语》 4" data-aria-ru="Добавить: 《幼儿汉语》 4"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-en="Add" data-nl="Toevoegen" data-pl="Dodaj" data-ru="Добавить">Add</span></button></div></div></div></section><section class="pk-lvl"><h3 class="pk-lh"><span class="cjk" lang="zh-Hans">小学</span><span data-en="Primary school" data-nl="Basisschool" data-pl="Szkoła podstawowa" data-ru="Начальная школа">Primary school</span><span class="sn" data-en="from 6" data-nl="vanaf 6 jaar" data-pl="od 6 lat" data-ru="с 6 лет">from 6</span></h3><div class="pk-shelf"><div class="pk-slot" style="--bk:#C6261E"><a class="pk-bk" href="/books/zhongwen-1/" aria-label="《中文》 小学·欧洲版 1"><span class="cover cv-s cv-zw" role="img" aria-label="《中文》 小学·欧洲版 第一册"><span class="cv-art"><img src="/books/img/cover-zw1-s2-260.webp" srcset="/books/img/cover-zw1-s2-260.webp 260w, /books/img/cover-zw1-s2.webp 640w" sizes="126px" alt="" decoding="async"></span><span class="cv-ed">〔小学·欧洲版〕</span><span class="cv-title">中文</span><span class="cv-seal"><i>第</i><i>一</i><i>册</i></span><span class="cv-latin">CHINESE</span></span></a><div class="pk-under"><button type="button" class="pk-tg" data-pktg="zhongwen-1" aria-pressed="false" aria-label="Add: 《中文》 小学·欧洲版 1" data-aria-en="Add: 《中文》 小学·欧洲版 1" data-aria-nl="Toevoegen: 《中文》 小学·欧洲版 1" data-aria-pl="Dodaj: 《中文》 小学·欧洲版 1" data-aria-ru="Добавить: 《中文》 小学·欧洲版 1"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-en="Add" data-nl="Toevoegen" data-pl="Dodaj" data-ru="Добавить">Add</span></button></div></div><div class="pk-slot" style="--bk:#3F8A3A"><a class="pk-bk" href="/books/hanyu-pinyin/" aria-label="《汉语拼音》"><span class="cover cv-s cv-py" role="img" aria-label="《汉语拼音》"><span class="cv-l" style="left:0.5em;top:0.1em;font-size:1.15em">ɑn</span><span class="cv-l cv-g" style="left:6.9em;top:0.5em;font-size:1.3em;transform:rotate(12deg)">sh</span><span class="cv-l" style="left:8.7em;top:1.3em;font-size:1.1em">ɑ</span><span class="cv-l cv-g" style="left:0.5em;top:2.7em;font-size:1.05em">ei</span><span class="cv-l" style="left:0.5em;top:4.6em;font-size:1.5em">h</span><span class="cv-l" style="left:8.3em;top:6.2em;font-size:1.2em;transform:rotate(35deg)">zh</span><span class="cv-l cv-g" style="left:0.5em;top:8.9em;font-size:1.05em">ou</span><span class="cv-l" style="left:0.4em;top:11.6em;font-size:1.5em">k</span><span class="cv-l cv-g" style="left:5.0em;top:12.4em;font-size:1.2em">m</span><span class="cv-l cv-g" style="left:7.3em;top:12.2em;font-size:1.1em;transform:rotate(-25deg)">onɡ</span><span class="cv-tag">汉语系列教材</span><span class="cv-latin">HANYU PINYIN</span><span class="cv-title">汉语拼音</span><span class="cv-field"><span style="left:1.3em;top:0.6em;color:#fff">ɡ</span><span style="left:4.4em;top:0.9em;color:#fff">en</span><span style="left:2.5em;top:2.7em;color:#D9B48C">b</span><span style="left:4.6em;top:2.9em;color:#B9B2C8">ɑi</span><span style="left:0.1em;top:4.2em;color:#fff">o</span><span style="left:2.6em;top:4.6em;color:#FFE36B">ɑo</span><span style="left:0.7em;top:5.9em;color:#fff">d</span><span style="left:4.2em;top:6.1em;color:#FFE36B">ch</span></span><span class="cv-art" style="left:.2em;top:6.2em"><img src="/books/img/cover-py-pavilion-a.webp" alt="" decoding="async"></span><span class="cv-art" style="right:.1em;top:8.7em"><img src="/books/img/cover-py-bird-a.webp" alt="" decoding="async"></span><span class="cv-art" style="left:.7em;bottom:.3em"><img src="/books/img/cover-py-bamboo-a.webp" alt="" decoding="async"></span></span></a><div class="pk-under"><button type="button" class="pk-tg" data-pktg="hanyu-pinyin" aria-pressed="false" aria-label="Add: 《汉语拼音》" data-aria-en="Add: 《汉语拼音》" data-aria-nl="Toevoegen: 《汉语拼音》" data-aria-pl="Dodaj: 《汉语拼音》" data-aria-ru="Добавить: 《汉语拼音》"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-en="Add" data-nl="Toevoegen" data-pl="Dodaj" data-ru="Добавить">Add</span></button></div></div></div></section></div></div><p class="pk-nobook"><span data-en="No book?" data-nl="Geen boek?" data-pl="Bez książki?" data-ru="Нет учебника?">No book?</span> <a href="#topics" data-book="none"><span data-en="Start with topics and games" data-nl="Begin met onderwerpen en spelletjes" data-pl="Zacznij od tematów i gier" data-ru="Начните с тем и игр">Start with topics and games</span> ↓</a><span class="pk-sep" aria-hidden="true">·</span><span data-en="Your book is not here?" data-nl="Staat je boek er niet bij?" data-pl="Nie ma Twojej książki?" data-ru="Нет вашего учебника?">Your book is not here?</span> <button type="button" class="linkbtn" id="btell"><span data-en="Tell us which one" data-nl="Laat weten welk boek" data-pl="Napisz, której" data-ru="Напишите, какого">Tell us which one</span></button> <span data-en="and we will add it." data-nl="en we voegen het toe." data-pl="— dodamy ją." data-ru="— мы его добавим.">and we will add it.</span></p></section>
+  <!-- /home:books -->
 
   <!-- (the week frame and "New on the site" left the home page on 11 Oct 2026; #theme stays as an address for old links and as the
        place where assets/app.js puts its iPhone tip) -->
   <div id="theme"></div>
 
-  <h2 class="sech" id="topics" hidden><span class="cjk" lang="zh-Hans">随时练</span><span class="sn" data-en="Topics, any time" data-nl="Onderwerpen, wanneer je wilt" data-pl="Tematy, kiedy chcesz" data-ru="Темы — в любое время">Topics, any time</span></h2>
-  <main class="trow" id="cards"></main>
+  <h2 class="sech" id="topics"><span class="cjk" lang="zh-Hans">随时练</span><span class="sn" data-en="Topics, any time" data-nl="Onderwerpen, wanneer je wilt" data-pl="Tematy, kiedy chcesz" data-ru="Темы — в любое время">Topics, any time</span></h2>
+  <main class="trow" id="cards"><!-- home:topics -->
+  <a class="tp" href="food/" data-topic="food"><img class="tpimg" src="img/home/poster-food-1.webp" alt="" width="600" height="800" loading="lazy" decoding="async"><span class="tptxt"><span class="tpzh" lang="zh-Hans">吃的</span><span class="tpt" data-en="Food" data-nl="Eten" data-pl="Jedzenie" data-ru="Еда">Food</span></span></a><a class="tp" href="drinks/" data-topic="drinks"><img class="tpimg" src="img/home/poster-drinks-1.webp" alt="" width="600" height="800" loading="lazy" decoding="async"><span class="tptxt"><span class="tpzh" lang="zh-Hans">喝的</span><span class="tpt" data-en="Drinks" data-nl="Drinken" data-pl="Napoje" data-ru="Напитки">Drinks</span></span></a><a class="tp" href="countries/" data-topic="countries"><img class="tpimg" src="img/home/poster-countries-1.webp" alt="" width="600" height="800" loading="lazy" decoding="async"><span class="tptxt"><span class="tpzh" lang="zh-Hans">国家</span><span class="tpt" data-en="Countries in Chinese" data-nl="Landen in het Chinees" data-pl="Kraje po chińsku" data-ru="Страны по-китайски">Countries in Chinese</span></span></a><div class="tp soon" aria-disabled="true" data-topic="numbers"><img class="tpimg" src="img/home/poster-numbers-1.webp" alt="" width="600" height="800" loading="lazy" decoding="async"><span class="tpsoon" data-en="Soon" data-nl="Binnenkort" data-pl="Wkrótce" data-ru="Скоро">Soon</span><span class="tptxt"><span class="tpzh" lang="zh-Hans">数字</span><span class="tpt" data-en="Numbers" data-nl="Getallen" data-pl="Liczby" data-ru="Числа">Numbers</span></span></div><div class="tp soon" aria-disabled="true" data-topic="animals"><img class="tpimg" src="img/home/poster-animals-1.webp" alt="" width="600" height="800" loading="lazy" decoding="async"><span class="tpsoon" data-en="Soon" data-nl="Binnenkort" data-pl="Wkrótce" data-ru="Скоро">Soon</span><span class="tptxt"><span class="tpzh" lang="zh-Hans">动物</span><span class="tpt" data-en="Animals" data-nl="Dieren" data-pl="Zwierzęta" data-ru="Животные">Animals</span></span></div><button type="button" class="tp more" id="tmore"><span class="fan" aria-hidden="true"><span style="background-image:url(img/home/poster-family-1.webp)"></span><span style="background-image:url(img/home/poster-body-1.webp)"></span></span><b data-en="More topics" data-nl="Meer onderwerpen" data-pl="Więcej tematów" data-ru="Ещё темы">More topics</b><small>+2</small></button>
+  <!-- /home:topics --></main>
 
-  <h2 class="sech" id="h-games" hidden></h2>
-  <p class="secnote" id="n-games" hidden></p>
-  <section id="games" hidden></section>
+  <!-- home:games -->
+  <h2 class="sech" id="h-games"><span class="cjk" lang="zh-Hans">玩一玩</span><span class="sn" data-en="Test yourself" data-nl="Test jezelf" data-pl="Sprawdź się" data-ru="Проверь себя">Test yourself</span></h2>
+  <section id="games"><div class="gb ggrid"><a class="gk wide" style="--c:#1E8E52;--c2:#146B3C" href="play/" data-game="run"><span class="gkart" aria-hidden="true"><img src="img/home/panda-run-1.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="gkbody"><span class="gkt" data-en="Panda run" data-nl="Pandarun" data-pl="Biegnij, panda!" data-ru="Беги, панда!">Panda run</span><span class="gkzh" lang="zh-Hans">熊猫快跑</span><span class="gkd" data-en="Hear a word, run to the right picture." data-nl="Hoor een woord, ren naar het goede plaatje." data-pl="Słyszysz słowo – biegniesz do obrazka." data-ru="Слышишь слово — беги к нужной картинке.">Hear a word, run to the right picture.</span><span class="gkage" data-en="age 4+" data-nl="vanaf 4 jaar" data-pl="od 4 lat" data-ru="от 4 лет">age 4+</span></span><span class="gkgo" aria-hidden="true" style="color:#1E8E52"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span></a><a class="gk wide" style="--c:#2C6FD1;--c2:#1F4F99" href="say/" data-game="say" data-sheet="say" aria-haspopup="dialog"><span class="gkart" aria-hidden="true"><img src="img/home/obj-say-1.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="gkbody"><span class="gkt" data-en="Say it" data-nl="Zeg het" data-pl="Powiedz to" data-ru="Скажи">Say it</span><span class="gkzh" lang="zh-Hans">说一说</span><span class="gkd" data-en="Talk with the panda." data-nl="Praat met de panda." data-pl="Rozmawiaj z pandą." data-ru="Поговори с пандой.">Talk with the panda.</span><span class="gkage" data-en="age 5+" data-nl="vanaf 5 jaar" data-pl="od 5 lat" data-ru="от 5 лет">age 5+</span></span><span class="gkgo" aria-hidden="true" style="color:#2C6FD1"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span></a><a class="gk w3" style="--c:#11807A;--c2:#0B5B56" href="food/#game" data-game="listen" data-sheet="listen" aria-haspopup="dialog"><span class="gkart" aria-hidden="true"><img src="img/home/obj-listen-1.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="gkbody"><span class="gkt" data-en="Listen and find" data-nl="Luister en zoek" data-pl="Posłuchaj i znajdź" data-ru="Послушай и найди">Listen and find</span><span class="gkzh" lang="zh-Hans">听一听</span><span class="gkd" data-en="Hear a word, tap the picture." data-nl="Hoor een woord, tik op het plaatje." data-pl="Usłysz słowo, dotknij obrazka." data-ru="Услышь слово, нажми на картинку.">Hear a word, tap the picture.</span><span class="gkage" data-en="age 4+" data-nl="vanaf 4 jaar" data-pl="od 4 lat" data-ru="от 4 лет">age 4+</span></span><span class="gkgo" aria-hidden="true" style="color:#11807A"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span></a><a class="gk w3" style="--c:#D6452F;--c2:#9C2E1E" href="pinyin/" data-game="pinyin" data-sheet="pinyin" aria-haspopup="dialog"><span class="gkart" aria-hidden="true"><img src="img/home/obj-pinyin-1.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="gkbody"><span class="gkt" data-en="Pinyin" data-nl="Pinyin" data-pl="Pinyin" data-ru="Пиньинь">Pinyin</span><span class="gkzh" lang="zh-Hans">拼音</span><span class="gkd" data-en="Sounds, tones and writing letters." data-nl="Klanken, tonen en letters schrijven." data-pl="Dźwięki, tony i pisanie literek." data-ru="Звуки, тоны и письмо букв.">Sounds, tones and writing letters.</span><span class="gksample" aria-hidden="true"><span class="t1">mā</span><span class="t2">má</span><span class="t3">mǎ</span><span class="t4">mà</span></span><span class="gkage" data-en="age 6+" data-nl="vanaf 6 jaar" data-pl="od 6 lat" data-ru="от 6 лет">age 6+</span></span><span class="gkgo" aria-hidden="true" style="color:#D6452F"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span></a><a class="gk wide last" style="--c:#D9711A;--c2:#9E4F0E" href="dialogues/" data-game="review"><span class="gkart" aria-hidden="true"><img src="img/home/obj-review-1.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="gkbody"><span class="gktags"><span class="gkpdf" title="A4 to print"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>PDF</span></span><span class="gkt" data-en="Review" data-nl="Herhaling" data-pl="Powtórka" data-ru="Повторение">Review</span><span class="gkzh" lang="zh-Hans">复习</span><span class="gkd" data-en="Posters, talks and characters from class." data-nl="Posters, gesprekjes en karakters uit de klas." data-pl="Plakaty, rozmowy i znaki z klasy." data-ru="Плакаты, диалоги и иероглифы с уроков.">Posters, talks and characters from class.</span><span class="gkage" data-en="age 4+" data-nl="vanaf 4 jaar" data-pl="od 4 lat" data-ru="от 4 лет">age 4+</span></span><span class="gkgo" aria-hidden="true" style="color:#D9711A"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span></a><div class="gk wide soon last" style="--c:#C9427C;--c2:#922D59" aria-disabled="true"><span class="gkart" aria-hidden="true"><img src="img/home/obj-songs-1.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="gkbody"><span class="gkt" data-en="Songs" data-nl="Liedjes" data-pl="Piosenki" data-ru="Песни">Songs</span><span class="gkzh" lang="zh-Hans">唱一唱</span><span class="gkd" data-en="Songs made of the words from the lessons." data-nl="Liedjes met de woorden uit de lessen." data-pl="Piosenki ze słów z lekcji." data-ru="Песни из слов с уроков.">Songs made of the words from the lessons.</span><span class="gkage" data-en="age 4+" data-nl="vanaf 4 jaar" data-pl="od 4 lat" data-ru="от 4 лет">age 4+</span></span><span class="gksoon" data-en="Soon" data-nl="Binnenkort" data-pl="Wkrótce" data-ru="Скоро">Soon</span></div></div></section>
+  <!-- /home:games -->
 
   <!-- 家长 · For parents: the last section before the foot. It replaces 关于 (About) and 手机上 (On your phone) since 12 Oct 2026.
        Card 1 "On this phone": the list #hh-set is drawn by assets/app.js (language, icon on the screen, notifications, AI practice);
@@ -423,7 +433,8 @@ try { if(/^#msg-/.test(location.hash || "")) location.replace("/news/" + locatio
        Right column, card 2 "Write to us": three tiles that open the box "Report a problem or idea" (assets/lang.js) on the right kind.
        Right column, card 3 "Privacy" (under card 2): four promises + a link to /privacy/. Icons are Fluent Emoji SVGs from img/e/ (no text emoji). -->
   <h2 class="sech" id="ustawienia"><span class="cjk" lang="zh-Hans">家长</span><span class="sn" data-en="For parents" data-nl="Voor ouders" data-pl="Dla rodziców" data-ru="Для родителей">For parents</span></h2>
-  <p class="secnote plead" data-en="Teachers and parents shape this site — tell us what to fix." data-nl="Leerkrachten en ouders veranderen deze site — laat weten wat beter kan." data-pl="Tę stronę zmieniają nauczyciele i rodzice — napisz, co poprawić." data-ru="Этот сайт меняют учителя и родители — напишите, что исправить.">Teachers and parents shape this site — tell us what to fix.</p>
+  <!-- the link to the parents' guide is part of the HTML (paczka seo-2): the foot line of lang.js has one too, but only with JavaScript -->
+  <p class="secnote plead" data-html data-en="Teachers and parents shape this site — tell us what to fix. &lt;a href=&quot;guide/&quot;&gt;Parents&#x27; guide: how to help at home ›&lt;/a&gt;" data-nl="Leerkrachten en ouders veranderen deze site — laat weten wat beter kan. &lt;a href=&quot;guide/&quot;&gt;Gids voor ouders: zo help je thuis ›&lt;/a&gt;" data-pl="Tę stronę zmieniają nauczyciele i rodzice — napisz, co poprawić. &lt;a href=&quot;guide/&quot;&gt;Poradnik dla rodziców: jak pomagać w domu ›&lt;/a&gt;" data-ru="Этот сайт меняют учителя и родители — напишите, что исправить. &lt;a href=&quot;guide/&quot;&gt;Советы родителям: как помогать дома ›&lt;/a&gt;">Teachers and parents shape this site — tell us what to fix. <a href="guide/">Parents' guide: how to help at home ›</a></p>
   <div class="pcols">
     <section class="pbox" id="hh-app" aria-labelledby="p-h1">
       <h3 id="p-h1"><span class="pic s" aria-hidden="true"><img src="img/e/gear.svg" alt="" width="20" height="20" decoding="async"></span><span id="hh-dev" data-en="On this phone" data-nl="Op deze telefoon" data-pl="Na tym telefonie" data-ru="На этом телефоне">On this phone</span></h3>
@@ -523,9 +534,14 @@ function renderPick(){
   if(P.mine().length){
     setHead("h-books", "我的课本", T({en:"Your books", nl:"Jouw boeken", pl:"Twoje książki", ru:"Ваши учебники"}));
     pill.textContent = T({en:"All books", nl:"Alle boeken", pl:"Wszystkie książki", ru:"Все учебники"}) + " ›"; pill.hidden = false;
-    box.className = "pk-home";
+    box.className = "pk-home"; box.removeAttribute("data-mode");
     box.innerHTML = '<div id="pktiles"></div>';         // "missing book" lives in 家长 → Write to us (17 Oct 2026)
     P.tiles(document.getElementById("pktiles"));
+  } else if(box.getAttribute("data-mode") === "static"){
+    // the first visit as written into the HTML by build-home.py (texts with data-en…, switched by lang.js): only the shelf is
+    // drawn again, with this phone's state — the rest stays as painted (it is the largest text of the first screen, Lighthouse LCP)
+    pill.hidden = true;
+    P.shelf(document.getElementById("pkhome"), {size: "s", from: "home", onChange: function(){ box.removeAttribute("data-mode"); renderPick(); }});
   } else {
     setHead("h-books", "找课本", T({en:"Which book is your child learning from?", nl:"Uit welk boek leert je kind?", pl:"Z której książki uczy się Twoje dziecko?", ru:"По какому учебнику занимается ребёнок?"}));
     pill.hidden = true;
@@ -539,20 +555,19 @@ function renderPick(){
         esc(T({en:"Start with topics and games", nl:"Begin met onderwerpen en spelletjes", pl:"Zacznij od tematów i gier", ru:"Начните с тем и игр"})) + ' ↓</a>' +
         '<span class="pk-sep" aria-hidden="true">·</span>' + missing + '</p>';
     P.shelf(document.getElementById("pkhome"), {size: "s", from: "home", onChange: renderPick});
-    const nb = box.querySelector('[data-book="none"]');
-    if(nb) nb.addEventListener("click", function(){ track("book_pick", {book: "none", from: "home"}); });
   }
   box.hidden = false;
-  // "Your book is not here? Tell us which one" opens the shared box of assets/lang.js on "missing book"
+  // "Your book is not here? Tell us which one" opens the shared box of assets/lang.js on "missing book" (once per button)
   const bt = document.getElementById("btell");
-  if(bt) bt.addEventListener("click", function(){ try { if(window.HH && HH.feedback) HH.feedback("ksiazka", "home"); } catch(e){} });
+  if(bt && !bt.onclick) bt.onclick = function(){ try { if(window.HH && HH.feedback) HH.feedback("ksiazka", "home"); } catch(e){} };
+  const nb = box.querySelector('[data-book="none"]');
+  if(nb && !nb.onclick) nb.onclick = function(){ track("book_pick", {book: "none", from: "home"}); };
 }
 
 /* ---------- 新 · New on the site ---------- */
-// 玩一玩: ways to practise (16 Oct 2026). Each card is a link, or a button that opens a small sheet (which words / which situation /
-// cards or game). Heading and lead come from content.json → games; AI practice is a card that assets/tutor.js adds to the grid when a parent has turned it on.
-// art = one object that is that way of learning (img/home/obj-*, cut out of one generated sheet, real Chinese written on it by
-// HeHeChinese/05-serwis-www/strona-glowna/cut-objects.py); the panda only on Panda run, the one game where she is the hero.
+// 玩一玩: ways to practise (16 Oct 2026). Each card is a link; "Say it", "Listen and find" and "Pinyin" open a small sheet instead
+// (which situation / which words / cards or game). Cards and heading: strona-glowna/build-home.py (GAMES there, heading from
+// content.json → games); AI practice is a card that assets/tutor.js adds to the grid when a parent has turned it on.
 const ICON = {
   run:'<path d="M13 4.5a1.5 1.5 0 1 0 0-.01M7 21l3-6 3 2v5M10 15l1-5 4 3 3-1M8 10l3-2"/>',
   say:'<path d="M4 5h16v10H9l-5 4z"/>',
@@ -562,36 +577,9 @@ const ICON = {
   review:'<path d="M4 5h16v11H4zM8 20h8M12 16v4"/>',
   songs:'<path d="M9 18V6l10-2v12M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM19 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z"/>'
 };
-const PRINTER = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>';
 function ico(k){ return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[k] + '</svg>'; }
-const GAMES = [
-  {id:"run", wide:true, href:"play/", zh:"熊猫快跑", age:4, c:"#1E8E52", c2:"#146B3C", art:"img/home/panda-run-1.webp",
-   tag:{en:"Game", nl:"Spel", pl:"Gra", ru:"Игра"},
-   title:{en:"Panda run", nl:"Pandarun", pl:"Biegnij, panda!", ru:"Беги, панда!"},
-   text:{en:"Hear a word, run to the right picture.", nl:"Hoor een woord, ren naar het goede plaatje.", pl:"Słyszysz słowo – biegniesz do obrazka.", ru:"Слышишь слово — беги к нужной картинке."}},
-  {id:"say", wide:true, zh:"说一说", age:5, c:"#2C6FD1", c2:"#1F4F99", art:"img/home/obj-say-1.webp", sheet:true,
-   tag:{en:"Speaking", nl:"Spreken", pl:"Mówienie", ru:"Говорим"},
-   title:{en:"Say it", nl:"Zeg het", pl:"Powiedz to", ru:"Скажи"},
-   text:{en:"Talk with the panda.", nl:"Praat met de panda.", pl:"Rozmawiaj z pandą.", ru:"Поговори с пандой."}},
-  {id:"listen", w3:true, zh:"听一听", age:4, c:"#11807A", c2:"#0B5B56", art:"img/home/obj-listen-1.webp", sheet:true,
-   tag:{en:"Listening", nl:"Luisteren", pl:"Słuchanie", ru:"Слушаем"},
-   title:{en:"Listen and find", nl:"Luister en zoek", pl:"Posłuchaj i znajdź", ru:"Послушай и найди"},
-   text:{en:"Hear a word, tap the picture.", nl:"Hoor een woord, tik op het plaatje.", pl:"Usłysz słowo, dotknij obrazka.", ru:"Услышь слово, нажми на картинку."}},
-  {id:"pinyin", w3:true, zh:"拼音", age:6, c:"#D6452F", c2:"#9C2E1E", art:"img/home/obj-pinyin-1.webp", sheet:true,
-   sample:'<span class="t1">mā</span><span class="t2">má</span><span class="t3">mǎ</span><span class="t4">mà</span>',
-   tag:{en:"Letters & tones", nl:"Letters en tonen", pl:"Litery i tony", ru:"Буквы и тоны"},
-   title:{en:"Pinyin", nl:"Pinyin", pl:"Pinyin", ru:"Пиньинь"},
-   text:{en:"Sounds, tones and writing letters.", nl:"Klanken, tonen en letters schrijven.", pl:"Dźwięki, tony i pisanie literek.", ru:"Звуки, тоны и письмо букв."}},
-  // 16 Oct 2026: "Our characters" is part of Review now (/dialogues/#znaki) — one card; the word list PDF is at its foot
-  {id:"review", wide:true, last:true, href:"dialogues/", zh:"复习", age:4, c:"#D9711A", c2:"#9E4F0E", art:"img/home/obj-review-1.webp", print:true,
-   tag:{en:"From class", nl:"Uit de klas", pl:"Z klasy", ru:"С урока"},
-   title:{en:"Review", nl:"Herhaling", pl:"Powtórka", ru:"Повторение"},
-   text:{en:"Posters, talks and characters from class.", nl:"Posters, gesprekjes en karakters uit de klas.", pl:"Plakaty, rozmowy i znaki z klasy.", ru:"Плакаты, диалоги и иероглифы с уроков."}},
-  {id:"songs", wide:true, last:true, soon:true, zh:"唱一唱", age:4, c:"#C9427C", c2:"#922D59", art:"img/home/obj-songs-1.webp",
-   tag:{en:"Singing", nl:"Zingen", pl:"Śpiewanie", ru:"Поём"},
-   title:{en:"Songs", nl:"Liedjes", pl:"Piosenki", ru:"Песни"},
-   text:{en:"Songs made of the words from the lessons.", nl:"Liedjes met de woorden uit de lessen.", pl:"Piosenki ze słów z lekcji.", ru:"Песни из слов с уроков."}}
-];
+// The cards themselves are in the HTML (strona-glowna/build-home.py, 24 Oct 2026): every text has data-en/-nl/-pl/-ru, so
+// assets/lang.js switches the language; this script only opens the small sheet of "Say it", "Listen and find" and "Pinyin".
 // the word sets of "Listen and find" (the sheet): the last one played is marked (localStorage hh-listen-set)
 const LISTEN_SETS = [
   {id:"food", href:"food/#game", zh:"吃的", name:{en:"Food", nl:"Eten", pl:"Jedzenie", ru:"Еда"}, pics:["food/img/mi3fan4.png", "food/img/ping2guo3.png", "food/img/xiang1jiao1.png"]},
@@ -603,35 +591,14 @@ const PINYIN_SETS = [
   {id:"cards", href:"pinyin/", zh:"卡片", name:{en:"Sound cards", nl:"Klankkaarten", pl:"Karty dźwięków", ru:"Карточки звуков"}, py:'<span class="t1">b</span><span class="t2">p</span><span class="t3">m</span><span class="t4">f</span>'},
   {id:"game", href:"pinyin/game/#game", zh:"游戏", name:{en:"Game: which tone?", nl:"Spel: welke toon?", pl:"Gra: który ton?", ru:"Игра: какой тон?"}, py:'<span class="t1">mā</span><span class="t2">má</span><span class="t3">mǎ</span>'}
 ];
-function ageText(n){ return T({en:"age " + n + "+", nl:"vanaf " + n + " jaar", pl:"od " + n + " lat", ru:"от " + n + " лет"}); }
-function renderGames(gm){
-  const box = document.getElementById("games");
-  if(!gm) gm = {};
-  setHead("h-games", gm.zh || "玩一玩", T(gm.title || {en:"Games", nl:"Spelletjes", pl:"Gry", ru:"Игры"}));
-  const gn = document.getElementById("n-games");
-  gn.textContent = gm.sub ? T(gm.sub) : ""; gn.hidden = !gm.sub;
-  const GO = '<span class="gkgo" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span>';
-  let h = '<div class="gb ggrid">';          // .ggrid: assets/tutor.js adds the AI card to it
-  GAMES.forEach(function(g, i){
-    const inner = '<span class="gkart" aria-hidden="true"><img src="' + g.art + '" alt="" width="400" height="400" decoding="async"' + (i > 1 ? ' loading="lazy"' : '') + '></span>' +
-      '<span class="gkbody">' +
-      (g.print ? '<span class="gktags"><span class="gkpdf" title="' + esc(T({en:"A4 to print", nl:"A4 om te printen", pl:"A4 do druku", ru:"A4 для печати"})) + '">' + PRINTER + 'PDF</span></span>' : '') +
-      '<span class="gkt">' + esc(T(g.title)) + '</span>' +
-      '<span class="gkzh" lang="zh-Hans">' + esc(g.zh) + '</span><span class="gkd">' + esc(T(g.text)) + '</span>' +
-      (g.sample ? '<span class="gksample' + (g.sampleHz ? ' hz' : '') + '" aria-hidden="true">' + g.sample + '</span>' : '') +
-      '<span class="gkage">' + esc(ageText(g.age)) + '</span></span>' +
-      (g.soon ? '<span class="gksoon">' + esc(T({en:"Soon", nl:"Binnenkort", pl:"Wkrótce", ru:"Скоро"})) + '</span>' : GO.replace('class="gkgo"', 'class="gkgo" style="color:' + g.c + '"'));
-    const cls = 'gk' + (g.wide ? ' wide' : '') + (g.soon ? ' soon' : '') + (g.w3 ? ' w3' : '') + (g.last ? ' last' : '');
-    const st = ' style="--c:' + g.c + ';--c2:' + g.c2 + '"';
-    h += g.soon ? '<div class="' + cls + '"' + st + ' aria-disabled="true">' + inner + '</div>'
-       : g.href ? '<a class="' + cls + '"' + st + ' href="' + g.href + '" data-game="' + g.id + '">' + inner + '</a>'
-                : '<button type="button" class="' + cls + '"' + st + ' data-game="' + g.id + '" data-sheet="' + g.id + '" aria-haspopup="dialog">' + inner + '</button>';
+function wireGames(){
+  const shs = document.querySelectorAll("#games [data-sheet]");
+  for(let i = 0; i < shs.length; i++) shs[i].addEventListener("click", function(e){
+    try { e.preventDefault(); listenSheet(this, this.getAttribute("data-sheet")); } catch(x){}
   });
-  box.innerHTML = h + '</div>';                          // the AI card (assets/tutor.js) comes back by itself (MutationObserver)
-  box.hidden = false;
-  const shs = box.querySelectorAll("[data-sheet]");
-  for(let i = 0; i < shs.length; i++) shs[i].addEventListener("click", function(){ try { listenSheet(this, this.getAttribute("data-sheet")); } catch(e){} });
 }
+wireGames();
+try { renderPick(); } catch(e){}          // the books do not wait for content.json (books/shelf.js is already here)
 // "Say it": the situations come from say/sets.js (build-books.py); "All" is the last tile
 function saySets(){
   return (window.HH_SAY || []).map(function(st){
@@ -644,10 +611,10 @@ function listenSheet(opener, kind){
   const say = kind === "say", pin = kind === "pinyin", KEY = say ? "hh-say-set" : pin ? "hh-pinyin-set" : "hh-listen-set",
         SETS = say ? saySets() : pin ? PINYIN_SETS : LISTEN_SETS;
   let last = ""; try { last = localStorage.getItem(KEY) || ""; } catch(e){}
-  const g = GAMES.filter(function(x){ return x.id === kind; })[0], bg = document.createElement("div");
+  const gt = opener.querySelector(".gkt"), gz = opener.querySelector(".gkzh"), bg = document.createElement("div");
   bg.className = "gsbg";
   let h = '<div class="gsheet" role="dialog" aria-modal="true" aria-labelledby="gs-h"><button type="button" class="gsx" aria-label="' +
-          esc(T({en:"Close", nl:"Sluiten", pl:"Zamknij", ru:"Закрыть"})) + '">✕</button><h3 id="gs-h">' + esc(T(g.title)) + '<span class="cjk" lang="zh-Hans">' + esc(g.zh) + '</span></h3><p>' +
+          esc(T({en:"Close", nl:"Sluiten", pl:"Zamknij", ru:"Закрыть"})) + '">✕</button><h3 id="gs-h">' + esc(gt ? gt.textContent : "") + '<span class="cjk" lang="zh-Hans">' + esc(gz ? gz.textContent : "") + '</span></h3><p>' +
           esc(T(say ? {en:"What do you want to talk about?", nl:"Waarover wil je praten?", pl:"O czym chcesz porozmawiać?", ru:"О чём хочешь поговорить?"}
               : pin ? {en:"What do you want to do?", nl:"Wat wil je doen?", pl:"Co chcesz robić?", ru:"Что будем делать?"}
                    : {en:"Pick what to play with:", nl:"Kies waarmee je speelt:", pl:"Wybierz, czym gramy:", ru:"Выбери, с чем играем:"})) + '</p><div class="gsets' + (say ? ' says' : pin ? ' two' : '') + '">';
@@ -679,7 +646,6 @@ function render(data){
   CARDS.innerHTML = "";
   try { if(window.HH && HH.newsSet) HH.newsSet(data.messages); } catch(e){}   // badge on 和合中文 in the top bar (messages live on /news/)
   try { renderPick(); } catch(e){}
-  try { renderGames(data.games); } catch(e){}
 
   const items = (data.items || []).filter(function(it){ return !it.hidden && ((it.status === "live" && it.href) || (it.status === "soon" && it.poster)); });
   document.getElementById("topics").hidden = !items.length;
@@ -733,9 +699,7 @@ function renderTopics(items){
 if(window.HH) HH.on(function(){ if(DATA) render(DATA); });
 
 function fallback(msg){
-  CARDS.innerHTML =
-    '<a class="card" href="countries/"><span class="icon">🌍</span><span class="titles">' +
-    '<span class="t">Countries in Chinese</span><span class="s">59 countries with audio</span></span></a>';
+  // the topics written into the HTML (build-home.py) stay as they are
   try { renderPick(); } catch(e){}
   const fe = document.getElementById("foot"); fe.textContent = msg; fe.hidden = false;
 }

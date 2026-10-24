@@ -6,23 +6,9 @@ Every page is in English, Dutch, Polish and Russian (switch at the top of the pa
 
 ## Textbooks
 
-### 中文 小学·欧洲版 第一册 · Zhongwen 1 (暨南大学出版社)
-
-- [All lessons of Zhongwen 1](https://hehechinese.com/books/zhongwen-1/): Zhongwen Book 1, primary school European edition (中文 小学·欧洲版 第一册) lesson by lesson: 2 units and 8 lessons, every word with pinyin, meaning and audio. Free practice for children: games, writing, conversations.
-- [Unit 1 · 有趣的象形字 — Picture characters](https://hehechinese.com/books/zhongwen-1/u1/): [word list](https://hehechinese.com/ai/zhongwen-1-u1.txt)
-- [Unit 2 · 有趣的会意字 — Characters made of two pictures](https://hehechinese.com/books/zhongwen-1/u2/): [word list](https://hehechinese.com/ai/zhongwen-1-u2.txt)
-- [Lesson 1 · 早 — Good morning](https://hehechinese.com/books/zhongwen-1/l1/): [word list](https://hehechinese.com/ai/zhongwen-1-l1.txt)
-- [Lesson 2 · 你好 — Hello](https://hehechinese.com/books/zhongwen-1/l2/): [word list](https://hehechinese.com/ai/zhongwen-1-l2.txt)
-- [Lesson 3 · 你几岁了 — How old are you?](https://hehechinese.com/books/zhongwen-1/l3/): [word list](https://hehechinese.com/ai/zhongwen-1-l3.txt)
-- [Lesson 4 · 拼音复习1 — Pinyin review 1](https://hehechinese.com/books/zhongwen-1/l4/): [word list](https://hehechinese.com/ai/zhongwen-1-l4.txt)
-- [Lesson 5 · 你是哪国人 — Which country are you from?](https://hehechinese.com/books/zhongwen-1/l5/): [word list](https://hehechinese.com/ai/zhongwen-1-l5.txt)
-- [Lesson 6 · 你吃什么 — What are you eating?](https://hehechinese.com/books/zhongwen-1/l6/): [word list](https://hehechinese.com/ai/zhongwen-1-l6.txt)
-- [Lesson 7 · 在做什么 — What is he doing?](https://hehechinese.com/books/zhongwen-1/l7/): [word list](https://hehechinese.com/ai/zhongwen-1-l7.txt)
-- [Lesson 8 · 拼音复习2 — Pinyin review 2](https://hehechinese.com/books/zhongwen-1/l8/): [word list](https://hehechinese.com/ai/zhongwen-1-l8.txt)
-
 ### 幼儿汉语 第一册 · Youer Hanyu 1 (暨南大学出版社)
 
-- [All lessons of Youer Hanyu 1](https://hehechinese.com/books/youer-hanyu-1/): Youer Hanyu Book 1 (幼儿汉语 第一册) lesson by lesson: all 10 lessons, every word with pinyin, meaning and audio. Free practice for children: games, writing, conversations.
+- [All lessons of Youer Hanyu 1](https://hehechinese.com/books/youer-hanyu-1/): Youer Hanyu Book 1 (幼儿汉语 第一册) lesson by lesson: all 10 lessons, every word with pinyin, meaning and audio. Free: games, writing, conversations.
 - [Lesson 1 · 宝宝一家 — Baobao's family](https://hehechinese.com/books/youer-hanyu-1/l1/): [word list](https://hehechinese.com/ai/youer-hanyu-1-l1.txt)
 - [Lesson 2 · 你好 — Hello](https://hehechinese.com/books/youer-hanyu-1/l2/): [word list](https://hehechinese.com/ai/youer-hanyu-1-l2.txt)
 - [Lesson 3 · 谢谢 — Thank you](https://hehechinese.com/books/youer-hanyu-1/l3/): [word list](https://hehechinese.com/ai/youer-hanyu-1-l3.txt)
@@ -36,7 +22,7 @@ Every page is in English, Dutch, Polish and Russian (switch at the top of the pa
 
 ### 幼儿汉语 第二册 · Youer Hanyu 2 (暨南大学出版社)
 
-- [All lessons of Youer Hanyu 2](https://hehechinese.com/books/youer-hanyu-2/): Youer Hanyu Book 2 (幼儿汉语 第二册) lesson by lesson: all 10 lessons, every word with pinyin, meaning and audio. Free practice for children: games, writing, conversations.
+- [All lessons of Youer Hanyu 2](https://hehechinese.com/books/youer-hanyu-2/): Youer Hanyu Book 2 (幼儿汉语 第二册) lesson by lesson: all 10 lessons, every word with pinyin, meaning and audio. Free: games, writing, conversations.
 - [Lesson 1 · 这是电脑 — This is a computer](https://hehechinese.com/books/youer-hanyu-2/l1/): [word list](https://hehechinese.com/ai/youer-hanyu-2-l1.txt)
 - [Lesson 2 · 那是什么 — What is that?](https://hehechinese.com/books/youer-hanyu-2/l2/): [word list](https://hehechinese.com/ai/youer-hanyu-2-l2.txt)
 - [Lesson 3 · 你吃什么 — What do you eat?](https://hehechinese.com/books/youer-hanyu-2/l3/): [word list](https://hehechinese.com/ai/youer-hanyu-2-l3.txt)
@@ -50,7 +36,7 @@ Every page is in English, Dutch, Polish and Russian (switch at the top of the pa
 
 ### 幼儿汉语 第三册 · Youer Hanyu 3 (暨南大学出版社)
 
-- [All lessons of Youer Hanyu 3](https://hehechinese.com/books/youer-hanyu-3/): Youer Hanyu Book 3 (幼儿汉语 第三册) lesson by lesson: all 10 lessons, every word with pinyin, meaning and audio. Free practice for children: games, writing, conversations.
+- [All lessons of Youer Hanyu 3](https://hehechinese.com/books/youer-hanyu-3/): Youer Hanyu Book 3 (幼儿汉语 第三册) lesson by lesson: all 10 lessons, every word with pinyin, meaning and audio. Free: games, writing, conversations.
 - [Lesson 1 · 这是什么颜色 — What colour is this?](https://hehechinese.com/books/youer-hanyu-3/l1/): [word list](https://hehechinese.com/ai/youer-hanyu-3-l1.txt)
 - [Lesson 2 · 我喜欢红色 — I like red](https://hehechinese.com/books/youer-hanyu-3/l2/): [word list](https://hehechinese.com/ai/youer-hanyu-3-l2.txt)
 - [Lesson 3 · 你喜欢吃什么 — What do you like to eat?](https://hehechinese.com/books/youer-hanyu-3/l3/): [word list](https://hehechinese.com/ai/youer-hanyu-3-l3.txt)
@@ -64,7 +50,7 @@ Every page is in English, Dutch, Polish and Russian (switch at the top of the pa
 
 ### 幼儿汉语 第四册 · Youer Hanyu 4 (暨南大学出版社)
 
-- [All lessons of Youer Hanyu 4](https://hehechinese.com/books/youer-hanyu-4/): Youer Hanyu Book 4 (幼儿汉语 第四册) lesson by lesson: all 10 lessons, every word with pinyin, meaning and audio. Free practice for children: games, writing, conversations.
+- [All lessons of Youer Hanyu 4](https://hehechinese.com/books/youer-hanyu-4/): Youer Hanyu Book 4 (幼儿汉语 第四册) lesson by lesson: all 10 lessons, every word with pinyin, meaning and audio. Free: games, writing, conversations.
 - [Lesson 1 · 你几岁了 — How old are you?](https://hehechinese.com/books/youer-hanyu-4/l1/): [word list](https://hehechinese.com/ai/youer-hanyu-4-l1.txt)
 - [Lesson 2 · 生日快乐 — Happy birthday](https://hehechinese.com/books/youer-hanyu-4/l2/): [word list](https://hehechinese.com/ai/youer-hanyu-4-l2.txt)
 - [Lesson 3 · 现在几点 — What time is it now?](https://hehechinese.com/books/youer-hanyu-4/l3/): [word list](https://hehechinese.com/ai/youer-hanyu-4-l3.txt)
@@ -75,6 +61,20 @@ Every page is in English, Dutch, Polish and Russian (switch at the top of the pa
 - [Lesson 8 · 我有点儿饿 — I'm a little hungry](https://hehechinese.com/books/youer-hanyu-4/l8/): [word list](https://hehechinese.com/ai/youer-hanyu-4-l8.txt)
 - [Lesson 9 · 我想去游乐园 — I want to go to the amusement park](https://hehechinese.com/books/youer-hanyu-4/l9/): [word list](https://hehechinese.com/ai/youer-hanyu-4-l9.txt)
 - [Lesson 10 · 欢迎来北京 — Welcome to Beijing](https://hehechinese.com/books/youer-hanyu-4/l10/): [word list](https://hehechinese.com/ai/youer-hanyu-4-l10.txt)
+
+### 中文 小学·欧洲版 第一册 · Zhongwen 1 (暨南大学出版社)
+
+- [All lessons of Zhongwen 1](https://hehechinese.com/books/zhongwen-1/): Zhongwen Book 1, European edition (中文 第一册) lesson by lesson: 2 units and 8 lessons, every word with pinyin and audio. Free: games, writing, conversations.
+- [Unit 1 · 有趣的象形字 — Picture characters](https://hehechinese.com/books/zhongwen-1/u1/): [word list](https://hehechinese.com/ai/zhongwen-1-u1.txt)
+- [Unit 2 · 有趣的会意字 — Characters made of two pictures](https://hehechinese.com/books/zhongwen-1/u2/): [word list](https://hehechinese.com/ai/zhongwen-1-u2.txt)
+- [Lesson 1 · 早 — Good morning](https://hehechinese.com/books/zhongwen-1/l1/): [word list](https://hehechinese.com/ai/zhongwen-1-l1.txt)
+- [Lesson 2 · 你好 — Hello](https://hehechinese.com/books/zhongwen-1/l2/): [word list](https://hehechinese.com/ai/zhongwen-1-l2.txt)
+- [Lesson 3 · 你几岁了 — How old are you?](https://hehechinese.com/books/zhongwen-1/l3/): [word list](https://hehechinese.com/ai/zhongwen-1-l3.txt)
+- [Lesson 4 · 拼音复习1 — Pinyin review 1](https://hehechinese.com/books/zhongwen-1/l4/): [word list](https://hehechinese.com/ai/zhongwen-1-l4.txt)
+- [Lesson 5 · 你是哪国人 — Which country are you from?](https://hehechinese.com/books/zhongwen-1/l5/): [word list](https://hehechinese.com/ai/zhongwen-1-l5.txt)
+- [Lesson 6 · 你吃什么 — What are you eating?](https://hehechinese.com/books/zhongwen-1/l6/): [word list](https://hehechinese.com/ai/zhongwen-1-l6.txt)
+- [Lesson 7 · 在做什么 — What is he doing?](https://hehechinese.com/books/zhongwen-1/l7/): [word list](https://hehechinese.com/ai/zhongwen-1-l7.txt)
+- [Lesson 8 · 拼音复习2 — Pinyin review 2](https://hehechinese.com/books/zhongwen-1/l8/): [word list](https://hehechinese.com/ai/zhongwen-1-l8.txt)
 
 ### 汉语拼音 · Hanyu Pinyin (暨南大学出版社)
 
@@ -100,17 +100,17 @@ Every page is in English, Dutch, Polish and Russian (switch at the top of the pa
 
 ## For parents
 
-- [How to help your child learn Chinese at home when you don't speak Mandarin (yet)](https://hehechinese.com/guide/): A dad who is learning Mandarin together with his two children shares what helps kids learn Chinese at home: five minutes a day, the child's own textbook, listening first, games and AI voice practice.
+- [How to help your child learn Chinese at home when you don't speak Mandarin (yet)](https://hehechinese.com/guide/): A dad learning Mandarin with his children on helping kids learn Chinese at home: five minutes a day, the child's own textbook, listening first and games.
 
 ## Other practice
 
-- [Pinyin chart for kids with sounds — 拼音表](https://hehechinese.com/pinyin/): All the pinyin sounds, one card each: hear the sound, the four tones and the words from class.
-- [说一说 · 全部 · All conversations](https://hehechinese.com/say/): Practise speaking Mandarin: short conversations with sound, one after another.
-- [Food](https://hehechinese.com/food/): Food in Chinese: vegetables, fruit and meals, with sound and a listening game.
-- [Drinks](https://hehechinese.com/drinks/): Drinks in Chinese, with sound and a listening game.
-- [Review](https://hehechinese.com/dialogues/): Review of what we did in class: the teacher's posters and dialogues, and all 61 characters learned, with sound.
-- [Countries in Chinese](https://hehechinese.com/countries/): 59 countries in Chinese for children: characters, pinyin with tone colours, a flag and audio for each — tap a card to hear it.
-- [Panda run 熊猫快跑](https://hehechinese.com/play/): A running game: hear a word in Chinese and run to the right picture, character, spelling or tone.
+- [Pinyin chart for kids with sounds — 拼音表](https://hehechinese.com/pinyin/): Pinyin chart for kids with sound: all initials, finals and whole syllables in school order, one card each with the tones and the words from class.
+- [说一说 · 全部 · All conversations](https://hehechinese.com/say/): Practise speaking Mandarin with your child: all 54 short conversations from the textbooks, with audio. Listen, answer into the microphone or ask.
+- [Food](https://hehechinese.com/food/): Food in Chinese for children: vegetables, fruit and meals, each with characters, pinyin, a picture and audio, plus a listening game. Tap a card to hear it.
+- [Drinks](https://hehechinese.com/drinks/): Drinks in Chinese for children: every word with characters, pinyin in tone colours, a picture and audio, plus sentences and a listening game.
+- [Review](https://hehechinese.com/dialogues/): Review of what the class did: the teacher's posters with dialogues you can tap to hear, and all 61 characters learned so far, each with sound.
+- [Countries in Chinese](https://hehechinese.com/countries/): 59 countries in Chinese for children: characters, pinyin in tone colours, a flag and a recording for each. Tap a card to hear the name in Mandarin.
+- [Panda run 熊猫快跑](https://hehechinese.com/play/): Panda run 熊猫快跑: a free running game for children. Hear a word in Chinese and run to the right picture, character, pinyin spelling or tone.
 
 ## Word lists (plain text)
 
