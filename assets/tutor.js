@@ -33,8 +33,11 @@
   var SCOPE = /^\/food\//.test(path) ? "food" : /^\/drinks\//.test(path) ? "drinks" : /^\/(dialogues\/game|words)\//.test(path) ? "words" :
               /^\/dialogues\//.test(path) ? "dialogues" : /^\/(book2|books\/youer-hanyu-2)\//.test(path) ? "book2" : /^\/pinyin\//.test(path) ? "pinyin" :
               /^\/countries\//.test(path) ? "countries" : "";
-  // a book lesson (/books/<book>/<lesson>/) practises its own list: ai/<book>-<lesson>.txt, written by build-books.py
+  // a book lesson (/books/<book>/<lesson>/) practises its own list: ai/<book>-<lesson>.txt, written by build-books.py — except
+  // 《汉语拼音》: no AI practice of its own there (an AI voice does not judge a child's tones; plan-ksiazki.md), build-books.py writes
+  // no list, so its lessons offer "Everything" and ask for no file (24 Oct 2026: was a 404 on every lesson of the book)
   var LM = /^\/books\/([a-z0-9-]+)\/([a-z]\d+)\/$/.exec(path);
+  if(LM && LM[1] === "hanyu-pinyin") LM = null;
   if(LM) SCOPE = LM[1] + "-" + LM[2];
   var isHome = /^\/(index\.html)?$/.test(path);
   var touch = false;
@@ -187,7 +190,8 @@
     function done(){ if(--left === 0){ var w = waiting; waiting = []; for(var i = 0; i < w.length; i++) try { w[i](); } catch(e){} } }
     get("/ai/prompt.txt", function(t){ DATA.prompt = t; done(); });
     get("/ai/all.txt", function(t){ DATA.all = t; done(); });
-    if(SCOPE) get("/ai/" + SCOPE + ".txt", function(t){ DATA.page = t; done(); });
+    // a page list that does not come = practise "Everything" (the panel never waits for a file that is not there)
+    if(SCOPE) get("/ai/" + SCOPE + ".txt", function(t){ DATA.page = t; if(!t){ SCOPE = ""; scope = "all"; } done(); });
     get("/ai/index.json", function(t){ try { DATA.count = JSON.parse(t) || {}; } catch(e){} done(); });
   }
   function text(scope){
