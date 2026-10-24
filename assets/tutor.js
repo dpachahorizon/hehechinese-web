@@ -550,7 +550,7 @@
     if(old) old.parentNode.removeChild(old);
     if(!aiOn()) return;
     var d = D.createElement("button"); d.type = "button"; d.className = "gk ai"; d.id = "ai"; d.setAttribute("data-game", "ai");
-    d.innerHTML = '<span class="gkart" aria-hidden="true"><img src="img/home/obj-ai-1.webp" alt="" width="400" height="400" decoding="async" loading="lazy"></span>' +
+    d.innerHTML = '<span class="gkart" aria-hidden="true"><img src="img/home/obj-ai-1.webp" srcset="img/home/obj-ai-1-320.webp 320w, img/home/obj-ai-1.webp 469w" sizes="(max-width: 640px) 176px, 250px" alt="" width="400" height="400" decoding="async" loading="lazy"></span>' +
       '<span class="gkbody"><span class="gkt">' + esc(T(L.tileT)) + '</span><span class="gkzh" lang="zh-Hans">说中文</span>' +
       '<span class="gkd">' + esc(T(L.tileS)) + '</span><span class="gkage">' + esc(T({en:"with a parent", nl:"met een ouder", pl:"z rodzicem", ru:"с родителем"})) + '</span></span>' +
       '<span class="gkgo" aria-hidden="true" style="color:#6A4CC2"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span>';
