@@ -192,7 +192,12 @@ are on the page), and Ma Shan Zheng cut down to 中 and 文 for the 《中文》
 `<link rel="stylesheet" href="/assets/fonts.css?v=1">` — in the generators' templates too. Since 24 Oct 2026 (paczka seo-2) the
 Noto Sans SC rules (~185 KB, 95 % of the file) are in `assets/fonts-sc.css`, which `assets/lang.js` adds as a script-inserted
 stylesheet: it no longer holds up the first paint (Lighthouse). The head of every page also preloads `baloo-2-latin-700`
-(seo_head.py). No page may link to
+(seo_head.py). Since paczka seo-3 (24 Oct 2026) the slices hold only the characters of the site:
+`HEHE_WEB=<dir> python3 build-fonts.py --site` (after the page generators of every paczka that adds text) cuts each Noto Sans SC,
+latin-ext, vietnamese and cyrillic-ext slice down to the characters found in the site's pages and scripts (files
+`<slice>-s<hash>.woff2`, a new hash for new characters) and writes `fonts.css` / `fonts-sc.css` from `fonts-all.css` (all rules,
+next to the script). Any other character (an AI answer…) comes from the original slice: `fonts-rest.css`, whose ranges are the
+rest of each slice, is added by `lang.js` after the page has loaded. No page may link to
 fonts.googleapis.com or fonts.gstatic.com. `/fonts/*` is cached for a year as immutable: never overwrite a font file — a new
 version gets new file names (`FILE_TAG` in build-fonts.py) and a new `?v=` of fonts.css. Credits: /credits/ "Fonts".
 
@@ -720,3 +725,20 @@ lands on our lesson page.
   /guide/ in 家长; /books/ has the full shelf (`seo_tiles.shelf_html`, the mirror of `assets/polka.js`).
 - **Speed**: `fonts-sc.css` (above), 260 px copies of the cover pictures for the small covers (build-books.py `_art_small`),
   the bar's room (`body{padding-top:84px}`) and the "‹" button style set by `lang.js` at once instead of on DOMContentLoaded.
+
+### Paczka seo-3 (24 October 2026: SiteGuru 92 %, speed 63–78)
+
+- **Word and card pictures are WebP**: the generators keep the PNG (sources, print sheets) and put `<key>.webp` next to it on the
+  page (`../HeHeChinese/05-serwis-www/seo/webp.py`, used by build-books.py, build-pinyin-pages.py, build-theme-pages.py; the
+  run game takes the pages' names). Alpha kept, lossy q 85 with lossless alpha, never rewritten under the same name
+  (`webp-made.json` stops the build when a PNG changes under its old name: give it `-v2`). 230 pictures: 8.2 MB → 2.0 MB.
+  Plain .webp, no `<picture>`: Safari 14+, Chrome, Firefox, Edge, Samsung Internet 4+ (caniuse).
+- **Fonts cut to the site's characters** (above): lesson 3 of 《汉语拼音》 fetched 374 KB of Noto Sans SC, now about 130 KB;
+  Andika latin-ext 79 KB → 6 KB; `fonts-sc.css` 185 KB → 32 KB.
+- **Smaller copies + srcset** (`webp.resized` / `webp.srcset`, `<name>-320.webp`, made once): the home posters (shown ~152 px),
+  the game pictures (home, lessons, the AI card of tutor.js), the lesson tiles (`atile`, ~156 px); the three small pictures of the
+  《汉语拼音》 cover 96 px (`-96.webp`, build-books.py `_py_art_small`). `index.html` (posterHtml, the "More topics" fan) uses the
+  same copies.
+- **Titles ≤ 70 characters**: book pages "幼儿汉语 第一册 · Youer Hanyu Book 1 · héhéChinese" (`SEO_BOOK[…]["title"]` for 《中文》
+  and 《汉语拼音》), /guide/ "Help your child learn Chinese at home · héhéChinese" (og:title keeps the whole h1); test-seo.mjs checks
+  every page.

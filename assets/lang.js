@@ -16,6 +16,14 @@
     if(!document.querySelector('link[href^="/assets/fonts-sc.css"]')){
       var fsc = document.createElement("link"); fsc.rel = "stylesheet"; fsc.href = "/assets/fonts-sc.css?v=1"; document.head.appendChild(fsc);
     }
+    // Since paczka seo-3 (24 Oct 2026) fonts.css and fonts-sc.css hold only the characters of the site (build-fonts.py --site);
+    // fonts-rest.css brings the original slices for any other character (an AI answer…) once the page has loaded.
+    var rest = function(){
+      if(document.querySelector('link[href^="/assets/fonts-rest.css"]')) return;
+      var fr = document.createElement("link"); fr.rel = "stylesheet"; fr.href = "/assets/fonts-rest.css?v=1"; document.head.appendChild(fr);
+    };
+    var later = function(){ setTimeout(function(){ (window.requestIdleCallback || function(f){ f(); })(rest); }, 1500); };
+    if(document.readyState === "complete") later(); else window.addEventListener("load", later);
   } catch(e){}
   // The room for the top bar and the look of the "‹" back button, from the very start (paczka seo-2, 24 Oct 2026). The bar and the
   // buttons are drawn on DOMContentLoaded, which waits for the scripts at the bottom of a page; on a slow phone the page was painted
