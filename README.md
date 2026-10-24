@@ -31,7 +31,9 @@ Edit `content.json` only. One entry:
 ```
 
 `status` is `live`, `building` or `idea`. Only `live` entries with an `href`
-become clickable; the rest render as dashed "not yet" cards. No HTML to touch.
+become clickable; the rest render as dashed "not yet" cards. No HTML to touch — but run
+`../HeHeChinese/05-serwis-www/strona-glowna/build-home.py` afterwards: it writes the topic posters (and the shelf and the game
+cards) into `index.html` for robots and phones without JavaScript (paczka seo-2, 24 Oct 2026; see "Search engines" at the end).
 
 ## Deploying
 
@@ -187,7 +189,10 @@ License 1.1) and writes `/fonts/*.woff2` + `/fonts/LICENSE-<family>.txt` and `as
 `unicode-range` and `font-display: swap`): Baloo 2 500/600/700, Nunito 500/600/700 (with Cyrillic), Andika 400/700,
 Noto Sans SC 500/700 in the same ~100 slices per weight as @fontsource (a browser fetches only the slices whose characters
 are on the page), and Ma Shan Zheng cut down to 中 and 文 for the 《中文》 cover. Every page has one line,
-`<link rel="stylesheet" href="/assets/fonts.css?v=1">` — in the generators' templates too. No page may link to
+`<link rel="stylesheet" href="/assets/fonts.css?v=1">` — in the generators' templates too. Since 24 Oct 2026 (paczka seo-2) the
+Noto Sans SC rules (~185 KB, 95 % of the file) are in `assets/fonts-sc.css`, which `assets/lang.js` adds as a script-inserted
+stylesheet: it no longer holds up the first paint (Lighthouse). The head of every page also preloads `baloo-2-latin-700`
+(seo_head.py). No page may link to
 fonts.googleapis.com or fonts.gstatic.com. `/fonts/*` is cached for a year as immutable: never overwrite a font file — a new
 version gets new file names (`FILE_TAG` in build-fonts.py) and a new `?v=` of fonts.css. Credits: /credits/ "Fonts".
 
@@ -208,7 +213,9 @@ Generated from `../HeHeChinese/03-materialy/声母韵母/skrypty/` (`pinyin_data
 ## Games section on the hub (玩一玩) — layout of 12 October 2026
 
 Heading and lead ("Games with the words from this site. Tap and play.") come from `content.json → games` (`zh`, `title`,
-`sub`); the three cards are a constant in `index.html` (`GAMES`), because each has its own illustration.
+`sub`); the cards are `GAMES` in `../HeHeChinese/05-serwis-www/strona-glowna/build-home.py` (until 24 Oct 2026 a constant in
+`index.html`), written into the HTML with their texts in four languages (`data-en…`). The page's script only opens the small
+sheet of "Say it", "Listen and find" and "Pinyin" — their `href` (`say/`, `food/#game`, `pinyin/`) is the way in without it.
 
 - Grid: computer `2fr 1fr 1fr`; phone: the panda across the screen, the other two side by side under it.
 - One build for every card: a picture on a coloured ground (an illustration, not a mini game), the title, the Chinese title on
@@ -697,3 +704,19 @@ lands on our lesson page.
   `node ../HeHeChinese/05-serwis-www/seo/indexnow.mjs <commit before the merge> main` (or `--all`; `--dry` to look first).
 - Tests: `push/testy/test-bez-js.mjs <dir>` (every card readable without scripts), `push/testy/test-seo.mjs <dir>`
   (robots, sitemap, llms.txt, key file, JSON-LD, titles, descriptions).
+
+### Paczka seo-2 (24 October 2026: SiteGuru audit + NEURONwriter AI audit)
+
+- **Every page's head** (description, canonical, og:*, twitter:card, the font preload, ONE JSON-LD `@graph`) comes from
+  `../HeHeChinese/05-serwis-www/seo/seo_head.py`: the generators call `seo_head.apply(page, path, desc, image=…, ld=[…])`;
+  the pages written by hand (`/`, `/countries/`, `/credits/`, `/play/`) get it from `HEHE_WEB=<dir> python3 seo_head.py` (their
+  descriptions are in its `HAND`). The `@graph` always starts with `WebSite` "héhéChinese" / "和合中文" and its `Organization`
+  (logo `/icons/hh2-512.png`); a page's own JSON-LD (lesson, book, guide, the `ItemList` of /books/, the `WebPage` of /privacy/)
+  follows and refers to them by `@id`. Descriptions: English, 120–160 characters, a different one on every page.
+- canonical = `https://hehechinese.com<path>/` without `?lang=`; og:image: lessons = their big scene (1400 px), the rest
+  `/news/img/og-welcome-2026-10-j-1.jpg` (books will get their cover card).
+- **Without JavaScript**: the home page has the shelf of books, the topics and the game cards in its HTML (`build-home.py`,
+  between `<!-- home:… -->` markers — run it after `build-books.py` and after a change of content.json), and a static link to
+  /guide/ in 家长; /books/ has the full shelf (`seo_tiles.shelf_html`, the mirror of `assets/polka.js`).
+- **Speed**: `fonts-sc.css` (above), 260 px copies of the cover pictures for the small covers (build-books.py `_art_small`),
+  the bar's room (`body{padding-top:84px}`) and the "‹" button style set by `lang.js` at once instead of on DOMContentLoaded.
