@@ -21,7 +21,7 @@
         "pl": "Owoce, warzywa i dania – każde z obrazkiem i dźwiękiem. Kartki A4 do druku.",
         "ru": "Фрукты, овощи и блюда — каждое с картинкой и звуком. Листы A4 для печати."
       },
-      "icon": "food/img/ping2guo3.png",
+      "icon": "food/img/ping2guo3.webp",
       "emoji": "🍎",
       "href": "food/",
       "status": "live",
@@ -49,7 +49,7 @@
         "pl": "Mleko, sok, herbata i inne – z obrazkiem i dźwiękiem. Kartka A4 do druku.",
         "ru": "Молоко, сок, чай и другое — с картинкой и звуком. Лист A4 для печати."
       },
-      "icon": "drinks/img/niu2nai3.png",
+      "icon": "drinks/img/niu2nai3.webp",
       "emoji": "🥛",
       "href": "drinks/",
       "status": "live",
@@ -269,7 +269,7 @@
             "ru": "60 слов"
           },
           "href": "food/",
-          "icon": "food/img/ping2guo3.png",
+          "icon": "food/img/ping2guo3.webp",
           "emoji": "🍎"
         },
         {
@@ -287,7 +287,7 @@
             "ru": "13 напитков"
           },
           "href": "drinks/",
-          "icon": "drinks/img/niu2nai3.png",
+          "icon": "drinks/img/niu2nai3.webp",
           "emoji": "🥛"
         },
         {
