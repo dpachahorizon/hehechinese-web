@@ -1,0 +1,140 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "开始 · Start",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-start.jpg?v=db37ce12"
+  },
+  {
+   "startTime": 29.0,
+   "title": "一 yī · 1/10",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k01.jpg?v=3121068c"
+  },
+  {
+   "startTime": 38.553,
+   "title": "二 èr · 2/10",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k02.jpg?v=18be9e22"
+  },
+  {
+   "startTime": 45.057,
+   "title": "三 sān · 3/10",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k03.jpg?v=6c10acda"
+  },
+  {
+   "startTime": 51.621,
+   "title": "四 sì · 4/10",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k04.jpg?v=53448781"
+  },
+  {
+   "startTime": 58.423,
+   "title": "五 wǔ · 5/10",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k05.jpg?v=53aafff0"
+  },
+  {
+   "startTime": 64.975,
+   "title": "六 liù · 6/10",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k06.jpg?v=b1287b9d"
+  },
+  {
+   "startTime": 71.639,
+   "title": "七 qī · 7/10",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k07.jpg?v=a16b7384"
+  },
+  {
+   "startTime": 78.36,
+   "title": "八 bā · 8/10",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k08.jpg?v=fad69c09"
+  },
+  {
+   "startTime": 84.942,
+   "title": "九 jiǔ · 9/10",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k09.jpg?v=fd7682b7"
+  },
+  {
+   "startTime": 91.638,
+   "title": "十 shí · 10/10",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k10.jpg?v=c7984cd7"
+  },
+  {
+   "startTime": 99.0,
+   "title": "猜一猜 · 五 wǔ · 1/6",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k11.jpg?v=4bcca06c"
+  },
+  {
+   "startTime": 115.816,
+   "title": "猜一猜 · 三 sān · 2/6",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k12.jpg?v=060f674b"
+  },
+  {
+   "startTime": 122.991,
+   "title": "猜一猜 · 七 qī · 3/6",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k13.jpg?v=01984c4c"
+  },
+  {
+   "startTime": 135.23,
+   "title": "猜一猜 · 八 · 4/6",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k14.jpg?v=df331c1a"
+  },
+  {
+   "startTime": 141.782,
+   "title": "猜一猜 · 四 · 5/6",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k15.jpg?v=d8e1b526"
+  },
+  {
+   "startTime": 148.422,
+   "title": "猜一猜 · 一 · 6/6",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k16.jpg?v=9f0ff126"
+  },
+  {
+   "startTime": 155.0,
+   "title": "说一说 · 七 qī · 1/5",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k17.jpg?v=198ed69b"
+  },
+  {
+   "startTime": 162.9,
+   "title": "说一说 · 十 shí · 2/5",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k18.jpg?v=36431adb"
+  },
+  {
+   "startTime": 168.004,
+   "title": "说一说 · 五 wǔ · 3/5",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k19.jpg?v=2701141e"
+  },
+  {
+   "startTime": 172.928,
+   "title": "说一说 · 一 yī · 4/5",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k20.jpg?v=5d9cb600"
+  },
+  {
+   "startTime": 177.782,
+   "title": "说一说 · 九 jiǔ · 5/5",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k21.jpg?v=228ae1d1"
+  },
+  {
+   "startTime": 183.0,
+   "title": "小游戏 · 1/4",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k22.jpg?v=ae345714"
+  },
+  {
+   "startTime": 195.355,
+   "title": "小游戏 · 2/4",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k23.jpg?v=1e73280f"
+  },
+  {
+   "startTime": 203.298,
+   "title": "小游戏 · 3/4",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k24.jpg?v=90941553"
+  },
+  {
+   "startTime": 211.283,
+   "title": "小游戏 · 4/4",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-test-chapters-k25.jpg?v=aa2d5688"
+  },
+  {
+   "startTime": 220.0,
+   "title": "再见 · hehechinese.com",
+   "img": "https://podcast--hehechinese.netlify.app/podcast/img/youer-hanyu-1-l10-end.jpg?v=d6d9eff3"
+  }
+ ]
+}
