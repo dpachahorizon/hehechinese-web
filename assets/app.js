@@ -27,7 +27,7 @@
   function track(n, p){ try { if(HH.track) HH.track(n, p || {}); } catch(e){} }
 
   var K = { visits: "hh-visits", played: "hh-played", tipOff: "hh-ios-tip-off", installed: "hh-installed",
-            ep: "hh-push-ep", epAt: "hh-push-at" };
+            ep: "hh-push-ep", epAt: "hh-push-at", epLang: "hh-push-lang" };
   var DAY = 864e5, TIP_PAUSE = 14 * DAY, RESYNC = 7 * DAY;
 
   /* ---------- 1. Environment (pure function: also used by the tests) ---------- */
@@ -138,7 +138,7 @@
                 browser: E.browser, mode: E.isStandalone ? "app" : "tab"};
     if(oldEndpoint && oldEndpoint !== sub.endpoint) body.oldEndpoint = oldEndpoint;
     return fetch("/api/push/subscribe", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)})
-      .then(function(r){ if(!r.ok) throw new Error("save " + r.status); lsSet(K.ep, sub.endpoint); lsSet(K.epAt, Date.now()); });
+      .then(function(r){ if(!r.ok) throw new Error("save " + r.status); lsSet(K.ep, sub.endpoint); lsSet(K.epAt, Date.now()); lsSet(K.epLang, body.lang); });
   }
   function forget(endpoint){
     lsSet(K.ep, null); lsSet(K.epAt, null);
@@ -161,7 +161,11 @@
       swReg.pushManager.getSubscription().then(function(sub){
         var known = lsGet(K.ep);
         if(sub){
-          if(known !== sub.endpoint || Date.now() - (+lsGet(K.epAt) || 0) > RESYNC) save(sub, known).catch(function(){});
+          // since paczka „jezyki” (26 Oct 2026) a language switch opens the page at another address: there, the language the
+          // visitor chose (hh-lang = the language of this page) goes to the server, as the in-place switch did with HH.on below
+          var chose = ""; try { chose = localStorage.getItem("hh-lang") || ""; } catch(e){}
+          var relang = chose === HH.lang && (lsGet(K.epLang) || "") !== HH.lang;
+          if(known !== sub.endpoint || relang || Date.now() - (+lsGet(K.epAt) || 0) > RESYNC) save(sub, known).catch(function(){});
         } else if(known){ forget(known); redraw(); }
       }).catch(function(){});
     } catch(e){}

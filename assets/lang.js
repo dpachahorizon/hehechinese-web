@@ -40,27 +40,76 @@
       "html a.crumb.crumb::before{content:\"\\2039\";font-size:1.3em;line-height:.8;margin-right:.1em}";
     document.head.appendChild(early);
   } catch(e){}
+  /* Since paczka „jezyki” (26 Oct 2026) every language has its own addresses: English without a prefix (/books/x/l3/),
+     the others with one (/nl/books/x/l3/, /pl/…, /ru/…), each page written in its language by
+     HeHeChinese/05-serwis-www/seo/build-lang.py. So the language of a page is the language of its address — never the stored
+     choice, never the phone. What the visitor chose is still kept (hh-lang + hh-lang-picked) and decides where they land:
+     - chose a language themselves (switcher, or a choice stored before 26 Oct) and opened a page in another one → this script
+       moves them to their own version at once (location.replace; robots have no localStorage and never see it);
+     - language only guessed from the phone → nobody is moved: the golden ring on the switcher plus a bubble with one line in
+       the phone's language ("Deze pagina in het Nederlands ›") that leads to that version (max. 3 visits).
+     Never a move by navigator.language / Accept-Language. Old ?lang=xx links are sent on by the server (_redirects, 301);
+     should one reach a page anyway, it is followed here. */
   var LANGS = ["en", "nl", "pl", "ru"], KEY = "hh-lang", listeners = [];
   var NAMES = { en: "English", nl: "Nederlands", pl: "Polski", ru: "Русский" };
-  // "picked" = the visitor chose a language themselves (switcher) or came back with one stored earlier.
-  // Until then the switcher shows a one-time hint in all four languages (max. 3 visits).
-  var PICKED = "hh-lang-picked", HINTS = "hh-lang-hint", hadStored = false, viaLink = false;
-  try { hadStored = !!localStorage.getItem(KEY); viaLink = /[?&]lang=[a-z]{2}/i.test(location.search); } catch(e){}
+  // the bubble for a visitor whose phone speaks another of our languages than the page (in THAT language)
+  var GO_T = { en: "This page in English", nl: "Deze pagina in het Nederlands", pl: "Ta strona po polsku", ru: "Эта страница на русском" };
+  // "picked" = the visitor chose a language themselves (switcher, the bubble) or came back with one stored earlier.
+  var PICKED = "hh-lang-picked", HINTS = "hh-lang-hint", hadStored = false;
+  try { hadStored = !!localStorage.getItem(KEY); } catch(e){}
 
   function valid(l){ l = String(l || "").slice(0, 2).toLowerCase(); return LANGS.indexOf(l) >= 0 ? l : ""; }
   function store(l){ try { localStorage.setItem(KEY, l); } catch(e){} }
-  function pick(){
-    var q = "";
-    try { var m = /[?&]lang=([a-z]{2})/i.exec(location.search); if(m) q = valid(m[1]); } catch(e){}
-    if(q){ store(q); return q; }
-    try { var s = valid(localStorage.getItem(KEY)); if(s) return s; } catch(e){}
+  function stored(){ try { return valid(localStorage.getItem(KEY)); } catch(e){ return ""; } }
+  function isPicked(){ try { return localStorage.getItem(PICKED) === "1" || hadStored; } catch(e){ return false; } }
+  function guessed(){
     var nav = [];
     try { nav = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language]; } catch(e){}
     for(var i = 0; i < nav.length; i++){ var n = valid(nav[i]); if(n) return n; }
-    return "nl";
+    return "";
   }
+  var PFX = /^\/(nl|pl|ru)(?=\/|$)/;
+  var pm = PFX.exec(location.pathname);
 
-  var HH = window.HH = { LANGS: LANGS, lang: pick() };
+  var HH = window.HH = { LANGS: LANGS, lang: pm ? pm[1] : "en", path: pm ? (location.pathname.slice(3) || "/") : location.pathname };
+
+  /* An address of the site in a language: HH.url("/books/x/") → "/nl/books/x/" on a Dutch page. Shared files (anything with a
+     file extension, /assets/, /img/, audio, /print/, /ai/, /stats/ …) stay where they are — the mirror of shared() in build-lang.py. */
+  var SHARED = /^\/(assets|img|fonts|stats|icons|audio|print|ai|native|netlify|\.netlify|api|podcast|news\/admin|nl|pl|ru)(\/|$)/;
+  HH.url = function(p, l){
+    l = l || HH.lang; p = String(p == null ? "" : p);
+    if(l === "en" || p.charAt(0) !== "/" || p.charAt(1) === "/") return p;
+    var path = p.split(/[?#]/)[0];
+    if(SHARED.test(path) || /\.[^\/]*$/.test(path)) return p;
+    return "/" + l + p;
+  };
+  // a relative address of a script ("audio/" + key, "../img/") as the absolute one of the English page: the same files serve
+  // all four languages, and /nl/food/audio/ does not exist (paczka „jezyki”)
+  HH.here = function(u){
+    u = String(u == null ? "" : u);
+    if(HH.lang === "en" || /^(\/|#|\?|[a-z][a-z0-9+.-]*:)/i.test(u)) return u;
+    return HH.path.replace(/[^\/]*$/, "") + u;
+  };
+  // this page in another language: the <link rel="alternate" hreflang> of its head (build-lang.py), "" on a page without copies
+  HH.alt = function(l){
+    try {
+      var a = document.querySelector('link[rel="alternate"][hreflang="' + l + '"]');
+      if(!a) return "";
+      var u = new URL(a.getAttribute("href"), location.href);
+      var q = location.search.replace(/([?&])lang=[a-z]{2}(&|$)/i, function(m0, a1, a2){ return a2 ? a1 : ""; }).replace(/^&/, "?");
+      return u.pathname + (q === "?" ? "" : q) + location.hash;
+    } catch(e){ return ""; }
+  };
+  function go(l){ var u = HH.alt(l); if(u){ HH._leaving = true; try { location.replace(u); } catch(e){ location.href = u; } return true; } return false; }
+  // entry: ?lang= in the link → that version; a language the visitor chose → their version
+  try {
+    var ql = /[?&]lang=([a-z]{2})/i.exec(location.search), qv = ql ? valid(ql[1]) : "";
+    if(qv && qv !== HH.lang) go(qv);
+    else if(qv){ try { var cu = HH.alt(qv); if(cu) history.replaceState(null, "", cu); } catch(e){} }    // ?lang= of this very page: dropped
+    else if(isPicked() && stored() && stored() !== HH.lang) go(stored());
+  } catch(e){}
+  // back to a page kept in the browser's memory (bfcache) after a switch: same rule
+  try { window.addEventListener("pageshow", function(ev){ if(ev.persisted && isPicked() && stored() && stored() !== HH.lang) go(stored()); }); } catch(e){}
 
   HH.t = function(v){
     if(v == null) return "";
@@ -92,13 +141,14 @@
   }
 
   HH.langName = function(){ return NAMES[HH.lang] || ""; };
+  // the switcher: remember the choice and go to the same page in that language (keeping #hash); replace, not a new history
+  // entry — the old in-place switch did not add one either. A page without copies (none so far) still switches in place.
   HH.set = function(l){
-    l = valid(l); if(!l || l === HH.lang) return;
-    HH.lang = l; store(l);
-    try {   // keep a shared ?lang= link in step with the choice
-      if(/[?&]lang=/.test(location.search))
-        history.replaceState(null, "", location.pathname + location.search.replace(/([?&]lang=)[a-z]{2}/i, "$1" + l) + location.hash);
-    } catch(e){}
+    l = valid(l); if(!l) return;
+    store(l);
+    try { localStorage.setItem(PICKED, "1"); } catch(e){}
+    if(l === HH.lang || go(l)) return;
+    HH.lang = l;
     applyStatic();
     for(var i = 0; i < listeners.length; i++){ try { listeners[i](l); } catch(e){} }
   };
@@ -107,8 +157,8 @@
      The old small "← héhéChinese" link inside each page is removed, and the section link that stays
      ("吃和喝 · This week's theme", "拼音 · Pinyin") becomes a clear "‹ back" button above the title. */
   var HOME_TXT = { en: "Home", nl: "Start", pl: "Start", ru: "Главная" };
-  function isHome(){ return /^\/(index\.html)?$/.test(location.pathname); }
-  function isNews(){ return /^\/news(\/|$)/.test(location.pathname); }
+  function isHome(){ return /^\/(index\.html)?$/.test(HH.path); }
+  function isNews(){ return /^\/news(\/|$)/.test(HH.path); }
 
   /* 和合中文 · News (/news/): messages from content.json → messages. Read ids in localStorage hh-msg-read (as in the old
      banner); the list of ids and titles is kept for the session (sessionStorage hh-news), so a page fetches content.json
@@ -184,7 +234,7 @@
         var h1 = document.querySelector("h1");
         if(!auto && h1 && h1.parentNode){
           auto = document.createElement("a");
-          auto.className = "crumb back auto"; auto.href = "/";
+          auto.className = "crumb back auto"; auto.href = HH.url("/");
           h1.parentNode.insertBefore(auto, h1);
         }
         if(auto) auto.textContent = HOME_TXT[HH.lang] || HOME_TXT.en;
@@ -219,6 +269,7 @@
       ".ltip{position:absolute;right:0;top:calc(100% + 10px);white-space:nowrap;background:#16324F;color:#fff;border-radius:12px;" +
       "padding:7px 12px;font:700 .8rem/1.2 \"Baloo 2\",\"Nunito\",system-ui,sans-serif;pointer-events:none;" +
       "box-shadow:0 6px 18px rgba(22,50,79,.22);animation:ltip .35s ease-out both}" +
+      ".ltip.go{pointer-events:auto;color:#fff;text-decoration:none;font-size:.88rem;padding:9px 14px}.ltip.go:hover{background:#0F2539}" +
       ".ltip::before{content:\"\";position:absolute;right:22px;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:#16324F}" +
       "@keyframes ltip{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}" +
       ".langs{position:absolute;right:0;top:50%;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;border:2px solid #CFDEEA;" +
@@ -268,12 +319,12 @@
     var bar = document.createElement("div");
     bar.className = "sitebar";
     var a = document.createElement("a");
-    a.className = "home" + (isHome() ? " on-home" : ""); a.href = "/";
+    a.className = "home" + (isHome() ? " on-home" : ""); a.href = HH.url("/");
     a.innerHTML = '<img src="/img/logo-mark-2.png" alt="" width="28" height="28"><span class="hname"><b>héhé</b>Chinese</span><span class="home-lab"></span>';
     a.setAttribute("aria-label", "héhéChinese — home");
     bar.appendChild(a);
     var mid = document.createElement("a");
-    mid.className = "hhmid" + (isNews() ? " on" : ""); mid.href = "/news/";
+    mid.className = "hhmid" + (isNews() ? " on" : ""); mid.href = HH.url("/news/");
     if(isNews()) mid.setAttribute("aria-current", "page");
     mid.innerHTML = '<span class="hz" lang="zh-Hans">和合中文<span class="hbadge" hidden></span></span>' +
       '<span class="hs" data-en="' + SLOGAN.en + '" data-nl="' + SLOGAN.nl + '" data-pl="' + SLOGAN.pl + '" data-ru="' + SLOGAN.ru + '">' + SLOGAN.en + '</span>';
@@ -314,27 +365,62 @@
     document.addEventListener("click", function(){ if(sw.classList.contains("open")) setOpen(false); });
     document.addEventListener("keydown", function(e){ if((e.key === "Escape" || e.key === "Esc") && sw.classList.contains("open")){ setOpen(false); cur.focus(); } });
     bar.appendChild(sw);
-    // one-time hint for visitors whose language was only guessed (phone language / default Dutch)
+    // one-time hint for visitors whose language was only guessed (max. 3 visits): the golden ring, and
+    // - the phone speaks another of our languages than this page → a bubble in that language that leads to its version
+    //   (it stays until the switcher is opened; a tap on it counts as a choice);
+    // - otherwise the old line "Language · Taal · Język · Язык" for 9 s.
     try {
-      var isPicked = localStorage.getItem(PICKED) === "1" || (hadStored && !viaLink);
-      if(isPicked) localStorage.setItem(PICKED, "1");
+      if(isPicked()) localStorage.setItem(PICKED, "1");
       else {
         var n = (+localStorage.getItem(HINTS) || 0) + 1;
         localStorage.setItem(HINTS, String(n));
+        var gl = guessed(), gu = gl && gl !== HH.lang ? HH.alt(gl) : "";
         if(n <= 3){
           cur.classList.add("hint");
-          tip = document.createElement("div");
-          tip.className = "ltip"; tip.setAttribute("aria-hidden", "true");
-          tip.textContent = "Language · Taal · Język · Язык";
-          sw.appendChild(tip);
-          setTimeout(function(){ if(tip){ tip.style.transition = "opacity .4s"; tip.style.opacity = "0"; setTimeout(function(){ if(tip && tip.parentNode) tip.parentNode.removeChild(tip); tip = null; }, 450); } }, 9000);
+          if(gu){
+            tip = document.createElement("a");
+            tip.className = "ltip go"; tip.href = gu; tip.setAttribute("lang", gl);
+            tip.textContent = GO_T[gl] + " ›";
+            tip.addEventListener("click", function(){ store(gl); try { localStorage.setItem(PICKED, "1"); } catch(e){} try { HH.track("lang_bubble", {to: gl, from: HH.lang}); } catch(e){} });
+            sw.appendChild(tip);
+          } else {
+            tip = document.createElement("div");
+            tip.className = "ltip"; tip.setAttribute("aria-hidden", "true");
+            tip.textContent = "Language · Taal · Język · Язык";
+            sw.appendChild(tip);
+            setTimeout(function(){ if(tip){ tip.style.transition = "opacity .4s"; tip.style.opacity = "0"; setTimeout(function(){ if(tip && tip.parentNode) tip.parentNode.removeChild(tip); tip = null; }, 450); } }, 9000);
+          }
         }
       }
     } catch(e){}
     document.body.insertBefore(bar, document.body.firstChild);
   }
 
-  function boot(){ try { addSwitcher(); } catch(e){} applyStatic(); try { HH.on(drawMid); loadNews(); drawMid(); } catch(e){} }
+  /* Links stay in the language of the page: on /nl/… every link to another page of the site leads to /nl/…. The static ones are
+     written so by build-lang.py; this does the same for links that scripts draw later (shelf, AI panel, footer, games …). */
+  function fixLinks(root){
+    if(HH.lang === "en" || !root || !root.querySelectorAll) return;
+    var as = root.tagName === "A" || root.tagName === "AREA" ? [root] : root.querySelectorAll('a[href^="/"], area[href^="/"]');
+    for(var i = 0; i < as.length; i++){
+      var h = as[i].getAttribute("href"), u = h && HH.url(h);
+      if(u && u !== h) as[i].setAttribute("href", u);
+    }
+  }
+  HH.fixLinks = fixLinks;
+  function watchLinks(){
+    if(HH.lang === "en") return;
+    fixLinks(document);
+    try {
+      new MutationObserver(function(ms){
+        for(var i = 0; i < ms.length; i++){
+          if(ms[i].type === "attributes"){ fixLinks(ms[i].target); continue; }
+          for(var j = 0; j < ms[i].addedNodes.length; j++) if(ms[i].addedNodes[j].nodeType === 1) fixLinks(ms[i].addedNodes[j]);
+        }
+      }).observe(document.documentElement, {childList: true, subtree: true, attributes: true, attributeFilter: ["href"]});
+    } catch(e){}
+  }
+
+  function boot(){ try { watchLinks(); } catch(e){} try { addSwitcher(); } catch(e){} applyStatic(); try { HH.on(drawMid); loadNews(); drawMid(); } catch(e){} }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
   try { document.documentElement.lang = HH.lang; } catch(e){}
 })();
@@ -351,6 +437,7 @@
   HH.track = function(name, props){ try { if(window.rybbit && rybbit.event) rybbit.event(name, props || {}); } catch(e){} };
   try {
     if(!/(^|\.)hehechinese\.com$/.test(location.hostname)) return;
+    if(HH._leaving) return;          // the page sends the visitor on to their language at once (lang.js): no page view for it
     var s = document.createElement("script");
     s.src = "/stats/script.js";
     s.setAttribute("data-site-id", "17724");
@@ -453,6 +540,7 @@
              ru:"Мы показываем слова уроков, а не страницы учебников, и не связаны с издательствами."}
   };
   function t(v){ return HH.t ? HH.t(v) : v.en; }
+  function U(p){ return HH.url ? HH.url(p) : p; }
   function txt(el){ return el ? String(el.textContent || "").replace(/\s+/g, " ").trim() : ""; }
   function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
@@ -478,7 +566,7 @@
     for(i = 0; i < n.length; i++) add(txt(n[i].querySelector(".zh")), [txt(n[i].querySelector(".t")), txt(n[i].querySelector(".s"))].filter(Boolean).join(" · "));
     n = document.querySelectorAll(".filt, .poster-block h3");
     for(i = 0; i < n.length; i++) add(txt(n[i].querySelector(".cjk")), txt(n[i]).replace(txt(n[i].querySelector(".cjk")), ""));
-    n = document.querySelectorAll("[data-en]");
+    n = document.querySelectorAll("[data-en], [data-t]");      // data-t: a text of a /nl/ /pl/ /ru/ page (build-lang.py took its data-en… away)
     for(i = 0; i < n.length; i++) if(!n[i].closest(".hh-fixbox, .hh-fp")) add("", txt(n[i]));      // the footer line (.hh-pub) can be corrected too
     return out;
   }
@@ -643,7 +731,7 @@
     try {
       if(document.querySelector(".hh-foot")) return;
       var st = document.createElement("style"); st.id = "hh-fix-css"; st.textContent = css; document.head.appendChild(st);
-      var home = /^\/(index\.html)?$/.test(location.pathname);
+      var home = /^\/(index\.html)?$/.test(HH.path || location.pathname);     // HH.path: without /nl/ /pl/ /ru/
       var foot = document.createElement("div"); foot.className = "hh-foot" + (home ? " home" : "");
       if(!home){
         var row = document.createElement("div"); row.className = "hh-pills";
@@ -652,11 +740,11 @@
         b.addEventListener("click", function(){ try { open("", "footer"); } catch(e){} });
         row.appendChild(b);
         var br = document.createElement("span"); br.className = "hh-br"; br.setAttribute("aria-hidden", "true"); row.appendChild(br);   // phone: the first pill on a row of its own
-        var a1 = document.createElement("a"); a1.className = "hh-fp"; a1.href = "/privacy/";
-        if(/^\/privacy\//.test(location.pathname)) a1.setAttribute("aria-current", "page");
+        var a1 = document.createElement("a"); a1.className = "hh-fp"; a1.href = U("/privacy/");
+        if(/^\/privacy\//.test(HH.path || location.pathname)) a1.setAttribute("aria-current", "page");
         a1.innerHTML = ICO.check; a1.appendChild(lab(document.createElement("span"), T.privacy));
         row.appendChild(a1);
-        var a2 = document.createElement("a"); a2.className = "hh-fp"; a2.href = "/#ustawienia";
+        var a2 = document.createElement("a"); a2.className = "hh-fp"; a2.href = U("/#ustawienia");
         a2.innerHTML = ICO.gear; a2.appendChild(lab(document.createElement("span"), T.settings));
         row.appendChild(a2);
         foot.appendChild(row);
@@ -668,10 +756,10 @@
       var ic = lab(document.createElement("a"), T.icons); ic.href = "https://www.magnific.com"; ic.target = "_blank"; ic.rel = "noopener";
       p.appendChild(ic);
       p.appendChild(document.createTextNode(" · "));
-      var g = lab(document.createElement("a"), T.guide); g.href = "/guide/";
+      var g = lab(document.createElement("a"), T.guide); g.href = U("/guide/");
       p.appendChild(g);
       p.appendChild(document.createTextNode(" · "));
-      var c = lab(document.createElement("a"), T.credits); c.href = "/credits/";
+      var c = lab(document.createElement("a"), T.credits); c.href = U("/credits/");
       p.appendChild(c);
       foot.appendChild(p);
       document.body.appendChild(foot);

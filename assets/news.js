@@ -23,7 +23,7 @@
   // old link to a message → its own page
   try {
     var hm = /^#msg-([a-z0-9-]+)$/.exec(location.hash || "");
-    if(hm && !POST){ location.replace("/news/" + hm[1] + "/" + location.search); return; }
+    if(hm && !POST){ location.replace((window.HH && HH.url ? HH.url("/news/" + hm[1] + "/") : "/news/" + hm[1] + "/") + location.search); return; }
   } catch(e){}
 
   // ---------- "New" badges + the count in the bar ----------

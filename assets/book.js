@@ -403,7 +403,7 @@
   /* old deep links: /book2/#lesson-3 is redirected to this book page and lands on the lesson itself */
   try {
     var hm = /lesson-(\d+)/.exec(location.hash || "");
-    if(B && hm && B.lessons["l" + hm[1]]){ location.replace("/books/" + B.id + "/l" + hm[1] + "/" + location.search); return; }
+    if(B && hm && B.lessons["l" + hm[1]]){ location.replace((window.HH && HH.url ? HH.url("/books/" + B.id + "/l" + hm[1] + "/") : "/books/" + B.id + "/l" + hm[1] + "/") + location.search); return; }
   } catch(e){}
   /* book page: the main button of the header says "Start with lesson 1" (written by build-books.py); when the phone remembers a
      lesson of this book it becomes "Back to lesson 3 你吃什么", and that lesson's card gets the book-colour frame and the badge

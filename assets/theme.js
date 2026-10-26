@@ -38,6 +38,7 @@
    keep theirs in assets/book.js, which runs there instead — PAGE.overlay). */
 (function(){
   "use strict";
+  function here(u){ try { return window.HH && HH.here ? HH.here(u) : u; } catch(e){ return u; } }   // "audio/" → /food/audio/ on /nl/food/ too (lang.js)
   var P = window.PAGE || {};
   var W = P.words || [], S = P.sentences || [], C = P.cats || [];
   var ROUNDS = P.rounds || 10, OPTS = P.options || 6;
@@ -89,7 +90,7 @@
     var a = clips[key];
     try { if(window.HH && HH.sayStop) HH.sayStop(); } catch(e){}
     try {
-      if(!a){ a = new Audio((P.audioBase || "audio/") + key + ".m4a?v=" + (P.audioV || "1")); a.preload = "auto"; clips[key] = a; }
+      if(!a){ a = new Audio(here(P.audioBase || "audio/") + key + ".m4a?v=" + (P.audioV || "1")); a.preload = "auto"; clips[key] = a; }
       for(var k in clips){ if(clips[k] !== a){ try { clips[k].pause(); } catch(e){} } }
       a.currentTime = 0;
       if(el){ el.classList.add("playing"); a.onended = function(){ el.classList.remove("playing"); }; }
@@ -99,12 +100,12 @@
 
   /* A tap on a card or a sentence: Chinese → meaning in the language of the page → Chinese (assets/say.js), when the parent
      has not turned it off. Games and the /pinyin/ cards (sounds, no meaning to say) keep say() = Chinese only. */
-  var NO_TR = /^\/pinyin\//.test(location.pathname);
+  var NO_TR = /^\/pinyin\//.test((window.HH && HH.path) || location.pathname);   // HH.path: without the /nl/ prefix
   function sayT(key, el, tr){
     if(!P.audio) return;
     try {
       if(!NO_TR && window.HH && HH.sayTr){
-        var url = (P.audioBase || "audio/") + key + ".m4a?v=" + (P.audioV || "1");
+        var url = here(P.audioBase || "audio/") + key + ".m4a?v=" + (P.audioV || "1");
         for(var k in clips){ try { clips[k].pause(); } catch(e){} }
         if(HH.sayTr({id: url, lines: [{zh: url, tr: tr, on: el ? function(on){ if(on) el.classList.add("playing"); else el.classList.remove("playing"); } : null}]})) return;
       }
@@ -136,7 +137,7 @@
   function picHtml(w){
     var emoji = w[5], img = w[7], card = w[14];
     if(card && card.fn) return "";
-    if(card && card.as) return '<span class="asin"><img src="' + esc(P.imgBase || "img/") + esc(card.img) + '" alt="" width="34" height="34" decoding="async" loading="lazy">' +
+    if(card && card.as) return '<span class="asin"><img src="' + esc(here(P.imgBase || "img/")) + esc(card.img) + '" alt="" width="34" height="34" decoding="async" loading="lazy">' +
                                '<span>' + esc(t(UI.asIn)) + ' <b>' + esc(card.as) + '</b></span></span>';
     if(!img){
       var n = EMO[String(emoji || "").replace(/\uFE0F/g, "")];
@@ -144,7 +145,7 @@
       return '<img src="/img/e/' + n + '.svg" alt="" width="54" height="54" decoding="async" loading="lazy"' +
              ' data-e="' + esc(emoji) + '" onerror="this.parentNode.textContent=this.getAttribute(\'data-e\')">';
     }
-    return '<img src="' + esc(P.imgBase || "img/") + esc(img) + '" alt="" width="54" height="54" decoding="async" loading="lazy"' +
+    return '<img src="' + esc(here(P.imgBase || "img/")) + esc(img) + '" alt="" width="54" height="54" decoding="async" loading="lazy"' +
            ' data-e="' + esc(emoji) + '" onerror="this.parentNode.textContent=this.getAttribute(\'data-e\')">';
   }
 

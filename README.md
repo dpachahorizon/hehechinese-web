@@ -43,7 +43,8 @@ git commit -m "what changed"
 git push
 ```
 
-Before the commit of a paczka: run the page generators, then `../HeHeChinese/05-serwis-www/seo/build-sitemap.py`
+Before the commit of a paczka: run the page generators, then `../HeHeChinese/05-serwis-www/seo/build-lang.py` (the /nl/ /pl/ /ru/
+copies, see "Languages") and `../HeHeChinese/05-serwis-www/seo/build-sitemap.py`
 (sitemap.xml + llms.txt, see "Search engines and AI assistants" at the end). After a deploy to `main`: IndexNow.
 
 Netlify builds from `main` and publishes in about 20 seconds. Only changed
@@ -131,21 +132,50 @@ Pages are generated — edit the data, then run `build-theme-pages.py`. A page's
 switches on by itself once all its clips are in `<page>/audio/`.
 book2 supports deep links: `book2/#lesson-3`.
 
-## Languages (EN · NL · PL · RU)
+## Languages (EN · NL · PL · RU) — every language at its own address (paczka „jezyki”, 27 Oct 2026)
 
-One page per thing, four languages, switched in the browser by `assets/lang.js`
-(loaded in the `<head>` of every page; it adds the EN · NL · PL · RU switcher by itself).
-Order: `?lang=nl` in the link → the visitor's last choice → phone language → Dutch.
+Until 26 Oct 2026 there was one page per thing and `assets/lang.js` swapped the text in the browser (`?lang=nl`, last choice,
+phone language, Dutch). Google saw every page in English only. Now:
 
-- Static text: `<span data-en="…" data-nl="…" data-pl="…" data-ru="…">English</span>` (`data-html` for markup).
-- Scripts: `HH.t({en, nl, pl, ru})` and `HH.on(fn)` to redraw after a switch. A missing or empty language shows English.
+- **Addresses.** English stays where it was (`/books/youer-hanyu-1/l3/`, also `x-default`); Dutch, Polish and Russian have a
+  prefix and the same rest of the path: `/nl/books/youer-hanyu-1/l3/`, `/pl/…`, `/ru/…`. Folder names are not translated.
+- **The generators still write one English page** with the other languages in `data-en/-nl/-pl/-ru` (as before; `data-html` for
+  markup, `data-aria-…` for aria-label). After them `../HeHeChinese/05-serwis-www/seo/build-lang.py` writes the three copies:
+  the text of the language put in exactly as lang.js did it, `<html lang>`, title / description / og / JSON-LD of that language,
+  canonical on itself, `<link rel="alternate" hreflang>` for en, nl, pl, ru and x-default on all four. In a copy every link to
+  another page of the site has the prefix; shared files (`/assets/`, `/img/`, audio, `/books/img/`, `/print/*.pdf`, `/ai/*.txt`,
+  fonts, `/stats/` — anything with a file extension) stay where they are, without copies, and relative addresses become absolute.
+  **Never edit a `/nl/` `/pl/` `/ru/` page**: it is written again from the English one every time.
+- **Titles and descriptions** in four languages come from the generators through `seo_head.apply(…, title={en,nl,pl,ru}, desc=…)`
+  (`data-nl…` on the head tags, `<script type="application/hh-ld+json" data-lang="nl">` for JSON-LD). New Polish / Russian texts go to
+  `../HeHeChinese/05-serwis-www/tlumaczenia-PL-do-przejrzenia.md` / `-RU-…`.
+- **Scripts:** `HH.lang` is the language of the address (`/nl/…` → nl, no prefix → en), never the stored choice. `HH.path` = the path
+  without the prefix (use it for every `location.pathname` test), `HH.url("/books/x/")` = that page in the current language,
+  `HH.here("audio/")` = a relative file address of the English page, `HH.alt("pl")` = this page in Polish (from its hreflang).
+  Links that scripts draw later get the prefix by themselves (a MutationObserver in lang.js). `HH.t({en,nl,pl,ru})` as before;
+  `HH.on(fn)` no longer fires (a switch opens another page).
+- **The switcher** looks and behaves as before, but goes to the same page in the other language (keeps `#hash`, `location.replace`)
+  and stores the choice (`hh-lang`, `hh-lang-picked`).
+- **Arriving:** a visitor who **chose** a language (`hh-lang-picked`, or a language stored before 27 Oct) and opens a page in another
+  one is moved to their version at once. A visitor whose language is only **guessed** (phone language) is never moved: the golden ring
+  on the switcher plus a bubble with one line in the phone's language ("Deze pagina in het Nederlands ›") that leads to that version
+  (3 visits; Rybbit `lang_bubble`). **Never a redirect by navigator.language or Accept-Language.**
+- **Old `?lang=xx` links** (WeChat, the teacher, videos, QR codes): `_redirects` sends them on with 301 to the prefixed address
+  (block written by build-lang.py, one rule per section: `/books/* lang=pl /pl/books/:splat 301!` — forced, because Netlify serves an
+  existing file before a rule; per section, so a prefixed address never matches again and nothing loops). A rule with `lang=` only
+  matches when lang is the only parameter: `?lang=nl&source=…` reaches the English page and lang.js moves it. `?lang=en` = the English
+  address. The old redirects (`/book2`, `/words`, `/flagi`, `/books/youer-hanyu/1` …) exist with each prefix too. A file asked for
+  under a prefix (`/nl/food/audio/x.m4a`) is served from the English place (`/nl/* /:splat 200`, only when no such file exists).
+- `robots.txt`: every Disallow also with `/nl/`, `/pl/`, `/ru/`. `sitemap.xml`: every version (≈ 700 addresses); hreflang only in the
+  `<head>`. `llms.txt` stays English with one "Languages" section. `start_url` of the manifest stays `/`.
+- Forms: the hidden twin stays in `index.html`; the field `lang` = the language of the address. Rybbit sees the paths with prefix.
 - Word data carries all four meanings; Polish lives in `tlumaczenia_pl.py` and Russian in `tlumaczenia_ru.py`
   next to each data table (countries: last two columns of DATA in `countries/index.html`). The generators print
   a warning for every word without Russian.
 - Fonts: Baloo 2 has no Cyrillic, so `--ui` is `"Baloo 2","Nunito",…` and every page loads Nunito too —
   the browser takes Cyrillic letters from Nunito and everything else from Baloo 2. Pinyin stays in Andika.
   The fonts are served from this site, see "Fonts" below.
-- Share a link in one language: `https://hehechinese.com/food/?lang=nl`.
+- Share a link in one language: `https://hehechinese.com/nl/food/`.
 
 ## Report a problem or idea (form) — and fonts
 
