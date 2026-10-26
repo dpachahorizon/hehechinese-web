@@ -41,3 +41,8 @@
 /stats/script.js                https://app.rybbit.io/api/script.js                     200
 /stats/track                    https://app.rybbit.io/api/track                         200
 /stats/site/tracking-config/*   https://app.rybbit.io/api/site/tracking-config/:splat   200
+
+# --- podcast (build-podcast.py) ---
+# Pilot feed (one show, 25 Oct 2026) → the Polish show; apps that followed it keep working.
+/podcast/feed.xml   /podcast/pl/feed.xml   301
+# --- /podcast ---

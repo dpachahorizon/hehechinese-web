@@ -16,14 +16,14 @@
 <meta name="apple-mobile-web-app-title" content="héhéChinese">
 <title>Podcast in the car · héhéChinese</title>
 <link rel="preload" href="/fonts/baloo-2-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="description" content="Chinese lessons for kids to listen to in the car: one podcast episode per textbook lesson, with a picture for every round on the CarPlay screen.">
+<meta name="description" content="Chinese lessons for kids to listen to on the way to school: a podcast in English, Dutch, Polish or Russian with a picture for every word on the car screen.">
 <link rel="canonical" href="https://hehechinese.com/podcast/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="héhéChinese · 和合中文">
 <meta property="og:title" content="Podcast in the car">
-<meta property="og:description" content="Chinese lessons for kids to listen to in the car: one podcast episode per textbook lesson, with a picture for every round on the CarPlay screen.">
+<meta property="og:description" content="Chinese lessons for kids to listen to on the way to school: a podcast in English, Dutch, Polish or Russian with a picture for every word on the car screen.">
 <meta property="og:url" content="https://hehechinese.com/podcast/">
-<meta property="og:image" content="https://hehechinese.com/podcast/img/program.jpg">
+<meta property="og:image" content="https://hehechinese.com/podcast/img/program-pl.jpg">
 <meta property="og:image:width" content="3000">
 <meta property="og:image:height" content="3000">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,55 +33,88 @@
 <link rel="stylesheet" href="/assets/theme.css?v=9">
 <link rel="stylesheet" href="/assets/book.css?v=6">
 <style>
-  /* /podcast/ (build-podcast.py): karta typu C — biały panel z cienką ramką; wiersz = ikona · tekst · akcja */
-  .pd{max-width:760px;margin:0 auto}
-  .pd header{display:block;margin-bottom:6px}
-  .pd .lede{max-width:none}
-  .pd .sech{color:var(--ink);font-size:1.15rem;margin-top:26px}
-  .pdbox{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:4px 18px;margin:0}
-  .pdrow{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
-  .pdrow:last-child{border-bottom:0}
-  .pdrow .ic{flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:var(--sky,#E9F1F8)}
-  .pdrow .tx{flex:1;min-width:0}
-  .pdrow .tx b{display:block;font-size:1.05rem;line-height:1.25}
-  .pdrow .tx span{display:block;font-size:.9rem;font-weight:600;color:var(--ink-soft);line-height:1.4;margin-top:2px}
-  .pdrow .go{flex:none;font-weight:800;text-decoration:none;color:#fff;background:var(--ink);border-radius:999px;padding:8px 18px}
-  .pdrow .go.off{background:transparent;color:var(--ink-soft);border:2px solid var(--line)}
-  .pdaddr{display:flex;gap:8px;align-items:center;padding:12px 0}
-  .pdaddr input{flex:1;min-width:0;font:600 .95rem/1.2 var(--ui,inherit);color:var(--ink);background:#F6F9FC;border:2px solid var(--line);border-radius:12px;padding:10px 12px}
-  .pdaddr button{flex:none;font:800 1rem var(--ui,inherit);color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
-  .pdbox p{margin:0;padding:11px 0;font-size:1.02rem;font-weight:600;line-height:1.5}
-  .pdart{display:block;width:150px;height:150px;border-radius:24px;border:2px solid var(--line);margin:14px 0 4px}
-  @media (max-width:560px){ .pdbox{padding:2px 14px} .pdrow{flex-wrap:wrap} .pdrow .tx{flex-basis:calc(100% - 60px)} }
+  /* /podcast/ (build-podcast.py, decyzja 33): jedna droga — Pocket Casts; karta typu C */
+  .pd{max-width:640px;margin:0 auto}
+  .pd [hidden]{display:none !important}
+  .pd header{display:block;margin-bottom:4px}
+  .pd h1{line-height:1.15}
+  .pdl{list-style:none;margin:10px 0 18px;padding:0}
+  .pdl li{position:relative;padding:4px 0 4px 30px;font-size:1.05rem;font-weight:600;line-height:1.45}
+  .pdl li:before{content:"";position:absolute;left:6px;top:.85em;width:10px;height:10px;border-radius:50%;background:var(--t2,#1E8E52)}
+  .pdbox{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:18px;margin:0 0 14px}
+  .pdbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;text-decoration:none;font-weight:800;
+         font-size:1.12rem;line-height:1.2;border-radius:16px;padding:14px 18px;margin:0 0 10px}
+  .pdbtn small{font-size:.82rem;font-weight:700;opacity:.8}
+  .pdbtn.pri{background:var(--ink);color:#fff}
+  .pdbtn.sec{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+  .pdrow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pdrow2 .pdbtn{margin:0 0 10px}
+  .pdapple{margin:6px 0 0;font-size:.95rem;font-weight:700;color:var(--ink)}
+  .pdaddr{display:flex;gap:8px;align-items:center;margin-top:6px}
+  .pdaddr input{flex:1;min-width:0;font:600 .9rem/1.2 var(--ui,inherit);color:var(--ink);background:#F6F9FC;border:2px solid var(--line);border-radius:12px;padding:9px 11px}
+  .pdaddr button,.pdin button,.pdin a{flex:none;font:800 .95rem var(--ui,inherit);color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;text-decoration:none}
+  .pdant{margin:12px 0 0;font-size:.9rem;font-weight:600;color:var(--ink-soft)}
+  .pdant a{color:var(--ink-soft)}
+  .pdshow{margin:0 0 14px;font-size:.92rem;font-weight:600;color:var(--ink-soft);line-height:1.45}
+  .pdin{background:#FFF6E0;border:2px solid #F0B22D;border-radius:16px;padding:14px 16px;margin:0 0 14px;font-weight:700;line-height:1.45}
+  .pdin p{margin:0 0 10px}
+  .pdin div{display:flex;flex-wrap:wrap;gap:8px}
+  .pdhow{font-size:.95rem;font-weight:600;line-height:1.5;color:var(--ink-soft);margin:0}
+  @media (max-width:560px){ .pdrow2{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
 <div class="pd">
 <header>
   <a class="crumb" href="/">&larr; <img src="/img/logo-mark.png" alt="" width="18" height="18" style="width:1.15em;height:1.15em;vertical-align:-.22em;margin:0 .2em 0 .25em"><b>héhé</b>Chinese</a>
-  <h1>🎧 <span data-en="In the car" data-nl="In de auto" data-pl="W aucie" data-ru="В машине">In the car</span></h1>
-  <p class="lede" data-en="Every lesson of the book as a podcast episode: listen to the words, guess, say them back, and a mini game. On the car screen (CarPlay) each round shows its own picture." data-nl="Elke les van het boek als podcastaflevering: luister naar de woorden, raad, zeg ze na en een minispel. Op het scherm in de auto (CarPlay) heeft elke ronde een eigen plaatje." data-pl="Każda lekcja z książki jako odcinek podcastu: słuchamy słów, zgadujemy, powtarzamy i mini-gra. Na ekranie w aucie (CarPlay) każda runda ma swój obrazek." data-ru="Каждый урок учебника — выпуск подкаста: слушаем слова, угадываем, повторяем и мини-игра. На экране в машине (CarPlay) у каждого раунда своя картинка.">Every lesson of the book as a podcast episode: listen to the words, guess, say them back, and a mini game. On the car screen (CarPlay) each round shows its own picture.</p>
+  <h1>🎧 <span data-en="Chinese lessons on the way to school" data-nl="Chinese lessen onderweg naar school" data-pl="Lekcje chińskiego w drodze do szkoły" data-ru="Уроки китайского по дороге в школу">Chinese lessons on the way to school</span></h1>
 </header>
-<img class="pdart" src="/podcast/img/program.jpg?v=0db2352d" alt="" width="150" height="150">
-<h2 class="sech"><span class="sn" data-en="Add it to your podcast app" data-nl="Voeg toe aan je podcastapp" data-pl="Dodaj do aplikacji z podcastami" data-ru="Добавьте в приложение для подкастов">Add it to your podcast app</span></h2>
+<ul class="pdl"><li><span data-en="The narrator says what to do — your child listens, guesses and repeats." data-nl="De verteller zegt wat je moet doen — je kind luistert, raadt en zegt het na." data-pl="Lektor mówi, co robić — dziecko słucha, zgaduje, powtarza." data-ru="Диктор говорит, что делать, — ребёнок слушает, угадывает, повторяет.">The narrator says what to do — your child listens, guesses and repeats.</span></li><li><span data-en="The car screen shows a picture for every word." data-nl="Op het scherm in de auto verschijnt bij elk woord een plaatje." data-pl="Na ekranie auta zmienia się obrazek do każdego słowa." data-ru="На экране машины к каждому слову своя картинка.">The car screen shows a picture for every word.</span></li><li><span data-en="No ads, no account, free." data-nl="Geen reclame, geen account, gratis." data-pl="Bez reklam, bez konta, za darmo." data-ru="Без рекламы, без аккаунта, бесплатно.">No ads, no account, free.</span></li></ul>
+<div class="pdin" id="pdin" hidden><p id="pdinmsg" data-ten="You opened this in {app}. Tap ⋯ at the top → “Open in Safari” (iPhone) / “Open in browser” (Android), then install the app." data-tnl="Je opent dit in {app}. Tik op ⋯ bovenaan → ‘Openen in Safari’ (iPhone) / ‘Openen in browser’ (Android) en installeer daarna de app." data-tpl="Otwierasz to w {app}. Stuknij ⋯ u góry → „Otwórz w Safari” (iPhone) / „Otwórz w przeglądarce” (Android), a potem zainstaluj aplikację." data-tru="Вы открыли это в {app}. Нажмите ⋯ вверху → «Открыть в Safari» (iPhone) / «Открыть в браузере» (Android), затем установите приложение."></p><div><button type="button" id="pdcopypage"><span data-en="Copy page address" data-nl="Pagina-adres kopiëren" data-pl="Kopiuj adres strony" data-ru="Копировать адрес страницы">Copy page address</span></button><a id="pdchrome" href="#" hidden><span data-en="Open in Chrome" data-nl="Openen in Chrome" data-pl="Otwórz w Chrome" data-ru="Открыть в Chrome">Open in Chrome</span></a></div></div>
 <section class="pdbox">
-  <div class="pdrow"><span class="ic">🎙️</span><span class="tx"><b>Apple Podcasts</b><span data-en="iPhone, CarPlay. Tap the button — or in Podcasts: Library → ⋯ → Follow a Show by URL, and paste the address below." data-nl="iPhone, CarPlay. Tik op de knop — of in Podcasts: Bibliotheek → ⋯ → Volg een programma via URL, en plak het adres hieronder." data-pl="iPhone, CarPlay. Stuknij przycisk — albo w Podcastach: Biblioteka → ⋯ → Obserwuj program według adresu URL i wklej adres poniżej." data-ru="iPhone, CarPlay. Нажмите кнопку — или в «Подкастах»: Медиатека → ⋯ → Подписаться по URL и вставьте адрес ниже.">iPhone, CarPlay. Tap the button — or in Podcasts: Library → ⋯ → Follow a Show by URL, and paste the address below.</span></span><a class="go" href="podcasts://podcast--hehechinese.netlify.app/podcast/feed.xml"><span data-en="Open" data-nl="Openen" data-pl="Otwórz" data-ru="Открыть">Open</span></a></div>
-  <div class="pdrow"><span class="ic">🎧</span><span class="tx"><b>Pocket Casts</b><span data-en="iPhone and Android, CarPlay and Android Auto. Shows the picture of each round in CarPlay." data-nl="iPhone en Android, CarPlay en Android Auto. Laat in CarPlay het plaatje van elke ronde zien." data-pl="iPhone i Android, CarPlay i Android Auto. W CarPlay pokazuje obrazek każdej rundy." data-ru="iPhone и Android, CarPlay и Android Auto. В CarPlay показывает картинку каждого раунда.">iPhone and Android, CarPlay and Android Auto. Shows the picture of each round in CarPlay.</span></span><a class="go" href="pktc://subscribe/podcast--hehechinese.netlify.app/podcast/feed.xml"><span data-en="Open" data-nl="Openen" data-pl="Otwórz" data-ru="Открыть">Open</span></a></div>
-  <div class="pdrow"><span class="ic">🤖</span><span class="tx"><b>AntennaPod</b><span data-en="Android: free, open source, no ads and no account." data-nl="Android: gratis, open source, zonder reclame en zonder account." data-pl="Android: bezpłatna, open source, bez reklam i bez konta." data-ru="Android: бесплатно, открытый код, без рекламы и без аккаунта.">Android: free, open source, no ads and no account.</span></span><a class="go" href="https://antennapod.org/deeplink/subscribe?url=https://podcast--hehechinese.netlify.app/podcast/feed.xml&amp;title=h%C3%A9h%C3%A9Chinese"><span data-en="Open" data-nl="Openen" data-pl="Otwórz" data-ru="Открыть">Open</span></a></div>
-  <div class="pdrow"><span class="ic">🟢</span><span class="tx"><b>Spotify</b></span><span class="go off"><span data-en="Coming soon" data-nl="Binnenkort" data-pl="Wkrótce" data-ru="Скоро">Coming soon</span></span></div>
+<div id="pdbtns">
+  <div class="pdrow2"><a class="pdbtn pri" id="pdios" href="https://apps.apple.com/app/pocket-casts/id414834813" rel="noopener"><span data-en="Install Pocket Casts" data-nl="Installeer Pocket Casts" data-pl="Zainstaluj Pocket Casts" data-ru="Установите Pocket Casts">Install Pocket Casts</span><small>App Store · iPhone</small></a><a class="pdbtn pri" id="pdand" href="https://play.google.com/store/apps/details?id=au.com.shiftyjelly.pocketcasts" rel="noopener"><span data-en="Install Pocket Casts" data-nl="Installeer Pocket Casts" data-pl="Zainstaluj Pocket Casts" data-ru="Установите Pocket Casts">Install Pocket Casts</span><small>Google Play · Android</small></a></div>
+  <a class="pdbtn sec" id="pdsub" href="pktc://subscribe/podcast--hehechinese.netlify.app/podcast/pl/feed.xml"><span data-en="I have Pocket Casts — add the show" data-nl="Ik heb Pocket Casts — voeg het programma toe" data-pl="Mam Pocket Casts — dodaj program" data-ru="У меня есть Pocket Casts — добавить подкаст">I have Pocket Casts — add the show</span></a>
+</div>
+  <p class="pdapple"><span data-en="Apple Podcasts: add it by the feed address" data-nl="Apple Podcasts: voeg toe via het feedadres" data-pl="Apple Podcasts: dodaj przez adres feedu" data-ru="Apple Podcasts: добавьте по адресу фида">Apple Podcasts: add it by the feed address</span></p>
+  <div class="pdaddr"><input id="pdurl" type="text" readonly value="https://podcast--hehechinese.netlify.app/podcast/pl/feed.xml" aria-label="RSS"><button type="button" id="pdcopy"><span data-en="Copy address" data-nl="Adres kopiëren" data-pl="Kopiuj adres" data-ru="Копировать адрес">Copy address</span></button></div>
+  <p class="pdant"><a id="pdant" href="antennapod-subscribe://podcast--hehechinese.netlify.app/podcast/pl/feed.xml"><span data-en="Android without Pocket Casts: AntennaPod" data-nl="Android zonder Pocket Casts: AntennaPod" data-pl="Android bez Pocket Casts: AntennaPod" data-ru="Android без Pocket Casts: AntennaPod">Android without Pocket Casts: AntennaPod</span></a></p>
 </section>
-<h2 class="sech"><span class="sn" data-en="Address of the podcast (RSS)" data-nl="Adres van de podcast (RSS)" data-pl="Adres podcastu (RSS)" data-ru="Адрес подкаста (RSS)">Address of the podcast (RSS)</span></h2>
-<section class="pdbox">
-  <div class="pdaddr"><input id="pdurl" type="text" readonly value="https://podcast--hehechinese.netlify.app/podcast/feed.xml" aria-label="RSS"><button type="button" id="pdcopy"><span data-en="Copy" data-nl="Kopiëren" data-pl="Kopiuj" data-ru="Копировать">Copy</span></button></div>
-</section>
-<h2 class="sech"><span class="sn" data-en="How a lesson sounds" data-nl="Hoe een les klinkt" data-pl="Jak brzmi lekcja" data-ru="Как звучит урок">How a lesson sounds</span></h2>
-<section class="pdbox">
-  <p data-en="Start → 听一听 listen → 猜一猜 guess (3 seconds to answer) → 说一说 say it back (2 seconds after each word) → 小游戏 mini game → end. Only Chinese — no narrator, quiet music in the pauses." data-nl="Start → 听一听 luisteren → 猜一猜 raden (3 seconden om te antwoorden) → 说一说 nazeggen (2 seconden na elk woord) → 小游戏 minispel → einde. Alleen Chinees — geen verteller, zachte muziek in de pauzes." data-pl="Start → 听一听 słuchamy → 猜一猜 zgadujemy (3 sekundy na odpowiedź) → 说一说 powtarzamy (2 sekundy po każdym słowie) → 小游戏 mini-gra → koniec. Tylko po chińsku — bez lektora, cicha muzyka w pauzach." data-ru="Старт → 听一听 слушаем → 猜一猜 угадываем (3 секунды на ответ) → 说一说 повторяем (2 секунды после каждого слова) → 小游戏 мини-игра → конец. Только по-китайски — без диктора, тихая музыка в паузах.">Start → 听一听 listen → 猜一猜 guess (3 seconds to answer) → 说一说 say it back (2 seconds after each word) → 小游戏 mini game → end. Only Chinese — no narrator, quiet music in the pauses.</p>
-  <p data-en="Free, no ads, no account. Not affiliated with the publishers of the textbooks." data-nl="Gratis, zonder reclame, zonder account. Niet verbonden aan de uitgevers van de lesboeken." data-pl="Bezpłatnie, bez reklam, bez konta. Nie jesteśmy związani z wydawcami podręczników." data-ru="Бесплатно, без рекламы, без аккаунта. Мы не связаны с издательствами учебников.">Free, no ads, no account. Not affiliated with the publishers of the textbooks.</p>
-</section>
+<p class="pdshow"><span data-en="The show is in English: the narrator speaks English, the words are in Chinese. Change the site language at the top to get the show in your language." data-nl="Het programma is in het Nederlands: de verteller spreekt Nederlands, de woorden zijn Chinees. Kies bovenaan een andere taal voor een programma in die taal." data-pl="Program jest po polsku: lektor mówi po polsku, słowa są po chińsku. Zmień język strony u góry, żeby dostać program w innym języku." data-ru="Подкаст по-русски: диктор говорит по-русски, слова — по-китайски. Смените язык сайта вверху, чтобы получить подкаст на другом языке.">The show is in English: the narrator speaks English, the words are in Chinese. Change the site language at the top to get the show in your language.</span></p>
 <span id="pdok" hidden><span data-en="Copied" data-nl="Gekopieerd" data-pl="Skopiowano" data-ru="Скопировано">Copied</span></span>
 <script>
-(function(){var b=document.getElementById("pdcopy"),i=document.getElementById("pdurl");b.addEventListener("click",function(){i.select();var ok=function(){var t=document.getElementById("pdok").firstChild;b.textContent=t.textContent;};if(navigator.clipboard){navigator.clipboard.writeText(i.value).then(ok,function(){document.execCommand("copy");ok();});}else{document.execCommand("copy");ok();}});})();
+(function(){
+  var F = {"pl": "https://podcast--hehechinese.netlify.app/podcast/pl/feed.xml", "en": "https://podcast--hehechinese.netlify.app/podcast/en/feed.xml", "nl": "https://podcast--hehechinese.netlify.app/podcast/nl/feed.xml", "ru": "https://podcast--hehechinese.netlify.app/podcast/ru/feed.xml"}, ua = navigator.userAgent || "", H = window.HH || {};
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), and = /Android/.test(ua);
+  var app = /MicroMessenger/i.test(ua) ? "WeChat" : /Orca|Messenger/.test(ua) ? "Messenger" : /FBAN|FBAV|FB_IAB/.test(ua) ? "Facebook"
+          : /Instagram/.test(ua) ? "Instagram" : /\bLine\//.test(ua) ? "LINE" : "";
+  var $ = function(id){ return document.getElementById(id); };
+  function lang(){ var l = H.lang || "en"; return F[l] ? l : "pl"; }
+  function ok(btn){ var t = $("pdok").firstChild; var old = btn.innerHTML; btn.textContent = t.textContent; setTimeout(function(){ btn.innerHTML = old; if (H.apply) H.apply(); }, 1600); }
+  function copy(text, btn){
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function(){ ok(btn); }, function(){ ok(btn); });
+    else { var i = document.createElement("textarea"); i.value = text; document.body.appendChild(i); i.select(); try { document.execCommand("copy"); } catch(e){} i.remove(); ok(btn); }
+  }
+  function upd(){
+    var f = F[lang()], hp = f.replace(/^https:\/\//, "");
+    $("pdsub").href = "pktc://subscribe/" + hp; $("pdant").href = "antennapod-subscribe://" + hp; $("pdurl").value = f;
+    if (app) { var m = $("pdinmsg"); m.textContent = (m.getAttribute("data-t" + (H.lang || "en")) || m.getAttribute("data-ten")).replace("{app}", app); }
+  }
+  if (ios) $("pdand").hidden = true;
+  if (and) $("pdios").hidden = true;
+  if (ios || and) $("pdios").parentNode.style.gridTemplateColumns = "1fr";
+  if (app) {
+    $("pdbtns").hidden = true; $("pdin").hidden = false;
+    if (and && app !== "WeChat") {
+      var c = $("pdchrome"); c.hidden = false;
+      c.href = "intent://" + location.host + "/podcast/?lang=" + lang() + "#Intent;scheme=https;package=com.android.chrome;end";
+    }
+  }
+  $("pdcopy").addEventListener("click", function(){ copy($("pdurl").value, this); });
+  $("pdcopypage").addEventListener("click", function(){ copy(location.href, this); });
+  if (H.on) H.on(upd);
+  upd();
+})();
 </script>
 </div>
 </body>
