@@ -27,7 +27,8 @@
   var LET = document.getElementById("letter");
   function clipUrl(slug){
     var P = window.PAGE || {};
-    return (P.audioBase || "../audio/") + "say-" + slug + ".m4a?v=" + (P.audioV || "1");
+    var b = P.audioBase || "../audio/"; try { if(window.HH && HH.here) b = HH.here(b); } catch(e){}
+    return b + "say-" + slug + ".m4a?v=" + (P.audioV || "1");
   }
   function sayLetter(slug){
     var P = window.PAGE || {};

@@ -63,7 +63,7 @@
 
   /* ---- sound ---- */
   var clips = {}, seq = null;
-  function baseOf(poster){ return (poster && poster.audioBase) || P.audioBase || "audio/"; }
+  function baseOf(poster){ var b = (poster && poster.audioBase) || P.audioBase || "audio/"; try { return window.HH && HH.here ? HH.here(b) : b; } catch(e){ return b; } }
   function audioOn(poster){ return poster && poster.audio !== undefined ? poster.audio : P.audio; }
   function clip(id, base){
     var k = base + id;

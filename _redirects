@@ -1,3 +1,73 @@
+# --- jezyki: old ?lang=xx links (build-lang.py writes this block) ---
+# Since 26 Oct 2026 every language has its own address (/nl/…, /pl/…, /ru/…; English without a prefix). The links shared
+# before that (WeChat, the teacher, videos, QR codes) carry ?lang=xx: they go to the same page in that language for good.
+# ?lang=en needs no rule (English is the address without a prefix; lang.js drops the parameter).
+/                 lang=nl  /nl/                301!
+/index.html       lang=nl  /nl/                301!
+/book2/*          lang=nl  /nl/book2/:splat  301!
+/books/*          lang=nl  /nl/books/:splat  301!
+/countries/*      lang=nl  /nl/countries/:splat  301!
+/credits/*        lang=nl  /nl/credits/:splat  301!
+/dialogues/*      lang=nl  /nl/dialogues/:splat  301!
+/drinks/*         lang=nl  /nl/drinks/:splat  301!
+/flagi/*          lang=nl  /nl/flagi/:splat  301!
+/food/*           lang=nl  /nl/food/:splat  301!
+/guide/*          lang=nl  /nl/guide/:splat  301!
+/news/*           lang=nl  /nl/news/:splat  301!
+/pinyin/*         lang=nl  /nl/pinyin/:splat  301!
+/play/*           lang=nl  /nl/play/:splat  301!
+/privacy/*        lang=nl  /nl/privacy/:splat  301!
+/say/*            lang=nl  /nl/say/:splat  301!
+/songs/*          lang=nl  /nl/songs/:splat  301!
+/words/*          lang=nl  /nl/words/:splat  301!
+/                 lang=pl  /pl/                301!
+/index.html       lang=pl  /pl/                301!
+/book2/*          lang=pl  /pl/book2/:splat  301!
+/books/*          lang=pl  /pl/books/:splat  301!
+/countries/*      lang=pl  /pl/countries/:splat  301!
+/credits/*        lang=pl  /pl/credits/:splat  301!
+/dialogues/*      lang=pl  /pl/dialogues/:splat  301!
+/drinks/*         lang=pl  /pl/drinks/:splat  301!
+/flagi/*          lang=pl  /pl/flagi/:splat  301!
+/food/*           lang=pl  /pl/food/:splat  301!
+/guide/*          lang=pl  /pl/guide/:splat  301!
+/news/*           lang=pl  /pl/news/:splat  301!
+/pinyin/*         lang=pl  /pl/pinyin/:splat  301!
+/play/*           lang=pl  /pl/play/:splat  301!
+/privacy/*        lang=pl  /pl/privacy/:splat  301!
+/say/*            lang=pl  /pl/say/:splat  301!
+/songs/*          lang=pl  /pl/songs/:splat  301!
+/words/*          lang=pl  /pl/words/:splat  301!
+/                 lang=ru  /ru/                301!
+/index.html       lang=ru  /ru/                301!
+/book2/*          lang=ru  /ru/book2/:splat  301!
+/books/*          lang=ru  /ru/books/:splat  301!
+/countries/*      lang=ru  /ru/countries/:splat  301!
+/credits/*        lang=ru  /ru/credits/:splat  301!
+/dialogues/*      lang=ru  /ru/dialogues/:splat  301!
+/drinks/*         lang=ru  /ru/drinks/:splat  301!
+/flagi/*          lang=ru  /ru/flagi/:splat  301!
+/food/*           lang=ru  /ru/food/:splat  301!
+/guide/*          lang=ru  /ru/guide/:splat  301!
+/news/*           lang=ru  /ru/news/:splat  301!
+/pinyin/*         lang=ru  /ru/pinyin/:splat  301!
+/play/*           lang=ru  /ru/play/:splat  301!
+/privacy/*        lang=ru  /ru/privacy/:splat  301!
+/say/*            lang=ru  /ru/say/:splat  301!
+/songs/*          lang=ru  /ru/songs/:splat  301!
+/words/*          lang=ru  /ru/words/:splat  301!
+# a prefixed address with another language in ?lang=
+/nl/*  lang=en  /:splat  301!
+/nl/*  lang=pl  /pl/:splat  301!
+/nl/*  lang=ru  /ru/:splat  301!
+/pl/*  lang=en  /:splat  301!
+/pl/*  lang=nl  /nl/:splat  301!
+/pl/*  lang=ru  /ru/:splat  301!
+/ru/*  lang=en  /:splat  301!
+/ru/*  lang=nl  /nl/:splat  301!
+/ru/*  lang=pl  /pl/:splat  301!
+# --- /jezyki ?lang ---
+
 # Old address of the countries page — keep working for anyone who saved it.
 /flagi/*   /countries/:splat   301
 
@@ -46,3 +116,66 @@
 # Pilot feed (one show, 25 Oct 2026) → the Polish show; apps that followed it keep working.
 /podcast/feed.xml   /podcast/pl/feed.xml   301
 # --- /podcast ---
+
+# --- jezyki: the old addresses with a language prefix + files under a prefix (build-lang.py) ---
+# The redirects above, for the /nl/ /pl/ /ru/ addresses too (same targets, in that language).
+/nl/flagi/*                   /nl/countries/:splat               301
+/pl/flagi/*                   /pl/countries/:splat               301
+/ru/flagi/*                   /ru/countries/:splat               301
+/nl/book2                     /nl/books/youer-hanyu-2/           301
+/pl/book2                     /pl/books/youer-hanyu-2/           301
+/ru/book2                     /ru/books/youer-hanyu-2/           301
+/nl/book2/                    /nl/books/youer-hanyu-2/           301
+/pl/book2/                    /pl/books/youer-hanyu-2/           301
+/ru/book2/                    /ru/books/youer-hanyu-2/           301
+/nl/book2/index.html          /nl/books/youer-hanyu-2/           301
+/pl/book2/index.html          /pl/books/youer-hanyu-2/           301
+/ru/book2/index.html          /ru/books/youer-hanyu-2/           301
+/nl/words                     /nl/dialogues/#znaki               301
+/pl/words                     /pl/dialogues/#znaki               301
+/ru/words                     /ru/dialogues/#znaki               301
+/nl/words/                    /nl/dialogues/#znaki               301
+/pl/words/                    /pl/dialogues/#znaki               301
+/ru/words/                    /ru/dialogues/#znaki               301
+/nl/words/index.html          /nl/dialogues/#znaki               301
+/pl/words/index.html          /pl/dialogues/#znaki               301
+/ru/words/index.html          /ru/dialogues/#znaki               301
+/nl/words/game                /nl/dialogues/game/                301
+/pl/words/game                /pl/dialogues/game/                301
+/ru/words/game                /ru/dialogues/game/                301
+/nl/words/game/               /nl/dialogues/game/                301
+/pl/words/game/               /pl/dialogues/game/                301
+/ru/words/game/               /ru/dialogues/game/                301
+/nl/words/game/index.html     /nl/dialogues/game/                301
+/pl/words/game/index.html     /pl/dialogues/game/                301
+/ru/words/game/index.html     /ru/dialogues/game/                301
+/nl/books/youer-hanyu/1       /nl/books/youer-hanyu-1/           301
+/pl/books/youer-hanyu/1       /pl/books/youer-hanyu-1/           301
+/ru/books/youer-hanyu/1       /ru/books/youer-hanyu-1/           301
+/nl/books/youer-hanyu/1/*     /nl/books/youer-hanyu-1/:splat     301
+/pl/books/youer-hanyu/1/*     /pl/books/youer-hanyu-1/:splat     301
+/ru/books/youer-hanyu/1/*     /ru/books/youer-hanyu-1/:splat     301
+/nl/books/youer-hanyu/2       /nl/books/youer-hanyu-2/           301
+/pl/books/youer-hanyu/2       /pl/books/youer-hanyu-2/           301
+/ru/books/youer-hanyu/2       /ru/books/youer-hanyu-2/           301
+/nl/books/youer-hanyu/2/*     /nl/books/youer-hanyu-2/:splat     301
+/pl/books/youer-hanyu/2/*     /pl/books/youer-hanyu-2/:splat     301
+/ru/books/youer-hanyu/2/*     /ru/books/youer-hanyu-2/:splat     301
+/nl/books/youer-hanyu/3       /nl/books/youer-hanyu-3/           301
+/pl/books/youer-hanyu/3       /pl/books/youer-hanyu-3/           301
+/ru/books/youer-hanyu/3       /ru/books/youer-hanyu-3/           301
+/nl/books/youer-hanyu/3/*     /nl/books/youer-hanyu-3/:splat     301
+/pl/books/youer-hanyu/3/*     /pl/books/youer-hanyu-3/:splat     301
+/ru/books/youer-hanyu/3/*     /ru/books/youer-hanyu-3/:splat     301
+/nl/books/youer-hanyu/4       /nl/books/youer-hanyu-4/           301
+/pl/books/youer-hanyu/4       /pl/books/youer-hanyu-4/           301
+/ru/books/youer-hanyu/4       /ru/books/youer-hanyu-4/           301
+/nl/books/youer-hanyu/4/*     /nl/books/youer-hanyu-4/:splat     301
+/pl/books/youer-hanyu/4/*     /pl/books/youer-hanyu-4/:splat     301
+/ru/books/youer-hanyu/4/*     /ru/books/youer-hanyu-4/:splat     301
+# Files under a prefix: a page that points at a file relatively ("audio/" + key in a script) asks for /nl/food/audio/x.m4a;
+# that is the English file. Only when no such file exists (Netlify serves existing files first), so every page stays its own.
+/nl/*  /:splat  200
+/pl/*  /:splat  200
+/ru/*  /:splat  200
+# --- /jezyki prefix ---

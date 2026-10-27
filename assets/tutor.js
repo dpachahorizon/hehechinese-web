@@ -28,7 +28,7 @@
   function T(v){ try { return HH.t ? HH.t(v) : v.en; } catch(e){ return v && v.en || ""; } }
   function track(n, p){ try { if(HH.track) HH.track(n, p); } catch(e){} }
 
-  var path = location.pathname;
+  var path = HH.path || location.pathname;      // without the /nl/ /pl/ /ru/ prefix (assets/lang.js)
   // /dialogues/game/ = the character game (once /words/game/): the 61 characters; /dialogues/ itself = the review list
   var SCOPE = /^\/food\//.test(path) ? "food" : /^\/drinks\//.test(path) ? "drinks" : /^\/(dialogues\/game|words)\//.test(path) ? "words" :
               /^\/dialogues\//.test(path) ? "dialogues" : /^\/(book2|books\/youer-hanyu-2)\//.test(path) ? "book2" : /^\/pinyin\//.test(path) ? "pinyin" :
@@ -554,7 +554,7 @@
     if(old) old.parentNode.removeChild(old);
     if(!aiOn()) return;
     var d = D.createElement("button"); d.type = "button"; d.className = "gk ai"; d.id = "ai"; d.setAttribute("data-game", "ai");
-    d.innerHTML = '<span class="gkart" aria-hidden="true"><img src="img/home/obj-ai-1.webp" srcset="img/home/obj-ai-1-320.webp 320w, img/home/obj-ai-1.webp 469w" sizes="(max-width: 640px) 176px, 250px" alt="" width="400" height="400" decoding="async" loading="lazy"></span>' +
+    d.innerHTML = '<span class="gkart" aria-hidden="true"><img src="/img/home/obj-ai-1.webp" srcset="/img/home/obj-ai-1-320.webp 320w, /img/home/obj-ai-1.webp 469w" sizes="(max-width: 640px) 176px, 250px" alt="" width="400" height="400" decoding="async" loading="lazy"></span>' +
       '<span class="gkbody"><span class="gkt">' + esc(T(L.tileT)) + '</span><span class="gkzh" lang="zh-Hans">说中文</span>' +
       '<span class="gkd">' + esc(T(L.tileS)) + '</span><span class="gkage">' + esc(T({en:"with a parent", nl:"met een ouder", pl:"z rodzicem", ru:"с родителем"})) + '</span></span>' +
       '<span class="gkgo" aria-hidden="true" style="color:#6A4CC2"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span>';
