@@ -2,7 +2,7 @@
 
 > Free Mandarin Chinese practice for children (about 4–8) who learn at a Chinese weekend school: the words of their textbooks lesson by lesson, each with simplified characters, pinyin with tone marks, the meaning and audio, plus games, writing practice and short conversations.
 
-Every page is in English, Dutch, Polish and Russian (switch at the top of the page, or add ?lang=nl, ?lang=pl or ?lang=ru to a link). The word lists are also plain text files under /ai/ (one per lesson). Nothing from the books themselves is published — only the word lists, with our own pictures and recordings.
+Every page is in English, Dutch, Polish and Russian, each language at its own address (see “Languages” below). The word lists are also plain text files under /ai/ (one per lesson). Nothing from the books themselves is published — only the word lists, with our own pictures and recordings.
 
 ## Textbooks
 
@@ -98,19 +98,53 @@ Every page is in English, Dutch, Polish and Russian (switch at the top of the pa
 - [Lesson 17 · un ün — Finals with n: un ün](https://hehechinese.com/books/hanyu-pinyin/l17/)
 - [Lesson 18 · ang eng ing ong — Finals with ng: ang eng ing ong](https://hehechinese.com/books/hanyu-pinyin/l18/)
 
+## Languages
+
+English is at the addresses above. The same page in Dutch, Polish or Russian has the same path after /nl/, /pl/ or /ru/: https://hehechinese.com/books/youer-hanyu-1/l3/ → https://hehechinese.com/nl/books/youer-hanyu-1/l3/, https://hehechinese.com/pl/…, https://hehechinese.com/ru/…. Chinese, pinyin and audio are the same in every language; meanings, explanations and buttons are in the language of the address.
+
+### Dutch (Nederlands)
+
+- [héhéChinese · 和合中文 – Kinderen leren Chinees, les voor les](https://hehechinese.com/nl/)
+- [幼儿汉语 第一册 · Youer Hanyu boek 1](https://hehechinese.com/nl/books/youer-hanyu-1/)
+- [幼儿汉语 第二册 · Youer Hanyu boek 2](https://hehechinese.com/nl/books/youer-hanyu-2/)
+- [幼儿汉语 第三册 · Youer Hanyu boek 3](https://hehechinese.com/nl/books/youer-hanyu-3/)
+- [幼儿汉语 第四册 · Youer Hanyu boek 4](https://hehechinese.com/nl/books/youer-hanyu-4/)
+- [中文 欧洲版 第一册 · Zhongwen boek 1](https://hehechinese.com/nl/books/zhongwen-1/)
+- [汉语拼音 · Hanyu Pinyin voor kinderen](https://hehechinese.com/nl/books/hanyu-pinyin/)
+
+### Polish (Polski)
+
+- [héhéChinese · 和合中文 – Dzieci uczą się chińskiego, lekcja po lekcji](https://hehechinese.com/pl/)
+- [幼儿汉语 第一册 · Youer Hanyu 1, podręcznik](https://hehechinese.com/pl/books/youer-hanyu-1/)
+- [幼儿汉语 第二册 · Youer Hanyu 2, podręcznik](https://hehechinese.com/pl/books/youer-hanyu-2/)
+- [幼儿汉语 第三册 · Youer Hanyu 3, podręcznik](https://hehechinese.com/pl/books/youer-hanyu-3/)
+- [幼儿汉语 第四册 · Youer Hanyu 4, podręcznik](https://hehechinese.com/pl/books/youer-hanyu-4/)
+- [中文 欧洲版 第一册 · Zhongwen 1, podręcznik](https://hehechinese.com/pl/books/zhongwen-1/)
+- [汉语拼音 · Hanyu Pinyin dla dzieci](https://hehechinese.com/pl/books/hanyu-pinyin/)
+
+### Russian (Русский)
+
+- [héhéChinese · 和合中文 – Дети учат китайский, урок за уроком](https://hehechinese.com/ru/)
+- [幼儿汉语 第一册 · Youer Hanyu 1, учебник](https://hehechinese.com/ru/books/youer-hanyu-1/)
+- [幼儿汉语 第二册 · Youer Hanyu 2, учебник](https://hehechinese.com/ru/books/youer-hanyu-2/)
+- [幼儿汉语 第三册 · Youer Hanyu 3, учебник](https://hehechinese.com/ru/books/youer-hanyu-3/)
+- [幼儿汉语 第四册 · Youer Hanyu 4, учебник](https://hehechinese.com/ru/books/youer-hanyu-4/)
+- [中文 欧洲版 第一册 · Zhongwen 1, учебник](https://hehechinese.com/ru/books/zhongwen-1/)
+- [汉语拼音 · Hanyu Pinyin для детей](https://hehechinese.com/ru/books/hanyu-pinyin/)
+
 ## For parents
 
-- [Help your child learn Chinese at home](https://hehechinese.com/guide/): A dad learning Mandarin with his children on helping kids learn Chinese at home: five minutes a day, the child's own textbook, listening first and games.
+- [](https://hehechinese.com/guide/): A dad learning Mandarin with his children on helping kids learn Chinese at home: five minutes a day, the child's own textbook, listening first and games.
 
 ## Other practice
 
-- [Pinyin chart for kids with sounds — 拼音表](https://hehechinese.com/pinyin/): Pinyin chart for kids with sound: all initials, finals and whole syllables in school order, one card each with the tones and the words from class.
-- [说一说 · 全部 · All conversations](https://hehechinese.com/say/): Practise speaking Mandarin with your child: all 54 short conversations from the textbooks, with audio. Listen, answer into the microphone or ask.
-- [Food](https://hehechinese.com/food/): Food in Chinese for children: vegetables, fruit and meals, each with characters, pinyin, a picture and audio, plus a listening game. Tap a card to hear it.
-- [Drinks](https://hehechinese.com/drinks/): Drinks in Chinese for children: every word with characters, pinyin in tone colours, a picture and audio, plus sentences and a listening game.
-- [Review](https://hehechinese.com/dialogues/): Review of what the class did: the teacher's posters with dialogues you can tap to hear, and all 61 characters learned so far, each with sound.
-- [Countries in Chinese](https://hehechinese.com/countries/): 59 countries in Chinese for children: characters, pinyin in tone colours, a flag and a recording for each. Tap a card to hear the name in Mandarin.
-- [Panda run 熊猫快跑](https://hehechinese.com/play/): Panda run 熊猫快跑: a free running game for children. Hear a word in Chinese and run to the right picture, character, pinyin spelling or tone.
+- [](https://hehechinese.com/pinyin/): Pinyin chart for kids with sound: all initials, finals and whole syllables in school order, one card each with the tones and the words from class.
+- [](https://hehechinese.com/say/): Practise speaking Mandarin with your child: all 54 short conversations from the textbooks, with audio. Listen, answer into the microphone or ask.
+- [](https://hehechinese.com/food/): Food in Chinese for children: vegetables, fruit and meals, each with characters, pinyin, a picture and audio, plus a listening game. Tap a card to hear it.
+- [](https://hehechinese.com/drinks/): Drinks in Chinese for children: every word with characters, pinyin in tone colours, a picture and audio, plus sentences and a listening game.
+- [](https://hehechinese.com/dialogues/): Review of what the class did: the teacher's posters with dialogues you can tap to hear, and all 61 characters learned so far, each with sound.
+- [](https://hehechinese.com/countries/): 59 countries in Chinese for children: characters, pinyin in tone colours, a flag and a recording for each. Tap a card to hear the name in Mandarin.
+- [](https://hehechinese.com/play/): Panda run 熊猫快跑: a free running game for children. Hear a word in Chinese and run to the right picture, character, pinyin spelling or tone.
 
 ## Word lists (plain text)
 

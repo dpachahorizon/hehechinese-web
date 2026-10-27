@@ -1,6 +1,7 @@
 # hehechinese.com — every page is open to search engines and AI assistants (23 Oct 2026).
 # Closed: build files, server functions, statistics, the comments admin and preview pages that carry noindex.
 # A robot named in its own group below reads only that group, so the Disallow lines are repeated there.
+# Since 26 Oct 2026 (paczka „jezyki”) every page also lives at /nl/…, /pl/…, /ru/…: each closed page is closed under every prefix.
 
 User-agent: *
 Allow: /
@@ -8,9 +9,21 @@ Disallow: /netlify/
 Disallow: /.netlify/
 Disallow: /stats/
 Disallow: /news/admin/
+Disallow: /nl/news/admin/
+Disallow: /pl/news/admin/
+Disallow: /ru/news/admin/
 Disallow: /books/okladki/
+Disallow: /nl/books/okladki/
+Disallow: /pl/books/okladki/
+Disallow: /ru/books/okladki/
 Disallow: /books/ilustracje/
+Disallow: /nl/books/ilustracje/
+Disallow: /pl/books/ilustracje/
+Disallow: /ru/books/ilustracje/
 Disallow: /songs/zw1-l6/
+Disallow: /nl/songs/zw1-l6/
+Disallow: /pl/songs/zw1-l6/
+Disallow: /ru/songs/zw1-l6/
 
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
@@ -25,8 +38,20 @@ Disallow: /netlify/
 Disallow: /.netlify/
 Disallow: /stats/
 Disallow: /news/admin/
+Disallow: /nl/news/admin/
+Disallow: /pl/news/admin/
+Disallow: /ru/news/admin/
 Disallow: /books/okladki/
+Disallow: /nl/books/okladki/
+Disallow: /pl/books/okladki/
+Disallow: /ru/books/okladki/
 Disallow: /books/ilustracje/
+Disallow: /nl/books/ilustracje/
+Disallow: /pl/books/ilustracje/
+Disallow: /ru/books/ilustracje/
 Disallow: /songs/zw1-l6/
+Disallow: /nl/songs/zw1-l6/
+Disallow: /pl/songs/zw1-l6/
+Disallow: /ru/songs/zw1-l6/
 
 Sitemap: https://hehechinese.com/sitemap.xml
