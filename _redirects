@@ -16,6 +16,7 @@
 /news/*           lang=nl  /nl/news/:splat  301!
 /pinyin/*         lang=nl  /nl/pinyin/:splat  301!
 /play/*           lang=nl  /nl/play/:splat  301!
+/podcast/*        lang=nl  /nl/podcast/:splat  301!
 /privacy/*        lang=nl  /nl/privacy/:splat  301!
 /say/*            lang=nl  /nl/say/:splat  301!
 /songs/*          lang=nl  /nl/songs/:splat  301!
@@ -34,6 +35,7 @@
 /news/*           lang=pl  /pl/news/:splat  301!
 /pinyin/*         lang=pl  /pl/pinyin/:splat  301!
 /play/*           lang=pl  /pl/play/:splat  301!
+/podcast/*        lang=pl  /pl/podcast/:splat  301!
 /privacy/*        lang=pl  /pl/privacy/:splat  301!
 /say/*            lang=pl  /pl/say/:splat  301!
 /songs/*          lang=pl  /pl/songs/:splat  301!
@@ -52,6 +54,7 @@
 /news/*           lang=ru  /ru/news/:splat  301!
 /pinyin/*         lang=ru  /ru/pinyin/:splat  301!
 /play/*           lang=ru  /ru/play/:splat  301!
+/podcast/*        lang=ru  /ru/podcast/:splat  301!
 /privacy/*        lang=ru  /ru/privacy/:splat  301!
 /say/*            lang=ru  /ru/say/:splat  301!
 /songs/*          lang=ru  /ru/songs/:splat  301!
@@ -111,6 +114,9 @@
 /stats/script.js                https://app.rybbit.io/api/script.js                     200
 /stats/track                    https://app.rybbit.io/api/track                         200
 /stats/site/tracking-config/*   https://app.rybbit.io/api/site/tracking-config/:splat   200
+
+
+
 
 # --- podcast (build-podcast.py) ---
 # Pilot feed (one show, 25 Oct 2026) → the Polish show; apps that followed it keep working.
