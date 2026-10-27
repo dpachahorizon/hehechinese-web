@@ -75,7 +75,7 @@
 
   /* An address of the site in a language: HH.url("/books/x/") → "/nl/books/x/" on a Dutch page. Shared files (anything with a
      file extension, /assets/, /img/, audio, /print/, /ai/, /stats/ …) stay where they are — the mirror of shared() in build-lang.py. */
-  var SHARED = /^\/(assets|img|fonts|stats|icons|audio|print|ai|native|netlify|\.netlify|api|podcast|news\/admin|nl|pl|ru)(\/|$)/;
+  var SHARED = /^\/(assets|img|fonts|stats|icons|audio|print|ai|native|netlify|\.netlify|api|podcast\/(ua|audio|img)|news\/admin|nl|pl|ru)(\/|$)/;   // /podcast/ has versions since 27 Oct 2026
   HH.url = function(p, l){
     l = l || HH.lang; p = String(p == null ? "" : p);
     if(l === "en" || p.charAt(0) !== "/" || p.charAt(1) === "/") return p;
@@ -379,7 +379,7 @@
           cur.classList.add("hint");
           if(gu){
             tip = document.createElement("a");
-            tip.className = "ltip go"; tip.href = gu; tip.setAttribute("lang", gl);
+            tip.className = "ltip go"; tip.setAttribute("hreflang", gl); tip.href = gu; tip.setAttribute("lang", gl);
             tip.textContent = GO_T[gl] + " ›";
             tip.addEventListener("click", function(){ store(gl); try { localStorage.setItem(PICKED, "1"); } catch(e){} try { HH.track("lang_bubble", {to: gl, from: HH.lang}); } catch(e){} });
             sw.appendChild(tip);
@@ -402,6 +402,7 @@
     if(HH.lang === "en" || !root || !root.querySelectorAll) return;
     var as = root.tagName === "A" || root.tagName === "AREA" ? [root] : root.querySelectorAll('a[href^="/"], area[href^="/"]');
     for(var i = 0; i < as.length; i++){
+      if(as[i].hasAttribute("hreflang")) continue;      // a link to another language on purpose (the bubble "This page in English ›")
       var h = as[i].getAttribute("href"), u = h && HH.url(h);
       if(u && u !== h) as[i].setAttribute("href", u);
     }

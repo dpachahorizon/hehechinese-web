@@ -2,6 +2,8 @@
 *.mp3
 # …except the songs of /songs/ — they are published as mp3 (build-songs.py copies them here)
 !songs/audio/*.mp3
+# …and the podcast episodes of /podcast/ (wideo-lekcje/build-podcast.py)
+!podcast/audio/*.mp3
 *.m4a.bak
 _carrier.*
 site.zip
