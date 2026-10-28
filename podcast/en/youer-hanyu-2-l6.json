@@ -1,0 +1,180 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Lesson 6 · Where are you going?",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-01.jpg"
+  },
+  {
+   "startTime": 7.562,
+   "title": "在 zài · Remember? 1/2",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-02.jpg"
+  },
+  {
+   "startTime": 16.78,
+   "title": "哪里 nǎ li · Remember? 2/2",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-03.jpg"
+  },
+  {
+   "startTime": 23.0,
+   "title": "去 qù · Listen 1/6",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-04.jpg"
+  },
+  {
+   "startTime": 32.717,
+   "title": "公园 gōng yuán · Listen 2/6",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-05.jpg"
+  },
+  {
+   "startTime": 39.866,
+   "title": "游乐园 yóu lè yuán · Listen 3/6",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-06.jpg"
+  },
+  {
+   "startTime": 48.416,
+   "title": "超市 chāo shì · Listen 4/6",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-07.jpg"
+  },
+  {
+   "startTime": 56.261,
+   "title": "电影院 diàn yǐng yuàn · Listen 5/6",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-08.jpg"
+  },
+  {
+   "startTime": 64.091,
+   "title": "幼儿园 yòu ér yuán · Listen 6/6",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-09.jpg"
+  },
+  {
+   "startTime": 73.0,
+   "title": "Guess 1/6",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-10.jpg"
+  },
+  {
+   "startTime": 87.639,
+   "title": "游乐园 yóu lè yuán · reveal",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-11.jpg"
+  },
+  {
+   "startTime": 91.363,
+   "title": "Guess 2/6",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-12.jpg"
+  },
+  {
+   "startTime": 95.991,
+   "title": "去 qù · reveal",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-13.jpg"
+  },
+  {
+   "startTime": 98.626,
+   "title": "Guess 3/6",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-14.jpg"
+  },
+  {
+   "startTime": 103.499,
+   "title": "超市 chāo shì · reveal",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-15.jpg"
+  },
+  {
+   "startTime": 111.748,
+   "title": "Read it 4/6",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-16.jpg"
+  },
+  {
+   "startTime": 115.648,
+   "title": "电影院 diàn yǐng yuàn · reveal",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-17.jpg"
+  },
+  {
+   "startTime": 118.84,
+   "title": "Read it 5/6",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-18.jpg"
+  },
+  {
+   "startTime": 122.74,
+   "title": "公园 gōng yuán · reveal",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-19.jpg"
+  },
+  {
+   "startTime": 125.525,
+   "title": "Read it 6/6",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-20.jpg"
+  },
+  {
+   "startTime": 129.425,
+   "title": "幼儿园 yòu ér yuán · reveal",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-21.jpg"
+  },
+  {
+   "startTime": 133.0,
+   "title": "超市 chāo shì · Say it 1/5",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-22.jpg"
+  },
+  {
+   "startTime": 141.382,
+   "title": "去 qù · Say it 2/5",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-23.jpg"
+  },
+  {
+   "startTime": 146.388,
+   "title": "电影院 diàn yǐng yuàn · Say it 3/5",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-24.jpg"
+  },
+  {
+   "startTime": 152.026,
+   "title": "公园 gōng yuán · Say it 4/5",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-25.jpg"
+  },
+  {
+   "startTime": 157.39,
+   "title": "幼儿园 yòu ér yuán · Say it 5/5",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-26.jpg"
+  },
+  {
+   "startTime": 164.0,
+   "title": "Game 1/4 · which one?",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-27.jpg"
+  },
+  {
+   "startTime": 174.712,
+   "title": "电影院 diàn yǐng yuàn ✓",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-28.jpg"
+  },
+  {
+   "startTime": 177.156,
+   "title": "Game 2/4 · which one?",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-29.jpg"
+  },
+  {
+   "startTime": 183.932,
+   "title": "游乐园 yóu lè yuán ✓",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-30.jpg"
+  },
+  {
+   "startTime": 186.47,
+   "title": "Game 3/4 · which one?",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-31.jpg"
+  },
+  {
+   "startTime": 192.784,
+   "title": "公园 gōng yuán ✓",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-32.jpg"
+  },
+  {
+   "startTime": 195.091,
+   "title": "Game 4/4 · which one?",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-33.jpg"
+  },
+  {
+   "startTime": 201.047,
+   "title": "去 qù ✓",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-34.jpg"
+  },
+  {
+   "startTime": 204.0,
+   "title": "hehechinese.com",
+   "img": "https://hehechinese.com/podcast/img/en/youer-hanyu-2-l6-35.jpg"
+  }
+ ]
+}
