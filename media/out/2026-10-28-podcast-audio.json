@@ -1,0 +1,488 @@
+{
+ "date": "2026-10-28T20:24:46+00:00",
+ "uploaded": [
+  {
+   "path": "podcast/audio/youer-hanyu-1-l1-en-v3.mp3",
+   "size": 2238362,
+   "sha256": "b31d3d6dd4b8c5305c392c989f9766d72a5c2faaa0edb00ec0051542c82d2a80",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l1-en-v3.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l1-nl-v3.mp3",
+   "size": 2242933,
+   "sha256": "12c05ff6022509d7a684eb506fdd71da1c7d5d72aa45ac13afd63d6297b59707",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l1-nl-v3.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l1-pl-v3.mp3",
+   "size": 2239642,
+   "sha256": "c01479f739f036cebe3b81db15cdf452c9dd52addfd906f3f17ee4223ce4140c",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l1-pl-v3.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l1-ru.mp3",
+   "size": 2254608,
+   "sha256": "734a8ad00bc43cf2d3f67c62bcf63f6946c101cf5ecb5a260ca070cf4c04af4b",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l1-ru.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l10-en-v4.mp3",
+   "size": 4789908,
+   "sha256": "71a3e9ab009ef5e1f51d3c4c0d49e644025980dee8b4474bf97d7c42faecd9eb",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l10-en-v4.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l10-nl-v4.mp3",
+   "size": 4776532,
+   "sha256": "0b952d8943b6157ccff1fce1ecb564c7652de8ffd5f14ed6f6edf8ce2170c176",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l10-nl-v4.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l10-pl-v4.mp3",
+   "size": 4790981,
+   "sha256": "5780626b1deb2d4c2437a64a247dcb4d7f15acc9fcd4ec08ffea3814d73b7b0e",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l10-pl-v4.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l10-ru.mp3",
+   "size": 4853634,
+   "sha256": "66bb33d1499ee483e1b75935e69a1f02d51a692544e1bfc2df8be00608bbbcc7",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l10-ru.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l2-en-v4.mp3",
+   "size": 2573357,
+   "sha256": "737f9e6d92dd66d70f31cbe3fc3dbeee33e3e810b330d193f385a50c869aa37c",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l2-en-v4.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l2-nl-v4.mp3",
+   "size": 2563714,
+   "sha256": "7d5418ba3d4d0fe69b58f25f2b38caa00464d594a3138eeba0a95f600b950e78",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l2-nl-v4.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l2-pl-v4.mp3",
+   "size": 2579211,
+   "sha256": "85a824a22ca2791c47d17a64c272b6f2027ad0cb4ac6391c45535524bc186f0a",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l2-pl-v4.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l2-ru.mp3",
+   "size": 2595338,
+   "sha256": "b5e4a59afeda2456a09dc27e395cbeda00f97d787460f9fdc24fe3259779c9e9",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l2-ru.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l3-en-v4.mp3",
+   "size": 2593677,
+   "sha256": "eb35b18ef228bcc8a6c0bed0ba98304a1acfb853cabd4406a24d95dcb94a8b63",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l3-en-v4.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l3-nl-v4.mp3",
+   "size": 2588189,
+   "sha256": "01fe0d7224e2ee92627a6742674b5117ca3915d348c3d9aade4e143216992583",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l3-nl-v4.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l3-pl-v4.mp3",
+   "size": 2595197,
+   "sha256": "7fb124c6fe4b5f30f2613c10d452afbd0bd5cea7dcd67ea18d250ca7d81b102b",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l3-pl-v4.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l3-ru.mp3",
+   "size": 2609262,
+   "sha256": "3a694494a3077a031432ad64f6e69239541b9b70f6769aeadbd3369c435b8f5a",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l3-ru.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l4-en-v4.mp3",
+   "size": 2640299,
+   "sha256": "21caff04b2346b3f07424aa843462b689d84f14b6b95e76c4704efb0253faf8f",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l4-en-v4.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l4-nl-v4.mp3",
+   "size": 2630668,
+   "sha256": "8b2b68525dd5960200ac4f8ff0eedca1eb93548386312ef0d01848b7fc2a39fc",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l4-nl-v4.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l4-pl-v4.mp3",
+   "size": 2662396,
+   "sha256": "595d17324e430712319a66d4ae895370aedd195d6e9c84fc75e4305dc57c3b6b",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l4-pl-v4.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l4-ru.mp3",
+   "size": 2661354,
+   "sha256": "d85a843790af392642226713b3a45869862c862f4b7d5682d54f490493bd1519",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l4-ru.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l5-en-v3.mp3",
+   "size": 1862153,
+   "sha256": "8e78903f56519dcf17cc5ce030a7381bc27c39015d0a2dcab3c3bdbae955d72b",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l5-en-v3.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l5-nl-v3.mp3",
+   "size": 1854989,
+   "sha256": "3b74215dc305349145a96a9fe4bde4bd863d816d013b1d0a1d9f5579992ea541",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l5-nl-v3.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l5-pl-v3.mp3",
+   "size": 1867779,
+   "sha256": "b894844755fcaa44ff4baec3869e873e28e3187156792f822dd265348fa50123",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l5-pl-v3.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l5-ru.mp3",
+   "size": 1885170,
+   "sha256": "e9350440c043f1f544ad0639b97c47b1072550da6e6de07b8a71084745caebe6",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l5-ru.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l6-en-v5.mp3",
+   "size": 3234223,
+   "sha256": "f2e5413efe3fd23c92916207792817ff21d59d3b7eefe1de9d91471e2fed04fa",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l6-en-v5.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l6-nl-v5.mp3",
+   "size": 3217891,
+   "sha256": "df51d46bbb8f22661f227a886e457a36b3afd20d89884d4017a043db4047d378",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l6-nl-v5.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l6-pl-v5.mp3",
+   "size": 3243239,
+   "sha256": "3c8c640f2a103269f766c4b468c2a169c40e3e985f250c85c1b4b1a5e9c34a40",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l6-pl-v5.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l6-ru-v2.mp3",
+   "size": 3243650,
+   "sha256": "0a3a0b248458c9c1536b0fb72b53a0699b915d7faf95ee622d223ec520cea93b",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l6-ru-v2.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l7-en-v5.mp3",
+   "size": 4113877,
+   "sha256": "33a5e5ac4bbe25763130a21572bf0fdf874ac162fccab8553859c2f8f8026ca5",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l7-en-v5.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l7-nl-v5.mp3",
+   "size": 4083131,
+   "sha256": "73ca684cdad5519b0f6d79b141c653e717fbd402b820f8a2e2afb0ae8280ae63",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l7-nl-v5.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l7-pl-v5.mp3",
+   "size": 4121608,
+   "sha256": "3e28af53b04cb90275d9bac3f600181d0252613269e787512e9ae3ad56a41a2d",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l7-pl-v5.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l7-ru-v2.mp3",
+   "size": 4145599,
+   "sha256": "57830915981cc2afa14ed986022117f5d9859bf0318476864a852ca5f510cd3e",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l7-ru-v2.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l8-en-v4.mp3",
+   "size": 4141791,
+   "sha256": "bfeac8cc0739dcdc437d2823536ede2e2a142bcfc86ea826ad3671cb4d5eb883",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l8-en-v4.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l8-nl-v4.mp3",
+   "size": 4128439,
+   "sha256": "244b44f946ed5e3c062a4c65eda3805bef0ab4d30ad43dba2c2a55f0adf9dd6b",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l8-nl-v4.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l8-pl-v4.mp3",
+   "size": 4161507,
+   "sha256": "6651dbc6f65aab12c9025a3c0c053b24b2e42fab7066829b9f1a0459785fa74c",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l8-pl-v4.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l8-ru.mp3",
+   "size": 4167370,
+   "sha256": "68c7c67d0b93173f73867a70ea9c217fa6618362f7f1eb397e210471791823f9",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l8-ru.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l9-en-v4.mp3",
+   "size": 3284085,
+   "sha256": "697d400b85e7c43da551389aef70b21eec7216f65f1fa03b6c79569fe3a1753c",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l9-en-v4.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l9-nl-v4.mp3",
+   "size": 3264426,
+   "sha256": "236dd356c80cd3d437930e1e99aed76e912ecf9d95351a5d5bde15bb5c7806d2",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l9-nl-v4.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l9-pl-v4.mp3",
+   "size": 3293133,
+   "sha256": "996b1352bf02d7482aa63ce3791991dcd3cb0926477755df80757336ae158218",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l9-pl-v4.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-1-l9-ru.mp3",
+   "size": 3286070,
+   "sha256": "da064fcf2b6ef961659d7ea8b5584b7c52795783867bffa2198a4d073259ffef",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l9-ru.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l1-en.mp3",
+   "size": 4268431,
+   "sha256": "0bfd68e501e2d5e08542112e12b0e7964884f9d782d880081fd691c9bff8957f",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l1-en.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l1-nl.mp3",
+   "size": 4256136,
+   "sha256": "6b58cfc5c0d39a9b83bfc26ba6ab78351c260ed39710bda47c2ce52e58b27fa8",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l1-nl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l1-pl.mp3",
+   "size": 4272894,
+   "sha256": "34d6162413d596381cb1e8f0fe4d570d6b00010e6f7fa641601d3f21be53f095",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l1-pl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l1-ru.mp3",
+   "size": 4288026,
+   "sha256": "d35e8c2c8e3460803a782ced2f6af7fa0b1b47a2a2a897c9e0dc75225977927a",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l1-ru.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l10-en.mp3",
+   "size": 4397646,
+   "sha256": "c2ca957d6f975f6cd163dd0b303c27df66259e0738d04232b722b6e2063d63c3",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l10-en.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l10-nl.mp3",
+   "size": 4386041,
+   "sha256": "1b5e06026e061074099b96da3b9db5f902773a30381498010bfa643c4a3014a7",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l10-nl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l10-pl.mp3",
+   "size": 4405103,
+   "sha256": "73835c04ba0d59aceb01031965a147f2b1981bc122dfdf88bc34e29509ec5400",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l10-pl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l10-ru.mp3",
+   "size": 4423655,
+   "sha256": "c5ad7768e1536bc41ea8608b9bb9fd28ca25f2ddcdca7b299fa719d7c0febea6",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l10-ru.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l2-en.mp3",
+   "size": 4638655,
+   "sha256": "ab2389372f596a58941c84073489a8536dcbb05ba2a30dd47bfb799103879639",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l2-en.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l2-nl.mp3",
+   "size": 4606639,
+   "sha256": "31b2608af9d44d39fa20468384ccebf2fa49171e70ae3c7fb6049bcddb93a6a8",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l2-nl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l2-pl.mp3",
+   "size": 4633568,
+   "sha256": "32c04a7e7382accf65187783132125e739847ebce0674175e94488dae90bca63",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l2-pl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l2-ru.mp3",
+   "size": 4634029,
+   "sha256": "82b78436b44a295ce943f64e20279d8803a4248b0972f3e7ffecb40512da370c",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l2-ru.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l3-en.mp3",
+   "size": 4520145,
+   "sha256": "2fafac240b38d073aaf7344f094313fd7dfefcb3c22efefb474b68a0a811fba5",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l3-en.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l3-nl.mp3",
+   "size": 4473581,
+   "sha256": "df57b1c2ed8efd8dcb55f86b527d94feb927611944152b3769d2e62392cceef2",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l3-nl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l3-pl.mp3",
+   "size": 4488140,
+   "sha256": "54caf886a7ec46106bb3c286209766feef057c59b8fd42a7884e25cefb9df5e1",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l3-pl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l3-ru.mp3",
+   "size": 4517732,
+   "sha256": "8985f2f3a9a19bdc79d235439d97177ac005a53d65c938dd010277c16c0b6915",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l3-ru.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l4-en.mp3",
+   "size": 4504998,
+   "sha256": "432d8a5a8e7ad21bccf1d7cefad091750055db14fadb3b7395cb0604157709d1",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l4-en.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l4-nl.mp3",
+   "size": 4489623,
+   "sha256": "aeeea62b03cf089e63c22abb5a6c85b859daa7d3d3782324e87d7456d26b97af",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l4-nl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l4-pl.mp3",
+   "size": 4511096,
+   "sha256": "d00a87cbb57ee0aece7292755e3d7f92c5a4bc81f1c237236333eec8b7292b89",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l4-pl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l4-ru.mp3",
+   "size": 4544250,
+   "sha256": "6463463bc589cb7313732a2e2d30c3c6d072dd8c7fb3cd4dab158bcee0a3f23a",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l4-ru.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l5-en.mp3",
+   "size": 4646758,
+   "sha256": "f0063f8e222535ce45b9b65d2ae46fbdc5aab76e0fbe86430c6de0a67d431237",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l5-en.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l5-nl.mp3",
+   "size": 4623504,
+   "sha256": "6ed165bf347310d2ed2bb1d6dc2153fc4deac48b6985d427ec49d8989a246435",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l5-nl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l5-pl.mp3",
+   "size": 4667363,
+   "sha256": "3581bb16e3b325b856adf9679cf34c186c99b78e49bcccff883f9f19369b6ded",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l5-pl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l5-ru.mp3",
+   "size": 4653173,
+   "sha256": "0359c716f5c1a4cc2376e75868787011276ae808d3c28e3497b3c465c35afb44",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l5-ru.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l6-en.mp3",
+   "size": 4700182,
+   "sha256": "151f8d5c8420ad8f6a77fcbaedd4f694f1f353713400ef71a50165afd252f64e",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l6-en.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l6-nl.mp3",
+   "size": 4670427,
+   "sha256": "172d1f3d67f9d21a7afaf3f63d115e0b7ed626091a8f2d624928b8d502c0cb41",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l6-nl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l6-pl.mp3",
+   "size": 4691442,
+   "sha256": "678860ac359cd69cdb03b82215add7e5071a86bfa7d9a4e33d10987f75c5bd41",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l6-pl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l6-ru.mp3",
+   "size": 4712608,
+   "sha256": "caf8036c98a9213dd636668fc6447dbb14ade3f5943cc2eda7ece127ea65d973",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l6-ru.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l7-en.mp3",
+   "size": 4620622,
+   "sha256": "63276a2d4560bb9e04d378941ee5bc17ae2089df91042c090774865e6b03d526",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l7-en.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l7-nl.mp3",
+   "size": 4604181,
+   "sha256": "c32920abaed9cfa688b46e1c608cb0bfcfa1bbd2e85d6c88ca757a646bd1da6e",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l7-nl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l7-pl.mp3",
+   "size": 4630253,
+   "sha256": "ab39d6e9cd2f9d262910b368b57da540a6e3524bd433a721c5903df36da5e896",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l7-pl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l7-ru.mp3",
+   "size": 4650529,
+   "sha256": "bd781a86c807bc53aa0365df3f5de6a35bfd2e5317ba188409500db568b197e6",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l7-ru.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l8-en.mp3",
+   "size": 3740982,
+   "sha256": "b9ed159416dad4338b1588ae4e4314e71c28823cf8f6e152dc5ddb5afca49581",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l8-en.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l8-nl.mp3",
+   "size": 3731117,
+   "sha256": "dec13028b82a69c208e644f52087fae6f408fd7d4b1392ebc6ee56615d3fdf54",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l8-nl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l8-pl.mp3",
+   "size": 3737575,
+   "sha256": "96605529bd10d51e636d0ee2fa7fa9c15b1ae6f4fba0d718a5cbd65ff7a6e720",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l8-pl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l8-ru.mp3",
+   "size": 3761574,
+   "sha256": "3cd98bb7e4af5e77eb608b47c6387dcf79cfbe90214e04948b199025c7ab35c3",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l8-ru.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l9-en.mp3",
+   "size": 4406068,
+   "sha256": "a5a2b981cf157cc10598de4451354a0f85c69e90155702ec5084be8c39b2b329",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l9-en.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l9-nl.mp3",
+   "size": 4405409,
+   "sha256": "a736efb2421dc077a5559b8736e01e547ede7d0a8df301fdb154b2d28e302355",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l9-nl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l9-pl.mp3",
+   "size": 4406550,
+   "sha256": "d5234d15869f1068c125863409e85bff46df8dfef82b3bc92a1bee78db8df796",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l9-pl.mp3"
+  },
+  {
+   "path": "podcast/audio/youer-hanyu-2-l9-ru.mp3",
+   "size": 4442166,
+   "sha256": "2ed31a54bdb5c727160c7cba862504801fffc03941e068fe5c98ada79b52cc07",
+   "url": "https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l9-ru.mp3"
+  }
+ ],
+ "present": [],
+ "clash": [],
+ "failed": []
+}
