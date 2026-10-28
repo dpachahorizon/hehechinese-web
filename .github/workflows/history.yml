@@ -2,6 +2,9 @@
 # goes over Dave's connection. A push of this file = dry run: mirror clone, git filter-repo, sizes before/after, the branches
 # that would change; nothing is pushed. Apply only by hand, after Dave says yes in the chat:
 #   gh workflow run history.yml --ref studio -f mode=apply -f confirm=usun-mp3-z-historii
+# Only main and podcast are rewritten (the only branches with MP3 in their history), and only from the first MP3 commit on:
+# the commits are SSH-signed and filter-repo drops signatures, so a full rewrite would change every branch (dry run 28 Oct:
+# 14 branches). Everything reachable from another branch keeps its hash, so jezyki/ksiazki/seo… stay mergeable.
 # Apply: a git bundle of the whole repository as a workflow artifact first (the copy), then the rewrite, an empty
 # "[skip netlify]" commit on top of main (the site does not change, so no production build), and a force push of the
 # changed branches only. Do it only after main serves the MP3 from media.hehechinese.com (feeds + the 301 in _redirects).
@@ -62,8 +65,12 @@ jobs:
         run: |
           pip install -q git-filter-repo
           cd repo.git
-          echo "== MP3 in history:"; git log --all --format= --name-only -- $PATHS | sort -u | wc -l
-          git filter-repo --force --invert-paths --path $PATHS
+          first=$(git log --all --reverse --format=%H -- $PATHS | head -1)
+          echo "== first MP3 commit: $(git log -1 --format='%h %ad %s' $first)"
+          echo "== branches with MP3 in their history:"; mp3=$(git for-each-ref --format='%(refname)' refs/heads --contains "$first"); echo "$mp3"
+          keep=$(git for-each-ref --format='^%(refname)' refs/heads --no-contains "$first")
+          git filter-repo --force --invert-paths --path $PATHS --refs $mp3 "^$first^" $keep
+          git reflog expire --expire=now --all && git gc -q --prune=now      # --refs = --partial: no repack of its own
           git for-each-ref --format='%(objectname) %(refname)' refs/heads refs/tags > ../after.txt
           echo "== after"; git count-objects -vH | grep -E "size-pack|in-pack"
           echo "== left in history under $PATHS: $(git log --all --format=%h -- $PATHS | wc -l) commits"
