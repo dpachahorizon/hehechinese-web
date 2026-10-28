@@ -2,8 +2,7 @@
 *.mp3
 # …except the songs of /songs/ — they are published as mp3 (build-songs.py copies them here)
 !songs/audio/*.mp3
-# …and the podcast episodes of /podcast/ (wideo-lekcje/build-podcast.py)
-!podcast/audio/*.mp3
+# (podcast MP3 are not in git since 28 Oct 2026: https://media.hehechinese.com/podcast/audio/, wideo-lekcje/media-upload.py)
 *.m4a.bak
 _carrier.*
 site.zip
