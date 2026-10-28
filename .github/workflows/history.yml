@@ -1,0 +1,86 @@
+# Podcast MP3 out of the git history of the site (task 2026-10-28-mp3-poza-repo.md, step 6). Runs on GitHub, so nothing big
+# goes over Dave's connection. A push of this file = dry run: mirror clone, git filter-repo, sizes before/after, the branches
+# that would change; nothing is pushed. Apply only by hand, after Dave says yes in the chat:
+#   gh workflow run history.yml --ref studio -f mode=apply -f confirm=usun-mp3-z-historii
+# Apply: a git bundle of the whole repository as a workflow artifact first (the copy), then the rewrite, an empty
+# "[skip netlify]" commit on top of main (the site does not change, so no production build), and a force push of the
+# changed branches only. Do it only after main serves the MP3 from media.hehechinese.com (feeds + the 301 in _redirects).
+name: history
+on:
+  push:
+    branches: [studio]
+    paths: [".github/workflows/history.yml"]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run or apply"
+        default: dry-run
+      confirm:
+        description: "apply: type usun-mp3-z-historii"
+        default: ""
+      artifact:
+        description: "apply: bundle as a workflow artifact first (tak / nie — nie only with a verified local bundle)"
+        default: tak
+permissions:
+  contents: write
+concurrency:
+  group: history
+  cancel-in-progress: false
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MODE: ${{ github.event.inputs.mode || 'dry-run' }}
+      PATHS: podcast/audio/
+    steps:
+      - name: Guard
+        run: |
+          echo "mode: $MODE"
+          if [ "$MODE" = apply ] && [ "${{ github.event.inputs.confirm }}" != usun-mp3-z-historii ]; then echo "::error::apply needs confirm=usun-mp3-z-historii"; exit 1; fi
+          if [ "$MODE" != apply ] && [ "$MODE" != dry-run ]; then echo "::error::mode = dry-run or apply"; exit 1; fi
+      - name: Mirror clone
+        run: |
+          git clone -q --mirror "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" repo.git
+          git -C repo.git for-each-ref --format='%(objectname) %(refname)' refs/heads refs/tags | tee before.txt
+          echo "== before"; git -C repo.git count-objects -vH | grep -E "size-pack|in-pack"
+      - name: Bundle (the copy)
+        if: env.MODE == 'apply' && github.event.inputs.artifact != 'nie'
+        run: |
+          git -C repo.git bundle create "$PWD/hehechinese-web-before-mp3-rewrite.bundle" --branches --tags
+          git -C repo.git bundle verify "$PWD/hehechinese-web-before-mp3-rewrite.bundle" | tail -1
+          ls -l hehechinese-web-before-mp3-rewrite.bundle
+      - uses: actions/upload-artifact@v4
+        if: env.MODE == 'apply' && github.event.inputs.artifact != 'nie'
+        with:
+          name: hehechinese-web-before-mp3-rewrite
+          path: hehechinese-web-before-mp3-rewrite.bundle
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Rewrite
+        run: |
+          pip install -q git-filter-repo
+          cd repo.git
+          echo "== MP3 in history:"; git log --all --format= --name-only -- $PATHS | sort -u | wc -l
+          git filter-repo --force --invert-paths --path $PATHS
+          git for-each-ref --format='%(objectname) %(refname)' refs/heads refs/tags > ../after.txt
+          echo "== after"; git count-objects -vH | grep -E "size-pack|in-pack"
+          echo "== left in history under $PATHS: $(git log --all --format=%h -- $PATHS | wc -l) commits"
+          cd ..
+          echo "== branches that change:"; diff <(awk '{print $2, $1}' before.txt | sort) <(awk '{print $2, $1}' after.txt | sort) | grep '^>' | awk '{print $2}' | tee changed.txt
+      - name: Force push
+        if: env.MODE == 'apply'
+        run: |
+          cd repo.git
+          git config user.name "studio-bot"
+          git config user.email "studio-bot@users.noreply.github.com"
+          if grep -qx refs/heads/main ../changed.txt; then
+            c=$(git commit-tree "refs/heads/main^{tree}" -p refs/heads/main -m "History: podcast MP3 removed from git (they live on media.hehechinese.com) [skip netlify]")
+            git update-ref refs/heads/main "$c"
+          fi
+          git remote remove origin 2>/dev/null || true          # filter-repo drops it; the mirror config must not stay
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          refs=$(sed 's#.*#+&:&#' ../changed.txt)
+          [ -n "$refs" ] && git push origin $refs
+          git for-each-ref --format='%(objectname) %(refname)' refs/heads | grep -Ff ../changed.txt

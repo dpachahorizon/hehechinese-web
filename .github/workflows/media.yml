@@ -1,0 +1,50 @@
+# Big site files (podcast MP3) to Bunny Storage → https://media.hehechinese.com, from GitHub, not from Dave's Mac
+# (task 2026-10-28-mp3-poza-repo.md). Claude writes media/jobs/<job>.json ({"ref", "path", "dest"}) on this branch and pushes;
+# this workflow takes <path>/*.mp3 from <ref> and uploads the files that are not in Storage yet (an existing name is never
+# overwritten), checks size and SHA-256 afterwards and commits the report to media/out/<job>.json. A job with a report is done.
+# Secret BUNNY_STORAGE_KEY = the Storage zone password (FTP & API Access → Password). Nothing here is published by Netlify.
+name: media
+on:
+  push:
+    branches: [studio]
+    paths: ["media/jobs/**", ".github/workflows/media.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: media
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: studio
+      - name: Upload
+        env:
+          BUNNY_STORAGE_KEY: ${{ secrets.BUNNY_STORAGE_KEY }}
+        run: |
+          if [ -z "$BUNNY_STORAGE_KEY" ]; then echo "::warning::no BUNNY_STORAGE_KEY secret yet — nothing uploaded"; exit 0; fi
+          status=0
+          for job in media/jobs/*.json; do
+            name=$(basename "$job" .json)
+            [ -f "media/out/$name.json" ] && { echo "$name: done before"; continue; }
+            read -r ref path dest < <(python3 -c 'import json,sys; j=json.load(open(sys.argv[1])); print(j["ref"], j["path"], j.get("dest", j["path"]))' "$job")
+            echo "== $name: $ref:$path → $dest"
+            git fetch -q --depth 1 origin "$ref"
+            rm -rf "src/$name" && mkdir -p "src/$name"
+            git archive FETCH_HEAD "$path" | tar -x -C "src/$name"     # not checkout: the index of studio stays untouched
+            python3 tools/media-upload.py --dir "src/$name/$path" --dest "$dest" --report "media/out/$name.json" || status=1
+          done
+          rm -rf src
+          exit $status
+      - name: Commit report
+        if: always()
+        run: |
+          git config user.name "studio-bot"
+          git config user.email "studio-bot@users.noreply.github.com"
+          git add media/out 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "studio: media upload report"
+          for i in 1 2 3; do git pull --rebase origin studio && git push && break; sleep 5; done

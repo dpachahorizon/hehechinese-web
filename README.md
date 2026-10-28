@@ -12,3 +12,12 @@ pushes; `.github/workflows/songs.yml` calls Lyria (`lyria-3.5`, Gemini API, same
 `songs/out/<job>/`. ~0.08 USD per take. Image jobs stay in `jobs/` (generate.yml), song jobs never touch it.
 Model `fal:<app>` (e.g. `fal:minimax/music-3`) goes through fal.ai instead, with the repository secret `FAL_KEY`;
 lyrics section tags are lowercased for it ([verse], [chorus]).
+
+## media (podcast MP3 on Bunny)
+
+Since 28 Oct 2026 the podcast MP3 are not in git: they live in the Bunny Storage zone `hehechinese-media` and are served from
+`https://media.hehechinese.com/podcast/audio/<file>` (task 2026-10-28-mp3-poza-repo.md). `media/jobs/<job>.json`
+(`{"ref", "path", "dest"}`) → `.github/workflows/media.yml` uploads `<path>/*.mp3` of that ref with `tools/media-upload.py`
+(secret `BUNNY_STORAGE_KEY`; an existing name is never overwritten) and commits the report to `media/out/<job>.json`.
+New volumes go straight from the Mac (`wideo-lekcje/media-upload.py`, asks first). `.github/workflows/history.yml`
+removes `podcast/audio/` from the git history: a push of the file is a dry run, apply only by hand after Dave's yes.
