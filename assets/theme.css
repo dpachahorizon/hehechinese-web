@@ -176,10 +176,50 @@ details.whole > summary{display:inline-block;list-style:none;cursor:pointer;bord
 details.whole > summary::-webkit-details-marker{display:none}
 details.whole[open] > summary{margin-bottom:12px;background:var(--ink);border-color:var(--ink);color:#fff}
 
+/* a character in the layout of the teacher's sheets (posters.js lcard, 30 Oct 2026): illustration or our icons, big character, pinyin, meaning, ✍️, 组词, 例句 */
+.pcards.zcards{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+.zcard{padding:10px;gap:8px;background:var(--tint-l)}
+.zc-head{position:relative}
+.zc-hero{display:grid;grid-template-columns:minmax(0,48%) minmax(0,1fr);gap:10px;align-items:center;width:100%;border:0;border-radius:14px;background:none;color:var(--ink);padding:0;cursor:pointer;font-size:1rem;text-align:center;transition:box-shadow .15s ease}
+.zc-wide .zc-hero{grid-template-columns:minmax(0,62%) minmax(0,1fr)}
+.zc-hero:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.zc-hero.playing{box-shadow:0 0 0 3px var(--glow)}
+.zc-pic{display:flex;justify-content:center;align-items:center;min-width:0;min-height:96px}
+.zc-pic img{display:block;width:100%;height:auto;border-radius:14px}
+.zc-pic .pemo{padding:0;font-size:2.8rem;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:100%}
+.zc-pic .pemo img{width:2.8rem;border-radius:0}
+.zc-pic .pemo:not([data-n="1"]):not([data-n="2"]){max-width:100%}
+.zc-pic .pemo:not([data-n="1"]):not([data-n="2"]) img{width:1.9rem}
+.zc-pic .pemo[data-n="7"] img,.zc-pic .pemo[data-n="8"] img,.zc-pic .pemo[data-n="9"] img,.zc-pic .pemo[data-n="10"] img{width:1.45rem}
+.zc-txt{display:flex;flex-direction:column;align-items:center;min-width:0;padding-right:18px}
+.zc-z{font-family:var(--cjk);font-size:4.2rem;font-weight:700;line-height:1.1}
+.zc-py{font-family:var(--py);font-size:1.5rem;font-weight:700;line-height:1.2}
+.zc-m{font-weight:700;font-size:.95rem;line-height:1.2;margin-top:2px;overflow-wrap:anywhere}
+.zcard .zc-pen{top:0;right:0;bottom:auto}
+.zc-sec{display:flex;flex-direction:column;gap:4px;background:var(--paper);border:2px dashed var(--tint-m);border-radius:14px;padding:6px 8px 8px}
+.zc-tag{align-self:flex-start;font-family:var(--cjk);font-weight:700;font-size:.85rem;line-height:1.5;background:var(--tint-m);border-radius:999px;padding:0 10px}
+.zc-words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.zc-words[data-n="1"]{grid-template-columns:minmax(0,1fr)}
+.zc-words[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.zc-w{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;border:2px solid var(--tint-m);background:var(--tint-l);color:var(--ink);border-radius:12px;padding:4px 3px 5px;cursor:pointer;font-size:1rem;line-height:1.2;text-align:center;transition:box-shadow .15s ease,border-color .15s ease}
+.zc-w:hover{border-color:var(--tint)}
+.zc-w:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.zc-w.playing{box-shadow:0 0 0 3px var(--glow);border-color:var(--glow)}
+.zc-w .cz{margin:0;font-size:1.12rem}
+.zc-w .cp{font-size:.82rem}
+.zc-w .ct{font-size:.76rem;margin:0;overflow-wrap:anywhere}
+.zc-w .cplay{position:static;transform:none;margin-top:auto;width:22px;height:22px;font-size:.58rem}
+.zcard .chip.k-sent{flex:none;width:100%;background:var(--tint-l)}
+.lcredit{max-width:1080px;margin:10px auto 0;font-size:.85rem;color:var(--ink-soft)}
+.lcredit .cjk{font-family:var(--cjk)}
+.pgroup{max-width:1080px;margin:18px auto 10px;font-size:1.1rem}
+.pgroup + .secnote{margin-top:0}
+.psheet.land img{aspect-ratio:468/331}
+
 /* phone: tall cards and emoji cards side by side with their chips — less scrolling, picture still large */
 @media (max-width:600px){
   body{padding-left:14px;padding-right:14px}
-  .pcards{grid-template-columns:1fr;gap:12px}
+  .pcards,.pcards.zcards{grid-template-columns:1fr;gap:12px}
   .pcard.tall{flex-direction:row;align-items:stretch}
   .pcard.tall .pimg{flex:0 0 46%;width:46%;align-self:flex-start}
   .pcard.emo .phero{grid-template-columns:auto 1fr auto;grid-template-areas:"pz ppy pemo" "pz pmean pemo";padding:12px 12px 6px}

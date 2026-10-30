@@ -11,7 +11,16 @@
   function t(v){ try { return window.HH ? HH.t(v) : v.en; } catch(e){ return v.en; } }
   function m4(a){ return t({en: a[0], nl: a[1] || a[0], pl: a[2] || a[0], ru: a[3] || a[0]}); }
   function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-  function track(n, p){ try { if(window.HH && HH.track) HH.track(n, p); } catch(e){} }
+  // a link with ?z= opens the box before the statistics script has loaded: wait for it (10 s at most; blocked = nothing is sent)
+  function track(n, p){
+    var tries = 0;
+    (function send(){
+      try {
+        if(window.rybbit && rybbit.event){ if(window.HH && HH.track) HH.track(n, p); return; }
+        if(++tries < 20) setTimeout(send, 500);
+      } catch(e){}
+    })();
+  }
 
   /* ---------- sets ---------- */
   try { (function(){

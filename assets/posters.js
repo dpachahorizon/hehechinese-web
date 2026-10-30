@@ -5,11 +5,14 @@
                               dialogues: {dN: [ids]}, list: [[zh title, {en,nl,pl,ru} | null, [ids]]],
                               audio / audioBase (optional, per poster),
                               cards: [{crop: [x1,y1,x2,y2] | null, tint: "#hex", ids: [ids],
-                                       emoji (cards without a crop), hero: id (big character of an emoji card)}],
+                                       emoji (cards without a crop), hero: id (big character of an emoji card),
+                                       words: [ids] + sent: id = the teacher's layout (zcard), pic: {src, w, h} her illustration}],
                               section: "znaki" (optional) = drawn in #zposters instead of #posters }] }
    /teacher-liu/ (16 Oct 2026): the class posters go to #posters, the groups of characters (学过的字, once /words/) to #zposters.
    Cards (Oct 2026): the poster cut into its own cards, each card = the picture
    from the poster + "chips" (word / sentence buttons with sound) under or next to it.
+   Characters without a poster (30 Oct 2026): the layout of the teacher's sheets, drawn in our type and tone colours: illustration or our
+   icons, big character, pinyin, meaning, ✍️, 组词 (each word with its own ▶), 例句 (▶). Her illustrations are shown only here.
    The whole poster is still there behind "The whole poster". Posters without
    cards keep the old list. Pinyin is coloured by tone everywhere.
    Translations follow the site language (assets/lang.js).
@@ -166,7 +169,30 @@
     if(!c.icons || !c.icons.length) return esc(c.emoji || "");
     return c.icons.map(function(src){ return '<img src="' + esc(src) + '" alt="" decoding="async" loading="lazy">'; }).join("");
   }
+  function wordBtn(id){
+    var it = I[id]; if(!it) return "";
+    return '<button type="button" class="zc-w" data-a="' + esc(id) + '"><span class="cz" lang="zh-Hans">' + esc(it[1]) + '</span>' +
+           '<span class="cp">' + pyHtml(it[2]) + '</span><span class="ct">' + esc(t(it[3])) + '</span>' +
+           '<span class="cplay" aria-hidden="true">▶</span></button>';
+  }
+  function zcard(c, poster){
+    var it = I[c.hero] || ["", "", "", ""], cid = charId(c), pic = c.pic, lab = t(UI.write) + " " + it[1], u = "/write/?z=" + encodeURIComponent(it[1]);
+    try { if(window.HH && HH.url) u = HH.url(u); } catch(e){}
+    var cls = "pcard zcard" + (pic && pic.w / pic.h > 1.5 ? " zc-wide" : "");
+    var art = pic
+      ? '<img src="' + esc(pic.src) + '" alt="" width="' + pic.w + '" height="' + pic.h + '" decoding="async" loading="lazy" style="max-width:' + pic.w + 'px">'
+      : '<span class="pemo" data-n="' + (c.icons ? c.icons.length : glyphs(c.emoji)) + '">' + picsHtml(c) + '</span>';
+    var words = (c.words || []).map(wordBtn).join("");
+    return '<article class="' + cls + '"' + (poster.toc && cid ? ' id="' + esc(poster.id + "-" + cid) + '"' : '') + ' style="--tint:' + esc(c.tint) + '">' +
+      '<div class="zc-head"><button type="button" class="zc-hero" data-a="' + esc(c.hero) + '" aria-label="' + esc(it[1]) + '">' +
+        '<span class="zc-pic">' + art + '</span>' +
+        '<span class="zc-txt"><span class="zc-z t' + toneOf(it[2]) + '" lang="zh-Hans">' + esc(it[1]) + '</span><span class="zc-py">' + pyHtml(it[2]) + '</span><span class="zc-m">' + esc(t(it[3])) + '</span></span>' +
+      '</button><a class="zpen zc-pen" href="' + esc(u) + '" aria-label="' + esc(lab) + '" title="' + esc(lab) + '"><img src="/img/e/writing-hand.svg" alt="" width="18" height="18" decoding="async"></a></div>' +
+      (words ? '<div class="zc-sec"><span class="zc-tag" lang="zh-Hans">组词</span><div class="zc-words" data-n="' + c.words.length + '">' + words + '</div></div>' : '') +
+      '<div class="zc-sec"><span class="zc-tag" lang="zh-Hans">例句</span>' + chip(c.sent) + '</div></article>';
+  }
   function card(c, poster){
+    if(c.sent) return zcard(c, poster);
     // a heading across the cards, in the page's own type
     if(c.head) return '<h3 class="phead"><span class="cjk" lang="zh-Hans">' + esc(c.head) + '</span><span class="sn">' + esc(t((I[c.tr] || [])[3])) + '</span></h3>';
     var h, cls = "pcard", style = c.tint ? ' style="--tint:' + esc(c.tint) + '"' : '';
@@ -235,7 +261,7 @@
             (poster.when ? '<div class="when">' + esc(t(poster.when)) + '</div>' : '') +
             (poster.toc ? tocHtml(poster) : poster.notitle ? '' : '<h2>' + esc(poster.title) + '</h2>') + (poster.sub ? '<p class="lede">' + esc(t(poster.sub)) + '</p>' : '');
     if(poster.cards){
-      h += '<div class="pcards">';
+      h += '<div class="pcards' + (poster.cards[0] && poster.cards[0].sent ? ' zcards' : '') + '">';
       poster.cards.forEach(function(c){ try { h += card(c, poster); } catch(e){} });
       h += '</div>';
       if(poster.src) h += '<details class="whole"><summary>' + esc(t(UI.whole)) + '</summary>' + wholePoster(poster) + '</details>';
