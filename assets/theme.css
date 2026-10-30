@@ -246,7 +246,12 @@ details.whole[open] > summary{margin-bottom:12px;background:var(--ink);border-co
 .zpen img{width:18px;height:18px;padding:2px;box-sizing:content-box;background:#fff;border:1px solid var(--tint-m,#CFDEEA);border-radius:50%;display:block}
 .zpen:hover img{border-color:var(--ink)}
 .zpen:focus-visible{outline:3px solid var(--glow);outline-offset:0}
-.zlesson{font-size:1rem;margin:18px 0 8px;font-weight:700}
+.phead{grid-column:1/-1;margin:14px 0 0;font-size:1.25rem;font-weight:800;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.phead .cjk{font-family:var(--cjk)}
+.phead .sn{font-size:.82em;font-weight:700;color:var(--ink-soft)}
+.pcard.plain{grid-column:1/-1}
+.pcard.plain .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.zlesson{margin:20px 0 8px}
 .fromt{margin:2px 0 0;font-weight:700;color:var(--ink-soft)}
 
 /* cards that show something else than a plain picture (word field 14, book lessons):

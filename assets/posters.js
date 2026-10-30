@@ -167,8 +167,11 @@
     return c.icons.map(function(src){ return '<img src="' + esc(src) + '" alt="" decoding="async" loading="lazy">'; }).join("");
   }
   function card(c, poster){
+    // a heading across the cards, in the page's own type
+    if(c.head) return '<h3 class="phead"><span class="cjk" lang="zh-Hans">' + esc(c.head) + '</span><span class="sn">' + esc(t((I[c.tr] || [])[3])) + '</span></h3>';
     var h, cls = "pcard", style = c.tint ? ' style="--tint:' + esc(c.tint) + '"' : '';
-    if(c.crop){
+    if(c.plain){ h = ""; cls += " plain"; }
+    else if(c.crop){
       var x0 = c.crop[0], y0 = c.crop[1], w = c.crop[2] - x0, hh = c.crop[3] - y0;
       if(hh / w > 1.15) cls += " tall"; else if(w / hh > 1.9) cls += " wide";
       h = '<div class="pimg" style="aspect-ratio:' + w + '/' + hh + '">' +
@@ -230,7 +233,7 @@
     sec.id = poster.id;
     var h = (poster.homework ? '<div class="hw-badge">作业 · ' + esc(t(UI.homework)) + '</div>' : '') +
             (poster.when ? '<div class="when">' + esc(t(poster.when)) + '</div>' : '') +
-            (poster.toc ? tocHtml(poster) : '<h2>' + esc(poster.title) + '</h2>') + (poster.sub ? '<p class="lede">' + esc(t(poster.sub)) + '</p>' : '');
+            (poster.toc ? tocHtml(poster) : poster.notitle ? '' : '<h2>' + esc(poster.title) + '</h2>') + (poster.sub ? '<p class="lede">' + esc(t(poster.sub)) + '</p>' : '');
     if(poster.cards){
       h += '<div class="pcards">';
       poster.cards.forEach(function(c){ try { h += card(c, poster); } catch(e){} });
@@ -241,7 +244,7 @@
         var g = null;
         (P.posters || []).forEach(function(x){ if(x.id === poster.chars) g = x; });
         if(g){
-          h += '<h3 class="zlesson">' + esc(t(UI.newChars)) + '</h3><nav class="ztoc" aria-label="' + esc(t(UI.newChars)) + '">';
+          h += '<h3 class="phead zlesson"><span class="sn">' + esc(t(UI.newChars)) + '</span></h3><nav class="ztoc" aria-label="' + esc(t(UI.newChars)) + '">';
           (g.cards || []).forEach(function(c){ var id = charId(c), it = I[id]; if(it) h += zHtml(g.id, id, it); });
           h += '</nav>';
         }
