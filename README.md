@@ -470,6 +470,12 @@ Source of truth and generators: `../HeHeChinese/03-materialy/znaki/skrypty/`
 New batch from the teacher = one group at the top of `GROUPS`; a poster in `../plakaty/` with its grid in
 `POSTERS` of build-words-page.py, or no poster → cards with an emoji.
 
+**Cards in the layout of the teacher's sheets (30 Oct 2026, `zcard` in assets/posters.js):** every character without a poster: her illustration
+or our icons, big character in its tone colour, pinyin, meaning, ✍️, 组词 (each word with its own ▶, clips `words/audio/wz-<word>.m4a`), 例句 (▶).
+Her illustrations are `teacher-liu/img/liu/<key>-v<N>.webp`, field `img_liu` in `data_znaki.py`, shown **only** on these cards and on the class sheets
+(`/print/hehechinese-plansza-<id>.pdf`, `/print/hehechinese-plansze-liu.pdf`, build_plansze.py); the rest of the site keeps our pictures
+(`push/testy/test-plansze.mjs`). How to add a sheet: `HeHeChinese/03-materialy/plansze-liu/README.md`.
+
 **Character cards (assets/posters.js, also on /teacher-liu/):** a poster with `cards` is cut into its own cards
 (crop boxes in poster pixels, one image download — CSS crop). Each card = the picture (hotspots still work)
 + chips with sound; pinyin in chips is coloured by tone (posters.js splits syllables). On a phone tall cards
