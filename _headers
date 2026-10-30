@@ -74,13 +74,13 @@
 /drinks/
   Cache-Control: public, max-age=0, must-revalidate
 
-/dialogues/audio/*
+/teacher-liu/audio/*
   Cache-Control: public, max-age=31536000, immutable
 
-/dialogues/img/*
+/teacher-liu/img/*
   Cache-Control: public, max-age=31536000, immutable
 
-/dialogues/
+/teacher-liu/
   Cache-Control: public, max-age=0, must-revalidate
 
 # Shared engine — pages load it with ?v=N; bump N in build-theme-pages.py when it changes

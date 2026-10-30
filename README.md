@@ -122,7 +122,7 @@ the permanent sections. Theme pages:
 
 ```
 food/  drinks/     word pages: Learn (tap to hear) + Game (listen and find), category filter
-dialogues/         the teacher's posters unchanged, with tap areas on bubbles/speakers/words
+teacher-liu/       the teacher's posters unchanged, with tap areas on bubbles/speakers/words
 assets/theme.css   shared look;  assets/theme.js  word-page engine;  assets/posters.js  posters
 ```
 
@@ -261,7 +261,7 @@ sheet of "Say it", "Listen and find" and "Pinyin" — their `href` (`say/`, `foo
   microsoft/fluentui-emoji; also in the `EMO` map of theme.js) on green with light lane stripes → `/play/`. Age 4+.
 - **Listen and find 听一听**: `img/e/ear.svg` on #FFF1D6. The card is a button: it opens a small sheet (from the bottom on a
   phone) with three picture tiles like the set choice of Panda run — Food / Drinks / Characters → `food/#game`,
-  `drinks/#game`, `dialogues/game/#game` (once `words/game/`); the set played last is marked (localStorage `hh-listen-set`). Age 4+.
+  `drinks/#game`, `teacher-liu/game/#game` (once `words/game/`); the set played last is marked (localStorage `hh-listen-set`). Age 4+.
   Rybbit: `game_pick {game: "listen", set}`.
 - **Pinyin 拼音**: "mā má mǎ" in the tone colours (Andika) on #E6EEFF → `pinyin/game/#game`. Age 6+.
 - **AI practice is not in the grid**: `assets/tutor.js` adds a thin strip under the cards (grey ground, dashed border):
@@ -449,19 +449,19 @@ Netlify environment variables (all contexts): `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE
 Rybbit events: `app_install`, `push_on`, `push_off`. The publish dir is the repo root, so `_redirects` hides
 `node_modules/`, `netlify/` and `package*.json`.
 
-## Our characters (学过的字, /dialogues/#znaki — /words/ until 16 Oct 2026) and character cards — October 2026
+## Our characters (学过的字, /teacher-liu/#znaki — /words/ until 16 Oct 2026) and character cards — October 2026
 
-**16 Oct 2026: merged into Review.** The characters are the section `#znaki` of `/dialogues/` (between `#lekcje` and
-`#druk`); the game is `/dialogues/game/`. `/words/` and `/words/game/` are 301 redirects (`_redirects`). The folders
+**16 Oct 2026: merged into Review.** The characters are the section `#znaki` of `/teacher-liu/` (between `#lekcje` and
+`#druk`); the game is `/teacher-liu/game/`. `/words/` and `/words/game/` are 301 redirects (`_redirects`). The folders
 `words/audio/` and `words/img/` stay: book lessons, Panda run and the game use those clips and pictures. One generator:
 `build-theme-pages.py` (dialogues_page) loads `build-words-page.py` → `znaki()` for the section; `build-words-page.py` also
 writes the game. posters.js draws posters with `section: "znaki"` into `#zposters`.
 
 ```
 words/              (no page any more) the store of the characters' clips and pictures
-dialogues/game/     theme.js "find the character" over all of them; filter = group (was words/game/)
+teacher-liu/game/   theme.js "find the character" over all of them; filter = group (was words/game/)
 words/img/          the teacher's poster as WebP, versioned name (plakat-0808-v1.webp)
-words/audio/        c-<key> character · w-<key> 组词 words · s-<key> sentence (+ copies of /dialogues/ c-* clips for the game)
+words/audio/        c-<key> character · w-<key> 组词 words · s-<key> sentence (+ copies of /teacher-liu/ c-* clips for the game)
 ```
 
 Source of truth and generators: `../HeHeChinese/03-materialy/znaki/skrypty/`
@@ -470,7 +470,7 @@ Source of truth and generators: `../HeHeChinese/03-materialy/znaki/skrypty/`
 New batch from the teacher = one group at the top of `GROUPS`; a poster in `../plakaty/` with its grid in
 `POSTERS` of build-words-page.py, or no poster → cards with an emoji.
 
-**Character cards (assets/posters.js, also on /dialogues/):** a poster with `cards` is cut into its own cards
+**Character cards (assets/posters.js, also on /teacher-liu/):** a poster with `cards` is cut into its own cards
 (crop boxes in poster pixels, one image download — CSS crop). Each card = the picture (hotspots still work)
 + chips with sound; pinyin in chips is coloured by tone (posters.js splits syllables). On a phone tall cards
 sit next to their chips. The whole poster stays behind "The whole poster". `tint` = the card's frame colour,
@@ -514,7 +514,7 @@ assets/runner.css
 ```
 
 `play/data.js` is made by `../HeHeChinese/05-serwis-www/gra-biegacz/build-runner.py`. It reads `window.PAGE`
-from the generated pages (`food/`, `drinks/`, `dialogues/game/`, `pinyin/game/`) and from `countries/index.html`, so run it **after** their generators whenever words
+from the generated pages (`food/`, `drinks/`, `teacher-liu/game/`, `pinyin/game/`) and from `countries/index.html`, so run it **after** their generators whenever words
 change (`HEHE_WEB=<worktree>` builds into a worktree). A new word set = one line in `SETS` in that script.
 Sets: food, drinks, countries (pics/chars), words (chars/tone), pinyin (spell/tone). Modes: `pics` pictures on the
 lanes, `chars` characters, `spell` how the practised syllable is written (bēi / pēi / mēi — wrong ones are the real-pinyin
@@ -663,19 +663,19 @@ a link with `choices` is one card with several buttons — "Listen and find": ch
 There is no week frame, no "New on the site", no shelf and no print section on the home page any more (`themes`, `news`, `print`
 in content.json are unused). `#theme` is kept as an empty anchor for old links and for the iPhone tip of app.js.
 
-- `/dialogues/` is the **review** page (复习): what the class did, newest first, posters grouped under their class theme
+- `/teacher-liu/` is the **review** page (复习): what the class did, newest first, posters grouped under their class theme
   (`REVIEW_ORDER`, `REVIEW_THEME` in build-theme-pages.py; posters.js draws the theme as a `.sech` heading).
 - Print sheets live only on the topic pages: section 打印 at the bottom of `/food/` and `/drinks/` (`PRINTS` in
   build-theme-pages.py copies PDFs and thumbnails to `/print/`; Rybbit `print_pdf`). Topic pages load `assets/book.css` too.
 - (16 Oct 2026) **All words from class** (`/print/hehechinese-all-words.pdf`): one word list — the characters (#znaki)
-  by group + the words of the class posters, oldest first, then the phrases — the sheet of 打印 (`#druk`) on `/dialogues/`
+  by group + the words of the class posters, oldest first, then the phrases — the sheet of 打印 (`#druk`) on `/teacher-liu/`
   (`WORDLIST` in `PRINTS`). The Review card of 玩一玩 has `print:true` in `GAMES` (index.html) → a small "PDF" chip beside
   its label. After a new lesson: `HEHE_WEB=<worktree> python3 HeHeChinese/03-materialy/eten-drinken/wydruki/skrypty/build_wordlist.py`
-  (PDF + thumbnail, then rebuilds /food/, /drinks/, /dialogues/ and /dialogues/game/).
-- (16 Oct 2026) **Review = one section for everything from the teacher**: `/dialogues/` has jump links 课 From class
+  (PDF + thumbnail, then rebuilds /food/, /drinks/, /teacher-liu/ and /teacher-liu/game/).
+- (16 Oct 2026) **Review = one section for everything from the teacher**: `/teacher-liu/` has jump links 课 From class
   (`#lekcje`) · 字 Characters (61) (`#znaki`) · 印 To print (`#druk`). On the home page 玩一玩 has no "Our characters" card
   any more (its place is kept for a character-writing practice, a separate task); Listen and find → Characters opens
-  `/dialogues/game/#game`. Trening z AI: `/dialogues/` = the review list, `/dialogues/game/` = the characters.
+  `/teacher-liu/game/#game`. Trening z AI: `/teacher-liu/` = the review list, `/teacher-liu/game/` = the characters.
 - Cards and pictures: see `../HeHeChinese/03-materialy/ksiazki/skrypty/slowa.py` (thing / action / part of a word / function word /
   idea). Word field 14 tells theme.js what a card shows instead of a plain picture; `PAGE.moreOptions` (lesson pages) and `set.more`
   (Panda run) are clear pictures from earlier lessons, used only as wrong answers when a lesson has few picture questions.
@@ -772,3 +772,19 @@ lands on our lesson page.
 - **Titles ≤ 70 characters**: book pages "幼儿汉语 第一册 · Youer Hanyu Book 1 · héhéChinese" (`SEO_BOOK[…]["title"]` for 《中文》
   and 《汉语拼音》), /guide/ "Help your child learn Chinese at home · héhéChinese" (og:title keeps the whole h1); test-seo.mjs checks
   every page.
+
+## /teacher-liu/ and 写字 /write/ (30 Oct 2026)
+
+`/dialogues/` is now `/teacher-liu/` (still "复习 · Review", with "with 刘老师" under the heading; anchors #lekcje #znaki #druk unchanged, game
+`/teacher-liu/game/`). `_redirects`: `/dialogues/*` → `/teacher-liu/:splat`, `/words/` → `/teacher-liu/#znaki`, `/words/game/` → `/teacher-liu/game/`;
+`seo/build-lang.py` writes the `?lang=` and `/nl/ /pl/ /ru/` forms straight to the target (`MOVED`, `MOVED_EXACT`), no second hop. The scope key
+`dialogues` of Trening z AI and the file names `data_dialogues.py`, `dialogues_page()` stay: they are not addresses.
+
+A sentence that changed in `data_znaki.py` gets a new clip: `C(…, sv="2")` → `s2-<key>`; `s-<key>` is never overwritten (clips are cached for a year).
+A poster may say `"chars": "<group id>"` (poster 在做什么？): the tiles of that group of characters stand under the lesson. Every tile has a pen
+(`.zpen`, assets/posters.js) that opens `/write/?z=<character>`.
+
+`/write/`: every character of the site with a stroke file, sets Review (default, newest group first) · each book · all. Generator
+`05-serwis-www/pisanie/build-write.py` (after the data and book generators, before `seo_head.py`), code `assets/write.js`, `assets/write.css` (the writing box
+copies the settings of `assets/book.js`; lessons are not touched). No marks: a wrong stroke fades in blue, after four misses the stroke counts by itself, a
+finished character gets ★ and "Next character". Stroke files are unchanged hanzi-writer-data 2.0.1 in `ksiazki/strokes/` + `books/strokes/`. Rybbit: `write_open`, `write_done`.

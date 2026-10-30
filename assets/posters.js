@@ -7,7 +7,7 @@
                               cards: [{crop: [x1,y1,x2,y2] | null, tint: "#hex", ids: [ids],
                                        emoji (cards without a crop), hero: id (big character of an emoji card)}],
                               section: "znaki" (optional) = drawn in #zposters instead of #posters }] }
-   /dialogues/ (16 Oct 2026): the class posters go to #posters, the groups of characters (学过的字, once /words/) to #zposters.
+   /teacher-liu/ (16 Oct 2026): the class posters go to #posters, the groups of characters (学过的字, once /words/) to #zposters.
    Cards (Oct 2026): the poster cut into its own cards, each card = the picture
    from the poster + "chips" (word / sentence buttons with sound) under or next to it.
    The whole poster is still there behind "The whole poster". Posters without
@@ -21,6 +21,8 @@
   var UI = {
     dialogue: {en:"▶ Play the dialogue", nl:"▶ Speel het gesprek af", pl:"▶ Odtwórz rozmowę", ru:"▶ Включить диалог"},
     homework: {en:"Homework", nl:"Huiswerk", pl:"Zadanie domowe", ru:"Домашнее задание"},
+    write:    {en:"Write", nl:"Schrijven", pl:"Napisz", ru:"Написать"},
+    newChars: {en:"New characters in this lesson", nl:"Nieuwe karakters in deze les", pl:"Nowe znaki z tej lekcji", ru:"Новые иероглифы этого урока"},
     dlgLabel: {en:"Play the dialogue", nl:"Speel het gesprek af", pl:"Odtwórz rozmowę", ru:"Включить диалог"},
     whole:    {en:"The whole poster", nl:"De hele poster", pl:"Cały plakat", ru:"Весь плакат"},
     soon:     {en:"Sound is being recorded — coming very soon.", nl:"Het geluid wordt opgenomen — komt heel snel.", pl:"Dźwięk jest w trakcie nagrywania — już niedługo.", ru:"Звук записывается — уже скоро."}
@@ -165,8 +167,11 @@
     return c.icons.map(function(src){ return '<img src="' + esc(src) + '" alt="" decoding="async" loading="lazy">'; }).join("");
   }
   function card(c, poster){
+    // a heading across the cards, in the page's own type
+    if(c.head) return '<h3 class="phead"><span class="cjk" lang="zh-Hans">' + esc(c.head) + '</span><span class="sn">' + esc(t((I[c.tr] || [])[3])) + '</span></h3>';
     var h, cls = "pcard", style = c.tint ? ' style="--tint:' + esc(c.tint) + '"' : '';
-    if(c.crop){
+    if(c.plain){ h = ""; cls += " plain"; }
+    else if(c.crop){
       var x0 = c.crop[0], y0 = c.crop[1], w = c.crop[2] - x0, hh = c.crop[3] - y0;
       if(hh / w > 1.15) cls += " tall"; else if(w / hh > 1.9) cls += " wide";
       h = '<div class="pimg" style="aspect-ratio:' + w + '/' + hh + '">' +
@@ -202,13 +207,20 @@
     return "";
   }
   function plural(n, one, few, many){ var a = n % 10, b = n % 100; return n === 1 ? one : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? few : many; }
+  // one character: its tile (a link to its card) and the pen, which opens it on /write/
+  function zHtml(pid, id, it){
+    var lab = t(UI.write) + " " + it[1], u = "/write/?z=" + encodeURIComponent(it[1]);
+    try { if(window.HH && HH.url) u = HH.url(u); } catch(e){}
+    return '<span class="zt"><a class="ztile t' + toneOf(it[2]) + '" href="#' + esc(pid + "-" + id) + '" title="' + esc(it[2] + " · " + t(it[3])) + '">' + esc(it[1]) + '</a>' +
+           '<a class="zpen" href="' + esc(u) + '" aria-label="' + esc(lab) + '" title="' + esc(lab) + '"><img src="/img/e/writing-hand.svg" alt="" width="16" height="16" decoding="async"></a></span>';
+  }
   // table of contents: one tile per character, a link to its card (instead of a long string of characters as the heading)
   function tocHtml(poster){
     var h = "", n = 0;
     (poster.cards || []).forEach(function(c){
       var id = charId(c), it = I[id]; if(!it) return;
       n++;
-      h += '<a class="ztile t' + toneOf(it[2]) + '" href="#' + esc(poster.id + "-" + id) + '" title="' + esc(it[2] + " · " + t(it[3])) + '">' + esc(it[1]) + '</a>';
+      h += zHtml(poster.id, id, it);
     });
     var head = {en: n + (n === 1 ? " character" : " characters"), nl: n + (n === 1 ? " karakter" : " karakters"),
                 pl: n + " " + plural(n, "znak", "znaki", "znaków"), ru: n + " " + plural(n, "иероглиф", "иероглифа", "иероглифов")};
@@ -221,12 +233,22 @@
     sec.id = poster.id;
     var h = (poster.homework ? '<div class="hw-badge">作业 · ' + esc(t(UI.homework)) + '</div>' : '') +
             (poster.when ? '<div class="when">' + esc(t(poster.when)) + '</div>' : '') +
-            (poster.toc ? tocHtml(poster) : '<h2>' + esc(poster.title) + '</h2>') + (poster.sub ? '<p class="lede">' + esc(t(poster.sub)) + '</p>' : '');
+            (poster.toc ? tocHtml(poster) : poster.notitle ? '' : '<h2>' + esc(poster.title) + '</h2>') + (poster.sub ? '<p class="lede">' + esc(t(poster.sub)) + '</p>' : '');
     if(poster.cards){
       h += '<div class="pcards">';
       poster.cards.forEach(function(c){ try { h += card(c, poster); } catch(e){} });
       h += '</div>';
       if(poster.src) h += '<details class="whole"><summary>' + esc(t(UI.whole)) + '</summary>' + wholePoster(poster) + '</details>';
+      // the characters this lesson teaches (a group of #znaki): their tiles under the lesson, each with the pen
+      if(poster.chars){
+        var g = null;
+        (P.posters || []).forEach(function(x){ if(x.id === poster.chars) g = x; });
+        if(g){
+          h += '<h3 class="phead zlesson"><span class="sn">' + esc(t(UI.newChars)) + '</span></h3><nav class="ztoc" aria-label="' + esc(t(UI.newChars)) + '">';
+          (g.cards || []).forEach(function(c){ var id = charId(c), it = I[id]; if(it) h += zHtml(g.id, id, it); });
+          h += '</nav>';
+        }
+      }
     } else {
       h += wholePoster(poster) + '<div class="readalong">';
       (poster.list || []).forEach(function(group){
@@ -267,7 +289,7 @@
       var root = rootOf(p);
       if(!root) return;
       try {
-        // review page (/dialogues/): posters are grouped by the class theme they belong to — its name and date are the section heading
+        // review page (/teacher-liu/): posters are grouped by the class theme they belong to — its name and date are the section heading
         if(p.theme && p.theme.id !== lastTheme){
           lastTheme = p.theme.id;
           var th = document.createElement("h2");
@@ -293,7 +315,7 @@
       for(var k=0;k<imgs.length;k++) imgs[k].addEventListener("load", fitSoon);
     });
   } catch(e){}
-  // Deep link (dialogues/#p2): posters are drawn by script, so scroll once they exist.
+  // Deep link (teacher-liu/#p2): posters are drawn by script, so scroll once they exist.
   function jump(){
     var id = (location.hash || "").slice(1), el = id && document.getElementById(id);
     if(el && el.scrollIntoView){ try { el.scrollIntoView({behavior:"smooth", block:"start"}); } catch(e){ el.scrollIntoView(); } }

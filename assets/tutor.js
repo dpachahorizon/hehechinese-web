@@ -29,9 +29,9 @@
   function track(n, p){ try { if(HH.track) HH.track(n, p); } catch(e){} }
 
   var path = HH.path || location.pathname;      // without the /nl/ /pl/ /ru/ prefix (assets/lang.js)
-  // /dialogues/game/ = the character game (once /words/game/): the 61 characters; /dialogues/ itself = the review list
-  var SCOPE = /^\/food\//.test(path) ? "food" : /^\/drinks\//.test(path) ? "drinks" : /^\/(dialogues\/game|words)\//.test(path) ? "words" :
-              /^\/dialogues\//.test(path) ? "dialogues" : /^\/(book2|books\/youer-hanyu-2)\//.test(path) ? "book2" : /^\/pinyin\//.test(path) ? "pinyin" :
+  // /teacher-liu/game/ = the character game (once /words/game/); /teacher-liu/ itself = the review list
+  var SCOPE = /^\/food\//.test(path) ? "food" : /^\/drinks\//.test(path) ? "drinks" : /^\/(teacher-liu\/game|words)\//.test(path) ? "words" :
+              /^\/teacher-liu\//.test(path) ? "dialogues" : /^\/(book2|books\/youer-hanyu-2)\//.test(path) ? "book2" : /^\/pinyin\//.test(path) ? "pinyin" :
               /^\/countries\//.test(path) ? "countries" : "";
   // a book lesson (/books/<book>/<lesson>/) practises its own list: ai/<book>-<lesson>.txt, written by build-books.py — except
   // 《汉语拼音》: no AI practice of its own there (an AI voice does not judge a child's tones; plan-ksiazki.md), build-books.py writes
