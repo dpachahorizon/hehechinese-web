@@ -157,7 +157,7 @@ h1 .cjk{font-family:var(--cjk);font-size:.8em;margin-left:.3em;color:var(--ink-s
   background:var(--tint);background:color-mix(in srgb,var(--tint) 72%,#16324F);color:#fff;font-size:.66rem;display:flex;align-items:center;justify-content:center;padding-left:2px}
 .chip.k-sent{flex-basis:100%}
 .chip.k-sent .cz{display:block;font-size:1.12rem;margin:0 0 1px}
-.chip.dlg{flex-basis:100%;text-align:center;font-weight:700;padding:8px 12px;background:var(--tint-m)}
+.chip.dlg{flex-basis:100%;text-align:center;font-weight:700;padding:8px 12px;background:var(--tint-m);margin-bottom:8px}
 .show-taps .chip{box-shadow:inset 0 0 0 2px rgba(214,69,47,.35)}
 
 /* cards without a poster picture: big character, pinyin, meaning pill, emoji (like the teacher's cards) */
