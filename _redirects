@@ -4,11 +4,13 @@
 # ?lang=en needs no rule (English is the address without a prefix; lang.js drops the parameter).
 /                 lang=nl  /nl/                301!
 /index.html       lang=nl  /nl/                301!
+/words/           lang=nl  /nl/teacher-liu/#znaki  301!
+/words/game/      lang=nl  /nl/teacher-liu/game/  301!
 /book2/*          lang=nl  /nl/book2/:splat  301!
 /books/*          lang=nl  /nl/books/:splat  301!
 /countries/*      lang=nl  /nl/countries/:splat  301!
 /credits/*        lang=nl  /nl/credits/:splat  301!
-/dialogues/*      lang=nl  /nl/dialogues/:splat  301!
+/dialogues/*      lang=nl  /nl/teacher-liu/:splat  301!
 /drinks/*         lang=nl  /nl/drinks/:splat  301!
 /flagi/*          lang=nl  /nl/flagi/:splat  301!
 /food/*           lang=nl  /nl/food/:splat  301!
@@ -20,14 +22,18 @@
 /privacy/*        lang=nl  /nl/privacy/:splat  301!
 /say/*            lang=nl  /nl/say/:splat  301!
 /songs/*          lang=nl  /nl/songs/:splat  301!
+/teacher-liu/*    lang=nl  /nl/teacher-liu/:splat  301!
 /words/*          lang=nl  /nl/words/:splat  301!
+/write/*          lang=nl  /nl/write/:splat  301!
 /                 lang=pl  /pl/                301!
 /index.html       lang=pl  /pl/                301!
+/words/           lang=pl  /pl/teacher-liu/#znaki  301!
+/words/game/      lang=pl  /pl/teacher-liu/game/  301!
 /book2/*          lang=pl  /pl/book2/:splat  301!
 /books/*          lang=pl  /pl/books/:splat  301!
 /countries/*      lang=pl  /pl/countries/:splat  301!
 /credits/*        lang=pl  /pl/credits/:splat  301!
-/dialogues/*      lang=pl  /pl/dialogues/:splat  301!
+/dialogues/*      lang=pl  /pl/teacher-liu/:splat  301!
 /drinks/*         lang=pl  /pl/drinks/:splat  301!
 /flagi/*          lang=pl  /pl/flagi/:splat  301!
 /food/*           lang=pl  /pl/food/:splat  301!
@@ -39,14 +45,18 @@
 /privacy/*        lang=pl  /pl/privacy/:splat  301!
 /say/*            lang=pl  /pl/say/:splat  301!
 /songs/*          lang=pl  /pl/songs/:splat  301!
+/teacher-liu/*    lang=pl  /pl/teacher-liu/:splat  301!
 /words/*          lang=pl  /pl/words/:splat  301!
+/write/*          lang=pl  /pl/write/:splat  301!
 /                 lang=ru  /ru/                301!
 /index.html       lang=ru  /ru/                301!
+/words/           lang=ru  /ru/teacher-liu/#znaki  301!
+/words/game/      lang=ru  /ru/teacher-liu/game/  301!
 /book2/*          lang=ru  /ru/book2/:splat  301!
 /books/*          lang=ru  /ru/books/:splat  301!
 /countries/*      lang=ru  /ru/countries/:splat  301!
 /credits/*        lang=ru  /ru/credits/:splat  301!
-/dialogues/*      lang=ru  /ru/dialogues/:splat  301!
+/dialogues/*      lang=ru  /ru/teacher-liu/:splat  301!
 /drinks/*         lang=ru  /ru/drinks/:splat  301!
 /flagi/*          lang=ru  /ru/flagi/:splat  301!
 /food/*           lang=ru  /ru/food/:splat  301!
@@ -58,7 +68,9 @@
 /privacy/*        lang=ru  /ru/privacy/:splat  301!
 /say/*            lang=ru  /ru/say/:splat  301!
 /songs/*          lang=ru  /ru/songs/:splat  301!
+/teacher-liu/*    lang=ru  /ru/teacher-liu/:splat  301!
 /words/*          lang=ru  /ru/words/:splat  301!
+/write/*          lang=ru  /ru/write/:splat  301!
 # a prefixed address with another language in ?lang=
 /nl/*  lang=en  /:splat  301!
 /nl/*  lang=pl  /pl/:splat  301!
@@ -82,12 +94,16 @@
 
 # 学过的字 · Our characters merged into 复习 · Review (16 Oct 2026). Only the pages: /words/audio/ and /words/img/ stay
 # where they are (book lessons and games use those clips and pictures). Netlify passes ?lang= on to the new address.
-/words             /dialogues/#znaki   301
-/words/            /dialogues/#znaki   301
-/words/index.html  /dialogues/#znaki   301
-/words/game        /dialogues/game/    301
-/words/game/       /dialogues/game/    301
-/words/game/index.html  /dialogues/game/  301
+/words             /teacher-liu/#znaki   301
+/words/            /teacher-liu/#znaki   301
+/words/index.html  /teacher-liu/#znaki   301
+/words/game        /teacher-liu/game/    301
+/words/game/       /teacher-liu/game/    301
+/words/game/index.html  /teacher-liu/game/  301
+
+# 复习 · Review got its own address (30 Oct 2026, Dave): the section of 刘老师. Files too (posters, clips), so nothing stays behind.
+/dialogues         /teacher-liu/         301
+/dialogues/*       /teacher-liu/:splat   301
 
 # 《幼儿汉语》: one flat address per volume (/books/youer-hanyu-1/, -2/, -3/, -4/). The nested form with the volume as a folder
 # was written in a task note and may have been passed on — it lands on the same pages.
@@ -139,24 +155,30 @@
 /nl/book2/index.html          /nl/books/youer-hanyu-2/           301
 /pl/book2/index.html          /pl/books/youer-hanyu-2/           301
 /ru/book2/index.html          /ru/books/youer-hanyu-2/           301
-/nl/words                     /nl/dialogues/#znaki               301
-/pl/words                     /pl/dialogues/#znaki               301
-/ru/words                     /ru/dialogues/#znaki               301
-/nl/words/                    /nl/dialogues/#znaki               301
-/pl/words/                    /pl/dialogues/#znaki               301
-/ru/words/                    /ru/dialogues/#znaki               301
-/nl/words/index.html          /nl/dialogues/#znaki               301
-/pl/words/index.html          /pl/dialogues/#znaki               301
-/ru/words/index.html          /ru/dialogues/#znaki               301
-/nl/words/game                /nl/dialogues/game/                301
-/pl/words/game                /pl/dialogues/game/                301
-/ru/words/game                /ru/dialogues/game/                301
-/nl/words/game/               /nl/dialogues/game/                301
-/pl/words/game/               /pl/dialogues/game/                301
-/ru/words/game/               /ru/dialogues/game/                301
-/nl/words/game/index.html     /nl/dialogues/game/                301
-/pl/words/game/index.html     /pl/dialogues/game/                301
-/ru/words/game/index.html     /ru/dialogues/game/                301
+/nl/words                     /nl/teacher-liu/#znaki             301
+/pl/words                     /pl/teacher-liu/#znaki             301
+/ru/words                     /ru/teacher-liu/#znaki             301
+/nl/words/                    /nl/teacher-liu/#znaki             301
+/pl/words/                    /pl/teacher-liu/#znaki             301
+/ru/words/                    /ru/teacher-liu/#znaki             301
+/nl/words/index.html          /nl/teacher-liu/#znaki             301
+/pl/words/index.html          /pl/teacher-liu/#znaki             301
+/ru/words/index.html          /ru/teacher-liu/#znaki             301
+/nl/words/game                /nl/teacher-liu/game/              301
+/pl/words/game                /pl/teacher-liu/game/              301
+/ru/words/game                /ru/teacher-liu/game/              301
+/nl/words/game/               /nl/teacher-liu/game/              301
+/pl/words/game/               /pl/teacher-liu/game/              301
+/ru/words/game/               /ru/teacher-liu/game/              301
+/nl/words/game/index.html     /nl/teacher-liu/game/              301
+/pl/words/game/index.html     /pl/teacher-liu/game/              301
+/ru/words/game/index.html     /ru/teacher-liu/game/              301
+/nl/dialogues                 /nl/teacher-liu/                   301
+/pl/dialogues                 /pl/teacher-liu/                   301
+/ru/dialogues                 /ru/teacher-liu/                   301
+/nl/dialogues/*               /nl/teacher-liu/:splat             301
+/pl/dialogues/*               /pl/teacher-liu/:splat             301
+/ru/dialogues/*               /ru/teacher-liu/:splat             301
 /nl/books/youer-hanyu/1       /nl/books/youer-hanyu-1/           301
 /pl/books/youer-hanyu/1       /pl/books/youer-hanyu-1/           301
 /ru/books/youer-hanyu/1       /ru/books/youer-hanyu-1/           301

@@ -240,6 +240,14 @@ details.whole[open] > summary{margin-bottom:12px;background:var(--ink);border-co
 .pcard.flash{animation:pflash 1.6s ease-out}
 @keyframes pflash{0%,35%{box-shadow:0 0 0 5px var(--glow),0 6px 18px rgba(22,50,79,.07)}100%{box-shadow:0 2px 0 var(--line),0 6px 18px rgba(22,50,79,.07)}}
 @media (max-width:600px){.ztile{width:40px;height:40px;font-size:1.3rem}.ztoc{gap:5px}}
+/* a character tile with its pen (→ /write/?z=字): the pen sits on the corner of the tile; a finger needs 28 px around it */
+.zt{position:relative;display:inline-flex;margin:0 11px 12px 0}
+.zpen{position:absolute;right:-15px;bottom:-15px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%;text-decoration:none}
+.zpen img{width:18px;height:18px;padding:2px;box-sizing:content-box;background:#fff;border:1px solid var(--tint-m,#CFDEEA);border-radius:50%;display:block}
+.zpen:hover img{border-color:var(--ink)}
+.zpen:focus-visible{outline:3px solid var(--glow);outline-offset:0}
+.zlesson{font-size:1rem;margin:18px 0 8px;font-weight:700}
+.fromt{margin:2px 0 0;font-weight:700;color:var(--ink-soft)}
 
 /* cards that show something else than a plain picture (word field 14, book lessons):
    "as in 生菜" — a character that only lives in a word of the lesson: that word's small picture and the word;

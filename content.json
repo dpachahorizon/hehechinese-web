@@ -79,7 +79,7 @@
       },
       "icon": "img/e/speech-balloon.svg",
       "emoji": "",
-      "href": "dialogues/",
+      "href": "teacher-liu/",
       "status": "live",
       "hidden": true,
       "_moved": "16.10.2026: a card in 玩一玩 (index.html → GAMES), not a topic; later on 16.10 merged into Review (/dialogues/#znaki), no card of its own"
@@ -104,7 +104,7 @@
         "ru": "Все выученные иероглифы: карточки учительницы, звук и игра для повторения."
       },
       "icon": "字",
-      "href": "dialogues/#znaki",
+      "href": "teacher-liu/#znaki",
       "status": "live",
       "emoji": "字",
       "zh": "学过的字",
@@ -304,7 +304,7 @@
             "pl": "Jadłeś już? Posiłki i pory dnia",
             "ru": "Ты уже поел? Еда и время дня"
           },
-          "href": "dialogues/",
+          "href": "teacher-liu/",
           "icon": "",
           "emoji": "💬"
         },
@@ -325,7 +325,7 @@
       "homework": {
         "zh": "作业",
         "emoji": "📝",
-        "href": "dialogues/#p2",
+        "href": "teacher-liu/#p2",
         "label": {
           "en": "Homework",
           "nl": "Huiswerk",
@@ -652,7 +652,7 @@
     },
     {
       "date": "2026-10-09",
-      "href": "dialogues/#znaki",
+      "href": "teacher-liu/#znaki",
       "zh": "学过的字",
       "title": {
         "en": "Our characters",
