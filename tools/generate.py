@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reads every jobs/*.json and generates the images that are not in out/<job>/ yet.
 
-Job file: {"model": optional, "items": [{"id": "ta-kot", "prompt": "...", "ref": "ref/x.png" (optional), "size": "512"/"1K"/"2K" (optional, per item or job; default 512),
+Job file: {"model": optional, "items": [{"id": "ta-kot", "prompt": "...", "ref": "ref/x.png" or a list (optional), "size": "512"/"1K"/"2K" (optional, per item or job; default 512),
             "n": 4, "aspect": "1:1"}]}
 Output:   out/<job file name>/<id>-<k>.png  (+ out/<job>/log.txt with the model used / errors)
 Only the standard library: no installs on the runner.
@@ -48,9 +48,9 @@ def main():
                 if os.path.exists(dst):
                     continue
                 parts = [{"text": it["prompt"]}]
-                if it.get("ref"):
-                    data = base64.b64encode(open(it["ref"], "rb").read()).decode()
-                    mime = "image/png" if it["ref"].endswith(".png") else "image/jpeg"
+                for ref in ([it["ref"]] if isinstance(it.get("ref"), str) else it.get("ref") or []):       # one path or a list of reference pictures
+                    data = base64.b64encode(open(ref, "rb").read()).decode()
+                    mime = "image/png" if ref.endswith(".png") else "image/jpeg"
                     parts.append({"inline_data": {"mime_type": mime, "data": data}})
                 body = {"contents": [{"parts": parts}],
                         "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": it.get("aspect", "1:1"),

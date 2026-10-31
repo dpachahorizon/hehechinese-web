@@ -1,0 +1,103 @@
+{
+ "note": "Okładki, poprawka stylu (Dave, 31.10, 11:00): 4 obrazy wzoru jako referencje przy każdej generacji, jeden model, akcent z banku w motywy.md, dzieci wyraźnie różne w obrębie książki. Wiek 5: książka podaje 4–6 lat.",
+ "model": "gemini-3.1-flash-image",
+ "size": "4K",
+ "items": [
+  {
+   "id": "yh1-pl",
+   "n": 2,
+   "aspect": "1:1",
+   "ref": [
+    "ref/okladki/styl/pl-yh1.jpg",
+    "ref/okladki/styl/en-yh1.jpg",
+    "ref/okladki/styl/nl-yh1.jpg",
+    "ref/okladki/styl/ru-yh1.jpg"
+   ],
+   "prompt": "Match the illustration style of the reference images exactly: a warm, soft picture-book illustration with smooth flat fills and gentle outlines, simplified round faces with rosy cheeks and big eyes, little detail in the background, one light source. No photorealism, no oil-paint texture, no dramatic light, no detailed streets or interiors. Draw the same child and the same motif as in the matching reference image, as a new square picture. Square picture. A 5-year-old Polish girl with long light-brown braids, eyes closed in a happy smile, white embroidered blouse wearing vivid red (#D0281F) headphones, resting chin on hands, listening happily, placed in the left third. Motif, kept simple and entirely inside the left half of the picture: Polish Łowicz paper-cut folk art with a colourful rooster and flowers, together with red Chinese paper-cut shapes. The right half is only a soft plain colour gradient with no objects (a book cover will be placed there). The bottom 30% is a calm, plain warm cream area for a title, with nothing in it. The child's headphones are the only large area of that colour. No text, no letters, no flags, no logos, no devices, no landmarks."
+  },
+  {
+   "id": "yh1-en",
+   "n": 2,
+   "aspect": "1:1",
+   "ref": [
+    "ref/okladki/styl/pl-yh1.jpg",
+    "ref/okladki/styl/en-yh1.jpg",
+    "ref/okladki/styl/nl-yh1.jpg",
+    "ref/okladki/styl/ru-yh1.jpg"
+   ],
+   "prompt": "Match the illustration style of the reference images exactly: a warm, soft picture-book illustration with smooth flat fills and gentle outlines, simplified round faces with rosy cheeks and big eyes, little detail in the background, one light source. No photorealism, no oil-paint texture, no dramatic light, no detailed streets or interiors. Draw the same child and the same motif as in the matching reference image, as a new square picture. Square picture. A 5-year-old Black British boy with short curly hair, white jumper with blue stripes wearing vivid cobalt blue (#1F4FC8) headphones, resting chin on hands, listening happily, placed in the left third. Motif, kept simple and entirely inside the left half of the picture: a blue-and-white Chinese porcelain teapot and cup with loose green tea leaves on a table, a flowering branch. The right half is only a soft plain colour gradient with no objects (a book cover will be placed there). The bottom 30% is a calm, plain warm off-white area for a title, with nothing in it. The child's headphones are the only large area of that colour. No text, no letters, no flags, no logos, no devices, no landmarks."
+  },
+  {
+   "id": "yh1-nl",
+   "n": 2,
+   "aspect": "1:1",
+   "ref": [
+    "ref/okladki/styl/pl-yh1.jpg",
+    "ref/okladki/styl/en-yh1.jpg",
+    "ref/okladki/styl/nl-yh1.jpg",
+    "ref/okladki/styl/ru-yh1.jpg"
+   ],
+   "prompt": "Match the illustration style of the reference images exactly: a warm, soft picture-book illustration with smooth flat fills and gentle outlines, simplified round faces with rosy cheeks and big eyes, little detail in the background, one light source. No photorealism, no oil-paint texture, no dramatic light, no detailed streets or interiors. Draw the same child and the same motif as in the matching reference image, as a new square picture. Square picture. A 5-year-old Dutch boy with curly ginger hair and freckles, teal jumper wearing vivid Delft blue (#1E4FA3) headphones, resting chin on hands, listening happily, placed in the left third. Motif, kept simple and entirely inside the left half of the picture: blue-and-white Delft tiles with Chinese porcelain patterns and a few white and blue tulips. The right half is only a soft plain colour gradient with no objects (a book cover will be placed there). The bottom 30% is a calm, plain pale grey-white area for a title, with nothing in it. The child's headphones are the only large area of that colour. No text, no letters, no flags, no logos, no devices, no landmarks."
+  },
+  {
+   "id": "yh1-ru",
+   "n": 2,
+   "aspect": "1:1",
+   "ref": [
+    "ref/okladki/styl/pl-yh1.jpg",
+    "ref/okladki/styl/en-yh1.jpg",
+    "ref/okladki/styl/nl-yh1.jpg",
+    "ref/okladki/styl/ru-yh1.jpg"
+   ],
+   "prompt": "Match the illustration style of the reference images exactly: a warm, soft picture-book illustration with smooth flat fills and gentle outlines, simplified round faces with rosy cheeks and big eyes, little detail in the background, one light source. No photorealism, no oil-paint texture, no dramatic light, no detailed streets or interiors. Draw the same child and the same motif as in the matching reference image, as a new square picture. Square picture. A 5-year-old Russian girl of East Asian heritage with long black hair, knitted hat and purple winter coat wearing vivid violet (#6A2BB8) headphones, resting chin on hands, listening happily, placed in the left third. Motif, kept simple and entirely inside the left half of the picture: snowy birch trees at dusk with red paper lanterns and small glowing ice lanterns in the snow. The right half is only a soft plain colour gradient with no objects (a book cover will be placed there). The bottom 30% is a calm, plain soft lavender snow area for a title, with nothing in it. The child's headphones are the only large area of that colour. No text, no letters, no flags, no logos, no devices, no landmarks."
+  },
+  {
+   "id": "yh2-pl",
+   "n": 2,
+   "aspect": "1:1",
+   "ref": [
+    "ref/okladki/styl/pl-yh1.jpg",
+    "ref/okladki/styl/en-yh1.jpg",
+    "ref/okladki/styl/nl-yh1.jpg",
+    "ref/okladki/styl/ru-yh1.jpg"
+   ],
+   "prompt": "Match the illustration style of the reference images exactly: a warm, soft picture-book illustration with smooth flat fills and gentle outlines, simplified round faces with rosy cheeks and big eyes, little detail in the background, one light source. No photorealism, no oil-paint texture, no dramatic light, no detailed streets or interiors. New child, new scene. Square picture. A 5-year-old Polish boy with short dark-blond hair and freckles, soft yellow jumper wearing vivid bamboo green (#2E9B3F) headphones, resting chin on hands, listening happily, placed in the left third. Motif, kept simple and entirely inside the left half of the picture: a small table with a board of Polish pierogi next to a round bamboo steamer of Chinese jiaozi dumplings and a little flour. The right half is only a soft plain colour gradient with no objects (a book cover will be placed there). The bottom 30% is a calm, plain warm wheat-cream area for a title, with nothing in it. The child's headphones are the only large area of that colour. No text, no letters, no flags, no logos, no devices, no landmarks."
+  },
+  {
+   "id": "yh2-en",
+   "n": 2,
+   "aspect": "1:1",
+   "ref": [
+    "ref/okladki/styl/pl-yh1.jpg",
+    "ref/okladki/styl/en-yh1.jpg",
+    "ref/okladki/styl/nl-yh1.jpg",
+    "ref/okladki/styl/ru-yh1.jpg"
+   ],
+   "prompt": "Match the illustration style of the reference images exactly: a warm, soft picture-book illustration with smooth flat fills and gentle outlines, simplified round faces with rosy cheeks and big eyes, little detail in the background, one light source. No photorealism, no oil-paint texture, no dramatic light, no detailed streets or interiors. New child, new scene. Square picture. A 5-year-old British girl of South Asian heritage with light-brown skin and a long black ponytail, mustard-yellow coat wearing vivid carmine red (#C8102E) headphones, resting chin on hands, listening happily, placed in the left third. Motif, kept simple and entirely inside the left half of the picture: a simple festive evening with a few round red paper lanterns on a string and a small colourful paper dragon, no buildings in detail. The right half is only a soft plain colour gradient with no objects (a book cover will be placed there). The bottom 30% is a calm, plain pale rose area for a title, with nothing in it. The child's headphones are the only large area of that colour. No text, no letters, no flags, no logos, no devices, no landmarks."
+  },
+  {
+   "id": "yh2-nl",
+   "n": 2,
+   "aspect": "1:1",
+   "ref": [
+    "ref/okladki/styl/pl-yh1.jpg",
+    "ref/okladki/styl/en-yh1.jpg",
+    "ref/okladki/styl/nl-yh1.jpg",
+    "ref/okladki/styl/ru-yh1.jpg"
+   ],
+   "prompt": "Match the illustration style of the reference images exactly: a warm, soft picture-book illustration with smooth flat fills and gentle outlines, simplified round faces with rosy cheeks and big eyes, little detail in the background, one light source. No photorealism, no oil-paint texture, no dramatic light, no detailed streets or interiors. New child, new scene. Square picture. A 5-year-old Dutch boy of Surinamese heritage with dark brown skin and short black curly hair, cream jumper wearing vivid bright orange (#F06A00) headphones, resting chin on hands, listening happily, placed in the left third. Motif, kept simple and entirely inside the left half of the picture: a simple Dutch canal with a bicycle with a basket on the bank and a string of small red Chinese paper lanterns, no buildings in detail. The right half is only a soft plain colour gradient with no objects (a book cover will be placed there). The bottom 30% is a calm, plain pale sky-blue area for a title, with nothing in it. The child's headphones are the only large area of that colour. No text, no letters, no flags, no logos, no devices, no landmarks."
+  },
+  {
+   "id": "yh2-ru",
+   "n": 2,
+   "aspect": "1:1",
+   "ref": [
+    "ref/okladki/styl/pl-yh1.jpg",
+    "ref/okladki/styl/en-yh1.jpg",
+    "ref/okladki/styl/nl-yh1.jpg",
+    "ref/okladki/styl/ru-yh1.jpg"
+   ],
+   "prompt": "Match the illustration style of the reference images exactly: a warm, soft picture-book illustration with smooth flat fills and gentle outlines, simplified round faces with rosy cheeks and big eyes, little detail in the background, one light source. No photorealism, no oil-paint texture, no dramatic light, no detailed streets or interiors. New child, new scene. Square picture. A 5-year-old Russian girl with pale blond hair in two short braids, blue eyes, soft grey-blue jumper wearing vivid rusty red (#B7410E) headphones, resting chin on hands, listening happily, placed in the left third. Motif, kept simple and entirely inside the left half of the picture: a small table with a brass samovar, a Chinese teapot with tea bowls and a pressed brick of tea, a frosted window suggested very simply. The right half is only a soft plain colour gradient with no objects (a book cover will be placed there). The bottom 30% is a calm, plain warm parchment area for a title, with nothing in it. The child's headphones are the only large area of that colour. No text, no letters, no flags, no logos, no devices, no landmarks."
+  }
+ ]
+}
