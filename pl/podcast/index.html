@@ -61,6 +61,14 @@
   .pdant{margin:12px 0 0;font-size:.9rem;font-weight:600;color:var(--ink-soft)}
   .pdant a{color:var(--ink-soft)}
   .pdshow{margin:0 0 14px;font-size:.92rem;font-weight:600;color:var(--ink-soft);line-height:1.45}
+  /* programy według książek (decyzja 58): okładka programu, 4 języki, dodanie do aplikacji */
+  .pdbook{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:18px;margin:0 0 14px;scroll-margin-top:12px}
+  .pdbh{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+  .pdbh img{flex:none;width:112px;height:112px;border-radius:14px;display:block}
+  .pdbh h2{margin:0;font-size:1.25rem;line-height:1.2}
+  .pdlangs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .pdlangs button{font:800 .88rem var(--ui,inherit);color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer}
+  .pdlangs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
   /* przeglądarka w aplikacji (decyzja 40): żółta karta nad h1, strzałka na ⋯ aplikacji, kroki, rysunek menu */
   .pdin{position:relative;background:#FFF6E0;border:2px solid #F0B22D;border-radius:16px;padding:14px 16px;margin:0 0 14px;font-weight:700;line-height:1.45}
   .pdin p{margin:0 0 8px}
@@ -108,30 +116,54 @@ function hhInapp(ua, nav){
 <section class="pdbox">
 <div id="pdbtns">
   <div class="pdrow2"><a class="pdbtn pri" id="pdios" href="https://apps.apple.com/app/pocket-casts/id414834813" rel="noopener"><span data-t>Zainstaluj Pocket Casts</span><small>App Store · iPhone</small></a><a class="pdbtn pri" id="pdand" href="https://play.google.com/store/apps/details?id=au.com.shiftyjelly.pocketcasts" rel="noopener"><span data-t>Zainstaluj Pocket Casts</span><small>Google Play · Android</small></a></div>
-  <a class="pdbtn sec" id="pdsub" href="pktc://subscribe/hehechinese.com/podcast/pl/feed.xml"><span data-t>Mam Pocket Casts — dodaj program</span></a>
 </div>
-  <p class="pdapple"><span data-t>Apple Podcasts: dodaj przez adres feedu</span></p>
-  <div class="pdaddr"><input id="pdurl" type="text" readonly value="https://hehechinese.com/podcast/pl/feed.xml" aria-label="RSS"><button type="button" id="pdcopy"><span data-t>Kopiuj adres</span></button></div>
-  <p class="pdant"><a id="pdant" href="antennapod-subscribe://hehechinese.com/podcast/pl/feed.xml"><span data-t>Android bez Pocket Casts: AntennaPod</span></a></p>
 </section>
-<p class="pdshow"><span data-t>Program jest po polsku: lektor mówi po polsku, słowa są po chińsku. Zmień język strony u góry, żeby dostać program w innym języku.</span></p>
+<p class="pdshow"><span data-t>Każda książka ma swój program, w czterech językach: lektor mówi w wybranym języku, słowa są po chińsku.</span></p>
+<section class="pdbook" id="youer-hanyu-1" data-book="youer-hanyu-1">
+  <div class="pdbh"><img class="pdcov" src="/podcast/img/program-m-youer-hanyu-1-en.jpg" width="168" height="168" alt="" loading="lazy" decoding="async"><div><h2><span class="cjk" lang="zh-Hans">幼儿汉语 1</span> · Youer Hanyu 1</h2>
+  <div class="pdlangs" role="group"><button type="button" data-l="en" lang="en" aria-pressed="true">English</button><button type="button" data-l="nl" lang="nl" aria-pressed="false">Nederlands</button><button type="button" data-l="pl" lang="pl" aria-pressed="false">Polski</button><button type="button" data-l="ru" lang="ru" aria-pressed="false">Русский</button></div></div></div>
+  <a class="pdbtn sec pdsub" href="pktc://subscribe/podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/en/feed.xml"><span data-t>Mam Pocket Casts — dodaj program</span></a>
+  <p class="pdapple"><span data-t>Apple Podcasts: dodaj przez adres feedu</span></p>
+  <div class="pdaddr"><input class="pdurl" type="text" readonly value="https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/en/feed.xml" aria-label="RSS"><button type="button" class="pdcopy"><span data-t>Kopiuj adres</span></button></div>
+  <p class="pdant"><a class="pdantl" href="antennapod-subscribe://podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/en/feed.xml"><span data-t>Android bez Pocket Casts: AntennaPod</span></a></p>
+</section>
+<section class="pdbook" id="youer-hanyu-2" data-book="youer-hanyu-2">
+  <div class="pdbh"><img class="pdcov" src="/podcast/img/program-m-youer-hanyu-2-en.jpg" width="168" height="168" alt="" loading="lazy" decoding="async"><div><h2><span class="cjk" lang="zh-Hans">幼儿汉语 2</span> · Youer Hanyu 2</h2>
+  <div class="pdlangs" role="group"><button type="button" data-l="en" lang="en" aria-pressed="true">English</button><button type="button" data-l="nl" lang="nl" aria-pressed="false">Nederlands</button><button type="button" data-l="pl" lang="pl" aria-pressed="false">Polski</button><button type="button" data-l="ru" lang="ru" aria-pressed="false">Русский</button></div></div></div>
+  <a class="pdbtn sec pdsub" href="pktc://subscribe/podcast--hehechinese.netlify.app/podcast/youer-hanyu-2/en/feed.xml"><span data-t>Mam Pocket Casts — dodaj program</span></a>
+  <p class="pdapple"><span data-t>Apple Podcasts: dodaj przez adres feedu</span></p>
+  <div class="pdaddr"><input class="pdurl" type="text" readonly value="https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-2/en/feed.xml" aria-label="RSS"><button type="button" class="pdcopy"><span data-t>Kopiuj adres</span></button></div>
+  <p class="pdant"><a class="pdantl" href="antennapod-subscribe://podcast--hehechinese.netlify.app/podcast/youer-hanyu-2/en/feed.xml"><span data-t>Android bez Pocket Casts: AntennaPod</span></a></p>
+</section>
 <span id="pdok" hidden><span data-t>Skopiowano</span></span>
 <script>
 (function(){
-  var F = {"pl": "https://hehechinese.com/podcast/pl/feed.xml", "en": "https://hehechinese.com/podcast/en/feed.xml", "nl": "https://hehechinese.com/podcast/nl/feed.xml", "ru": "https://hehechinese.com/podcast/ru/feed.xml"}, H = window.HH || {}, D = hhInapp(navigator.userAgent, navigator);
+  var F = {"youer-hanyu-1": {"pl": "https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/pl/feed.xml", "en": "https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/en/feed.xml", "nl": "https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/nl/feed.xml", "ru": "https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/ru/feed.xml"}, "youer-hanyu-2": {"pl": "https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-2/pl/feed.xml", "en": "https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-2/en/feed.xml", "nl": "https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-2/nl/feed.xml", "ru": "https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-2/ru/feed.xml"}}, C = {"youer-hanyu-1": {"pl": "/podcast/img/program-m-youer-hanyu-1-pl.jpg", "en": "/podcast/img/program-m-youer-hanyu-1-en.jpg", "nl": "/podcast/img/program-m-youer-hanyu-1-nl.jpg", "ru": "/podcast/img/program-m-youer-hanyu-1-ru.jpg"}, "youer-hanyu-2": {"pl": "/podcast/img/program-m-youer-hanyu-2-pl.jpg", "en": "/podcast/img/program-m-youer-hanyu-2-en.jpg", "nl": "/podcast/img/program-m-youer-hanyu-2-nl.jpg", "ru": "/podcast/img/program-m-youer-hanyu-2-ru.jpg"}}, H = window.HH || {}, D = hhInapp(navigator.userAgent, navigator);
   var off = /[?&]inapp=off(&|$)/.test(location.search);      // decyzja 42: test, czy przyciski działają w aplikacji
   var $ = function(id){ return document.getElementById(id); };
-  function lang(){ var l = H.lang || "en"; return F[l] ? l : "pl"; }
   function ok(btn){ var t = $("pdok").firstChild; var old = btn.innerHTML; btn.textContent = t.textContent; setTimeout(function(){ btn.innerHTML = old; if (H.apply) H.apply(); }, 1600); }
   function copy(text, btn){
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(function(){ ok(btn); }, function(){ ok(btn); });
     else { var i = document.createElement("textarea"); i.value = text; document.body.appendChild(i); i.select(); try { document.execCommand("copy"); } catch(e){} i.remove(); ok(btn); }
   }
-  function upd(){
-    var f = F[lang()], hp = f.replace(/^https:\/\//, ""), im = $("pdheroimg");
-    $("pdsub").href = "pktc://subscribe/" + hp; $("pdant").href = "antennapod-subscribe://" + hp; $("pdurl").value = f;
-    if (im) im.alt = im.getAttribute("data-alt-" + (H.lang || "en")) || im.getAttribute("data-alt-en");
+  var books = [].slice.call(document.querySelectorAll(".pdbook"));
+  function pick(sec, l){                                     // język programu w jednej książce
+    var b = sec.getAttribute("data-book"); if (!F[b][l]) l = Object.keys(F[b])[0];
+    var f = F[b][l], hp = f.replace(/^https:\/\//, "");
+    sec.querySelector(".pdsub").href = "pktc://subscribe/" + hp; sec.querySelector(".pdantl").href = "antennapod-subscribe://" + hp;
+    sec.querySelector(".pdurl").value = f; sec.querySelector(".pdcov").src = C[b][l];
+    [].forEach.call(sec.querySelectorAll(".pdlangs button"), function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-l") === l ? "true" : "false"); });
   }
+  function upd(){
+    var im = $("pdheroimg"), l = H.lang || document.documentElement.lang || "en";
+    books.forEach(function(sec){ pick(sec, l); });
+    if (im) im.alt = im.getAttribute("data-alt-" + l) || im.getAttribute("data-alt-en");
+  }
+  books.forEach(function(sec){
+    [].forEach.call(sec.querySelectorAll(".pdlangs button"), function(x){ x.addEventListener("click", function(){ pick(sec, x.getAttribute("data-l")); }); });
+    sec.querySelector(".pdcopy").addEventListener("click", function(){ copy(sec.querySelector(".pdurl").value, this); });
+    if (D.app && !off) sec.querySelector(".pdsub").hidden = true;
+  });
   if (D.os === "ios") $("pdand").hidden = true;
   if (D.os === "android") $("pdios").hidden = true;
   if (D.os !== "other") $("pdios").parentNode.style.gridTemplateColumns = "1fr";
@@ -142,7 +174,6 @@ function hhInapp(ua, nav){
       c.href = "intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;end";   // /pl/podcast/ …
     }
   }
-  $("pdcopy").addEventListener("click", function(){ copy($("pdurl").value, this); });
   $("pdcopypage").addEventListener("click", function(){ copy(location.href, this); });
   if (H.on) H.on(upd);
   upd();

@@ -135,8 +135,12 @@
 
 
 # --- podcast (build-podcast.py) ---
-# Pilot feed (one show, 25 Oct 2026) → the Polish show; apps that followed it keep working.
-/podcast/feed.xml   /podcast/pl/feed.xml   301
+# Pilot feed (one show, 25 Oct 2026) and the four language shows → Youer Hanyu 1 (decision 58); apps that followed them keep working.
+/podcast/feed.xml   /podcast/youer-hanyu-1/pl/feed.xml   301
+/podcast/pl/feed.xml   /podcast/youer-hanyu-1/pl/feed.xml   301
+/podcast/en/feed.xml   /podcast/youer-hanyu-1/en/feed.xml   301
+/podcast/nl/feed.xml   /podcast/youer-hanyu-1/nl/feed.xml   301
+/podcast/ru/feed.xml   /podcast/youer-hanyu-1/ru/feed.xml   301
 # Episode MP3 live on Bunny since 28 Oct 2026 (not in git); feeds already in podcast apps keep working.
 /podcast/audio/*   https://media.hehechinese.com/podcast/audio/:splat   301!
 # --- /podcast ---
