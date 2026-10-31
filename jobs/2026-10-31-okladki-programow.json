@@ -60,6 +60,13 @@
    "aspect": "1:1",
    "size": "4K",
    "prompt": "Warm painted children's book illustration, square. A 5-year-old Russian boy with light-brown hair, cream knitted jumper wearing deep teal headphones, resting chin on hands, listening happily, placed in the left third. Background: a wooden table with a brass samovar, a Chinese teapot with tea bowls and a pressed brick of tea, warm winter light through a frosted window. Right half kept calm and simple (a book cover will be placed there). Bottom 30% a calm, plain warm parchment area for a title. No text, no letters, no flags, no logos, no devices, no landmarks."
+  },
+  {
+   "id": "yh2-ru-b",
+   "n": 2,
+   "aspect": "1:1",
+   "size": "4K",
+   "prompt": "Warm painted children's book illustration, square. A 5-year-old Russian boy with light-brown hair, cream knitted jumper wearing deep teal headphones, resting chin on hands, listening happily, placed at the far left. Background: a wooden table in front of the child with a large brass samovar standing right next to the child, a Chinese teapot with tea bowls and a pressed brick of tea beside it, all of them inside the left half of the picture, warm winter light through a frosted window. The right half of the picture is an empty plain wall, nothing important there (a book cover will be placed there). Bottom 30% a calm, plain warm parchment area for a title. No text, no letters, no flags, no logos, no devices, no landmarks."
   }
  ]
 }
