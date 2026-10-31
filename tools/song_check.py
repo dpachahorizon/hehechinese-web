@@ -36,17 +36,18 @@ def main():
         job = json.load(open(job_path, encoding="utf-8"))
         name = os.path.splitext(os.path.basename(job_path))[0]
         for it in job["items"]:
-            ref = han(re.sub(r"\[[^\]]*\]", "", it["lyrics"]))
+            instrumental = not it.get("lyrics")      # backing track: a sieve against voices — words found with VAD, any language
+            ref = han(re.sub(r"\[[^\]]*\]", "", it.get("lyrics", "")))
             for audio in sorted(glob.glob(f"songs/out/{name}/{it['id']}-*.mp3") + glob.glob(f"songs/out/{name}/{it['id']}-*.wav")):
                 dst = os.path.splitext(audio)[0] + ".asr.json"
                 if os.path.exists(dst):
                     continue
-                segs, info = model.transcribe(load(audio), language="zh", word_timestamps=True, vad_filter=False)
+                segs, info = model.transcribe(load(audio), language=None if instrumental else "zh", word_timestamps=True, vad_filter=instrumental)
                 segs = list(segs)
                 words = [{"w": w.word, "s": round(w.start, 2), "e": round(w.end, 2)} for s in segs for w in (s.words or [])]
                 text = "".join(s.text for s in segs)
                 score = round(cer(ref, han(text)), 3)
-                json.dump({"cer": score, "duration": round(info.duration, 1), "text": text, "words": words},
+                json.dump({"cer": score, "instrumental": instrumental, "n_words": len(words), "duration": round(info.duration, 1), "text": text, "words": words},
                           open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
                 print(f"{audio}: CER {score}  {text[:120]}")
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reads every songs/jobs/*.json and generates the takes that are not in songs/out/<job>/ yet.
 
-Job file: {"items": [{"id": "zw1-l6", "model": "lyria-3.5", "style": "...", "lyrics": "...", "n": 2}]}
+Job file: {"items": [{"id": "zw1-l6", "model": "lyria-3.5", "style": "...", "lyrics": "...", "n": 2}]}; without "lyrics": instrumental
 Output:   songs/out/<job>/<id>-<k>.mp3, <id>-<k>.txt (text the model returned), log.txt
 Only the standard library: no installs on the runner.
 """
@@ -123,7 +123,9 @@ def main():
         log = open(os.path.join(out, "log.txt"), "a", encoding="utf-8")
         for it in job["items"]:
             model = it.get("model", "lyria-3.5")
-            prompt = it["style"].strip() + "\n\n" + it.get("lyrics_intro", "Lyrics:").strip() + "\n" + it["lyrics"].strip()
+            prompt = it["style"].strip()         # no "lyrics" in the item = instrumental (backing tracks of the lesson videos)
+            if it.get("lyrics"):
+                prompt += "\n\n" + it.get("lyrics_intro", "Lyrics:").strip() + "\n" + it["lyrics"].strip()
             for k in range(1, it.get("n", 2) + 1):
                 dst = os.path.join(out, f"{it['id']}-{k}.mp3")
                 if os.path.exists(dst):

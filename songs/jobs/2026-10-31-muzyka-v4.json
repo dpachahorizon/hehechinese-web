@@ -1,0 +1,29 @@
+{
+ "note": "Muzyka v4 (31.10.2026, zadanie 2026-10-30-odcinki-v4.md): podkłady filmów i podcastu lekcji, własne, bez wokalu. S = przypomnienie + 听一听, P = 说一说, G = 猜一猜 + 小游戏, D = runda dialogu. Prompty z zadania + długość.",
+ "items": [
+  {
+   "id": "S",
+   "model": "lyria-3.5",
+   "n": 3,
+   "style": "Instrumental only, no vocals, no choir. Gentle, warm background music for a children's Mandarin vocabulary lesson. Pentatonic melody fragments on soft marimba and celesta, light plucked guzheng accents, warm felt piano chords, very soft shaker. 84 BPM, steady and calm, no build-ups, no drops, no intro or outro, constant volume, loopable. Sparse arrangement leaving space for a spoken voice. Length: about 90 seconds."
+  },
+  {
+   "id": "P",
+   "model": "lyria-3.5",
+   "n": 3,
+   "style": "Instrumental only, no vocals. Very soft, minimal ambient bed for children repeating words aloud. Slow pentatonic plucks on kalimba and harp, airy pad, no drums. 70 BPM, extremely gentle and quiet, constant dynamics, no melody that competes with speech, seamless loop. Length: about 90 seconds."
+  },
+  {
+   "id": "G",
+   "model": "lyria-3.5",
+   "n": 3,
+   "style": "Instrumental only, no vocals, no shouting. Playful, bouncy background music for a children's guessing game. Pentatonic xylophone and pizzicato strings, light hand percussion and woodblock, cheerful but not frantic. 108 BPM, steady groove, no build-ups or drops, no intro or outro, loopable, leaves room for short spoken words. Length: about 90 seconds."
+  },
+  {
+   "id": "D",
+   "model": "lyria-3.5",
+   "n": 3,
+   "style": "Instrumental only, no vocals. Soft, story-like background for children listening to a short conversation. Gentle bamboo flute (dizi) phrases with long rests, warm nylon guitar or felt piano, light strings pad. 80 BPM, tender and friendly, constant volume, no intro or outro, loopable, very sparse so dialogue stays clear. Length: about 90 seconds."
+  }
+ ]
+}
