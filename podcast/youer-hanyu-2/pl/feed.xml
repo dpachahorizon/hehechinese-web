@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
-  <title>Chiński po polsku dla dzieci – 幼儿汉语 2 (Youer Hanyu 2)</title>
+  <title>Chiński dla dzieci po polsku – 幼儿汉语 2 (Youer Hanyu 2)</title>
   <link>https://podcast--hehechinese.netlify.app/pl/podcast/</link>
   <atom:link href="https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-2/pl/feed.xml" rel="self" type="application/rss+xml"/>
   <language>pl</language>
@@ -20,7 +20,7 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
   <itunes:author>héhéChinese</itunes:author>
   <itunes:owner><itunes:name>héhéChinese</itunes:name><itunes:email>mr@dpacha.com</itunes:email></itunes:owner>
   <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-2-pl-v2.jpg"/>
-  <image><url>https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-2-pl-v2.jpg</url><title>Chiński po polsku dla dzieci – 幼儿汉语 2 (Youer Hanyu 2)</title><link>https://podcast--hehechinese.netlify.app/pl/podcast/</link></image>
+  <image><url>https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-2-pl-v2.jpg</url><title>Chiński dla dzieci po polsku – 幼儿汉语 2 (Youer Hanyu 2)</title><link>https://podcast--hehechinese.netlify.app/pl/podcast/</link></image>
   <itunes:category text="Education"><itunes:category text="Language Learning"/></itunes:category>
   <itunes:explicit>false</itunes:explicit>
   <itunes:type>serial</itunes:type>
@@ -35,8 +35,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
   </podcast:podroll>
   <lastBuildDate>Tue, 27 Oct 2026 23:27:34 +0000</lastBuildDate>
   <item>
-    <title>Lekcja 1: To jest komputer 这是电脑</title>
-    <itunes:title>Lekcja 1: To jest komputer 这是电脑</itunes:title>
+    <title>To jest komputer 这是电脑</title>
+    <itunes:title>To jest komputer 这是电脑</itunes:title>
     <itunes:episode>1</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l1-pl</guid>
@@ -53,8 +53,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/pl/youer-hanyu-2-l1.srt" type="application/x-subrip" language="pl" rel="captions"/>
   </item>
   <item>
-    <title>Lekcja 2: Co to jest? 那是什么</title>
-    <itunes:title>Lekcja 2: Co to jest? 那是什么</itunes:title>
+    <title>Co to jest? 那是什么</title>
+    <itunes:title>Co to jest? 那是什么</itunes:title>
     <itunes:episode>2</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l2-pl</guid>
@@ -71,8 +71,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/pl/youer-hanyu-2-l2.srt" type="application/x-subrip" language="pl" rel="captions"/>
   </item>
   <item>
-    <title>Lekcja 3: Co jesz? 你吃什么</title>
-    <itunes:title>Lekcja 3: Co jesz? 你吃什么</itunes:title>
+    <title>Co jesz? 你吃什么</title>
+    <itunes:title>Co jesz? 你吃什么</itunes:title>
     <itunes:episode>3</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l3-pl</guid>
@@ -89,8 +89,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/pl/youer-hanyu-2-l3.srt" type="application/x-subrip" language="pl" rel="captions"/>
   </item>
   <item>
-    <title>Lekcja 4: Piję mleko 我喝牛奶</title>
-    <itunes:title>Lekcja 4: Piję mleko 我喝牛奶</itunes:title>
+    <title>Piję mleko 我喝牛奶</title>
+    <itunes:title>Piję mleko 我喝牛奶</itunes:title>
     <itunes:episode>4</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l4-pl</guid>
@@ -107,8 +107,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/pl/youer-hanyu-2-l4.srt" type="application/x-subrip" language="pl" rel="captions"/>
   </item>
   <item>
-    <title>Lekcja 5: Gdzie jest mama? 妈妈在哪里</title>
-    <itunes:title>Lekcja 5: Gdzie jest mama? 妈妈在哪里</itunes:title>
+    <title>Gdzie jest mama? 妈妈在哪里</title>
+    <itunes:title>Gdzie jest mama? 妈妈在哪里</itunes:title>
     <itunes:episode>5</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l5-pl</guid>
@@ -125,8 +125,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/pl/youer-hanyu-2-l5.srt" type="application/x-subrip" language="pl" rel="captions"/>
   </item>
   <item>
-    <title>Lekcja 6: Dokąd idziesz? 你去哪里</title>
-    <itunes:title>Lekcja 6: Dokąd idziesz? 你去哪里</itunes:title>
+    <title>Dokąd idziesz? 你去哪里</title>
+    <itunes:title>Dokąd idziesz? 你去哪里</itunes:title>
     <itunes:episode>6</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l6-pl</guid>
@@ -143,8 +143,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/pl/youer-hanyu-2-l6.srt" type="application/x-subrip" language="pl" rel="captions"/>
   </item>
   <item>
-    <title>Lekcja 7: Czy masz latawiec? 你有风筝吗</title>
-    <itunes:title>Lekcja 7: Czy masz latawiec? 你有风筝吗</itunes:title>
+    <title>Czy masz latawiec? 你有风筝吗</title>
+    <itunes:title>Czy masz latawiec? 你有风筝吗</itunes:title>
     <itunes:episode>7</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l7-pl</guid>
@@ -161,8 +161,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/pl/youer-hanyu-2-l7.srt" type="application/x-subrip" language="pl" rel="captions"/>
   </item>
   <item>
-    <title>Lekcja 8: Mam trzy balony 我有三个气球</title>
-    <itunes:title>Lekcja 8: Mam trzy balony 我有三个气球</itunes:title>
+    <title>Mam trzy balony 我有三个气球</title>
+    <itunes:title>Mam trzy balony 我有三个气球</itunes:title>
     <itunes:episode>8</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l8-pl</guid>
@@ -179,8 +179,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/pl/youer-hanyu-2-l8.srt" type="application/x-subrip" language="pl" rel="captions"/>
   </item>
   <item>
-    <title>Lekcja 9: Ile masz jabłek? 你有几个苹果</title>
-    <itunes:title>Lekcja 9: Ile masz jabłek? 你有几个苹果</itunes:title>
+    <title>Ile masz jabłek? 你有几个苹果</title>
+    <itunes:title>Ile masz jabłek? 你有几个苹果</itunes:title>
     <itunes:episode>9</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l9-pl</guid>
@@ -197,8 +197,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/pl/youer-hanyu-2-l9.srt" type="application/x-subrip" language="pl" rel="captions"/>
   </item>
   <item>
-    <title>Lekcja 10: On ma szalik i czapkę 他有围巾和帽子</title>
-    <itunes:title>Lekcja 10: On ma szalik i czapkę 他有围巾和帽子</itunes:title>
+    <title>On ma szalik i czapkę 他有围巾和帽子</title>
+    <itunes:title>On ma szalik i czapkę 他有围巾和帽子</itunes:title>
     <itunes:episode>10</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l10-pl</guid>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
-  <title>Китайский по-русски для детей – 幼儿汉语 2 (Youer Hanyu 2)</title>
+  <title>Китайский для детей по-русски – 幼儿汉语 2 (Youer Hanyu 2)</title>
   <link>https://podcast--hehechinese.netlify.app/ru/podcast/</link>
   <atom:link href="https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-2/ru/feed.xml" rel="self" type="application/rss+xml"/>
   <language>ru</language>
@@ -20,7 +20,7 @@
   <itunes:author>héhéChinese</itunes:author>
   <itunes:owner><itunes:name>héhéChinese</itunes:name><itunes:email>mr@dpacha.com</itunes:email></itunes:owner>
   <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-2-ru-v2.jpg"/>
-  <image><url>https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-2-ru-v2.jpg</url><title>Китайский по-русски для детей – 幼儿汉语 2 (Youer Hanyu 2)</title><link>https://podcast--hehechinese.netlify.app/ru/podcast/</link></image>
+  <image><url>https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-2-ru-v2.jpg</url><title>Китайский для детей по-русски – 幼儿汉语 2 (Youer Hanyu 2)</title><link>https://podcast--hehechinese.netlify.app/ru/podcast/</link></image>
   <itunes:category text="Education"><itunes:category text="Language Learning"/></itunes:category>
   <itunes:explicit>false</itunes:explicit>
   <itunes:type>serial</itunes:type>
@@ -35,8 +35,8 @@
   </podcast:podroll>
   <lastBuildDate>Wed, 28 Oct 2026 00:55:09 +0000</lastBuildDate>
   <item>
-    <title>Урок 1: Это компьютер 这是电脑</title>
-    <itunes:title>Урок 1: Это компьютер 这是电脑</itunes:title>
+    <title>Это компьютер 这是电脑</title>
+    <itunes:title>Это компьютер 这是电脑</itunes:title>
     <itunes:episode>1</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l1-ru</guid>
@@ -53,8 +53,8 @@
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l1.srt" type="application/x-subrip" language="ru" rel="captions"/>
   </item>
   <item>
-    <title>Урок 2: Что то? 那是什么</title>
-    <itunes:title>Урок 2: Что то? 那是什么</itunes:title>
+    <title>Что то? 那是什么</title>
+    <itunes:title>Что то? 那是什么</itunes:title>
     <itunes:episode>2</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l2-ru</guid>
@@ -71,8 +71,8 @@
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l2.srt" type="application/x-subrip" language="ru" rel="captions"/>
   </item>
   <item>
-    <title>Урок 3: Что ты ешь? 你吃什么</title>
-    <itunes:title>Урок 3: Что ты ешь? 你吃什么</itunes:title>
+    <title>Что ты ешь? 你吃什么</title>
+    <itunes:title>Что ты ешь? 你吃什么</itunes:title>
     <itunes:episode>3</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l3-ru</guid>
@@ -89,8 +89,8 @@
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l3.srt" type="application/x-subrip" language="ru" rel="captions"/>
   </item>
   <item>
-    <title>Урок 4: Я пью молоко 我喝牛奶</title>
-    <itunes:title>Урок 4: Я пью молоко 我喝牛奶</itunes:title>
+    <title>Я пью молоко 我喝牛奶</title>
+    <itunes:title>Я пью молоко 我喝牛奶</itunes:title>
     <itunes:episode>4</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l4-ru</guid>
@@ -107,8 +107,8 @@
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l4.srt" type="application/x-subrip" language="ru" rel="captions"/>
   </item>
   <item>
-    <title>Урок 5: Где мама? 妈妈在哪里</title>
-    <itunes:title>Урок 5: Где мама? 妈妈在哪里</itunes:title>
+    <title>Где мама? 妈妈在哪里</title>
+    <itunes:title>Где мама? 妈妈在哪里</itunes:title>
     <itunes:episode>5</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l5-ru</guid>
@@ -125,8 +125,8 @@
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l5.srt" type="application/x-subrip" language="ru" rel="captions"/>
   </item>
   <item>
-    <title>Урок 6: Куда ты идёшь? 你去哪里</title>
-    <itunes:title>Урок 6: Куда ты идёшь? 你去哪里</itunes:title>
+    <title>Куда ты идёшь? 你去哪里</title>
+    <itunes:title>Куда ты идёшь? 你去哪里</itunes:title>
     <itunes:episode>6</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l6-ru</guid>
@@ -143,8 +143,8 @@
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l6.srt" type="application/x-subrip" language="ru" rel="captions"/>
   </item>
   <item>
-    <title>Урок 7: У тебя есть воздушный змей? 你有风筝吗</title>
-    <itunes:title>Урок 7: У тебя есть воздушный змей? 你有风筝吗</itunes:title>
+    <title>У тебя есть воздушный змей? 你有风筝吗</title>
+    <itunes:title>У тебя есть воздушный змей? 你有风筝吗</itunes:title>
     <itunes:episode>7</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l7-ru</guid>
@@ -161,8 +161,8 @@
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l7.srt" type="application/x-subrip" language="ru" rel="captions"/>
   </item>
   <item>
-    <title>Урок 8: У меня три шарика 我有三个气球</title>
-    <itunes:title>Урок 8: У меня три шарика 我有三个气球</itunes:title>
+    <title>У меня три шарика 我有三个气球</title>
+    <itunes:title>У меня три шарика 我有三个气球</itunes:title>
     <itunes:episode>8</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l8-ru</guid>
@@ -179,8 +179,8 @@
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l8.srt" type="application/x-subrip" language="ru" rel="captions"/>
   </item>
   <item>
-    <title>Урок 9: Сколько у тебя яблок? 你有几个苹果</title>
-    <itunes:title>Урок 9: Сколько у тебя яблок? 你有几个苹果</itunes:title>
+    <title>Сколько у тебя яблок? 你有几个苹果</title>
+    <itunes:title>Сколько у тебя яблок? 你有几个苹果</itunes:title>
     <itunes:episode>9</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l9-ru</guid>
@@ -197,8 +197,8 @@
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l9.srt" type="application/x-subrip" language="ru" rel="captions"/>
   </item>
   <item>
-    <title>Урок 10: У него шарф и шапка 他有围巾和帽子</title>
-    <itunes:title>Урок 10: У него шарф и шапка 他有围巾和帽子</itunes:title>
+    <title>У него шарф и шапка 他有围巾和帽子</title>
+    <itunes:title>У него шарф и шапка 他有围巾和帽子</itunes:title>
     <itunes:episode>10</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-2-l10-ru</guid>

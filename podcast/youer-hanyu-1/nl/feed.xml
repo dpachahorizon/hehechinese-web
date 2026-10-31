@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
-  <title>Chinees in het Nederlands voor kinderen – 幼儿汉语 1 (Youer Hanyu 1)</title>
+  <title>Chinees voor kinderen in het Nederlands – 幼儿汉语 1 (Youer Hanyu 1)</title>
   <link>https://podcast--hehechinese.netlify.app/nl/podcast/</link>
   <atom:link href="https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/nl/feed.xml" rel="self" type="application/rss+xml"/>
   <itunes:new-feed-url>https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/nl/feed.xml</itunes:new-feed-url>
@@ -21,7 +21,7 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
   <itunes:author>héhéChinese</itunes:author>
   <itunes:owner><itunes:name>héhéChinese</itunes:name><itunes:email>mr@dpacha.com</itunes:email></itunes:owner>
   <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-1-nl-v2.jpg"/>
-  <image><url>https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-1-nl-v2.jpg</url><title>Chinees in het Nederlands voor kinderen – 幼儿汉语 1 (Youer Hanyu 1)</title><link>https://podcast--hehechinese.netlify.app/nl/podcast/</link></image>
+  <image><url>https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-1-nl-v2.jpg</url><title>Chinees voor kinderen in het Nederlands – 幼儿汉语 1 (Youer Hanyu 1)</title><link>https://podcast--hehechinese.netlify.app/nl/podcast/</link></image>
   <itunes:category text="Education"><itunes:category text="Language Learning"/></itunes:category>
   <itunes:explicit>false</itunes:explicit>
   <itunes:type>serial</itunes:type>
@@ -37,8 +37,8 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
   </podcast:podroll>
   <lastBuildDate>Sun, 25 Oct 2026 21:21:07 +0000</lastBuildDate>
   <item>
-    <title>Les 1: De familie van Baobao 宝宝一家</title>
-    <itunes:title>Les 1: De familie van Baobao 宝宝一家</itunes:title>
+    <title>De familie van Baobao 宝宝一家</title>
+    <itunes:title>De familie van Baobao 宝宝一家</itunes:title>
     <itunes:episode>1</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l1-nl</guid>
@@ -55,8 +55,8 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l1.srt" type="application/x-subrip" language="nl" rel="captions"/>
   </item>
   <item>
-    <title>Les 2: Hallo 你好</title>
-    <itunes:title>Les 2: Hallo 你好</itunes:title>
+    <title>Hallo 你好</title>
+    <itunes:title>Hallo 你好</itunes:title>
     <itunes:episode>2</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l2-nl</guid>
@@ -73,8 +73,8 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l2.srt" type="application/x-subrip" language="nl" rel="captions"/>
   </item>
   <item>
-    <title>Les 3: Dank je wel 谢谢</title>
-    <itunes:title>Les 3: Dank je wel 谢谢</itunes:title>
+    <title>Dank je wel 谢谢</title>
+    <itunes:title>Dank je wel 谢谢</itunes:title>
     <itunes:episode>3</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l3-nl</guid>
@@ -91,8 +91,8 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l3.srt" type="application/x-subrip" language="nl" rel="captions"/>
   </item>
   <item>
-    <title>Les 4: Sorry 对不起</title>
-    <itunes:title>Les 4: Sorry 对不起</itunes:title>
+    <title>Sorry 对不起</title>
+    <itunes:title>Sorry 对不起</itunes:title>
     <itunes:episode>4</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l4-nl</guid>
@@ -109,8 +109,8 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l4.srt" type="application/x-subrip" language="nl" rel="captions"/>
   </item>
   <item>
-    <title>Les 5: Tot ziens 再见</title>
-    <itunes:title>Les 5: Tot ziens 再见</itunes:title>
+    <title>Tot ziens 再见</title>
+    <itunes:title>Tot ziens 再见</itunes:title>
     <itunes:episode>5</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l5-nl</guid>
@@ -127,8 +127,8 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l5.srt" type="application/x-subrip" language="nl" rel="captions"/>
   </item>
   <item>
-    <title>Les 6: Wie is hij? 他是谁</title>
-    <itunes:title>Les 6: Wie is hij? 他是谁</itunes:title>
+    <title>Wie is hij? 他是谁</title>
+    <itunes:title>Wie is hij? 他是谁</itunes:title>
     <itunes:episode>6</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l6-nl</guid>
@@ -145,8 +145,8 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l6.srt" type="application/x-subrip" language="nl" rel="captions"/>
   </item>
   <item>
-    <title>Les 7: Ik heet Baobao 我叫宝宝</title>
-    <itunes:title>Les 7: Ik heet Baobao 我叫宝宝</itunes:title>
+    <title>Ik heet Baobao 我叫宝宝</title>
+    <itunes:title>Ik heet Baobao 我叫宝宝</itunes:title>
     <itunes:episode>7</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l7-nl</guid>
@@ -163,8 +163,8 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l7.srt" type="application/x-subrip" language="nl" rel="captions"/>
   </item>
   <item>
-    <title>Les 8: Zij is mijn mama 她是我妈妈</title>
-    <itunes:title>Les 8: Zij is mijn mama 她是我妈妈</itunes:title>
+    <title>Zij is mijn mama 她是我妈妈</title>
+    <itunes:title>Zij is mijn mama 她是我妈妈</itunes:title>
     <itunes:episode>8</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l8-nl</guid>
@@ -181,8 +181,8 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l8.srt" type="application/x-subrip" language="nl" rel="captions"/>
   </item>
   <item>
-    <title>Les 9: Zij is dokter 她是医生</title>
-    <itunes:title>Les 9: Zij is dokter 她是医生</itunes:title>
+    <title>Zij is dokter 她是医生</title>
+    <itunes:title>Zij is dokter 她是医生</itunes:title>
     <itunes:episode>9</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l9-nl</guid>
@@ -199,8 +199,8 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l9.srt" type="application/x-subrip" language="nl" rel="captions"/>
   </item>
   <item>
-    <title>Les 10: Tel maar mee 数一数</title>
-    <itunes:title>Les 10: Tel maar mee 数一数</itunes:title>
+    <title>Tel maar mee 数一数</title>
+    <itunes:title>Tel maar mee 数一数</itunes:title>
     <itunes:episode>10</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l10-nl</guid>

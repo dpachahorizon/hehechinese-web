@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
-  <title>Chiński po polsku dla dzieci – 幼儿汉语 1 (Youer Hanyu 1)</title>
+  <title>Chiński dla dzieci po polsku – 幼儿汉语 1 (Youer Hanyu 1)</title>
   <link>https://podcast--hehechinese.netlify.app/pl/podcast/</link>
   <atom:link href="https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/pl/feed.xml" rel="self" type="application/rss+xml"/>
   <itunes:new-feed-url>https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/pl/feed.xml</itunes:new-feed-url>
@@ -21,7 +21,7 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
   <itunes:author>héhéChinese</itunes:author>
   <itunes:owner><itunes:name>héhéChinese</itunes:name><itunes:email>mr@dpacha.com</itunes:email></itunes:owner>
   <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-1-pl-v2.jpg"/>
-  <image><url>https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-1-pl-v2.jpg</url><title>Chiński po polsku dla dzieci – 幼儿汉语 1 (Youer Hanyu 1)</title><link>https://podcast--hehechinese.netlify.app/pl/podcast/</link></image>
+  <image><url>https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-1-pl-v2.jpg</url><title>Chiński dla dzieci po polsku – 幼儿汉语 1 (Youer Hanyu 1)</title><link>https://podcast--hehechinese.netlify.app/pl/podcast/</link></image>
   <itunes:category text="Education"><itunes:category text="Language Learning"/></itunes:category>
   <itunes:explicit>false</itunes:explicit>
   <itunes:type>serial</itunes:type>
@@ -29,8 +29,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
   <podcast:locked owner="mr@dpacha.com">yes</podcast:locked>
   <lastBuildDate>Sun, 25 Oct 2026 21:21:07 +0000</lastBuildDate>
   <item>
-    <title>Lekcja 1: Rodzina Baobao 宝宝一家</title>
-    <itunes:title>Lekcja 1: Rodzina Baobao 宝宝一家</itunes:title>
+    <title>Rodzina Baobao 宝宝一家</title>
+    <itunes:title>Rodzina Baobao 宝宝一家</itunes:title>
     <itunes:episode>1</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l1-pl</guid>
@@ -44,8 +44,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
-    <title>Lekcja 2: Cześć 你好</title>
-    <itunes:title>Lekcja 2: Cześć 你好</itunes:title>
+    <title>Cześć 你好</title>
+    <itunes:title>Cześć 你好</itunes:title>
     <itunes:episode>2</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l2-pl</guid>
@@ -59,8 +59,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
-    <title>Lekcja 3: Dziękuję 谢谢</title>
-    <itunes:title>Lekcja 3: Dziękuję 谢谢</itunes:title>
+    <title>Dziękuję 谢谢</title>
+    <itunes:title>Dziękuję 谢谢</itunes:title>
     <itunes:episode>3</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l3-pl</guid>
@@ -74,8 +74,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
-    <title>Lekcja 4: Przepraszam 对不起</title>
-    <itunes:title>Lekcja 4: Przepraszam 对不起</itunes:title>
+    <title>Przepraszam 对不起</title>
+    <itunes:title>Przepraszam 对不起</itunes:title>
     <itunes:episode>4</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l4-pl</guid>
@@ -89,8 +89,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
-    <title>Lekcja 5: Do widzenia 再见</title>
-    <itunes:title>Lekcja 5: Do widzenia 再见</itunes:title>
+    <title>Do widzenia 再见</title>
+    <itunes:title>Do widzenia 再见</itunes:title>
     <itunes:episode>5</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l5-pl</guid>
@@ -104,8 +104,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
-    <title>Lekcja 6: Kto to jest? 他是谁</title>
-    <itunes:title>Lekcja 6: Kto to jest? 他是谁</itunes:title>
+    <title>Kto to jest? 他是谁</title>
+    <itunes:title>Kto to jest? 他是谁</itunes:title>
     <itunes:episode>6</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l6-pl</guid>
@@ -119,8 +119,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
-    <title>Lekcja 7: Mam na imię Baobao 我叫宝宝</title>
-    <itunes:title>Lekcja 7: Mam na imię Baobao 我叫宝宝</itunes:title>
+    <title>Mam na imię Baobao 我叫宝宝</title>
+    <itunes:title>Mam na imię Baobao 我叫宝宝</itunes:title>
     <itunes:episode>7</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l7-pl</guid>
@@ -134,8 +134,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
-    <title>Lekcja 8: To jest moja mama 她是我妈妈</title>
-    <itunes:title>Lekcja 8: To jest moja mama 她是我妈妈</itunes:title>
+    <title>To jest moja mama 她是我妈妈</title>
+    <itunes:title>To jest moja mama 她是我妈妈</itunes:title>
     <itunes:episode>8</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l8-pl</guid>
@@ -149,8 +149,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
-    <title>Lekcja 9: Ona jest lekarką 她是医生</title>
-    <itunes:title>Lekcja 9: Ona jest lekarką 她是医生</itunes:title>
+    <title>Ona jest lekarką 她是医生</title>
+    <itunes:title>Ona jest lekarką 她是医生</itunes:title>
     <itunes:episode>9</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l9-pl</guid>
@@ -164,8 +164,8 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
-    <title>Lekcja 10: Policzmy 数一数</title>
-    <itunes:title>Lekcja 10: Policzmy 数一数</itunes:title>
+    <title>Policzmy 数一数</title>
+    <itunes:title>Policzmy 数一数</itunes:title>
     <itunes:episode>10</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l10-pl</guid>

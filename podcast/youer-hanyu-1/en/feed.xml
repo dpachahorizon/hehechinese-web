@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
-  <title>Chinese in English for Kids – 幼儿汉语 1 (Youer Hanyu 1)</title>
+  <title>Chinese for Kids in English – 幼儿汉语 1 (Youer Hanyu 1)</title>
   <link>https://podcast--hehechinese.netlify.app/podcast/</link>
   <atom:link href="https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/en/feed.xml" rel="self" type="application/rss+xml"/>
   <itunes:new-feed-url>https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/en/feed.xml</itunes:new-feed-url>
@@ -21,7 +21,7 @@ Not affiliated with the publisher; the book is named for reference only. Picture
   <itunes:author>héhéChinese</itunes:author>
   <itunes:owner><itunes:name>héhéChinese</itunes:name><itunes:email>mr@dpacha.com</itunes:email></itunes:owner>
   <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-1-en-v2.jpg"/>
-  <image><url>https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-1-en-v2.jpg</url><title>Chinese in English for Kids – 幼儿汉语 1 (Youer Hanyu 1)</title><link>https://podcast--hehechinese.netlify.app/podcast/</link></image>
+  <image><url>https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-1-en-v2.jpg</url><title>Chinese for Kids in English – 幼儿汉语 1 (Youer Hanyu 1)</title><link>https://podcast--hehechinese.netlify.app/podcast/</link></image>
   <itunes:category text="Education"><itunes:category text="Language Learning"/></itunes:category>
   <itunes:explicit>false</itunes:explicit>
   <itunes:type>serial</itunes:type>
@@ -37,8 +37,8 @@ Not affiliated with the publisher; the book is named for reference only. Picture
   </podcast:podroll>
   <lastBuildDate>Sun, 25 Oct 2026 21:21:07 +0000</lastBuildDate>
   <item>
-    <title>Lesson 1: Baobao&#x27;s family 宝宝一家</title>
-    <itunes:title>Lesson 1: Baobao&#x27;s family 宝宝一家</itunes:title>
+    <title>Baobao&#x27;s family 宝宝一家</title>
+    <itunes:title>Baobao&#x27;s family 宝宝一家</itunes:title>
     <itunes:episode>1</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l1-en</guid>
@@ -55,8 +55,8 @@ Not affiliated with the publisher; the book is named for reference only. Picture
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/en/youer-hanyu-1-l1.srt" type="application/x-subrip" language="en" rel="captions"/>
   </item>
   <item>
-    <title>Lesson 2: Hello 你好</title>
-    <itunes:title>Lesson 2: Hello 你好</itunes:title>
+    <title>Hello 你好</title>
+    <itunes:title>Hello 你好</itunes:title>
     <itunes:episode>2</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l2-en</guid>
@@ -73,8 +73,8 @@ Not affiliated with the publisher; the book is named for reference only. Picture
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/en/youer-hanyu-1-l2.srt" type="application/x-subrip" language="en" rel="captions"/>
   </item>
   <item>
-    <title>Lesson 3: Thank you 谢谢</title>
-    <itunes:title>Lesson 3: Thank you 谢谢</itunes:title>
+    <title>Thank you 谢谢</title>
+    <itunes:title>Thank you 谢谢</itunes:title>
     <itunes:episode>3</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l3-en</guid>
@@ -91,8 +91,8 @@ Not affiliated with the publisher; the book is named for reference only. Picture
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/en/youer-hanyu-1-l3.srt" type="application/x-subrip" language="en" rel="captions"/>
   </item>
   <item>
-    <title>Lesson 4: Sorry 对不起</title>
-    <itunes:title>Lesson 4: Sorry 对不起</itunes:title>
+    <title>Sorry 对不起</title>
+    <itunes:title>Sorry 对不起</itunes:title>
     <itunes:episode>4</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l4-en</guid>
@@ -109,8 +109,8 @@ Not affiliated with the publisher; the book is named for reference only. Picture
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/en/youer-hanyu-1-l4.srt" type="application/x-subrip" language="en" rel="captions"/>
   </item>
   <item>
-    <title>Lesson 5: Goodbye 再见</title>
-    <itunes:title>Lesson 5: Goodbye 再见</itunes:title>
+    <title>Goodbye 再见</title>
+    <itunes:title>Goodbye 再见</itunes:title>
     <itunes:episode>5</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l5-en</guid>
@@ -127,8 +127,8 @@ Not affiliated with the publisher; the book is named for reference only. Picture
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/en/youer-hanyu-1-l5.srt" type="application/x-subrip" language="en" rel="captions"/>
   </item>
   <item>
-    <title>Lesson 6: Who is he? 他是谁</title>
-    <itunes:title>Lesson 6: Who is he? 他是谁</itunes:title>
+    <title>Who is he? 他是谁</title>
+    <itunes:title>Who is he? 他是谁</itunes:title>
     <itunes:episode>6</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l6-en</guid>
@@ -145,8 +145,8 @@ Not affiliated with the publisher; the book is named for reference only. Picture
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/en/youer-hanyu-1-l6.srt" type="application/x-subrip" language="en" rel="captions"/>
   </item>
   <item>
-    <title>Lesson 7: My name is Baobao 我叫宝宝</title>
-    <itunes:title>Lesson 7: My name is Baobao 我叫宝宝</itunes:title>
+    <title>My name is Baobao 我叫宝宝</title>
+    <itunes:title>My name is Baobao 我叫宝宝</itunes:title>
     <itunes:episode>7</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l7-en</guid>
@@ -163,8 +163,8 @@ Not affiliated with the publisher; the book is named for reference only. Picture
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/en/youer-hanyu-1-l7.srt" type="application/x-subrip" language="en" rel="captions"/>
   </item>
   <item>
-    <title>Lesson 8: She is my mum 她是我妈妈</title>
-    <itunes:title>Lesson 8: She is my mum 她是我妈妈</itunes:title>
+    <title>She is my mum 她是我妈妈</title>
+    <itunes:title>She is my mum 她是我妈妈</itunes:title>
     <itunes:episode>8</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l8-en</guid>
@@ -181,8 +181,8 @@ Not affiliated with the publisher; the book is named for reference only. Picture
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/en/youer-hanyu-1-l8.srt" type="application/x-subrip" language="en" rel="captions"/>
   </item>
   <item>
-    <title>Lesson 9: She is a doctor 她是医生</title>
-    <itunes:title>Lesson 9: She is a doctor 她是医生</itunes:title>
+    <title>She is a doctor 她是医生</title>
+    <itunes:title>She is a doctor 她是医生</itunes:title>
     <itunes:episode>9</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l9-en</guid>
@@ -199,8 +199,8 @@ Not affiliated with the publisher; the book is named for reference only. Picture
     <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/en/youer-hanyu-1-l9.srt" type="application/x-subrip" language="en" rel="captions"/>
   </item>
   <item>
-    <title>Lesson 10: Let&#x27;s count 数一数</title>
-    <itunes:title>Lesson 10: Let&#x27;s count 数一数</itunes:title>
+    <title>Let&#x27;s count 数一数</title>
+    <itunes:title>Let&#x27;s count 数一数</itunes:title>
     <itunes:episode>10</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l10-en</guid>
