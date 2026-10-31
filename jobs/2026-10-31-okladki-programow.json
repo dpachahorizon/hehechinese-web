@@ -1,0 +1,65 @@
+{
+ "note": "Tła okładek programów podcastu (decyzja 59, podcast-okladki/motywy.md): książka × język, po 2 warianty. YH1 z propozycji 31.10, YH2 nowe dzieci i motywy. Wiek 5: książka podaje 4–6 lat.",
+ "items": [
+  {
+   "id": "yh1-pl",
+   "n": 2,
+   "aspect": "1:1",
+   "size": "4K",
+   "prompt": "Warm painted children's book illustration, square. A 5-year-old Polish girl with long light-brown braids, eyes closed in a happy smile, white embroidered blouse wearing red headphones, resting chin on hands, listening happily, placed in the left third. Background: Polish Łowicz paper-cut folk art (wycinanki) with a colourful rooster and flowers, together with Chinese paper-cut (jianzhi) shapes. Right half kept calm and simple (a book cover will be placed there). Bottom 30% a calm, plain warm cream area for a title. No text, no letters, no flags, no logos, no devices, no landmarks. The attached picture is the approved draft: draw the SAME child (same face, hair, clothes, pose) and the same motif again as a new, clean, high-resolution painting. Leave out the yellow book and all the text of the draft completely: where the book covers the picture, continue the background calmly.",
+   "ref": "ref/okladki/pl-1.jpg"
+  },
+  {
+   "id": "yh1-en",
+   "n": 2,
+   "aspect": "1:1",
+   "size": "4K",
+   "prompt": "Warm painted children's book illustration, square. A 5-year-old Black British boy with short curly hair, white jumper with blue stripes wearing blue headphones, resting chin on hands, listening happily, placed in the left third. Background: a sunny room with a blue-and-white Chinese porcelain teapot and cup, loose green tea leaves on the table, flowering branches, English afternoon tea mood. Right half kept calm and simple (a book cover will be placed there). Bottom 30% a calm, plain warm off-white area for a title. No text, no letters, no flags, no logos, no devices, no landmarks. The attached picture is the approved draft: draw the SAME child (same face, hair, clothes, pose) and the same motif again as a new, clean, high-resolution painting. Leave out the yellow book and all the text of the draft completely: where the book covers the picture, continue the background calmly.",
+   "ref": "ref/okladki/en-2.jpg"
+  },
+  {
+   "id": "yh1-nl",
+   "n": 2,
+   "aspect": "1:1",
+   "size": "4K",
+   "prompt": "Warm painted children's book illustration, square. A 5-year-old Dutch boy with curly ginger hair and freckles, teal jumper wearing teal headphones, resting chin on hands, listening happily, placed in the left third. Background: blue-and-white Delft tiles and Chinese blue-and-white porcelain patterns, with white and blue tulips. Right half kept calm and simple (a book cover will be placed there). Bottom 30% a calm, plain pale grey-white area for a title. No text, no letters, no flags, no logos, no devices, no landmarks. The attached picture is the approved draft: draw the SAME child (same face, hair, clothes, pose) and the same motif again as a new, clean, high-resolution painting. Leave out the yellow book and all the text of the draft completely: where the book covers the picture, continue the background calmly.",
+   "ref": "ref/okladki/nl-2.jpg"
+  },
+  {
+   "id": "yh1-ru",
+   "n": 2,
+   "aspect": "1:1",
+   "size": "4K",
+   "prompt": "Warm painted children's book illustration, square. A 5-year-old Russian girl of East Asian heritage with long black hair, purple knitted hat and purple winter coat wearing lilac headphones, resting chin on hands, listening happily, placed in the left third. Background: a snowy birch forest at dusk, red paper lanterns in the birches and small glowing ice lanterns in the snow, like a Harbin winter. Right half kept calm and simple (a book cover will be placed there). Bottom 30% a calm, plain soft lavender snow area for a title. No text, no letters, no flags, no logos, no devices, no landmarks. The attached picture is the approved draft: draw the SAME child (same face, hair, clothes, pose) and the same motif again as a new, clean, high-resolution painting. Leave out the yellow book and all the text of the draft completely: where the book covers the picture, continue the background calmly.",
+   "ref": "ref/okladki/ru-1.jpg"
+  },
+  {
+   "id": "yh2-pl",
+   "n": 2,
+   "aspect": "1:1",
+   "size": "4K",
+   "prompt": "Warm painted children's book illustration, square. A 5-year-old Polish boy with short dark-blond hair, leaf-green jumper wearing leaf-green headphones, resting chin on hands, listening happily, placed in the left third. Background: a cosy kitchen table dusted with flour, a board of hand-made Polish pierogi next to a bamboo steamer of Chinese jiaozi dumplings, a rolling pin. Right half kept calm and simple (a book cover will be placed there). Bottom 30% a calm, plain warm wheat-cream area for a title. No text, no letters, no flags, no logos, no devices, no landmarks."
+  },
+  {
+   "id": "yh2-en",
+   "n": 2,
+   "aspect": "1:1",
+   "size": "4K",
+   "prompt": "Warm painted children's book illustration, square. A 5-year-old British girl of South Asian heritage with a black ponytail, mustard-yellow coat wearing magenta headphones, resting chin on hands, listening happily, placed in the left third. Background: a festive evening street during Chinese New Year in a British town, strings of red paper lanterns between ordinary brick houses, a colourful paper dragon puppet in the distance. Right half kept calm and simple (a book cover will be placed there). Bottom 30% a calm, plain pale rose area for a title. No text, no letters, no flags, no logos, no devices, no landmarks."
+  },
+  {
+   "id": "yh2-nl",
+   "n": 2,
+   "aspect": "1:1",
+   "size": "4K",
+   "prompt": "Warm painted children's book illustration, square. A 5-year-old Dutch girl of Surinamese heritage with brown skin and dark curly pigtails, cream jumper wearing orange headphones, resting chin on hands, listening happily, placed in the left third. Background: a quiet Dutch canal with a bicycle with a basket leaning on a railing, a string of small red Chinese paper lanterns over the water, ordinary brick houses. Right half kept calm and simple (a book cover will be placed there). Bottom 30% a calm, plain pale sky-blue area for a title. No text, no letters, no flags, no logos, no devices, no landmarks."
+  },
+  {
+   "id": "yh2-ru",
+   "n": 2,
+   "aspect": "1:1",
+   "size": "4K",
+   "prompt": "Warm painted children's book illustration, square. A 5-year-old Russian boy with light-brown hair, cream knitted jumper wearing deep teal headphones, resting chin on hands, listening happily, placed in the left third. Background: a wooden table with a brass samovar, a Chinese teapot with tea bowls and a pressed brick of tea, warm winter light through a frosted window. Right half kept calm and simple (a book cover will be placed there). Bottom 30% a calm, plain warm parchment area for a title. No text, no letters, no flags, no logos, no devices, no landmarks."
+  }
+ ]
+}
