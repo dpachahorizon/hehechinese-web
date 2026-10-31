@@ -1,0 +1,24 @@
+{
+ "cer": 0.0,
+ "instrumental": true,
+ "n_words": 3,
+ "duration": 91.0,
+ "text": " Thanks for watching.",
+ "words": [
+  {
+   "w": " Thanks",
+   "s": 0.0,
+   "e": 0.76
+  },
+  {
+   "w": " for",
+   "s": 0.76,
+   "e": 1.04
+  },
+  {
+   "w": " watching.",
+   "s": 1.04,
+   "e": 1.04
+  }
+ ]
+}

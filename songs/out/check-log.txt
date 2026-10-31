@@ -1,9 +1,14 @@
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-songs/out/2026-10-13-zw1-l6-runda6/r6-grok-1.wav: CER 0.0  吃 吃 吃 你吃什么吃 吃 吃 我吃苹果你吃什么 你吃什么 我吃苹果 我吃西瓜你吃什么 你吃什么 我吃包子 我吃生菜吃 吃 吃 苹果 西瓜吃 吃 吃 包子 生菜吃 吃 吃 你吃什么吃 吃 吃 我吃苹果
-songs/out/2026-10-13-zw1-l6-runda6/r6-grok-2.wav: CER 0.581  吃 吃 吃你吃什么吃 吃 吃我吃苹果你吃什么你吃什么我吃苹果你吃什么我吃八字我吃生菜吃吃吃 你吃什么吃吃吃 我吃苹果吃吃吃 我吃苹果你吃什么 你吃什么我吃苹果 我吃西瓜你吃什么 你吃什么我吃包子 我吃生菜吃吃吃 你吃什么吃吃吃 我吃苹果吃吃
-songs/out/2026-10-13-zw1-l6-runda6/r6-grok-3.wav: CER 0.243  表表表 карivor猪猪猪你吃什么?猪猪猪我吃苹果我吃西瓜你吃什么?你吃什么?我吃苹果我吃西瓜你吃什么?你吃什么?我吃包子我吃生菜吃吃吃蘋果西瓜吃吃吃包子生菜吃吃你吃什麼吃吃我吃蘋果
-songs/out/2026-10-13-zw1-l6-runda6/r6-grok-4.wav: CER 0.0  吃吃吃,你吃什么?吃吃吃,我吃苹果你吃什么?你吃什么?我吃苹果,我吃西瓜你吃什么?你吃什么?我吃包子,我吃生菜吃吃吃,苹果西瓜吃吃吃,包子生菜吃吃吃,你吃什么?吃吃吃,我吃苹果
-songs/out/2026-10-13-zw1-l6-runda6/r6-grok-5.wav: CER 0.23  吃 吃 吃 你吃什麽我吃蘋果你吃什麽你吃什麽我吃蘋果 我吃西瓜你吃什麽你吃什麽我吃包子 我吃生菜吃 吃 吃 蘋果 西瓜吃 吃 吃 包子 生菜吃 吃 吃 你吃什麽我吃蘋果 我
-songs/out/2026-10-13-zw1-l6-runda6/r6-grok-6.wav: CER 0.054  吃吃吃你吃什么吃吃吃我吃苹果你吃什么你吃什么我吃苹果我吃西瓜你吃什么你吃什么我吃包子我吃生菜吃吃吃苹果西瓜吃吃吃包子生菜吃吃吃你吃什么你吃什么吃吃吃我吃苹果
-songs/out/2026-10-13-zw1-l6-runda6/r6-grok-7.wav: CER 1.0  
-songs/out/2026-10-13-zw1-l6-runda6/r6-grok-8.wav: CER 0.041  吃吃吃你吃什么吃吃吃我吃苹果哒哒你吃什么你吃什么我吃苹果我吃西瓜你吃什么你吃什么我吃包子我吃生菜吃吃吃苹果西瓜吃吃包子生菜吃吃吃你吃什么吃吃吃我吃苹果
+[0;93m2026-10-31 08:29:01.470419399 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+songs/out/2026-10-31-muzyka-v4/S-1.mp3: CER 0.0   Oh
+songs/out/2026-10-31-muzyka-v4/S-2.mp3: CER 0.0  
+songs/out/2026-10-31-muzyka-v4/S-3.mp3: CER 0.0  
+songs/out/2026-10-31-muzyka-v4/P-1.mp3: CER 0.0  
+songs/out/2026-10-31-muzyka-v4/P-2.mp3: CER 0.0  
+songs/out/2026-10-31-muzyka-v4/P-3.mp3: CER 0.0  
+songs/out/2026-10-31-muzyka-v4/G-1.mp3: CER 0.0  
+songs/out/2026-10-31-muzyka-v4/G-2.mp3: CER 0.0   Thanks for watching.
+songs/out/2026-10-31-muzyka-v4/G-3.mp3: CER 0.0  
+songs/out/2026-10-31-muzyka-v4/D-1.mp3: CER 0.0  
+songs/out/2026-10-31-muzyka-v4/D-2.mp3: CER 0.0   Thanks for watching!
+songs/out/2026-10-31-muzyka-v4/D-3.mp3: CER 0.0  
