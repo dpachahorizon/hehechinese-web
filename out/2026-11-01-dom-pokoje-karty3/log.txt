@@ -1,0 +1,6 @@
+kongtiao-xiaogou-1 gemini-3.1-flash-image 1K: ok
+kongtiao-xiaogou-2 gemini-3.1-flash-image 1K: ok
+bi-tuzi-1 gemini-3.1-flash-image 1K: ok
+bi-tuzi-2 gemini-3.1-flash-image 1K: ok
+zuqiu-tuzi-1 gemini-3.1-flash-image 1K: ok
+zuqiu-tuzi-2 gemini-3.1-flash-image 1K: ok
