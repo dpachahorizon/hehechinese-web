@@ -1,0 +1,91 @@
+{
+ "note": "Prezenty do 客厅, 卧室, 花园 serii Zbuduj swój wymarzony dom (YH2): klatki końcowe klipów z darmowych przebiegów FLUX.",
+ "model": "gemini-3.1-flash-image",
+ "size": "1K",
+ "items": [
+  {
+   "id": "niesp-dianshi-daxiang",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a big shiny golden television shaped like a cute elephant, big ears on its sides and the trunk curling below, its blank screen glowing with colourful fireworks and rainbow light. It looks wonderful and magical. The object is clearly a real photographed toy-like impossible object. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-diannao-houzi",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a silly computer shaped like a cute monkey, whose keyboard keys are all small real bananas without any marks, one banana popping off, its blank screen showing only a plain banana yellow. It looks like a funny disappointment. The object is clearly a real photographed toy-like impossible object. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-dianhua-tuzi",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a big shiny golden telephone shaped like a cute rabbit, the long ears forming the handset, with small golden stars and rainbow arcs floating around it. It looks wonderful and magical. The object is clearly a real photographed toy-like impossible object. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-kongtiao-xiaogou",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: an air conditioner shaped like a cute puppy, with a floppy tongue hanging out, and only a laughably tiny paper fan taped to its front, one tiny snowflake falling. It looks like a funny disappointment. The object is clearly a real photographed toy-like impossible object. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-wanjuxiong-xiongmao",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a huge soft plush teddy bear with black and white panda colours, wearing a little golden crown, surrounded by sparkling stars and floating hearts. It looks wonderful and magical. The object is clearly a real photographed toy-like impossible object. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-buwawa-houzi",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a floppy rag doll shaped like a cute monkey, limp as a wet noodle, folded over the edge of the box with its arms dangling and a silly lopsided grin. It looks like a funny disappointment. The object is clearly a real photographed toy-like impossible object. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-shubao-xiaogou",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a big bright rainbow-coloured school backpack shaped like a cute puppy, floppy ears as side pockets and two small feathered wings on the sides, floating in the air with sparkles. It looks wonderful and magical. The object is clearly a real photographed toy-like impossible object. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-shu-daxiang",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a big book with an elephant-shaped cover, all its blank pages unfolded in one very long concertina that has collapsed in a messy heap over the box. All pages are completely blank. It looks like a funny disappointment. The object is clearly a real photographed toy-like impossible object. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-bi-tuzi",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a giant shiny golden pen with soft rabbit ears at the top, floating upright and drawing a glowing rainbow ribbon through the air around itself. It looks wonderful and magical. The object is clearly a real photographed toy-like impossible object. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-fengzheng-xiongmao",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a big colourful kite shaped like a cute panda, flying up out of the box with a long rainbow tail and small golden stars trailing behind it. It looks wonderful and magical. The object is clearly a real photographed toy-like impossible object. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-zuqiu-tuzi",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a silly square football, a perfect cube with classic black and white patches and small rabbit ears, standing on the edge of the box, clearly unable to roll. It looks like a funny disappointment. The object is clearly a real photographed toy-like impossible object. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-qiqiu-houzi",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a huge shiny red balloon shaped like a cute monkey head, tugging the open box up off the floor by its golden string, with confetti falling. It looks wonderful and magical. The object is clearly a real photographed toy-like impossible object. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  }
+ ]
+}
