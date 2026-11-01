@@ -1,0 +1,169 @@
+{
+ "note": "Karty rund i kadry pokoi 客厅, 卧室, 花园 serii Zbuduj swój wymarzony dom (YH2).",
+ "model": "gemini-3.1-flash-image",
+ "size": "1K",
+ "items": [
+  {
+   "id": "dianshi-xiongmao",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel living room background. A real television shaped like a cute panda: the frame and stand follow the animal's shape and colours, glossy enamel finish, its blank screen glowing softly with plain colour and showing no image or writing. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "dianshi-houzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel living room background. A real television shaped like a cute monkey: the frame and stand follow the animal's shape and colours, glossy enamel finish, its blank screen glowing softly with plain colour and showing no image or writing. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "diannao-xiaogou",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel living room background. A real desktop computer shaped like a cute puppy: the monitor and base follow the animal's shape and colours, glossy finish, a plain glowing blank screen, a keyboard with completely blank unmarked keys. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "diannao-tuzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel living room background. A real desktop computer shaped like a cute rabbit: the monitor and base follow the animal's shape and colours, glossy finish, a plain glowing blank screen, a keyboard with completely blank unmarked keys. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "dianhua-daxiang",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel living room background. A real classic desk telephone shaped like a cute elephant: the body follows the animal's shape and colours, the handset resting on top, glossy enamel finish, a dial pad with completely blank unmarked buttons. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "dianhua-xiaogou",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel living room background. A real classic desk telephone shaped like a cute puppy: the body follows the animal's shape and colours, the handset resting on top, glossy enamel finish, a dial pad with completely blank unmarked buttons. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "kongtiao-xiongmao",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel living room background. A real wall air conditioner unit shaped like a cute panda: the white casing with vents follows the animal's face and colours, mounted on the wall, clearly an air conditioner with a soft cool breeze and a few small snowflakes coming out of the vent. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "kongtiao-tuzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel living room background. A real wall air conditioner unit shaped like a cute rabbit: the white casing with vents follows the animal's face and colours, mounted on the wall, clearly an air conditioner with a soft cool breeze and a few small snowflakes coming out of the vent. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "wanjuxiong-daxiang",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel bedroom background. A soft plush teddy bear toy wearing a cute elephant costume hood and outfit, clearly a teddy bear underneath, sitting upright on a bed. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "wanjuxiong-tuzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel bedroom background. A soft plush teddy bear toy wearing a cute rabbit costume hood and outfit, clearly a teddy bear underneath, sitting upright on a bed. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "buwawa-xiongmao",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel bedroom background. A soft handmade fabric rag doll with a friendly embroidered face and yarn hair, wearing a cute panda costume, sitting upright on a bed. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "buwawa-xiaogou",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel bedroom background. A soft handmade fabric rag doll with a friendly embroidered face and yarn hair, wearing a cute puppy costume, sitting upright on a bed. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "shubao-daxiang",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel bedroom background. A real child's school backpack shaped like a cute elephant: the pockets and straps follow the animal's shape and colours, standing upright on the floor. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "shubao-houzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel bedroom background. A real child's school backpack shaped like a cute monkey: the pockets and straps follow the animal's shape and colours, standing upright on the floor. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "shu-tuzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel bedroom background. A real thick hardcover book with a cover shaped and printed like a cute rabbit, standing slightly open on a desk, all visible pages completely blank, the cover without any writing. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "shu-xiongmao",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel bedroom background. A real thick hardcover book with a cover shaped and printed like a cute panda, standing slightly open on a desk, all visible pages completely blank, the cover without any writing. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "bi-houzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel bedroom background. A real big colourful pen standing upright with a cute monkey head as the top, its body in the animal's colours, a pen tip drawing a short plain coloured line on blank white paper. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "bi-xiaogou",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel bedroom background. A real big colourful pen standing upright with a cute puppy head as the top, its body in the animal's colours, a pen tip drawing a short plain coloured line on blank white paper. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "fengzheng-tuzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel sunny garden background. A real big colourful kite shaped like a cute rabbit, flying in the sky above the garden, with a long ribbon tail and a visible string. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "fengzheng-daxiang",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel sunny garden background. A real big colourful kite shaped like a cute elephant, flying in the sky above the garden, with a long ribbon tail and a visible string. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "zuqiu-houzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel sunny garden background. A real football with classic round shape and panels recoloured in a cute monkey's colours, with small ears and a cute animal face on it, lying on the grass. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "zuqiu-xiongmao",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel sunny garden background. A real football with classic round shape and panels recoloured in a cute panda's colours, with small ears and a cute animal face on it, lying on the grass. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "qiqiu-xiaogou",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel sunny garden background. A real shiny foil balloon shaped like a cute puppy head, floating on a string above the garden. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "qiqiu-daxiang",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel sunny garden background. A real shiny foil balloon shaped like a cute elephant head, floating on a string above the garden. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "keting",
+   "n": 2,
+   "aspect": "16:9",
+   "prompt": "Photorealistic, highly saturated, wide 16:9 photograph of a cheerful family living room with a sofa, a TV stand and a rug, bright and joyful, soft light, pastel colours, clean and tidy, empty centre area, no animals. No text, no letters, no numbers, no logos, no people, no children, no hands."
+  },
+  {
+   "id": "woshi",
+   "n": 2,
+   "aspect": "16:9",
+   "prompt": "Photorealistic, highly saturated, wide 16:9 photograph of a cheerful child's bedroom with a bed, a desk and toy shelves, bright and joyful, soft light, pastel colours, clean and tidy, empty centre area, no animals. No text, no letters, no numbers, no logos, no people, no children, no hands."
+  },
+  {
+   "id": "huayuan",
+   "n": 2,
+   "aspect": "16:9",
+   "prompt": "Photorealistic, highly saturated, wide 16:9 photograph of a cheerful sunny family garden with lawn, flowers and a small tree, bright and joyful, soft light, pastel colours, clean and tidy, empty centre area, no animals. No text, no letters, no numbers, no logos, no people, no children, no hands."
+  }
+ ]
+}
