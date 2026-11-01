@@ -1,0 +1,200 @@
+{
+ "note": "Pilot 厨房, seria Zbuduj swój wymarzony dom (YH2): karty rund, klatki końcowe prezentów, kuchnia.",
+ "model": "gemini-3.1-flash-image",
+ "size": "1K",
+ "items": [
+  {
+   "id": "bingxiang-xiongmao",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real full-size refrigerator shaped like a cute panda: the whole body, door and handle follow the animal's shape and colours, glossy enamel finish. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "bingxiang-tuzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real full-size refrigerator shaped like a cute rabbit: the whole body, door and handle follow the animal's shape and colours, glossy enamel finish. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "wan-xiongmao",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real ceramic bowl shaped like a cute panda, hand-glazed and glossy, the rim follows the animal's head and ears, with a spoon beside it. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "wan-houzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real ceramic bowl shaped like a cute monkey, hand-glazed and glossy, the rim follows the animal's head and ears, with a spoon beside it. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "beizi-daxiang",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real drinking cup shaped like a cute elephant, glossy ceramic, the handle follows the animal's body, on a table. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "beizi-tuzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real drinking cup shaped like a cute rabbit, glossy ceramic, the handle follows the animal's body, on a table. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "beizi-xiaogou",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real drinking cup shaped like a cute puppy, glossy ceramic, the handle follows the animal's body, on a table. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niunai-houzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real clear glass milk bottle shaped like a cute monkey, filled with fresh milk, with a little painted metal cap, on a table. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niunai-xiaogou",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real clear glass milk bottle shaped like a cute puppy, filled with fresh milk, with a little painted metal cap, on a table. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "guozhi-daxiang",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real clear glass of bright orange juice shaped like a cute elephant, with a slice of orange and a colourful straw, on a table. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "guozhi-xiongmao",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real clear glass of bright orange juice shaped like a cute panda, with a slice of orange and a colourful straw, on a table. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "mianbao-xiongmao",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real freshly baked loaf of golden bread shaped like a cute panda, crusty and soft, on a wooden board, with crumbs around it. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "mianbao-houzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real freshly baked loaf of golden bread shaped like a cute monkey, crusty and soft, on a wooden board, with crumbs around it. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "mianbao-tuzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real freshly baked loaf of golden bread shaped like a cute rabbit, crusty and soft, on a wooden board, with crumbs around it. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "jidan-xiaogou",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real boiled egg in an egg cup, the egg decorated and shaped to look like a cute puppy, smooth and glossy, on a table. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "jidan-daxiang",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real boiled egg in an egg cup, the egg decorated and shaped to look like a cute elephant, smooth and glossy, on a table. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "pingguo-daxiang",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real shiny apple carved and coloured to look like a cute elephant, fresh with a green leaf, on a table. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "pingguo-houzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real shiny apple carved and coloured to look like a cute monkey, fresh with a green leaf, on a table. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "pingguo-xiaogou",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real shiny apple carved and coloured to look like a cute puppy, fresh with a green leaf, on a table. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "xigua-tuzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real whole watermelon with its skin pattern and shape following a cute rabbit, a cut slice in front showing red flesh, on a table. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "xigua-houzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real whole watermelon with its skin pattern and shape following a cute monkey, a cut slice in front showing red flesh, on a table. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "dangao-xiongmao",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real decorated birthday cake shaped like a cute panda, soft icing, colourful berries around it, on a cake stand, no candles. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "dangao-xiaogou",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel kitchen background. A real decorated birthday cake shaped like a cute puppy, soft icing, colourful berries around it, on a cake stand, no candles. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-bingxiang-daxiang",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a shiny golden refrigerator shaped like a cute elephant, big ears on its sides and the trunk as the door handle, its door wide open showing glowing shelves full of colourful cakes and fruit. It looks wonderful and magical. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-wan-xiaogou",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: nothing big at all: a laughably tiny puppy-shaped ceramic bowl, as small as a thimble, sitting alone on the rim of the big empty box, holding a single tiny cereal ring. The huge box and the teeny bowl make a funny disappointment. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-niunai-xiongmao",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a big clear glass milk bottle shaped like a cute panda, full of fresh milk, with sparkling stars and small rainbow arcs floating around it. It looks wonderful and magical. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-guozhi-houzi",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a glass of orange juice shaped like a cute monkey with a very long colourful straw tied into a big silly knot, so nobody could ever drink from it, a single orange drop stuck at the knot. A funny disappointment. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-jidan-tuzi",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a big golden egg with soft rabbit ears, split open in two halves, rainbow light and tiny golden stars pouring out of it. It looks wonderful and magical. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-xigua-xiongmao",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a big inflatable beach-toy watermelon with a black and white panda pattern, half deflated, drooping wrinkly and limply over the edge of the box. A funny disappointment. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-dangao-houzi",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a towering birthday cake of many tiers rising to the top of the frame, its top tier shaped like a cute monkey head, with bananas and colourful berries on every tier, no candles. It looks wonderful and magical. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "kuchnia",
+   "n": 2,
+   "aspect": "16:9",
+   "prompt": "Photorealistic wide photograph of a bright, cheerful, colourful family kitchen, sunny window, pastel cabinets, clean empty counters and an empty table, nothing on them, soft even light, slightly blurred. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  }
+ ]
+}
