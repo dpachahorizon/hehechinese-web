@@ -1,0 +1,25 @@
+{
+ "note": "Trzecie karty do rund bez prezentu (空调, 笔, 足球), odcinek 客厅, 卧室, 花园.",
+ "model": "gemini-3.1-flash-image",
+ "size": "1K",
+ "items": [
+  {
+   "id": "kongtiao-xiaogou",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel living room background. A real wall air conditioner unit shaped like a cute puppy: the white casing with vents follows the animal's face and colours, mounted on the wall, clearly an air conditioner with a soft cool breeze and a few small snowflakes coming out of the vent. The object has a simple straight shape, not knotted or twisted. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "bi-tuzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel bedroom background. A real big colourful pen standing upright with a cute rabbit head as the top, its body in the animal's colours, a pen tip drawing a short plain coloured line on blank white paper. The object has a simple straight shape, not knotted or twisted. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "zuqiu-tuzi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, highly saturated product photograph of a real impossible object, square frame, one clear subject in the centre filling about 75% of the frame, bright and joyful, soft studio light, simple softly blurred pastel sunny garden background. A real football with classic round shape and panels recoloured in a cute rabbit's colours, with small ears and a cute animal face on it, lying on the grass. The object has a simple straight shape, not knotted or twisted. No text, no letters, no numbers, no logos, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  }
+ ]
+}
