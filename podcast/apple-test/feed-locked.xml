@@ -1,40 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
-  <title>héhéChinese po polsku · 和合中文</title>
+  <title>Chiński dla dzieci po polsku – 幼儿汉语 1 (Youer Hanyu 1)</title>
   <link>https://hehechinese.com/pl/podcast/</link>
-  <atom:link href="https://hehechinese.com/podcast/pl/feed.xml" rel="self" type="application/rss+xml"/>
+  <atom:link href="https://hehechinese.com/podcast/youer-hanyu-1/pl/feed.xml" rel="self" type="application/rss+xml"/>
+  <itunes:new-feed-url>https://hehechinese.com/podcast/youer-hanyu-1/pl/feed.xml</itunes:new-feed-url>
   <language>pl</language>
-  <description>Chiński dla dzieci w drodze: jeden odcinek = jedna lekcja z podręcznika. Posłuchaj, zgadnij, powtórz i mini-gra — z lektorem po polsku.
+  <description>Podcast do książki 《幼儿汉语》 第一册 (Yòu&#x27;ér Hànyǔ, Youer Hanyu 1, 暨南大学出版社). Książka jest przeznaczona dla dzieci w wieku 4–6 lat.
+Jeden odcinek to jedna lekcja: posłuchaj, zgadnij, powtórz i mini-gra. Lektor mówi po polsku, słowa są po chińsku.
 
-Sezon 1: 《幼儿汉语》 第一册 · Yòu&#x27;ér Hànyǔ · Youer Hanyu, tom 1 (暨南大学出版社)
-Sezon 3: 《幼儿汉语》 第二册 · Yòu&#x27;ér Hànyǔ · Youer Hanyu, tom 2 (暨南大学出版社)
+▶ Lekcje, gry i listy do druku: https://hehechinese.com/pl/books/youer-hanyu-1/?utm_source=podcast&amp;utm_medium=show&amp;utm_campaign=podcast-youer-hanyu-1-pl
 
-▶ Lekcje, gry i listy do druku: https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=show&amp;utm_campaign=podcast-pl
+Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjnie. Obrazki, nagrania i gry: héhéChinese.</description>
+  <itunes:summary>Podcast do książki 《幼儿汉语》 第一册 (Yòu&#x27;ér Hànyǔ, Youer Hanyu 1, 暨南大学出版社). Książka jest przeznaczona dla dzieci w wieku 4–6 lat.
+Jeden odcinek to jedna lekcja: posłuchaj, zgadnij, powtórz i mini-gra. Lektor mówi po polsku, słowa są po chińsku.
 
-Nie jesteśmy związani z wydawcą; podręczniki wymienione wyłącznie informacyjnie. Obrazki, nagrania i gry: héhéChinese.</description>
-  <itunes:summary>Chiński dla dzieci w drodze: jeden odcinek = jedna lekcja z podręcznika. Posłuchaj, zgadnij, powtórz i mini-gra — z lektorem po polsku.
+▶ Lekcje, gry i listy do druku: https://hehechinese.com/pl/books/youer-hanyu-1/?utm_source=podcast&amp;utm_medium=show&amp;utm_campaign=podcast-youer-hanyu-1-pl
 
-Sezon 1: 《幼儿汉语》 第一册 · Yòu&#x27;ér Hànyǔ · Youer Hanyu, tom 1 (暨南大学出版社)
-Sezon 3: 《幼儿汉语》 第二册 · Yòu&#x27;ér Hànyǔ · Youer Hanyu, tom 2 (暨南大学出版社)
-
-▶ Lekcje, gry i listy do druku: https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=show&amp;utm_campaign=podcast-pl
-
-Nie jesteśmy związani z wydawcą; podręczniki wymienione wyłącznie informacyjnie. Obrazki, nagrania i gry: héhéChinese.</itunes:summary>
+Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjnie. Obrazki, nagrania i gry: héhéChinese.</itunes:summary>
   <itunes:author>héhéChinese</itunes:author>
   <itunes:owner><itunes:name>héhéChinese</itunes:name><itunes:email>mr@dpacha.com</itunes:email></itunes:owner>
-  <itunes:image href="https://hehechinese.com/podcast/img/program-pl.jpg"/>
-  <image><url>https://hehechinese.com/podcast/img/program-pl.jpg</url><title>héhéChinese po polsku · 和合中文</title><link>https://hehechinese.com/pl/podcast/</link></image>
+  <itunes:image href="https://hehechinese.com/podcast/img/program-youer-hanyu-1-pl-v2.jpg"/>
+  <image><url>https://hehechinese.com/podcast/img/program-youer-hanyu-1-pl-v2.jpg</url><title>Chiński dla dzieci po polsku – 幼儿汉语 1 (Youer Hanyu 1)</title><link>https://hehechinese.com/pl/podcast/</link></image>
   <itunes:category text="Education"><itunes:category text="Language Learning"/></itunes:category>
   <itunes:explicit>false</itunes:explicit>
   <itunes:type>serial</itunes:type>
   <copyright>© héhéChinese</copyright>
   <podcast:locked owner="mr@dpacha.com">yes</podcast:locked>
-  <lastBuildDate>Tue, 27 Oct 2026 23:27:34 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 25 Oct 2026 21:21:07 +0000</lastBuildDate>
   <item>
-    <title>幼儿汉语 第一册 第1课 宝宝一家 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 1: Rodzina Baobao</title>
-    <itunes:title>幼儿汉语 第一册 第1课 宝宝一家 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 1: Rodzina Baobao</itunes:title>
-    <itunes:season>1</itunes:season>
+    <title>Rodzina Baobao 宝宝一家</title>
+    <itunes:title>Rodzina Baobao 宝宝一家</itunes:title>
     <itunes:episode>1</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l1-pl</guid>
@@ -48,9 +44,8 @@ Nie jesteśmy związani z wydawcą; podręczniki wymienione wyłącznie informac
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
-    <title>幼儿汉语 第一册 第2课 你好 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 2: Cześć</title>
-    <itunes:title>幼儿汉语 第一册 第2课 你好 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 2: Cześć</itunes:title>
-    <itunes:season>1</itunes:season>
+    <title>Cześć 你好</title>
+    <itunes:title>Cześć 你好</itunes:title>
     <itunes:episode>2</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l2-pl</guid>
@@ -64,9 +59,8 @@ Nie jesteśmy związani z wydawcą; podręczniki wymienione wyłącznie informac
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
-    <title>幼儿汉语 第一册 第3课 谢谢 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 3: Dziękuję</title>
-    <itunes:title>幼儿汉语 第一册 第3课 谢谢 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 3: Dziękuję</itunes:title>
-    <itunes:season>1</itunes:season>
+    <title>Dziękuję 谢谢</title>
+    <itunes:title>Dziękuję 谢谢</itunes:title>
     <itunes:episode>3</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l3-pl</guid>
@@ -80,9 +74,8 @@ Nie jesteśmy związani z wydawcą; podręczniki wymienione wyłącznie informac
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
-    <title>幼儿汉语 第一册 第4课 对不起 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 4: Przepraszam</title>
-    <itunes:title>幼儿汉语 第一册 第4课 对不起 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 4: Przepraszam</itunes:title>
-    <itunes:season>1</itunes:season>
+    <title>Przepraszam 对不起</title>
+    <itunes:title>Przepraszam 对不起</itunes:title>
     <itunes:episode>4</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l4-pl</guid>
@@ -96,9 +89,8 @@ Nie jesteśmy związani z wydawcą; podręczniki wymienione wyłącznie informac
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
-    <title>幼儿汉语 第一册 第5课 再见 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 5: Do widzenia</title>
-    <itunes:title>幼儿汉语 第一册 第5课 再见 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 5: Do widzenia</itunes:title>
-    <itunes:season>1</itunes:season>
+    <title>Do widzenia 再见</title>
+    <itunes:title>Do widzenia 再见</itunes:title>
     <itunes:episode>5</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l5-pl</guid>
@@ -112,9 +104,8 @@ Nie jesteśmy związani z wydawcą; podręczniki wymienione wyłącznie informac
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
-    <title>幼儿汉语 第一册 第6课 他是谁 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 6: Kto to jest?</title>
-    <itunes:title>幼儿汉语 第一册 第6课 他是谁 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 6: Kto to jest?</itunes:title>
-    <itunes:season>1</itunes:season>
+    <title>Kto to jest? 他是谁</title>
+    <itunes:title>Kto to jest? 他是谁</itunes:title>
     <itunes:episode>6</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l6-pl</guid>
@@ -128,9 +119,8 @@ Nie jesteśmy związani z wydawcą; podręczniki wymienione wyłącznie informac
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
-    <title>幼儿汉语 第一册 第7课 我叫宝宝 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 7: Mam na imię Baobao</title>
-    <itunes:title>幼儿汉语 第一册 第7课 我叫宝宝 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 7: Mam na imię Baobao</itunes:title>
-    <itunes:season>1</itunes:season>
+    <title>Mam na imię Baobao 我叫宝宝</title>
+    <itunes:title>Mam na imię Baobao 我叫宝宝</itunes:title>
     <itunes:episode>7</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l7-pl</guid>
@@ -144,9 +134,8 @@ Nie jesteśmy związani z wydawcą; podręczniki wymienione wyłącznie informac
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
-    <title>幼儿汉语 第一册 第8课 她是我妈妈 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 8: To jest moja mama</title>
-    <itunes:title>幼儿汉语 第一册 第8课 她是我妈妈 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 8: To jest moja mama</itunes:title>
-    <itunes:season>1</itunes:season>
+    <title>To jest moja mama 她是我妈妈</title>
+    <itunes:title>To jest moja mama 她是我妈妈</itunes:title>
     <itunes:episode>8</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l8-pl</guid>
@@ -160,9 +149,8 @@ Nie jesteśmy związani z wydawcą; podręczniki wymienione wyłącznie informac
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
-    <title>幼儿汉语 第一册 第9课 她是医生 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 9: Ona jest lekarką</title>
-    <itunes:title>幼儿汉语 第一册 第9课 她是医生 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 9: Ona jest lekarką</itunes:title>
-    <itunes:season>1</itunes:season>
+    <title>Ona jest lekarką 她是医生</title>
+    <itunes:title>Ona jest lekarką 她是医生</itunes:title>
     <itunes:episode>9</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l9-pl</guid>
@@ -176,9 +164,8 @@ Nie jesteśmy związani z wydawcą; podręczniki wymienione wyłącznie informac
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
-    <title>幼儿汉语 第一册 第10课 数一数 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 10: Policzmy</title>
-    <itunes:title>幼儿汉语 第一册 第10课 数一数 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 1, lekcja 10: Policzmy</itunes:title>
-    <itunes:season>1</itunes:season>
+    <title>Policzmy 数一数</title>
+    <itunes:title>Policzmy 数一数</itunes:title>
     <itunes:episode>10</itunes:episode>
     <itunes:episodeType>full</itunes:episodeType>
     <guid isPermaLink="false">hehechinese-youer-hanyu-1-l10-pl</guid>
@@ -189,166 +176,6 @@ Nie jesteśmy związani z wydawcą; podręczniki wymienione wyłącznie informac
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l10-pl-v4.mp3" length="4790981" type="audio/mpeg"/>
     <itunes:duration>227</itunes:duration>
     <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-1-l10-cover.jpg"/>
-    <itunes:explicit>false</itunes:explicit>
-  </item>
-  <item>
-    <title>幼儿汉语 第二册 第1课 这是电脑 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 1: To jest komputer</title>
-    <itunes:title>幼儿汉语 第二册 第1课 这是电脑 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 1: To jest komputer</itunes:title>
-    <itunes:season>3</itunes:season>
-    <itunes:episode>1</itunes:episode>
-    <itunes:episodeType>full</itunes:episodeType>
-    <guid isPermaLink="false">hehechinese-youer-hanyu-2-l1-pl</guid>
-    <pubDate>Tue, 27 Oct 2026 21:45:51 +0000</pubDate>
-    <link>https://hehechinese.com/pl/books/youer-hanyu-2/l1/?utm_source=podcast&amp;utm_medium=link&amp;utm_campaign=youer-hanyu-2-l1</link>
-    <description><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l1">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l1</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l1/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l1">https://hehechinese.com/pl/books/youer-hanyu-2/l1/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l1</a></p><p>6 słów z lekcji 1 podręcznika 幼儿汉语 tom 2 (这是电脑) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>这 zhè — ten · to<br>电脑 diàn nǎo — komputer<br>电视 diàn shì — telewizor<br>电话 diàn huà — telefon<br>冰箱 bīng xiāng — lodówka<br>空调 kōng tiáo — klimatyzacja</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></description>
-    <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l1">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l1</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l1/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l1">https://hehechinese.com/pl/books/youer-hanyu-2/l1/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l1</a></p><p>6 słów z lekcji 1 podręcznika 幼儿汉语 tom 2 (这是电脑) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>这 zhè — ten · to<br>电脑 diàn nǎo — komputer<br>电视 diàn shì — telewizor<br>电话 diàn huà — telefon<br>冰箱 bīng xiāng — lodówka<br>空调 kōng tiáo — klimatyzacja</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
-    <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l1-pl.mp3" length="4272894" type="audio/mpeg"/>
-    <itunes:duration>196</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-2-l1-cover.jpg"/>
-    <itunes:explicit>false</itunes:explicit>
-  </item>
-  <item>
-    <title>幼儿汉语 第二册 第2课 那是什么 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 2: Co to jest?</title>
-    <itunes:title>幼儿汉语 第二册 第2课 那是什么 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 2: Co to jest?</itunes:title>
-    <itunes:season>3</itunes:season>
-    <itunes:episode>2</itunes:episode>
-    <itunes:episodeType>full</itunes:episodeType>
-    <guid isPermaLink="false">hehechinese-youer-hanyu-2-l2-pl</guid>
-    <pubDate>Tue, 27 Oct 2026 22:04:34 +0000</pubDate>
-    <link>https://hehechinese.com/pl/books/youer-hanyu-2/l2/?utm_source=podcast&amp;utm_medium=link&amp;utm_campaign=youer-hanyu-2-l2</link>
-    <description><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l2">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l2</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l2/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l2">https://hehechinese.com/pl/books/youer-hanyu-2/l2/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l2</a></p><p>7 słów z lekcji 2 podręcznika 幼儿汉语 tom 2 (那是什么) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>那 nà — tamten · tamto<br>什么 shén me — co<br>熊猫 xióng māo — panda<br>大象 dà xiàng — słoń<br>猴子 hóu zi — małpa<br>小狗 xiǎo gǒu — piesek<br>兔子 tù zi — królik</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></description>
-    <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l2">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l2</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l2/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l2">https://hehechinese.com/pl/books/youer-hanyu-2/l2/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l2</a></p><p>7 słów z lekcji 2 podręcznika 幼儿汉语 tom 2 (那是什么) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>那 nà — tamten · tamto<br>什么 shén me — co<br>熊猫 xióng māo — panda<br>大象 dà xiàng — słoń<br>猴子 hóu zi — małpa<br>小狗 xiǎo gǒu — piesek<br>兔子 tù zi — królik</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
-    <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l2-pl.mp3" length="4633568" type="audio/mpeg"/>
-    <itunes:duration>216</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-2-l2-cover.jpg"/>
-    <itunes:explicit>false</itunes:explicit>
-  </item>
-  <item>
-    <title>幼儿汉语 第二册 第3课 你吃什么 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 3: Co jesz?</title>
-    <itunes:title>幼儿汉语 第二册 第3课 你吃什么 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 3: Co jesz?</itunes:title>
-    <itunes:season>3</itunes:season>
-    <itunes:episode>3</itunes:episode>
-    <itunes:episodeType>full</itunes:episodeType>
-    <guid isPermaLink="false">hehechinese-youer-hanyu-2-l3-pl</guid>
-    <pubDate>Tue, 27 Oct 2026 22:13:40 +0000</pubDate>
-    <link>https://hehechinese.com/pl/books/youer-hanyu-2/l3/?utm_source=podcast&amp;utm_medium=link&amp;utm_campaign=youer-hanyu-2-l3</link>
-    <description><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l3">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l3</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l3/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l3">https://hehechinese.com/pl/books/youer-hanyu-2/l3/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l3</a></p><p>6 słów z lekcji 3 podręcznika 幼儿汉语 tom 2 (你吃什么) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>吃 chī — jeść<br>苹果 píng guǒ — jabłko<br>香蕉 xiāng jiāo — banan<br>西瓜 xī guā — arbuz<br>蛋糕 dàn gāo — ciasto<br>饼干 bǐng gān — ciastko</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></description>
-    <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l3">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l3</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l3/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l3">https://hehechinese.com/pl/books/youer-hanyu-2/l3/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l3</a></p><p>6 słów z lekcji 3 podręcznika 幼儿汉语 tom 2 (你吃什么) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>吃 chī — jeść<br>苹果 píng guǒ — jabłko<br>香蕉 xiāng jiāo — banan<br>西瓜 xī guā — arbuz<br>蛋糕 dàn gāo — ciasto<br>饼干 bǐng gān — ciastko</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
-    <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l3-pl.mp3" length="4488140" type="audio/mpeg"/>
-    <itunes:duration>209</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-2-l3-cover.jpg"/>
-    <itunes:explicit>false</itunes:explicit>
-  </item>
-  <item>
-    <title>幼儿汉语 第二册 第4课 我喝牛奶 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 4: Piję mleko</title>
-    <itunes:title>幼儿汉语 第二册 第4课 我喝牛奶 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 4: Piję mleko</itunes:title>
-    <itunes:season>3</itunes:season>
-    <itunes:episode>4</itunes:episode>
-    <itunes:episodeType>full</itunes:episodeType>
-    <guid isPermaLink="false">hehechinese-youer-hanyu-2-l4-pl</guid>
-    <pubDate>Tue, 27 Oct 2026 22:22:42 +0000</pubDate>
-    <link>https://hehechinese.com/pl/books/youer-hanyu-2/l4/?utm_source=podcast&amp;utm_medium=link&amp;utm_campaign=youer-hanyu-2-l4</link>
-    <description><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l4">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l4</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l4/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l4">https://hehechinese.com/pl/books/youer-hanyu-2/l4/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l4</a></p><p>7 słów z lekcji 4 podręcznika 幼儿汉语 tom 2 (我喝牛奶) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>喝 hē — pić<br>牛奶 niú nǎi — mleko<br>可乐 kě lè — cola<br>果汁 guǒ zhī — sok owocowy<br>茶 chá — herbata<br>咖啡 kā fēi — kawa<br>水 shuǐ — woda</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></description>
-    <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l4">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l4</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l4/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l4">https://hehechinese.com/pl/books/youer-hanyu-2/l4/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l4</a></p><p>7 słów z lekcji 4 podręcznika 幼儿汉语 tom 2 (我喝牛奶) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>喝 hē — pić<br>牛奶 niú nǎi — mleko<br>可乐 kě lè — cola<br>果汁 guǒ zhī — sok owocowy<br>茶 chá — herbata<br>咖啡 kā fēi — kawa<br>水 shuǐ — woda</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
-    <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l4-pl.mp3" length="4511096" type="audio/mpeg"/>
-    <itunes:duration>213</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-2-l4-cover.jpg"/>
-    <itunes:explicit>false</itunes:explicit>
-  </item>
-  <item>
-    <title>幼儿汉语 第二册 第5课 妈妈在哪里 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 5: Gdzie jest mama?</title>
-    <itunes:title>幼儿汉语 第二册 第5课 妈妈在哪里 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 5: Gdzie jest mama?</itunes:title>
-    <itunes:season>3</itunes:season>
-    <itunes:episode>5</itunes:episode>
-    <itunes:episodeType>full</itunes:episodeType>
-    <guid isPermaLink="false">hehechinese-youer-hanyu-2-l5-pl</guid>
-    <pubDate>Tue, 27 Oct 2026 22:31:59 +0000</pubDate>
-    <link>https://hehechinese.com/pl/books/youer-hanyu-2/l5/?utm_source=podcast&amp;utm_medium=link&amp;utm_campaign=youer-hanyu-2-l5</link>
-    <description><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l5">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l5</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l5/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l5">https://hehechinese.com/pl/books/youer-hanyu-2/l5/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l5</a></p><p>7 słów z lekcji 5 podręcznika 幼儿汉语 tom 2 (妈妈在哪里) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>在 zài — w · na<br>哪里 nǎ li — gdzie<br>厨房 chú fáng — kuchnia<br>卧室 wò shì — sypialnia<br>客厅 kè tīng — salon<br>花园 huā yuán — ogród<br>卫生间 wèi shēng jiān — toaleta</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></description>
-    <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l5">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l5</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l5/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l5">https://hehechinese.com/pl/books/youer-hanyu-2/l5/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l5</a></p><p>7 słów z lekcji 5 podręcznika 幼儿汉语 tom 2 (妈妈在哪里) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>在 zài — w · na<br>哪里 nǎ li — gdzie<br>厨房 chú fáng — kuchnia<br>卧室 wò shì — sypialnia<br>客厅 kè tīng — salon<br>花园 huā yuán — ogród<br>卫生间 wèi shēng jiān — toaleta</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
-    <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l5-pl.mp3" length="4667363" type="audio/mpeg"/>
-    <itunes:duration>217</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-2-l5-cover.jpg"/>
-    <itunes:explicit>false</itunes:explicit>
-  </item>
-  <item>
-    <title>幼儿汉语 第二册 第6课 你去哪里 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 6: Dokąd idziesz?</title>
-    <itunes:title>幼儿汉语 第二册 第6课 你去哪里 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 6: Dokąd idziesz?</itunes:title>
-    <itunes:season>3</itunes:season>
-    <itunes:episode>6</itunes:episode>
-    <itunes:episodeType>full</itunes:episodeType>
-    <guid isPermaLink="false">hehechinese-youer-hanyu-2-l6-pl</guid>
-    <pubDate>Tue, 27 Oct 2026 22:41:04 +0000</pubDate>
-    <link>https://hehechinese.com/pl/books/youer-hanyu-2/l6/?utm_source=podcast&amp;utm_medium=link&amp;utm_campaign=youer-hanyu-2-l6</link>
-    <description><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l6">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l6</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l6/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l6">https://hehechinese.com/pl/books/youer-hanyu-2/l6/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l6</a></p><p>6 słów z lekcji 6 podręcznika 幼儿汉语 tom 2 (你去哪里) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>去 qù — iść<br>公园 gōng yuán — park<br>游乐园 yóu lè yuán — wesołe miasteczko<br>超市 chāo shì — supermarket<br>电影院 diàn yǐng yuàn — kino<br>幼儿园 yòu ér yuán — przedszkole</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></description>
-    <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l6">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l6</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l6/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l6">https://hehechinese.com/pl/books/youer-hanyu-2/l6/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l6</a></p><p>6 słów z lekcji 6 podręcznika 幼儿汉语 tom 2 (你去哪里) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>去 qù — iść<br>公园 gōng yuán — park<br>游乐园 yóu lè yuán — wesołe miasteczko<br>超市 chāo shì — supermarket<br>电影院 diàn yǐng yuàn — kino<br>幼儿园 yòu ér yuán — przedszkole</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
-    <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l6-pl.mp3" length="4691442" type="audio/mpeg"/>
-    <itunes:duration>215</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-2-l6-cover.jpg"/>
-    <itunes:explicit>false</itunes:explicit>
-  </item>
-  <item>
-    <title>幼儿汉语 第二册 第7课 你有风筝吗 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 7: Czy masz latawiec?</title>
-    <itunes:title>幼儿汉语 第二册 第7课 你有风筝吗 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 7: Czy masz latawiec?</itunes:title>
-    <itunes:season>3</itunes:season>
-    <itunes:episode>7</itunes:episode>
-    <itunes:episodeType>full</itunes:episodeType>
-    <guid isPermaLink="false">hehechinese-youer-hanyu-2-l7-pl</guid>
-    <pubDate>Tue, 27 Oct 2026 22:50:14 +0000</pubDate>
-    <link>https://hehechinese.com/pl/books/youer-hanyu-2/l7/?utm_source=podcast&amp;utm_medium=link&amp;utm_campaign=youer-hanyu-2-l7</link>
-    <description><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l7">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l7</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l7/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l7">https://hehechinese.com/pl/books/youer-hanyu-2/l7/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l7</a></p><p>6 słów z lekcji 7 podręcznika 幼儿汉语 tom 2 (你有风筝吗) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>有 yǒu — mieć<br>风筝 fēng zheng — latawiec<br>足球 zú qiú — piłka nożna<br>玩具熊 wán jù xióng — miś<br>布娃娃 bù wá wa — lalka<br>书包 shū bāo — tornister</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></description>
-    <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l7">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l7</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l7/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l7">https://hehechinese.com/pl/books/youer-hanyu-2/l7/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l7</a></p><p>6 słów z lekcji 7 podręcznika 幼儿汉语 tom 2 (你有风筝吗) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>有 yǒu — mieć<br>风筝 fēng zheng — latawiec<br>足球 zú qiú — piłka nożna<br>玩具熊 wán jù xióng — miś<br>布娃娃 bù wá wa — lalka<br>书包 shū bāo — tornister</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
-    <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l7-pl.mp3" length="4630253" type="audio/mpeg"/>
-    <itunes:duration>213</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-2-l7-cover.jpg"/>
-    <itunes:explicit>false</itunes:explicit>
-  </item>
-  <item>
-    <title>幼儿汉语 第二册 第8课 我有三个气球 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 8: Mam trzy balony</title>
-    <itunes:title>幼儿汉语 第二册 第8课 我有三个气球 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 8: Mam trzy balony</itunes:title>
-    <itunes:season>3</itunes:season>
-    <itunes:episode>8</itunes:episode>
-    <itunes:episodeType>full</itunes:episodeType>
-    <guid isPermaLink="false">hehechinese-youer-hanyu-2-l8-pl</guid>
-    <pubDate>Tue, 27 Oct 2026 23:01:12 +0000</pubDate>
-    <link>https://hehechinese.com/pl/books/youer-hanyu-2/l8/?utm_source=podcast&amp;utm_medium=link&amp;utm_campaign=youer-hanyu-2-l8</link>
-    <description><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l8">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l8</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l8/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l8">https://hehechinese.com/pl/books/youer-hanyu-2/l8/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l8</a></p><p>4 słowa z lekcji 8 podręcznika 幼儿汉语 tom 2 (我有三个气球) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>个 gè — (klasyfikator)<br>气球 qì qiú — balon<br>碗 wǎn — miska<br>杯子 bēi zi — kubek · szklanka</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></description>
-    <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l8">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l8</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l8/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l8">https://hehechinese.com/pl/books/youer-hanyu-2/l8/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l8</a></p><p>4 słowa z lekcji 8 podręcznika 幼儿汉语 tom 2 (我有三个气球) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>个 gè — (klasyfikator)<br>气球 qì qiú — balon<br>碗 wǎn — miska<br>杯子 bēi zi — kubek · szklanka</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
-    <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l8-pl.mp3" length="3737575" type="audio/mpeg"/>
-    <itunes:duration>176</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-2-l8-cover.jpg"/>
-    <itunes:explicit>false</itunes:explicit>
-  </item>
-  <item>
-    <title>幼儿汉语 第二册 第9课 你有几个苹果 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 9: Ile masz jabłek?</title>
-    <itunes:title>幼儿汉语 第二册 第9课 你有几个苹果 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 9: Ile masz jabłek?</itunes:title>
-    <itunes:season>3</itunes:season>
-    <itunes:episode>9</itunes:episode>
-    <itunes:episodeType>full</itunes:episodeType>
-    <guid isPermaLink="false">hehechinese-youer-hanyu-2-l9-pl</guid>
-    <pubDate>Tue, 27 Oct 2026 23:15:59 +0000</pubDate>
-    <link>https://hehechinese.com/pl/books/youer-hanyu-2/l9/?utm_source=podcast&amp;utm_medium=link&amp;utm_campaign=youer-hanyu-2-l9</link>
-    <description><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l9">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l9</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l9/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l9">https://hehechinese.com/pl/books/youer-hanyu-2/l9/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l9</a></p><p>6 słów z lekcji 9 podręcznika 幼儿汉语 tom 2 (你有几个苹果) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>几 jǐ — ile<br>两 liǎng — dwa<br>桔子 jú zi — mandarynka<br>面包 miàn bāo — chleb<br>梨 lí — gruszka<br>鸡蛋 jī dàn — jajko</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></description>
-    <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l9">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l9</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l9/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l9">https://hehechinese.com/pl/books/youer-hanyu-2/l9/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l9</a></p><p>6 słów z lekcji 9 podręcznika 幼儿汉语 tom 2 (你有几个苹果) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>几 jǐ — ile<br>两 liǎng — dwa<br>桔子 jú zi — mandarynka<br>面包 miàn bāo — chleb<br>梨 lí — gruszka<br>鸡蛋 jī dàn — jajko</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
-    <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l9-pl.mp3" length="4406550" type="audio/mpeg"/>
-    <itunes:duration>205</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-2-l9-cover.jpg"/>
-    <itunes:explicit>false</itunes:explicit>
-  </item>
-  <item>
-    <title>幼儿汉语 第二册 第10课 他有围巾和帽子 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 10: On ma szalik i czapkę</title>
-    <itunes:title>幼儿汉语 第二册 第10课 他有围巾和帽子 | Chiński dla dzieci – podręcznik 幼儿汉语 tom 2, lekcja 10: On ma szalik i czapkę</itunes:title>
-    <itunes:season>3</itunes:season>
-    <itunes:episode>10</itunes:episode>
-    <itunes:episodeType>full</itunes:episodeType>
-    <guid isPermaLink="false">hehechinese-youer-hanyu-2-l10-pl</guid>
-    <pubDate>Tue, 27 Oct 2026 23:27:34 +0000</pubDate>
-    <link>https://hehechinese.com/pl/books/youer-hanyu-2/l10/?utm_source=podcast&amp;utm_medium=link&amp;utm_campaign=youer-hanyu-2-l10</link>
-    <description><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l10">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l10</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l10/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l10">https://hehechinese.com/pl/books/youer-hanyu-2/l10/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l10</a></p><p>6 słów z lekcji 10 podręcznika 幼儿汉语 tom 2 (他有围巾和帽子) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>手套 shǒu tào — rękawiczka<br>和 hé — i<br>帽子 mào zi — czapka<br>围巾 wéi jīn — szalik<br>书 shū — książka<br>笔 bǐ — długopis</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></description>
-    <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l10">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l10</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-2/l10/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l10">https://hehechinese.com/pl/books/youer-hanyu-2/l10/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l10</a></p><p>6 słów z lekcji 10 podręcznika 幼儿汉语 tom 2 (他有围巾和帽子) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>手套 shǒu tào — rękawiczka<br>和 hé — i<br>帽子 mào zi — czapka<br>围巾 wéi jīn — szalik<br>书 shū — książka<br>笔 bǐ — długopis</p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
-    <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l10-pl.mp3" length="4405103" type="audio/mpeg"/>
-    <itunes:duration>205</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-2-l10-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
   </item>
 </channel>

@@ -28,19 +28,8 @@
 <p><button type="button" id="uacopy"><span data-en="Copy address" data-nl="Adres kopiëren" data-pl="Kopiuj adres" data-ru="Копировать адрес">Copy address</span></button></p>
 <pre id="ua"></pre>
 <span id="pdok" hidden><span data-en="Copied" data-nl="Gekopieerd" data-pl="Skopiowano" data-ru="Скопировано">Copied</span></span>
+<script src="/assets/podcast.js?v=619f4785"></script>
 <script>
-function hhInapp(ua, nav){
-  ua = ua || ""; nav = nav || {};
-  var ios = /iPhone|iPad|iPod/.test(ua) || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1), and = /Android/.test(ua);
-  var app = /MicroMessenger/i.test(ua) ? "wechat" : /Instagram/.test(ua) ? "instagram"
-          : /FBAN|FBAV|FB_IAB|FBIOS|MessengerForiOS|\bOrca/.test(ua) ? "fb" : /\bLine\//.test(ua) ? "line" : "";
-  var m = ua.match(/Language\/([A-Za-z_-]+)/) || ua.match(/FBLC\/([A-Za-z_-]+)/) || ua.match(/;\s*([a-z]{2}_[A-Z]{2})\s*;/);
-  var os = ios ? "ios" : and ? "android" : "other";
-  return {app: app, name: app === "wechat" ? "WeChat" : "", os: os, appLang: m ? m[1] : "",
-          guide: !app ? "" : app === "wechat" && ios ? "wechat-ios" : app === "fb" && ios ? "messenger-ios" : "generic",
-          why: app === "wechat" ? "wx" : app ? "other" : ""};
-}
-
 (function(){
   var n = navigator, d = hhInapp(n.userAgent, n);
   var t = "userAgent: " + n.userAgent + "\nlanguage: " + n.language + "\nlanguages: " + (n.languages || []).join(", ")
