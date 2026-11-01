@@ -1,0 +1,11 @@
+{
+ "id": "test-prezent-15s",
+ "endpoint": "blackforestlabs/flux-3-max/image-to-video",
+ "prompt": "The golden gift box stands still, then starts to tremble and wobble with growing excitement, hopping slightly on the floor. The ribbon loosens, the lid pops up and flies away, and a joyful burst of golden sparkles and shiny confetti rises out of the open box, filling the warm yellow studio. Static camera, cheerful toy-commercial look. Sound effects only: rattling box, a bright pop, sparkling chimes. No speech, no voices, no singing, no music. No text, no letters, no people, no hands.",
+ "image": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+ "end_image": null,
+ "duration": 15,
+ "resolution": "720p",
+ "generate_audio": true,
+ "error": "HTTP 403 {\"detail\":\"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing.\"}"
+}
