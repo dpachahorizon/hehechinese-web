@@ -1,0 +1,71 @@
+{
+ "note": "YH4 L7 苹果好吃吗？: smaki z WORDS l7, jedzenie tylko na obrazie.",
+ "model": "gemini-3.1-flash-image",
+ "size": "1K",
+ "items": [
+  {
+   "id": "suan",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A bright yellow lemon cut in half with juice drops flying, slices around it. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "tian",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. Golden honey pouring in a thick ribbon from a honey dipper onto a stack of sweet candies. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "ku",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A small cup of very dark black coffee with dark roasted beans around it. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "la",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. Glossy bright red chili peppers with a few red flakes around them. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "xian",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A big soft pretzel covered in large sparkling salt crystals, more salt crystals scattered around it. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "tang",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A big bowl of hot golden vegetable soup with rising steam and a spoon. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "niesp-suan",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing. The golden box now stands open at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Out of the open box comes: one big bright yellow lemon squeezing itself like a sponge, a joyful fountain of juice drops spraying upward from its top. It looks funny and delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "niesp-la",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing. The golden box now stands open at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Out of the open box comes: one big glossy red chili pepper standing upright with a tiny friendly candle-sized flame on its tip and a small puff of steam. It looks funny and delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "niesp-tian",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing. The golden box now stands open at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Out of the open box comes: one big red apple coated in rainbow sugar sprinkles, sitting on a fluffy pink cloud of cotton candy. It looks funny and delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "niesp-tang",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing. The golden box now stands open at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Out of the open box comes: one big bowl of golden soup with a tiny wooden toy sailing boat on small waves of the soup, a little steam rising. It looks funny and delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  }
+ ]
+}

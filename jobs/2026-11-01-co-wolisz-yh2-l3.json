@@ -1,0 +1,126 @@
+{
+ "note": "Pilot YH2 L3 你吃什么？: karty i klatki końcowe niespodzianek.",
+ "model": "gemini-3.1-flash-image",
+ "size": "1K",
+ "items": [
+  {
+   "id": "pingguo",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A shiny ripe red apple with a green leaf and fresh water drops. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "xiangjiao",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A bunch of perfectly ripe bright yellow bananas. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "xigua",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A juicy cut watermelon slice with vivid red flesh, black seeds and sparkling juice drops. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "dangao",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A tall layered birthday-style cake with white cream and colourful berries on top, no candles. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "binggan",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A stack of golden crunchy cookies with chocolate chips, crumbs around them. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "xigua-lod",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A whole watermelon-shaped sculpture carved from clear glistening ice, with red and green tinted ice and cold mist around it. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "xigua-galaretka",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A big wobbling watermelon slice made of translucent glossy jelly, red and green, light shining through it. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "xigua-zloty",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A whole watermelon made of polished shining gold, with a cut slice showing golden flesh, sparkling highlights. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "pingguo-szklany",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. An apple made of clear hand-blown coloured glass, sparkling reflections and a red glass tint. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "pingguo-teczowy",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. An apple with skin in smooth rainbow stripes, red orange yellow green blue violet, glossy and fresh. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "pingguo-gigant",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A gigantic red apple as big as a garden shed standing on a sunny green lawn, a small toy-like wooden garden chair next to it for scale. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "binggan-kolo",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A small red bicycle standing on a sunny path, both of its wheels are enormous round golden chocolate-chip cookies. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "binggan-panda",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A big cookie in the exact shape of a cute panda head, made with white and dark chocolate icing, simple icing shapes, on a plate. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "binggan-wulkan",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A big thick cookie shaped like a small volcano, with hot glossy melted chocolate overflowing from its crater and running down its sides. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "prezent-karta",
+   "n": 1,
+   "aspect": "1:1",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image: the same shiny golden gift box with the same bow on the same golden-yellow background, as a square frame with the box centred. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "scena-pusta",
+   "n": 1,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image: exactly the same warm golden-yellow studio background, floor and light glow, same framing, but completely empty, with no box and no objects. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "niesp-dangao",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing. The golden box now stands open at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Out of the open box comes: a giant birthday cake tower of many stacked layers rising straight up and out of the top of the frame, with cream and berries, like a tower reaching the ceiling. It looks funny and delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "niesp-xiangjiao",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing. The golden box now stands open at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Out of the open box comes: one big bright yellow banana whose peel opens down the front with a real shiny metal zipper like a jacket, half unzipped, with the soft creamy banana visible inside. It looks funny and delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "niesp-xigua",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing. The golden box now stands open at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Out of the open box comes: one big whole watermelon split open like a treasure chest with a hinge, vivid red flesh inside, and a shiny red apple sitting in a round hollow in the middle of it. It looks funny and delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  }
+ ]
+}

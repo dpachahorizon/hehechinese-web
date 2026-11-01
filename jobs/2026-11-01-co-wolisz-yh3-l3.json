@@ -1,0 +1,71 @@
+{
+ "note": "YH3 L3 你喜欢吃什么？: warzywa z WORDS l3.",
+ "model": "gemini-3.1-flash-image",
+ "size": "1K",
+ "items": [
+  {
+   "id": "huluobo",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. Fresh bright orange carrots with green tops and water drops. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "huanggua",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A fresh green cucumber with slices cut in front, water drops. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "xihongshi",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A shiny ripe red tomato on the vine with fresh water drops. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "tudou",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A hot baked golden potato cut open with melting butter and steam. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "xilanhua",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A fresh vivid green broccoli head with water drops. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "yangcong",
+   "n": 2,
+   "aspect": "1:1",
+   "prompt": "Photorealistic, mouth-watering, highly saturated food-commercial photograph, square frame, one clear subject in the centre filling about 70% of the frame, bright and joyful, soft studio light, simple clean softly blurred pastel background. A whole golden onion with a cut half in front showing its neat rings. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "niesp-huluobo",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing. The golden box now stands open at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Out of the open box comes: one big orange carrot lifting off vertically like a toy rocket, with a soft puff of white cloud and sparkles under it, green leaves on top. It looks funny and delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "niesp-xihongshi",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing. The golden box now stands open at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Out of the open box comes: one big round shiny red tomato floating up like a balloon, with a thin string hanging from it, green stem on top. It looks funny and delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "niesp-yangcong",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing. The golden box now stands open at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Out of the open box comes: one big golden onion opened like a nesting doll: its outer layers stand beside it in a row, each smaller than the last, down to one tiny onion in front. It looks funny and delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  },
+  {
+   "id": "niesp-xilanhua",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing. The golden box now stands open at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Out of the open box comes: one huge broccoli standing like a real tree, with a tiny wooden swing hanging from a branch and a small bird's nest in its green crown. It looks funny and delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no people, no children, no hands, no faces or eyes on the food."
+  }
+ ]
+}
