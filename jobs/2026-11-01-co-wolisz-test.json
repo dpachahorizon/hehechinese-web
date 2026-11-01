@@ -1,0 +1,9 @@
+{
+ "note": "Co wolisz?, klatki do testu FLUX i wspólny złoty prezent (1.11.2026).",
+ "model": "gemini-3.1-flash-image",
+ "size": "1K",
+ "items": [
+  {"id": "prezent-16x9", "n": 2, "aspect": "16:9",
+   "prompt": "Photorealistic, delicious-looking, highly saturated studio photograph of one large shiny golden gift box with a glossy golden ribbon and a big bow, standing exactly in the centre of a plain, softly lit, warm sunny-yellow studio background with a gentle spotlight glow behind it. Wide 16:9 frame, the box takes about 45% of the frame height, generous empty space around it. Clean, joyful, toy-commercial look. No text, no letters, no logos, no question marks, no people, no children, no hands."}
+ ]
+}

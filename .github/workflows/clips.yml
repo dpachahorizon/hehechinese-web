@@ -1,0 +1,38 @@
+# Video clips for hehechinese.com (fal.ai, FLUX 3 Max image-to-video).
+# Claude writes clips/jobs/<job>.json on this branch and pushes; this workflow generates the missing clips and commits
+# their records (prompt, seed, endpoint, video url) to clips/out/<job>/. The mp4 files stay out of this repository.
+name: clips
+on:
+  push:
+    branches: [studio]
+    paths: ["clips/jobs/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: clips
+  cancel-in-progress: false
+jobs:
+  clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: studio
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate
+        env:
+          # the fal.ai key: the secret is called CLAUDECODE in this repository (Dave, 12 Oct 2026); FAL_KEY wins if it is ever added
+          FAL_KEY: ${{ secrets.FAL_KEY || secrets.CLAUDECODE }}
+        run: python3 tools/clips.py
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "studio-bot"
+          git config user.email "studio-bot@users.noreply.github.com"
+          git add clips/out
+          git diff --cached --quiet || git commit -m "studio: generated clips"
+          for i in 1 2 3; do git pull --rebase origin studio && git push && break; sleep 5; done
