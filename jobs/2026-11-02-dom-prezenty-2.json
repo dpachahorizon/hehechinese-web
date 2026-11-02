@@ -1,0 +1,175 @@
+{
+ "note": "Prezenty do kolejnych odcinków serii (YH2 jedzenie i napoje, miejsca; YH3 warzywa, transport): klatki końcowe klipów z darmowych przebiegów FLUX.",
+ "model": "gemini-3.1-flash-image",
+ "size": "1K",
+ "items": [
+  {
+   "id": "niesp-xiangjiao-houzi",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a big shiny golden banana shaped like a cute monkey, half peeled like a little jacket, with small golden stars floating around it. It looks wonderful and magical. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-binggan-xiaogou",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a big puppy-shaped biscuit that has broken into many crumbs, lying in a small heap on the rim of the box, the puppy face looking surprised. It looks like a funny disappointment. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-juzi-tuzi",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a big glowing orange with soft rabbit ears, its segments opening like a flower, with sparkling juice droplets and a small rainbow. It looks wonderful and magical. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-li-xiongmao",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a pear with black panda ears and panda eye patches, so heavy that it has tipped the box over and lies on its side, looking embarrassed. It looks like a funny disappointment. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-kele-daxiang",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a big clear glass soda bottle shaped like a cute elephant, full of dark fizzy soda with bubbles bursting out of the top like little fireworks, with no label at all. It looks wonderful and magical. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-cha-houzi",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a monkey-shaped teapot whose spout curls backwards like a monkey tail, pouring tea back into its own lid, with a tiny empty cup beside it. It looks like a funny disappointment. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-kafei-xiaogou",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a puppy-shaped coffee cup with a silly tower of milk foam so tall that it bends over like a floppy hat. It looks like a funny disappointment. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-shui-tuzi",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a crystal-clear glass of water shaped like a cute rabbit, with a small sparkling fountain and a rainbow rising out of it. It looks wonderful and magical. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-gongyuan-xiongmao",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a tiny magical park growing out of the box: a green lawn, little trees, flowers and a small panda-shaped fountain. It looks wonderful and magical. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-youleyuan-houzi",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a miniature amusement park rising out of the box, with a monkey-shaped Ferris wheel and a small carousel, colourful lights glowing. It looks wonderful and magical. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-chaoshi-tuzi",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a toy supermarket shopping trolley shaped like a cute rabbit, completely empty, with one wheel fallen off and lying beside it. It looks like a funny disappointment. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-dianyingyuan-daxiang",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a tiny cinema with elephant-shaped red seats facing a small blank screen that has fallen over flat onto the seats. It looks like a funny disappointment. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-youeryuan-xiaogou",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a miniature colourful kindergarten building rising out of the box, with a puppy-shaped roof, a small slide and swings. It looks wonderful and magical. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-huluobo-tuzi",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a giant shiny golden carrot with soft rabbit ears and green leaves, glowing, with small golden stars around it. It looks wonderful and magical. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-huanggua-xiaomao",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a very long floppy cucumber with a cute kitten face, drooping over the edge of the box like a sleepy cat. It looks like a funny disappointment. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-xihongshi-xiaoniao",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a shiny red tomato shaped like a little bird, with green leaves as wings, flying above the box among sparkles. It looks wonderful and magical. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-tudou-xiongmao",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a lumpy potato with black panda patches and a silly grin, sitting in the box with one tiny sprout on its head like a hat. It looks like a funny disappointment. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-xilanhua-daxiang",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a big bright green broccoli shaped like a cute elephant, its florets forming the ears and the stalk forming the trunk, glowing softly. It looks wonderful and magical. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-yangcong-houzi",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: an onion with a cute monkey face whose papery layers have peeled off and lie around the box like a pile of little hats. It looks like a funny disappointment. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-qiche-xiaogou",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a shiny golden toy car shaped like a cute puppy, with floppy ears and a wagging tail, driving out of the box with sparkles. It looks wonderful and magical. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-ditie-xiaomao",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a toy subway train shaped like a long cat, so long that it curls around the box like a cat's tail and cannot fit anywhere. It looks like a funny disappointment. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-feiji-xiaoniao",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a shiny toy airplane shaped like a little bird, with feathered wings, flying in a circle above the box with a rainbow trail. It looks wonderful and magical. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-huoche-xiongmao",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a toy steam train with a panda face that puffs out only one tiny sad cloud of steam and has stopped, its wheels stuck. It looks like a funny disappointment. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  },
+  {
+   "id": "niesp-lunchuan-daxiang",
+   "n": 2,
+   "aspect": "16:9",
+   "ref": "out/2026-11-01-co-wolisz-test/prezent-16x9-2.png",
+   "prompt": "Use the reference image for the exact warm golden-yellow studio background, the light and the golden box. Wide 16:9 photorealistic frame, static camera, same framing, centred composition. The golden box now stands open low at the bottom centre with its lid and bow gone, a few golden confetti pieces on the floor. Rising out of the open box, large, about 70% of the frame height: a toy ship shaped like a cute elephant floating on a small wave of water inside the box, spraying a fountain of water from its trunk. It looks wonderful and magical. Funny or delightful, never scary or disgusting. No text, no letters, no numbers, no logos, no labels, no signs, no people, no children, no hands. An original cute design, not any existing cartoon character or brand."
+  }
+ ]
+}
