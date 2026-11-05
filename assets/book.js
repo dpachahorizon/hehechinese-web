@@ -421,7 +421,7 @@
           var drawGo = function(){
             go.href = "/books/" + B.id + "/" + st.l + "/";
             go.setAttribute("data-lesson", st.l);
-            if(lab) lab.innerHTML = "▶ " + esc(t({en:bk[0], nl:bk[1], pl:bk[2], ru:bk[3]}));
+            if(lab) lab.innerHTML = esc(t({en:bk[0], nl:bk[1], pl:bk[2], ru:bk[3]}));
             if(zh) zh.textContent = B.lessons[st.l][0];
             // the header's backdrop = the scene of this lesson (series page, 17 Oct 2026)
             var im = document.getElementById("bkimg"), nw = document.getElementById("bknow"), px = B.pics && B.pics[st.l], ll = B.lessons[st.l];
