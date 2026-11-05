@@ -31,15 +31,20 @@
   .bkpodp .m{font-size:.9rem;line-height:1.4;color:var(--ink-soft)}
   .bkapps{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .bkapps[hidden]{display:none}
-  .bkapps .badge{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+  .bkapps .badge{display:inline-flex;align-items:center;justify-content:center;height:44px}
   .bkapps .badge img{height:44px;width:auto;display:block}
-  .bkapps .rss{min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;font:inherit;font-size:.88rem;font-weight:700;color:var(--ink);cursor:pointer}
+  /* odznaka Apple ma szarą ramkę (czarne pole 38,25 z 40 jedn.): skala tak, by czarne pole miało 44 px jak Pocket Casts; EN/PL ma 1 jedn. pustego miejsca u dołu */
+  .bkapps .badge img[src*="apple-podcasts-"]{height:46px;margin:-1px 0}
+  .bkapps .badge img[src$="apple-podcasts-en.svg"],.bkapps .badge img[src$="apple-podcasts-pl.svg"]{height:47.2px;margin:-1px 0 -2.2px}
+  .bkapps .rss{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 9px;border:0;border-radius:8.5px;background:#000;color:#fff;font:inherit;text-align:left;cursor:pointer}
+  .bkapps .rss svg{width:26px;height:26px;flex:none;display:block}
+  .bkapps .rss .s{display:block;font-size:.64rem;font-weight:600;line-height:1.1}
+  .bkapps .rss .b{display:block;font-size:1.02rem;font-weight:700;line-height:1.15}
   .bkpodp.strip{position:relative;z-index:2;align-items:center;flex-wrap:wrap;gap:14px 24px;padding:16px 40px;border-top:1px solid var(--line)}
   .bkpodp.strip .info{display:flex;gap:14px;align-items:center;flex:1 1 320px}
   .bkpodp.inl{flex-direction:column;gap:12px;margin-top:12px;padding:14px;border:2px solid var(--line);border-radius:20px}
   .bkpodp.inl .info{display:flex;gap:12px;align-items:center}
   .bkpodp.inl .pc{width:56px;height:56px}
-  .bkpodp.inl .bkapps{flex-direction:column;align-items:stretch}
-  .bkpodp.inl .badge,.bkpodp.inl .rss{width:100%}
+  .bkpodp.inl .bkapps{justify-content:center}
   .bkpodp .pdin{flex:1 1 100%;margin:0}
   @media (max-width:560px){ .bkpod{flex:1 1 100%;justify-content:center} }

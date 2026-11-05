@@ -13,7 +13,7 @@ function hhInapp(ua, nav){
 }
 
 function hhCopy(text, btn){
-  function ok(){ var t = document.getElementById("pdok"), old = btn.innerHTML; if (t) btn.textContent = t.textContent; setTimeout(function(){ btn.innerHTML = old; if (window.HH && HH.apply) HH.apply(); }, 1600); }
+  function ok(){ var t = document.getElementById("pdok"), el = btn.querySelector(".b") || btn, old = el.innerHTML; if (t) el.textContent = t.textContent; setTimeout(function(){ el.innerHTML = old; if (window.HH && HH.apply) HH.apply(); }, 1600); }
   if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, ok);
   else { var i = document.createElement("textarea"); i.value = text; document.body.appendChild(i); i.select(); try { document.execCommand("copy"); } catch(e){} i.remove(); ok(); }
 }
@@ -37,7 +37,7 @@ function hhBookPod(){                                 // strona książki: panel
   var all = JSON.parse(p.getAttribute("data-pod")), l = document.documentElement.lang || "en", e = all[l] || all.en || all[Object.keys(all)[0]];
   var D = hhBanner(), hero = btn.closest(".bkhero"), row = btn.parentNode, scene = hero.querySelector(".bkscene"), apps = p.querySelector(".bkapps");
   btn.querySelector("img").src = e.cover; p.querySelector(".pc").src = e.cover;
-  var pc = '<a class="badge" href="' + e.pc + '" rel="noopener"><img src="/img/badges/pocketcasts-medium-dark.svg" alt="Pocket Casts" height="44"></a>';
+  var pc = '<a class="badge" href="' + e.pc + '" rel="noopener"><img src="/img/badges/pocketcasts-medium-dark-listen-white.svg" alt="Pocket Casts" height="44"></a>';
   var ap = e.apple ? '<a class="badge" href="' + e.apple + '" rel="noopener"><img src="' + e.applebadge + '" alt="Apple Podcasts" height="44"></a>' : "";
   apps.insertAdjacentHTML("afterbegin", D.os === "android" ? pc + ap : ap + pc);       // iOS: Apple pierwsza (gdy ma adres), Android: Pocket Casts, reszta jak iOS
   apps.querySelector(".rss").addEventListener("click", function(){ hhCopy(e.feed, this); });
