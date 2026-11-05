@@ -1,0 +1,14 @@
+{
+ "cer": 0.0,
+ "instrumental": true,
+ "n_words": 1,
+ "duration": 63.3,
+ "text": " Don't",
+ "words": [
+  {
+   "w": " Don't",
+   "s": 0.0,
+   "e": 0.66
+  }
+ ]
+}

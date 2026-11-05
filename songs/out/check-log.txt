@@ -1,14 +1,8 @@
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[0;93m2026-10-31 08:29:01.470419399 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-songs/out/2026-10-31-muzyka-v4/S-1.mp3: CER 0.0   Oh
-songs/out/2026-10-31-muzyka-v4/S-2.mp3: CER 0.0  
-songs/out/2026-10-31-muzyka-v4/S-3.mp3: CER 0.0  
-songs/out/2026-10-31-muzyka-v4/P-1.mp3: CER 0.0  
-songs/out/2026-10-31-muzyka-v4/P-2.mp3: CER 0.0  
-songs/out/2026-10-31-muzyka-v4/P-3.mp3: CER 0.0  
-songs/out/2026-10-31-muzyka-v4/G-1.mp3: CER 0.0  
-songs/out/2026-10-31-muzyka-v4/G-2.mp3: CER 0.0   Thanks for watching.
-songs/out/2026-10-31-muzyka-v4/G-3.mp3: CER 0.0  
-songs/out/2026-10-31-muzyka-v4/D-1.mp3: CER 0.0  
-songs/out/2026-10-31-muzyka-v4/D-2.mp3: CER 0.0   Thanks for watching!
-songs/out/2026-10-31-muzyka-v4/D-3.mp3: CER 0.0  
+[0;93m2026-11-05 08:15:38.719801656 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+songs/out/2026-11-05-intro-v4/A-1.mp3: CER 0.0  
+songs/out/2026-11-05-intro-v4/A-2.mp3: CER 0.0   Don't
+songs/out/2026-11-05-intro-v4/A-4.mp3: CER 0.0  
