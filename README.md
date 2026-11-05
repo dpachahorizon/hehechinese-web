@@ -529,6 +529,31 @@ picture and the word with the syllable hidden. Countries come from the hand-writ
 (flags 4:3). Pictures mode uses only words with a picture. Link straight to a set: `play/?set=pinyin&kind=tone`.
 Rybbit: `game_start` / `game_done` with `page: "/play/"`, `set`, `kind`.
 
+### The Panda run of one lesson: its own page (paczka seo-play, 5 Nov 2026)
+
+Every lesson with a game has `/play/<book>/<set>/` (`/play/hanyu-pinyin/hp-l6/`, `/play/youer-hanyu-1/yh1-l3/`; 68 pages, × 4 languages
+by build-lang.py, all in the sitemap). Until then the lessons linked to `/play/?book=…&set=…`: Google showed those addresses (the most
+shown address of the site in the week of 26 Oct) with the general title "Panda run 熊猫快跑" and the canonical `/play/`.
+
+- **Written by** `build-books.py` (`build_play`, `seo_play`) from `play/index.html` as the template — change the game page there, then run
+  build-books.py again. The page has its own title ("Hanyu Pinyin · Lesson 6 · Panda run: finals | héhéChinese", other books
+  "Youer Hanyu 1 · Lesson 3 · Panda run 熊猫快跑 | héhéChinese"), description, canonical, hreflang, og:image = the lesson's scene,
+  a JSON-LD `WebPage` that `isBasedOn` the lesson; in the body a back button to the lesson, the lesson under the h1 and
+  "Words in this game" (`details.rwords`, plain HTML). The lesson's `run.js` is loaded directly; `window.RUN_PICK = {set, kind}`
+  picks the set and its first mode in `assets/runner.js` (`?set=` / `?kind=` in the address still win). A page whose set is gone
+  is removed by the next build (`clean_play`).
+- **Lessons link** to `/play/<book>/<set>/` (▶ Play in the header and the 玩一玩 card). The page opens the set's first mode — the
+  same mode the old `&kind=` named.
+- **Old links** (WeChat, YouTube, QR codes, the lessons until 5 Nov): `_redirects` sends `/play/?book=:book&set=:set` (also
+  `/play`, `/play/index.html` and with `/nl/` `/pl/` `/ru/`) with a forced 301 to `/play/:book/:set/`. Netlify passes the query on,
+  so `kind=` and `utm_…` arrive; the new page takes `book=` and `set=` out of the address bar (history.replaceState). One that still
+  reaches `play/index.html` (no server rule, a cached page) moves on there with location.replace; should that fail, the old way
+  (document.write of `run.js`) still works.
+- `/play/` itself (all sets, the home page card) stays as it was: canonical `/play/`, in the sitemap.
+- Test: `../HeHeChinese/05-serwis-www/push/testy/test-play-strony.mjs <base url> <worktree>` (3 games × 4 languages: title, canonical,
+  hreflang, link to the lesson, words, set and mode, a run; old links; every lesson link has a page). On a deploy:
+  `test-przekierowania.mjs` has the old addresses.
+
 ## Books, lesson by lesson (/books/) — October 2026
 
 ```
@@ -536,7 +561,7 @@ books/index.html             shelf: the books that work
 books/<book>/index.html      one book: its lessons, "pick up where you stopped"
 books/<book>/<lesson>/       one lesson: 生字 strip, words with picture and sound, sentence patterns,
                              sounds (links to /pinyin/ cards), listening game, Panda run with this lesson
-books/<book>/run.js          GENERATED word sets of the lessons for /play/?book=<book>&set=<id>
+books/<book>/run.js          GENERATED word sets of the lessons, loaded by /play/<book>/<set>/ (the lesson's own Panda run page)
 books/audio/  books/img/     clips and pictures of words that the BOOKS added (shared by every book)
 assets/book.css  book.js     look of these pages; lesson parts on top of theme.js; last lesson per book (localStorage hh-books)
 ```
@@ -582,7 +607,7 @@ from Arphic fonts, Arphic Public License: `books/strokes/ARPHICPL.TXT` must stay
 teach are copied, by build-books.py, from `../HeHeChinese/03-materialy/ksiazki/strokes/`. Credits: /credits/ "Stroke order".
 
 ### Lesson page and book page with the big scenes (16 October 2026)
-- **Lesson header** (`.ltbox.hero`, `assets/book.css`): the lesson's scene fills the right ~62 % of a 460 px card and fades into white on the left, where the kicker, title, pinyin, meaning and the buttons stand (light, not dark: tone colours must stay readable). Phone: the scene on top over the full width, the text under it. **▶ Play** = the lesson's Panda run (`/play/?book=…&set=…`), **♪ Listen** (pinyin book) = the lesson's sounds (`.hsnd[data-snd]`, same player as a tap on the scene). The ▶ left the row of shortcuts; the last shortcut is "Games" (#playbox).
+- **Lesson header** (`.ltbox.hero`, `assets/book.css`): the lesson's scene fills the right ~62 % of a 460 px card and fades into white on the left, where the kicker, title, pinyin, meaning and the buttons stand (light, not dark: tone colours must stay readable). Phone: the scene on top over the full width, the text under it. **▶ Play** = the lesson's Panda run (`/play/<book>/<set>/`, since 5 Nov 2026; before that `/play/?book=…&set=…`), **♪ Listen** (pinyin book) = the lesson's sounds (`.hsnd[data-snd]`, same player as a tap on the scene). The ▶ left the row of shortcuts; the last shortcut is "Games" (#playbox).
 - **Scenes:** `books/img/ch-<run>-<lid>-<var>-xl.webp` (1400 px) + `-xm.webp` (800 px, `srcset`), ~40 KB / 20 KB. Made from the kept 1024 px originals with Real-ESRGAN x4plus-anime (ncnn, CPU, free) → 2048 px masters in `HeHeChinese/05-serwis-www/hero-scenki/up2048/` → `ksiazki/skrypty/rozdzialy_xl.py`. **New book:** after `rozdzialy.py` and `rozdzialy_l.py` add the keys to `hero-scenki/tool/map.json`, run `tool/batch_rev.py` (≈22 s a scene on the Mac), `rozdzialy_xl.py`, then `build-books.py`. Without the -xl files the header falls back to the 288 px picture.
 - **玩一玩 on a lesson** = the cards of the home page (`.playcard.gk.wide`, colours and pictures of Panda run and Listen and find as on the home page; rules in `book.css`, scoped to `.playrow` so the home page keeps its own copy in `index.html`). AI practice stays a strip under them.
 - **Other lessons** (`.leps`): a row of all lessons of the book as A tiles (`.atile`, 480 px scenes), this one marked ("You are here", no ▶), replacing previous · all · next. `assets/book.js` scrolls the row so the lesson before stays in view. Rybbit: `hero_play {page}`, `lesson_ep {page, to}`.

@@ -116,6 +116,23 @@
 /books/youer-hanyu/4     /books/youer-hanyu-4/          301
 /books/youer-hanyu/4/*   /books/youer-hanyu-4/:splat    301
 
+# Panda run of one lesson: its own page /play/<book>/<set>/ since 5 Nov 2026 (build-books.py, paczka seo-play). Old links
+# /play/?book=…&set=… (every lesson until then, WeChat, videos) go there for good. Netlify passes the query on (kind=, utm_…, also
+# book= and set=): the new page takes them out of the address bar, its canonical has no query. Forced: /play/index.html exists.
+# Below the ?lang= block on purpose: /play/?book=…&set=…&lang=pl → /pl/play/?… → /pl/play/<book>/<set>/.
+/play/               book=:book set=:set   /play/:book/:set/   301!
+/play                book=:book set=:set   /play/:book/:set/   301!
+/play/index.html     book=:book set=:set   /play/:book/:set/   301!
+/nl/play/            book=:book set=:set   /nl/play/:book/:set/   301!
+/nl/play             book=:book set=:set   /nl/play/:book/:set/   301!
+/nl/play/index.html  book=:book set=:set   /nl/play/:book/:set/   301!
+/pl/play/            book=:book set=:set   /pl/play/:book/:set/   301!
+/pl/play             book=:book set=:set   /pl/play/:book/:set/   301!
+/pl/play/index.html  book=:book set=:set   /pl/play/:book/:set/   301!
+/ru/play/            book=:book set=:set   /ru/play/:book/:set/   301!
+/ru/play             book=:book set=:set   /ru/play/:book/:set/   301!
+/ru/play/index.html  book=:book set=:set   /ru/play/:book/:set/   301!
+
 # Push functions live in netlify/; the publish dir is the repo root, so hide build files.
 /node_modules/*      /404   404!
 /netlify/*           /404   404!

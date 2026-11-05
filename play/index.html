@@ -38,7 +38,7 @@
 <script src="../assets/lang.js?v=1"></script>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="../assets/theme.css?v=4">
-<link rel="stylesheet" href="../assets/runner.css?v=3">
+<link rel="stylesheet" href="../assets/runner.css?v=4">
 </head>
 <body>
 <header>
@@ -76,11 +76,19 @@
 
 <script src="data.js?v=1"></script>
 <script>
-/* A lesson of a book: /play/?book=zhongwen-1&set=zw1-l1 loads that book's word sets (books/<book>/run.js, made by
-   build-books.py) and puts the asked lesson first in the menu. */
+/* A lesson of a book: since 5 Nov 2026 every lesson's run has its own page, /play/<book>/<set>/ (build-books.py). An old link
+   /play/?book=zhongwen-1&set=zw1-l1 gets a 301 there (_redirects); one that reaches this page anyway (a cached page, a local
+   server) moves on here, with the rest of its query (kind=, utm_…) and #hash. Should that fail, the old way still works: the
+   book's word sets (books/<book>/run.js) are loaded and the asked lesson comes first in the menu. */
 (function(){
   try {
-    var m = /[?&]book=([a-z0-9-]+)/.exec(location.search);
+    var m = /[?&]book=([a-z0-9-]+)/.exec(location.search), s = /[?&]set=([a-z0-9-]+)/.exec(location.search);
+    if(m && s && location.replace){
+      var q = location.search.slice(1).split("&").filter(function(p){ return !/^(book|set)=/.test(p); }).join("&");
+      var to = "/play/" + m[1] + "/" + s[1] + "/";
+      if(window.HH && HH.url) to = HH.url(to);
+      location.replace(to + (q ? "?" + q : "") + location.hash);
+    }
     if(m) document.write('<script src="/books/' + m[1] + '/run.js?v=4"><\/script>');
   } catch(e){}
 })();
@@ -94,6 +102,6 @@
   } catch(e){}
 })();
 </script>
-<script src="../assets/runner.js?v=5"></script>
+<script src="../assets/runner.js?v=6"></script>
 </body>
 </html>

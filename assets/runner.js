@@ -11,7 +11,7 @@
    In spell/fin/tone a card at the top shows the picture and the word with the syllable hidden (?ēi / b? / bei).
    Game: a word is spoken, a row of three things comes down three lanes, the panda runs into the right one.
    Between words a short line of stars to catch. No game over: a mistake makes the panda trip and slows the run,
-   and the word comes back later. 15 words per run. Link: /play/?set=food&kind=pics */
+   and the word comes back later. 15 words per run. Link: /play/?set=food&kind=pics; a lesson: /play/<book>/<set>/ (window.RUN_PICK) */
 (function(){
   "use strict";
   var D = window.RUN_DATA || {sets: []};
@@ -730,8 +730,11 @@
   function boot(){
     cv = $("rcanvas"); if(!cv || !cv.getContext) return;
     cx = cv.getContext("2d");
-    sel.set = setById(q("set")) || null;
-    var k = q("kind"); if(UI.kinds[k]) sel.kind = k;
+    // a lesson's own page /play/<book>/<set>/ (build-books.py, 5 Nov 2026) names its set and first mode in window.RUN_PICK;
+    // ?set= / ?kind= in the address still win (old links, /play/?set=pinyin&kind=tone)
+    var P = window.RUN_PICK || {};
+    sel.set = setById(q("set")) || setById(P.set) || null;
+    var k = q("kind") || P.kind || ""; if(UI.kinds[k]) sel.kind = k;
     if(sel.set && sel.set.kinds.indexOf(sel.kind) < 0) sel.kind = sel.set.kinds[0];
     if(!sel.set && D.sets.length) sel.set = D.sets[0];
     drawMenu();

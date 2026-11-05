@@ -105,3 +105,11 @@ body.rplaying{overflow:hidden}
   .rreveal.bad{display:grid;grid-template-columns:auto auto;column-gap:14px;align-items:center;text-align:left;padding:8px 18px 8px 10px}
   .rreveal.bad .rtile{grid-row:1 / span 3;margin:0}
 }
+/* a lesson's own Panda run (/play/<book>/<set>/, 5 Nov 2026): the lesson under the title, the words of the game for the parent */
+h1 .rles{display:block;margin-top:8px;font-size:1.05rem;font-weight:700;color:var(--ink-soft)}
+.rwords{max-width:1080px;margin:14px auto 0;padding:0 6px;color:var(--ink-soft);font-size:.92rem}
+.rwords summary{cursor:pointer;font-weight:700;padding:6px 0}
+.rwords ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.rwords li{max-width:100%;overflow-wrap:anywhere}
+.rwords .cjk{font-family:var(--cjk);font-weight:700;color:var(--ink)}
+.rwords .py{font-family:var(--py)}
