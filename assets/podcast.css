@@ -22,6 +22,7 @@
   .bkpod{display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:6px 16px 6px 12px;border-radius:999px;background:#fff;border:2px solid var(--line);color:var(--ink);font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer}
   .bkpod img{width:30px;height:30px;border-radius:8px;margin-left:-6px;display:block}
   .bkpod svg{flex:none}
+  .bkpod img.pi{width:28px;height:28px;border-radius:0;margin-left:-4px}
   .bkpod[aria-expanded="true"] .chev{transform:rotate(180deg)}
   .bkpod:focus-visible{outline:3px solid var(--glow,#F0B22D);outline-offset:3px}
   .bkpodp{background:#fff;color:var(--ink);display:flex}
@@ -33,10 +34,12 @@
   .bkapps[hidden]{display:none}
   .bkapps .badge{display:inline-flex;align-items:center;justify-content:center;height:44px}
   .bkapps .badge img{height:44px;width:auto;display:block}
+  /* szara obwódka 1 px jak w odznace Apple (ma ją w pliku), żeby trzy przyciski miały te same krawędzie */
+  .bkapps .badge img[src*="pocketcasts"],.bkapps .rss{border-radius:9px;box-shadow:0 0 0 1px #A6A6A6}
   /* odznaka Apple ma szarą ramkę (czarne pole 38,25 z 40 jedn.): skala tak, by czarne pole miało 44 px jak Pocket Casts; EN/PL ma 1 jedn. pustego miejsca u dołu */
   .bkapps .badge img[src*="apple-podcasts-"]{height:46px;margin:-1px 0}
   .bkapps .badge img[src$="apple-podcasts-en.svg"],.bkapps .badge img[src$="apple-podcasts-pl.svg"]{height:47.2px;margin:-1px 0 -2.2px}
-  .bkapps .rss{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 9px;border:0;border-radius:8.5px;background:#000;color:#fff;font:inherit;text-align:left;cursor:pointer}
+  .bkapps .rss{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 9px;border:0;border-radius:9px;background:#000;color:#fff;font:inherit;text-align:left;cursor:pointer}
   .bkapps .rss svg{width:26px;height:26px;flex:none;display:block}
   .bkapps .rss .s{display:block;font-size:.64rem;font-weight:600;line-height:1.1}
   .bkapps .rss .b{display:block;font-size:1.02rem;font-weight:700;line-height:1.15}
