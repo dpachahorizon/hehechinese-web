@@ -2,9 +2,9 @@
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
   <title>Chinees voor kinderen in het Nederlands – 幼儿汉语 1 (Youer Hanyu 1)</title>
-  <link>https://hehechinese.com/nl/podcast/</link>
-  <atom:link href="https://hehechinese.com/podcast/youer-hanyu-1/nl/feed.xml" rel="self" type="application/rss+xml"/>
-  <itunes:new-feed-url>https://hehechinese.com/podcast/youer-hanyu-1/nl/feed.xml</itunes:new-feed-url>
+  <link>https://podcast--hehechinese.netlify.app/nl/podcast/</link>
+  <atom:link href="https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/nl/feed.xml" rel="self" type="application/rss+xml"/>
+  <itunes:new-feed-url>https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/nl/feed.xml</itunes:new-feed-url>
   <language>nl</language>
   <description>Een podcast bij het boek 《幼儿汉语》 第一册 (Yòu&#x27;ér Hànyǔ, Youer Hanyu 1, 暨南大学出版社). Het boek is bedoeld voor kinderen van 4–6 jaar.
 Eén aflevering is één les: luisteren, raden, nazeggen en een mini-spel. De verteller spreekt Nederlands, de woorden zijn Chinees.
@@ -20,8 +20,8 @@ Eén aflevering is één les: luisteren, raden, nazeggen en een mini-spel. De ve
 Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Plaatjes, opnames en spelletjes: héhéChinese.</itunes:summary>
   <itunes:author>héhéChinese</itunes:author>
   <itunes:owner><itunes:name>héhéChinese</itunes:name><itunes:email>mr@dpacha.com</itunes:email></itunes:owner>
-  <itunes:image href="https://hehechinese.com/podcast/img/program-youer-hanyu-1-nl-v2.jpg"/>
-  <image><url>https://hehechinese.com/podcast/img/program-youer-hanyu-1-nl-v2.jpg</url><title>Chinees voor kinderen in het Nederlands – 幼儿汉语 1 (Youer Hanyu 1)</title><link>https://hehechinese.com/nl/podcast/</link></image>
+  <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-1-nl-v2.jpg"/>
+  <image><url>https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-1-nl-v2.jpg</url><title>Chinees voor kinderen in het Nederlands – 幼儿汉语 1 (Youer Hanyu 1)</title><link>https://podcast--hehechinese.netlify.app/nl/podcast/</link></image>
   <itunes:category text="Education"><itunes:category text="Language Learning"/></itunes:category>
   <itunes:explicit>false</itunes:explicit>
   <itunes:type>serial</itunes:type>
@@ -30,10 +30,10 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
   <podcast:guid>f9589c2c-9a30-59eb-81ff-e74623f8b157</podcast:guid>
   <podcast:medium>podcast</podcast:medium>
   <podcast:podroll>
-    <podcast:remoteItem feedGuid="d51b0d88-c3f8-572f-a818-9a6f38c5f776" feedUrl="https://hehechinese.com/podcast/youer-hanyu-1/pl/feed.xml"/>
-    <podcast:remoteItem feedGuid="d25c159e-d64b-5d98-8b9d-53a941db4f04" feedUrl="https://hehechinese.com/podcast/youer-hanyu-1/en/feed.xml"/>
-    <podcast:remoteItem feedGuid="4cd2ab2d-ce8e-5084-ad19-297961df135d" feedUrl="https://hehechinese.com/podcast/youer-hanyu-1/ru/feed.xml"/>
-    <podcast:remoteItem feedGuid="424c7900-b404-5e8b-818e-870a3ebc0608" feedUrl="https://hehechinese.com/podcast/youer-hanyu-2/nl/feed.xml"/>
+    <podcast:remoteItem feedGuid="d51b0d88-c3f8-572f-a818-9a6f38c5f776" feedUrl="https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/pl/feed.xml"/>
+    <podcast:remoteItem feedGuid="d25c159e-d64b-5d98-8b9d-53a941db4f04" feedUrl="https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/en/feed.xml"/>
+    <podcast:remoteItem feedGuid="4cd2ab2d-ce8e-5084-ad19-297961df135d" feedUrl="https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/ru/feed.xml"/>
+    <podcast:remoteItem feedGuid="424c7900-b404-5e8b-818e-870a3ebc0608" feedUrl="https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-2/nl/feed.xml"/>
   </podcast:podroll>
   <lastBuildDate>Sun, 25 Oct 2026 21:21:07 +0000</lastBuildDate>
   <item>
@@ -48,11 +48,11 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
     <content:encoded><![CDATA[<p>▶ Meer lessen en spelletjes: <a href="https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l1">https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l1</a><br>▶ Lespagina, spelletjes en printbare lijst: <a href="https://hehechinese.com/nl/books/youer-hanyu-1/l1/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l1">https://hehechinese.com/nl/books/youer-hanyu-1/l1/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l1</a></p><p>Leer de 2 woorden van 幼儿汉语 deel 1 les 1 宝宝一家 met plaatjes, geluid en een raadspel. Voor kinderen van 4–10, samen met een ouder.</p><p>Woorden / 生词:<br>爸爸 bà ba — papa<br>妈妈 mā ma — mama</p><p>Afspeellijst: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Niet verbonden aan de uitgever. Lesboek: 《幼儿汉语》, 暨南大学出版社 (alleen ter referentie genoemd). Plaatjes, opnames en spelletjes: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l1-nl-v3.mp3" length="2242933" type="audio/mpeg"/>
     <itunes:duration>103</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/nl/youer-hanyu-1-l1-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/nl/youer-hanyu-1-l1-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l1.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l1.vtt" type="text/vtt" language="nl" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l1.srt" type="application/x-subrip" language="nl" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l1.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l1.vtt" type="text/vtt" language="nl" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l1.srt" type="application/x-subrip" language="nl" rel="captions"/>
   </item>
   <item>
     <title>Hallo 你好</title>
@@ -66,11 +66,11 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
     <content:encoded><![CDATA[<p>▶ Meer lessen en spelletjes: <a href="https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l2">https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l2</a><br>▶ Lespagina, spelletjes en printbare lijst: <a href="https://hehechinese.com/nl/books/youer-hanyu-1/l2/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l2">https://hehechinese.com/nl/books/youer-hanyu-1/l2/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l2</a></p><p>Leer de 2 woorden van 幼儿汉语 deel 1 les 2 你好 met plaatjes, geluid en een raadspel. Voor kinderen van 4–10, samen met een ouder.</p><p>Woorden / 生词:<br>你好 nǐ hǎo — hallo<br>老师 lǎo shī — juf, meester</p><p>Afspeellijst: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Niet verbonden aan de uitgever. Lesboek: 《幼儿汉语》, 暨南大学出版社 (alleen ter referentie genoemd). Plaatjes, opnames en spelletjes: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l2-nl-v4.mp3" length="2563714" type="audio/mpeg"/>
     <itunes:duration>121</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/nl/youer-hanyu-1-l2-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/nl/youer-hanyu-1-l2-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l2.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l2.vtt" type="text/vtt" language="nl" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l2.srt" type="application/x-subrip" language="nl" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l2.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l2.vtt" type="text/vtt" language="nl" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l2.srt" type="application/x-subrip" language="nl" rel="captions"/>
   </item>
   <item>
     <title>Dank je wel 谢谢</title>
@@ -84,11 +84,11 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
     <content:encoded><![CDATA[<p>▶ Meer lessen en spelletjes: <a href="https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l3">https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l3</a><br>▶ Lespagina, spelletjes en printbare lijst: <a href="https://hehechinese.com/nl/books/youer-hanyu-1/l3/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l3">https://hehechinese.com/nl/books/youer-hanyu-1/l3/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l3</a></p><p>Leer de 2 woorden van 幼儿汉语 deel 1 les 3 谢谢 met plaatjes, geluid en een raadspel. Voor kinderen van 4–10, samen met een ouder.</p><p>Woorden / 生词:<br>谢谢 xiè xie — dank je<br>不客气 bú kè qi — graag gedaan</p><p>Afspeellijst: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Niet verbonden aan de uitgever. Lesboek: 《幼儿汉语》, 暨南大学出版社 (alleen ter referentie genoemd). Plaatjes, opnames en spelletjes: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l3-nl-v4.mp3" length="2588189" type="audio/mpeg"/>
     <itunes:duration>123</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/nl/youer-hanyu-1-l3-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/nl/youer-hanyu-1-l3-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l3.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l3.vtt" type="text/vtt" language="nl" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l3.srt" type="application/x-subrip" language="nl" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l3.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l3.vtt" type="text/vtt" language="nl" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l3.srt" type="application/x-subrip" language="nl" rel="captions"/>
   </item>
   <item>
     <title>Sorry 对不起</title>
@@ -102,11 +102,11 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
     <content:encoded><![CDATA[<p>▶ Meer lessen en spelletjes: <a href="https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l4">https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l4</a><br>▶ Lespagina, spelletjes en printbare lijst: <a href="https://hehechinese.com/nl/books/youer-hanyu-1/l4/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l4">https://hehechinese.com/nl/books/youer-hanyu-1/l4/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l4</a></p><p>Leer de 2 woorden van 幼儿汉语 deel 1 les 4 对不起 met plaatjes, geluid en een raadspel. Voor kinderen van 4–10, samen met een ouder.</p><p>Woorden / 生词:<br>对不起 duì bu qǐ — sorry<br>没关系 méi guān xi — geeft niet</p><p>Afspeellijst: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Niet verbonden aan de uitgever. Lesboek: 《幼儿汉语》, 暨南大学出版社 (alleen ter referentie genoemd). Plaatjes, opnames en spelletjes: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l4-nl-v4.mp3" length="2630668" type="audio/mpeg"/>
     <itunes:duration>126</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/nl/youer-hanyu-1-l4-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/nl/youer-hanyu-1-l4-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l4.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l4.vtt" type="text/vtt" language="nl" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l4.srt" type="application/x-subrip" language="nl" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l4.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l4.vtt" type="text/vtt" language="nl" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l4.srt" type="application/x-subrip" language="nl" rel="captions"/>
   </item>
   <item>
     <title>Tot ziens 再见</title>
@@ -120,11 +120,11 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
     <content:encoded><![CDATA[<p>▶ Meer lessen en spelletjes: <a href="https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l5">https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l5</a><br>▶ Lespagina, spelletjes en printbare lijst: <a href="https://hehechinese.com/nl/books/youer-hanyu-1/l5/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l5">https://hehechinese.com/nl/books/youer-hanyu-1/l5/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l5</a></p><p>Leer het woord van 幼儿汉语 deel 1 les 5 再见 met plaatjes, geluid en een raadspel. Voor kinderen van 4–10, samen met een ouder.</p><p>Woorden / 生词:<br>再见 zài jiàn — tot ziens</p><p>Afspeellijst: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Niet verbonden aan de uitgever. Lesboek: 《幼儿汉语》, 暨南大学出版社 (alleen ter referentie genoemd). Plaatjes, opnames en spelletjes: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l5-nl-v3.mp3" length="1854989" type="audio/mpeg"/>
     <itunes:duration>88</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/nl/youer-hanyu-1-l5-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/nl/youer-hanyu-1-l5-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l5.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l5.vtt" type="text/vtt" language="nl" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l5.srt" type="application/x-subrip" language="nl" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l5.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l5.vtt" type="text/vtt" language="nl" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l5.srt" type="application/x-subrip" language="nl" rel="captions"/>
   </item>
   <item>
     <title>Wie is hij? 他是谁</title>
@@ -138,11 +138,11 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
     <content:encoded><![CDATA[<p>▶ Meer lessen en spelletjes: <a href="https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l6">https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l6</a><br>▶ Lespagina, spelletjes en printbare lijst: <a href="https://hehechinese.com/nl/books/youer-hanyu-1/l6/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l6">https://hehechinese.com/nl/books/youer-hanyu-1/l6/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l6</a></p><p>Leer de 4 woorden van 幼儿汉语 deel 1 les 6 他是谁 met plaatjes, geluid en een raadspel. Voor kinderen van 4–10, samen met een ouder.</p><p>Woorden / 生词:<br>他 tā — hij<br>她 tā — zij<br>是 shì — zijn / is<br>谁 shuí — wie</p><p>Afspeellijst: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Niet verbonden aan de uitgever. Lesboek: 《幼儿汉语》, 暨南大学出版社 (alleen ter referentie genoemd). Plaatjes, opnames en spelletjes: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l6-nl-v5.mp3" length="3217891" type="audio/mpeg"/>
     <itunes:duration>152</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/nl/youer-hanyu-1-l6-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/nl/youer-hanyu-1-l6-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l6.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l6.vtt" type="text/vtt" language="nl" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l6.srt" type="application/x-subrip" language="nl" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l6.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l6.vtt" type="text/vtt" language="nl" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l6.srt" type="application/x-subrip" language="nl" rel="captions"/>
   </item>
   <item>
     <title>Ik heet Baobao 我叫宝宝</title>
@@ -156,11 +156,11 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
     <content:encoded><![CDATA[<p>▶ Meer lessen en spelletjes: <a href="https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l7">https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l7</a><br>▶ Lespagina, spelletjes en printbare lijst: <a href="https://hehechinese.com/nl/books/youer-hanyu-1/l7/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l7">https://hehechinese.com/nl/books/youer-hanyu-1/l7/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l7</a></p><p>Leer de 5 woorden van 幼儿汉语 deel 1 les 7 我叫宝宝 met plaatjes, geluid en een raadspel. Voor kinderen van 4–10, samen met een ouder.</p><p>Woorden / 生词:<br>你 nǐ — jij<br>叫 jiào — heten · roepen<br>什么 shén me — wat<br>名字 míng zi — naam<br>我 wǒ — ik</p><p>Afspeellijst: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Niet verbonden aan de uitgever. Lesboek: 《幼儿汉语》, 暨南大学出版社 (alleen ter referentie genoemd). Plaatjes, opnames en spelletjes: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l7-nl-v5.mp3" length="4083131" type="audio/mpeg"/>
     <itunes:duration>190</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/nl/youer-hanyu-1-l7-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/nl/youer-hanyu-1-l7-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l7.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l7.vtt" type="text/vtt" language="nl" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l7.srt" type="application/x-subrip" language="nl" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l7.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l7.vtt" type="text/vtt" language="nl" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l7.srt" type="application/x-subrip" language="nl" rel="captions"/>
   </item>
   <item>
     <title>Zij is mijn mama 她是我妈妈</title>
@@ -174,11 +174,11 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
     <content:encoded><![CDATA[<p>▶ Meer lessen en spelletjes: <a href="https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l8">https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l8</a><br>▶ Lespagina, spelletjes en printbare lijst: <a href="https://hehechinese.com/nl/books/youer-hanyu-1/l8/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l8">https://hehechinese.com/nl/books/youer-hanyu-1/l8/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l8</a></p><p>Leer de 5 woorden van 幼儿汉语 deel 1 les 8 她是我妈妈 met plaatjes, geluid en een raadspel. Voor kinderen van 4–10, samen met een ouder.</p><p>Woorden / 生词:<br>你 nǐ — jij<br>吗 ma — (maakt van een zin een ja-neevraag)<br>我 wǒ — ik<br>弟弟 dì di — broertje<br>妹妹 mèi mei — zusje</p><p>Afspeellijst: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Niet verbonden aan de uitgever. Lesboek: 《幼儿汉语》, 暨南大学出版社 (alleen ter referentie genoemd). Plaatjes, opnames en spelletjes: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l8-nl-v4.mp3" length="4128439" type="audio/mpeg"/>
     <itunes:duration>194</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/nl/youer-hanyu-1-l8-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/nl/youer-hanyu-1-l8-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l8.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l8.vtt" type="text/vtt" language="nl" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l8.srt" type="application/x-subrip" language="nl" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l8.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l8.vtt" type="text/vtt" language="nl" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l8.srt" type="application/x-subrip" language="nl" rel="captions"/>
   </item>
   <item>
     <title>Zij is dokter 她是医生</title>
@@ -192,11 +192,11 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
     <content:encoded><![CDATA[<p>▶ Meer lessen en spelletjes: <a href="https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l9">https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l9</a><br>▶ Lespagina, spelletjes en printbare lijst: <a href="https://hehechinese.com/nl/books/youer-hanyu-1/l9/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l9">https://hehechinese.com/nl/books/youer-hanyu-1/l9/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l9</a></p><p>Leer de 3 woorden van 幼儿汉语 deel 1 les 9 她是医生 met plaatjes, geluid en een raadspel. Voor kinderen van 4–10, samen met een ouder.</p><p>Woorden / 生词:<br>医生 yī shēng — dokter<br>警察 jǐng chá — politieagent<br>邮递员 yóu dì yuán — postbode</p><p>Afspeellijst: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Niet verbonden aan de uitgever. Lesboek: 《幼儿汉语》, 暨南大学出版社 (alleen ter referentie genoemd). Plaatjes, opnames en spelletjes: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l9-nl-v4.mp3" length="3264426" type="audio/mpeg"/>
     <itunes:duration>153</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/nl/youer-hanyu-1-l9-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/nl/youer-hanyu-1-l9-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l9.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l9.vtt" type="text/vtt" language="nl" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l9.srt" type="application/x-subrip" language="nl" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l9.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l9.vtt" type="text/vtt" language="nl" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l9.srt" type="application/x-subrip" language="nl" rel="captions"/>
   </item>
   <item>
     <title>Tel maar mee 数一数</title>
@@ -210,11 +210,11 @@ Niet verbonden aan de uitgever; het boek wordt alleen ter referentie genoemd. Pl
     <content:encoded><![CDATA[<p>▶ Meer lessen en spelletjes: <a href="https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l10">https://hehechinese.com/nl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l10</a><br>▶ Lespagina, spelletjes en printbare lijst: <a href="https://hehechinese.com/nl/books/youer-hanyu-1/l10/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l10">https://hehechinese.com/nl/books/youer-hanyu-1/l10/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l10</a></p><p>Leer de 10 woorden van 幼儿汉语 deel 1 les 10 数一数 met plaatjes, geluid en een raadspel. Voor kinderen van 4–10, samen met een ouder.</p><p>Woorden / 生词:<br>一 yī — één<br>二 èr — twee<br>三 sān — drie<br>四 sì — vier<br>五 wǔ — vijf<br>六 liù — zes<br>七 qī — zeven<br>八 bā — acht<br>九 jiǔ — negen<br>十 shí — tien</p><p>🎬 Dezelfde les als video (plaatjes, ondertitels, verteller in 4 talen): <a href="https://youtu.be/z0IcBouq510">https://youtu.be/z0IcBouq510</a><br>Afspeellijst: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Niet verbonden aan de uitgever. Lesboek: 《幼儿汉语》, 暨南大学出版社 (alleen ter referentie genoemd). Plaatjes, opnames en spelletjes: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l10-nl-v4.mp3" length="4776532" type="audio/mpeg"/>
     <itunes:duration>227</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/nl/youer-hanyu-1-l10-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/nl/youer-hanyu-1-l10-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l10.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l10.vtt" type="text/vtt" language="nl" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/nl/youer-hanyu-1-l10.srt" type="application/x-subrip" language="nl" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l10.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l10.vtt" type="text/vtt" language="nl" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/nl/youer-hanyu-1-l10.srt" type="application/x-subrip" language="nl" rel="captions"/>
   </item>
 </channel>
 </rss>

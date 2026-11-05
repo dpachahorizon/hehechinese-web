@@ -2,9 +2,9 @@
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
   <title>Chiński dla dzieci po polsku – 幼儿汉语 1 (Youer Hanyu 1)</title>
-  <link>https://hehechinese.com/pl/podcast/</link>
-  <atom:link href="https://hehechinese.com/podcast/youer-hanyu-1/pl/feed.xml" rel="self" type="application/rss+xml"/>
-  <itunes:new-feed-url>https://hehechinese.com/podcast/youer-hanyu-1/pl/feed.xml</itunes:new-feed-url>
+  <link>https://podcast--hehechinese.netlify.app/pl/podcast/</link>
+  <atom:link href="https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/pl/feed.xml" rel="self" type="application/rss+xml"/>
+  <itunes:new-feed-url>https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-1/pl/feed.xml</itunes:new-feed-url>
   <language>pl</language>
   <description>Podcast do książki 《幼儿汉语》 第一册 (Yòu&#x27;ér Hànyǔ, Youer Hanyu 1, 暨南大学出版社). Książka jest przeznaczona dla dzieci w wieku 4–6 lat.
 Jeden odcinek to jedna lekcja: posłuchaj, zgadnij, powtórz i mini-gra. Lektor mówi po polsku, słowa są po chińsku.
@@ -20,8 +20,8 @@ Jeden odcinek to jedna lekcja: posłuchaj, zgadnij, powtórz i mini-gra. Lektor 
 Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjnie. Obrazki, nagrania i gry: héhéChinese.</itunes:summary>
   <itunes:author>héhéChinese</itunes:author>
   <itunes:owner><itunes:name>héhéChinese</itunes:name><itunes:email>mr@dpacha.com</itunes:email></itunes:owner>
-  <itunes:image href="https://hehechinese.com/podcast/img/program-youer-hanyu-1-pl-v2.jpg"/>
-  <image><url>https://hehechinese.com/podcast/img/program-youer-hanyu-1-pl-v2.jpg</url><title>Chiński dla dzieci po polsku – 幼儿汉语 1 (Youer Hanyu 1)</title><link>https://hehechinese.com/pl/podcast/</link></image>
+  <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-1-pl-v2.jpg"/>
+  <image><url>https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-1-pl-v2.jpg</url><title>Chiński dla dzieci po polsku – 幼儿汉语 1 (Youer Hanyu 1)</title><link>https://podcast--hehechinese.netlify.app/pl/podcast/</link></image>
   <itunes:category text="Education"><itunes:category text="Language Learning"/></itunes:category>
   <itunes:explicit>false</itunes:explicit>
   <itunes:type>serial</itunes:type>
@@ -40,7 +40,7 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l1">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l1</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-1/l1/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l1">https://hehechinese.com/pl/books/youer-hanyu-1/l1/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l1</a></p><p>2 słowa z lekcji 1 podręcznika 幼儿汉语 tom 1 (宝宝一家) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>爸爸 bà ba — tata<br>妈妈 mā ma — mama</p><p>Playlista: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l1-pl-v3.mp3" length="2239642" type="audio/mpeg"/>
     <itunes:duration>103</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-1-l1-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/pl/youer-hanyu-1-l1-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
@@ -55,7 +55,7 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l2">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l2</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-1/l2/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l2">https://hehechinese.com/pl/books/youer-hanyu-1/l2/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l2</a></p><p>2 słowa z lekcji 2 podręcznika 幼儿汉语 tom 1 (你好) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>你好 nǐ hǎo — cześć, dzień dobry<br>老师 lǎo shī — nauczycielka, nauczyciel</p><p>Playlista: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l2-pl-v4.mp3" length="2579211" type="audio/mpeg"/>
     <itunes:duration>121</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-1-l2-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/pl/youer-hanyu-1-l2-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
@@ -70,7 +70,7 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l3">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l3</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-1/l3/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l3">https://hehechinese.com/pl/books/youer-hanyu-1/l3/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l3</a></p><p>2 słowa z lekcji 3 podręcznika 幼儿汉语 tom 1 (谢谢) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>谢谢 xiè xie — dziękuję<br>不客气 bú kè qi — nie ma za co</p><p>Playlista: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l3-pl-v4.mp3" length="2595197" type="audio/mpeg"/>
     <itunes:duration>123</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-1-l3-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/pl/youer-hanyu-1-l3-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
@@ -85,7 +85,7 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l4">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l4</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-1/l4/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l4">https://hehechinese.com/pl/books/youer-hanyu-1/l4/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l4</a></p><p>2 słowa z lekcji 4 podręcznika 幼儿汉语 tom 1 (对不起) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>对不起 duì bu qǐ — przepraszam<br>没关系 méi guān xi — nic nie szkodzi</p><p>Playlista: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l4-pl-v4.mp3" length="2662396" type="audio/mpeg"/>
     <itunes:duration>126</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-1-l4-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/pl/youer-hanyu-1-l4-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
@@ -100,7 +100,7 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l5">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l5</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-1/l5/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l5">https://hehechinese.com/pl/books/youer-hanyu-1/l5/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l5</a></p><p>Jedno słowo z lekcji 5 podręcznika 幼儿汉语 tom 1 (再见) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>再见 zài jiàn — do widzenia</p><p>Playlista: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l5-pl-v3.mp3" length="1867779" type="audio/mpeg"/>
     <itunes:duration>88</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-1-l5-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/pl/youer-hanyu-1-l5-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
@@ -115,7 +115,7 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l6">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l6</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-1/l6/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l6">https://hehechinese.com/pl/books/youer-hanyu-1/l6/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l6</a></p><p>4 słowa z lekcji 6 podręcznika 幼儿汉语 tom 1 (他是谁) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>他 tā — on<br>她 tā — ona<br>是 shì — być · tak<br>谁 shuí — kto</p><p>Playlista: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l6-pl-v5.mp3" length="3243239" type="audio/mpeg"/>
     <itunes:duration>152</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-1-l6-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/pl/youer-hanyu-1-l6-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
@@ -130,7 +130,7 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l7">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l7</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-1/l7/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l7">https://hehechinese.com/pl/books/youer-hanyu-1/l7/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l7</a></p><p>5 słów z lekcji 7 podręcznika 幼儿汉语 tom 1 (我叫宝宝) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>你 nǐ — ty<br>叫 jiào — nazywać się · wołać<br>什么 shén me — co<br>名字 míng zi — imię<br>我 wǒ — ja</p><p>Playlista: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l7-pl-v5.mp3" length="4121608" type="audio/mpeg"/>
     <itunes:duration>190</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-1-l7-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/pl/youer-hanyu-1-l7-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
@@ -145,7 +145,7 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l8">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l8</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-1/l8/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l8">https://hehechinese.com/pl/books/youer-hanyu-1/l8/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l8</a></p><p>5 słów z lekcji 8 podręcznika 幼儿汉语 tom 1 (她是我妈妈) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>你 nǐ — ty<br>吗 ma — (zamienia zdanie w pytanie „czy…?”)<br>我 wǒ — ja<br>弟弟 dì di — młodszy brat<br>妹妹 mèi mei — młodsza siostra</p><p>Playlista: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l8-pl-v4.mp3" length="4161507" type="audio/mpeg"/>
     <itunes:duration>194</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-1-l8-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/pl/youer-hanyu-1-l8-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
@@ -160,7 +160,7 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l9">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l9</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-1/l9/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l9">https://hehechinese.com/pl/books/youer-hanyu-1/l9/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l9</a></p><p>3 słowa z lekcji 9 podręcznika 幼儿汉语 tom 1 (她是医生) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>医生 yī shēng — lekarka, lekarz<br>警察 jǐng chá — policjant<br>邮递员 yóu dì yuán — listonosz</p><p>Playlista: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l9-pl-v4.mp3" length="3293133" type="audio/mpeg"/>
     <itunes:duration>153</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-1-l9-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/pl/youer-hanyu-1-l9-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
   </item>
   <item>
@@ -175,7 +175,7 @@ Nie jesteśmy związani z wydawcą; książka wymieniona wyłącznie informacyjn
     <content:encoded><![CDATA[<p>▶ Więcej lekcji i gier: <a href="https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l10">https://hehechinese.com/pl/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l10</a><br>▶ Strona lekcji, gry i lista do druku: <a href="https://hehechinese.com/pl/books/youer-hanyu-1/l10/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l10">https://hehechinese.com/pl/books/youer-hanyu-1/l10/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-1-l10</a></p><p>10 słów z lekcji 10 podręcznika 幼儿汉语 tom 1 (数一数) z obrazkami, nagraniami i zgadywanką. Dla dzieci 4–10 lat, razem z rodzicem.</p><p>Słowa / 生词:<br>一 yī — jeden<br>二 èr — dwa<br>三 sān — trzy<br>四 sì — cztery<br>五 wǔ — pięć<br>六 liù — sześć<br>七 qī — siedem<br>八 bā — osiem<br>九 jiǔ — dziewięć<br>十 shí — dziesięć</p><p>🎬 Ta sama lekcja jako film (obrazki, napisy, lektor w 4 językach): <a href="https://youtu.be/z0IcBouq510">https://youtu.be/z0IcBouq510</a><br>Playlista: 幼儿汉语 第一册 | Youer Hanyu Book 1 | Chinese for Kids → <a href="https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv">https://www.youtube.com/playlist?list=PLHrCOGXNF1Gb6OAl1OhfTniVULL4T8tmv</a></p><p>Nie jesteśmy związani z wydawcą. Podręcznik: 《幼儿汉语》, 暨南大学出版社 (nazwa wyłącznie informacyjnie). Obrazki, nagrania i gry: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-1-l10-pl-v4.mp3" length="4790981" type="audio/mpeg"/>
     <itunes:duration>227</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/pl/youer-hanyu-1-l10-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/pl/youer-hanyu-1-l10-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
   </item>
 </channel>

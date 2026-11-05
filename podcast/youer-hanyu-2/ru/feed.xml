@@ -2,8 +2,8 @@
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
   <title>Китайский для детей по-русски – 幼儿汉语 2 (Youer Hanyu 2)</title>
-  <link>https://hehechinese.com/ru/podcast/</link>
-  <atom:link href="https://hehechinese.com/podcast/youer-hanyu-2/ru/feed.xml" rel="self" type="application/rss+xml"/>
+  <link>https://podcast--hehechinese.netlify.app/ru/podcast/</link>
+  <atom:link href="https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-2/ru/feed.xml" rel="self" type="application/rss+xml"/>
   <language>ru</language>
   <description>Подкаст к учебнику 《幼儿汉语》 第二册 (Yòu&#x27;ér Hànyǔ, Youer Hanyu 2, 暨南大学出版社). Учебник рассчитан на детей 4–6 лет.
 Один выпуск — один урок: послушай, угадай, повтори и мини-игра. Диктор говорит по-русски, слова — по-китайски.
@@ -19,8 +19,8 @@
 Мы не связаны с издательством; учебник назван только для справки. Картинки, записи и игры: héhéChinese.</itunes:summary>
   <itunes:author>héhéChinese</itunes:author>
   <itunes:owner><itunes:name>héhéChinese</itunes:name><itunes:email>mr@dpacha.com</itunes:email></itunes:owner>
-  <itunes:image href="https://hehechinese.com/podcast/img/program-youer-hanyu-2-ru-v2.jpg"/>
-  <image><url>https://hehechinese.com/podcast/img/program-youer-hanyu-2-ru-v2.jpg</url><title>Китайский для детей по-русски – 幼儿汉语 2 (Youer Hanyu 2)</title><link>https://hehechinese.com/ru/podcast/</link></image>
+  <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-2-ru-v2.jpg"/>
+  <image><url>https://podcast--hehechinese.netlify.app/podcast/img/program-youer-hanyu-2-ru-v2.jpg</url><title>Китайский для детей по-русски – 幼儿汉语 2 (Youer Hanyu 2)</title><link>https://podcast--hehechinese.netlify.app/ru/podcast/</link></image>
   <itunes:category text="Education"><itunes:category text="Language Learning"/></itunes:category>
   <itunes:explicit>false</itunes:explicit>
   <itunes:type>serial</itunes:type>
@@ -29,9 +29,9 @@
   <podcast:guid>76efafd6-e273-56c5-b463-e055250944e0</podcast:guid>
   <podcast:medium>podcast</podcast:medium>
   <podcast:podroll>
-    <podcast:remoteItem feedGuid="e9774e46-1bd0-586d-a94b-986153523cc0" feedUrl="https://hehechinese.com/podcast/youer-hanyu-2/pl/feed.xml"/>
-    <podcast:remoteItem feedGuid="14edbcb1-a0cf-51e0-bbcb-7e2bab0e58a9" feedUrl="https://hehechinese.com/podcast/youer-hanyu-2/en/feed.xml"/>
-    <podcast:remoteItem feedGuid="424c7900-b404-5e8b-818e-870a3ebc0608" feedUrl="https://hehechinese.com/podcast/youer-hanyu-2/nl/feed.xml"/>
+    <podcast:remoteItem feedGuid="e9774e46-1bd0-586d-a94b-986153523cc0" feedUrl="https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-2/pl/feed.xml"/>
+    <podcast:remoteItem feedGuid="14edbcb1-a0cf-51e0-bbcb-7e2bab0e58a9" feedUrl="https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-2/en/feed.xml"/>
+    <podcast:remoteItem feedGuid="424c7900-b404-5e8b-818e-870a3ebc0608" feedUrl="https://podcast--hehechinese.netlify.app/podcast/youer-hanyu-2/nl/feed.xml"/>
   </podcast:podroll>
   <lastBuildDate>Wed, 28 Oct 2026 00:55:09 +0000</lastBuildDate>
   <item>
@@ -46,11 +46,11 @@
     <content:encoded><![CDATA[<p>▶ Больше уроков и игр: <a href="https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l1">https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l1</a><br>▶ Страница урока, игры и список для печати: <a href="https://hehechinese.com/ru/books/youer-hanyu-2/l1/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l1">https://hehechinese.com/ru/books/youer-hanyu-2/l1/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l1</a></p><p>6 слов урока 1 учебника 幼儿汉语, том 2 (这是电脑): картинки, озвучка и игра-угадайка. Для детей 4–10 лет вместе с родителями.</p><p>Слова / 生词:<br>这 zhè — этот · это<br>电脑 diàn nǎo — компьютер<br>电视 diàn shì — телевизор<br>电话 diàn huà — телефон<br>冰箱 bīng xiāng — холодильник<br>空调 kōng tiáo — кондиционер</p><p>Мы не связаны с издательством. Учебник: 《幼儿汉语》, 暨南大学出版社 (название — только для справки). Картинки, записи и игры: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l1-ru.mp3" length="4288026" type="audio/mpeg"/>
     <itunes:duration>197</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/ru/youer-hanyu-2-l1-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/ru/youer-hanyu-2-l1-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l1.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l1.vtt" type="text/vtt" language="ru" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l1.srt" type="application/x-subrip" language="ru" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l1.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l1.vtt" type="text/vtt" language="ru" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l1.srt" type="application/x-subrip" language="ru" rel="captions"/>
   </item>
   <item>
     <title>Что то? 那是什么</title>
@@ -64,11 +64,11 @@
     <content:encoded><![CDATA[<p>▶ Больше уроков и игр: <a href="https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l2">https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l2</a><br>▶ Страница урока, игры и список для печати: <a href="https://hehechinese.com/ru/books/youer-hanyu-2/l2/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l2">https://hehechinese.com/ru/books/youer-hanyu-2/l2/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l2</a></p><p>7 слов урока 2 учебника 幼儿汉语, том 2 (那是什么): картинки, озвучка и игра-угадайка. Для детей 4–10 лет вместе с родителями.</p><p>Слова / 生词:<br>那 nà — тот · то<br>什么 shén me — что<br>熊猫 xióng māo — панда<br>大象 dà xiàng — слон<br>猴子 hóu zi — обезьяна<br>小狗 xiǎo gǒu — собачка<br>兔子 tù zi — кролик</p><p>Мы не связаны с издательством. Учебник: 《幼儿汉语》, 暨南大学出版社 (название — только для справки). Картинки, записи и игры: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l2-ru.mp3" length="4634029" type="audio/mpeg"/>
     <itunes:duration>217</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/ru/youer-hanyu-2-l2-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/ru/youer-hanyu-2-l2-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l2.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l2.vtt" type="text/vtt" language="ru" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l2.srt" type="application/x-subrip" language="ru" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l2.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l2.vtt" type="text/vtt" language="ru" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l2.srt" type="application/x-subrip" language="ru" rel="captions"/>
   </item>
   <item>
     <title>Что ты ешь? 你吃什么</title>
@@ -82,11 +82,11 @@
     <content:encoded><![CDATA[<p>▶ Больше уроков и игр: <a href="https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l3">https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l3</a><br>▶ Страница урока, игры и список для печати: <a href="https://hehechinese.com/ru/books/youer-hanyu-2/l3/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l3">https://hehechinese.com/ru/books/youer-hanyu-2/l3/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l3</a></p><p>6 слов урока 3 учебника 幼儿汉语, том 2 (你吃什么): картинки, озвучка и игра-угадайка. Для детей 4–10 лет вместе с родителями.</p><p>Слова / 生词:<br>吃 chī — есть<br>苹果 píng guǒ — яблоко<br>香蕉 xiāng jiāo — банан<br>西瓜 xī guā — арбуз<br>蛋糕 dàn gāo — торт<br>饼干 bǐng gān — печенье</p><p>Мы не связаны с издательством. Учебник: 《幼儿汉语》, 暨南大学出版社 (название — только для справки). Картинки, записи и игры: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l3-ru.mp3" length="4517732" type="audio/mpeg"/>
     <itunes:duration>210</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/ru/youer-hanyu-2-l3-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/ru/youer-hanyu-2-l3-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l3.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l3.vtt" type="text/vtt" language="ru" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l3.srt" type="application/x-subrip" language="ru" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l3.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l3.vtt" type="text/vtt" language="ru" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l3.srt" type="application/x-subrip" language="ru" rel="captions"/>
   </item>
   <item>
     <title>Я пью молоко 我喝牛奶</title>
@@ -100,11 +100,11 @@
     <content:encoded><![CDATA[<p>▶ Больше уроков и игр: <a href="https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l4">https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l4</a><br>▶ Страница урока, игры и список для печати: <a href="https://hehechinese.com/ru/books/youer-hanyu-2/l4/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l4">https://hehechinese.com/ru/books/youer-hanyu-2/l4/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l4</a></p><p>7 слов урока 4 учебника 幼儿汉语, том 2 (我喝牛奶): картинки, озвучка и игра-угадайка. Для детей 4–10 лет вместе с родителями.</p><p>Слова / 生词:<br>喝 hē — пить<br>牛奶 niú nǎi — молоко<br>可乐 kě lè — кола<br>果汁 guǒ zhī — фруктовый сок<br>茶 chá — чай<br>咖啡 kā fēi — кофе<br>水 shuǐ — вода</p><p>Мы не связаны с издательством. Учебник: 《幼儿汉语》, 暨南大学出版社 (название — только для справки). Картинки, записи и игры: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l4-ru.mp3" length="4544250" type="audio/mpeg"/>
     <itunes:duration>214</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/ru/youer-hanyu-2-l4-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/ru/youer-hanyu-2-l4-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l4.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l4.vtt" type="text/vtt" language="ru" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l4.srt" type="application/x-subrip" language="ru" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l4.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l4.vtt" type="text/vtt" language="ru" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l4.srt" type="application/x-subrip" language="ru" rel="captions"/>
   </item>
   <item>
     <title>Где мама? 妈妈在哪里</title>
@@ -118,11 +118,11 @@
     <content:encoded><![CDATA[<p>▶ Больше уроков и игр: <a href="https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l5">https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l5</a><br>▶ Страница урока, игры и список для печати: <a href="https://hehechinese.com/ru/books/youer-hanyu-2/l5/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l5">https://hehechinese.com/ru/books/youer-hanyu-2/l5/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l5</a></p><p>7 слов урока 5 учебника 幼儿汉语, том 2 (妈妈在哪里): картинки, озвучка и игра-угадайка. Для детей 4–10 лет вместе с родителями.</p><p>Слова / 生词:<br>在 zài — в · на<br>哪里 nǎ li — где<br>厨房 chú fáng — кухня<br>卧室 wò shì — спальня<br>客厅 kè tīng — гостиная<br>花园 huā yuán — сад<br>卫生间 wèi shēng jiān — туалет</p><p>Мы не связаны с издательством. Учебник: 《幼儿汉语》, 暨南大学出版社 (название — только для справки). Картинки, записи и игры: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l5-ru.mp3" length="4653173" type="audio/mpeg"/>
     <itunes:duration>218</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/ru/youer-hanyu-2-l5-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/ru/youer-hanyu-2-l5-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l5.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l5.vtt" type="text/vtt" language="ru" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l5.srt" type="application/x-subrip" language="ru" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l5.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l5.vtt" type="text/vtt" language="ru" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l5.srt" type="application/x-subrip" language="ru" rel="captions"/>
   </item>
   <item>
     <title>Куда ты идёшь? 你去哪里</title>
@@ -136,11 +136,11 @@
     <content:encoded><![CDATA[<p>▶ Больше уроков и игр: <a href="https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l6">https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l6</a><br>▶ Страница урока, игры и список для печати: <a href="https://hehechinese.com/ru/books/youer-hanyu-2/l6/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l6">https://hehechinese.com/ru/books/youer-hanyu-2/l6/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l6</a></p><p>6 слов урока 6 учебника 幼儿汉语, том 2 (你去哪里): картинки, озвучка и игра-угадайка. Для детей 4–10 лет вместе с родителями.</p><p>Слова / 生词:<br>去 qù — идти<br>公园 gōng yuán — парк<br>游乐园 yóu lè yuán — парк аттракционов<br>超市 chāo shì — супермаркет<br>电影院 diàn yǐng yuàn — кинотеатр<br>幼儿园 yòu ér yuán — детский сад</p><p>Мы не связаны с издательством. Учебник: 《幼儿汉语》, 暨南大学出版社 (название — только для справки). Картинки, записи и игры: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l6-ru.mp3" length="4712608" type="audio/mpeg"/>
     <itunes:duration>216</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/ru/youer-hanyu-2-l6-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/ru/youer-hanyu-2-l6-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l6.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l6.vtt" type="text/vtt" language="ru" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l6.srt" type="application/x-subrip" language="ru" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l6.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l6.vtt" type="text/vtt" language="ru" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l6.srt" type="application/x-subrip" language="ru" rel="captions"/>
   </item>
   <item>
     <title>У тебя есть воздушный змей? 你有风筝吗</title>
@@ -154,11 +154,11 @@
     <content:encoded><![CDATA[<p>▶ Больше уроков и игр: <a href="https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l7">https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l7</a><br>▶ Страница урока, игры и список для печати: <a href="https://hehechinese.com/ru/books/youer-hanyu-2/l7/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l7">https://hehechinese.com/ru/books/youer-hanyu-2/l7/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l7</a></p><p>6 слов урока 7 учебника 幼儿汉语, том 2 (你有风筝吗): картинки, озвучка и игра-угадайка. Для детей 4–10 лет вместе с родителями.</p><p>Слова / 生词:<br>有 yǒu — иметь · есть<br>风筝 fēng zheng — воздушный змей<br>足球 zú qiú — футбол<br>玩具熊 wán jù xióng — плюшевый мишка<br>布娃娃 bù wá wa — кукла<br>书包 shū bāo — портфель</p><p>Мы не связаны с издательством. Учебник: 《幼儿汉语》, 暨南大学出版社 (название — только для справки). Картинки, записи и игры: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l7-ru.mp3" length="4650529" type="audio/mpeg"/>
     <itunes:duration>214</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/ru/youer-hanyu-2-l7-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/ru/youer-hanyu-2-l7-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l7.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l7.vtt" type="text/vtt" language="ru" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l7.srt" type="application/x-subrip" language="ru" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l7.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l7.vtt" type="text/vtt" language="ru" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l7.srt" type="application/x-subrip" language="ru" rel="captions"/>
   </item>
   <item>
     <title>У меня три шарика 我有三个气球</title>
@@ -172,11 +172,11 @@
     <content:encoded><![CDATA[<p>▶ Больше уроков и игр: <a href="https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l8">https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l8</a><br>▶ Страница урока, игры и список для печати: <a href="https://hehechinese.com/ru/books/youer-hanyu-2/l8/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l8">https://hehechinese.com/ru/books/youer-hanyu-2/l8/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l8</a></p><p>4 слова урока 8 учебника 幼儿汉语, том 2 (我有三个气球): картинки, озвучка и игра-угадайка. Для детей 4–10 лет вместе с родителями.</p><p>Слова / 生词:<br>个 gè — (счётное слово)<br>气球 qì qiú — воздушный шарик<br>碗 wǎn — миска<br>杯子 bēi zi — чашка · стакан</p><p>Мы не связаны с издательством. Учебник: 《幼儿汉语》, 暨南大学出版社 (название — только для справки). Картинки, записи и игры: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l8-ru.mp3" length="3761574" type="audio/mpeg"/>
     <itunes:duration>177</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/ru/youer-hanyu-2-l8-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/ru/youer-hanyu-2-l8-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l8.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l8.vtt" type="text/vtt" language="ru" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l8.srt" type="application/x-subrip" language="ru" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l8.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l8.vtt" type="text/vtt" language="ru" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l8.srt" type="application/x-subrip" language="ru" rel="captions"/>
   </item>
   <item>
     <title>Сколько у тебя яблок? 你有几个苹果</title>
@@ -190,11 +190,11 @@
     <content:encoded><![CDATA[<p>▶ Больше уроков и игр: <a href="https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l9">https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l9</a><br>▶ Страница урока, игры и список для печати: <a href="https://hehechinese.com/ru/books/youer-hanyu-2/l9/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l9">https://hehechinese.com/ru/books/youer-hanyu-2/l9/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l9</a></p><p>6 слов урока 9 учебника 幼儿汉语, том 2 (你有几个苹果): картинки, озвучка и игра-угадайка. Для детей 4–10 лет вместе с родителями.</p><p>Слова / 生词:<br>几 jǐ — сколько<br>两 liǎng — два<br>桔子 jú zi — мандарин<br>面包 miàn bāo — хлеб<br>梨 lí — груша<br>鸡蛋 jī dàn — яйцо</p><p>Мы не связаны с издательством. Учебник: 《幼儿汉语》, 暨南大学出版社 (название — только для справки). Картинки, записи и игры: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l9-ru.mp3" length="4442166" type="audio/mpeg"/>
     <itunes:duration>206</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/ru/youer-hanyu-2-l9-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/ru/youer-hanyu-2-l9-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l9.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l9.vtt" type="text/vtt" language="ru" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l9.srt" type="application/x-subrip" language="ru" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l9.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l9.vtt" type="text/vtt" language="ru" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l9.srt" type="application/x-subrip" language="ru" rel="captions"/>
   </item>
   <item>
     <title>У него шарф и шапка 他有围巾和帽子</title>
@@ -208,11 +208,11 @@
     <content:encoded><![CDATA[<p>▶ Больше уроков и игр: <a href="https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l10">https://hehechinese.com/ru/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l10</a><br>▶ Страница урока, игры и список для печати: <a href="https://hehechinese.com/ru/books/youer-hanyu-2/l10/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l10">https://hehechinese.com/ru/books/youer-hanyu-2/l10/?utm_source=podcast&amp;utm_medium=description&amp;utm_campaign=youer-hanyu-2-l10</a></p><p>6 слов урока 10 учебника 幼儿汉语, том 2 (他有围巾和帽子): картинки, озвучка и игра-угадайка. Для детей 4–10 лет вместе с родителями.</p><p>Слова / 生词:<br>手套 shǒu tào — перчатка<br>和 hé — и<br>帽子 mào zi — кепка<br>围巾 wéi jīn — шарф<br>书 shū — книга<br>笔 bǐ — ручка</p><p>Мы не связаны с издательством. Учебник: 《幼儿汉语》, 暨南大学出版社 (название — только для справки). Картинки, записи и игры: héhéChinese.</p>]]></content:encoded>
     <enclosure url="https://media.hehechinese.com/podcast/audio/youer-hanyu-2-l10-ru.mp3" length="4423655" type="audio/mpeg"/>
     <itunes:duration>206</itunes:duration>
-    <itunes:image href="https://hehechinese.com/podcast/img/ru/youer-hanyu-2-l10-cover.jpg"/>
+    <itunes:image href="https://podcast--hehechinese.netlify.app/podcast/img/ru/youer-hanyu-2-l10-cover.jpg"/>
     <itunes:explicit>false</itunes:explicit>
-    <podcast:chapters url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l10.json" type="application/json+chapters"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l10.vtt" type="text/vtt" language="ru" rel="captions"/>
-    <podcast:transcript url="https://hehechinese.com/podcast/ru/youer-hanyu-2-l10.srt" type="application/x-subrip" language="ru" rel="captions"/>
+    <podcast:chapters url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l10.json" type="application/json+chapters"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l10.vtt" type="text/vtt" language="ru" rel="captions"/>
+    <podcast:transcript url="https://podcast--hehechinese.netlify.app/podcast/ru/youer-hanyu-2-l10.srt" type="application/x-subrip" language="ru" rel="captions"/>
   </item>
 </channel>
 </rss>
