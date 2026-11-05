@@ -36,7 +36,7 @@ function hhBookPod(){                                 // strona książki: panel
   if (!btn || !p) return;
   var all = JSON.parse(p.getAttribute("data-pod")), l = document.documentElement.lang || "en", e = all[l] || all.en || all[Object.keys(all)[0]];
   var D = hhBanner(), hero = btn.closest(".bkhero"), row = btn.parentNode, scene = hero.querySelector(".bkscene"), apps = p.querySelector(".bkapps");
-  btn.querySelector("img").src = e.cover; p.querySelector(".pc").src = e.cover;
+  p.querySelector(".pc").src = e.cover;
   var pc = '<a class="badge" href="' + e.pc + '" rel="noopener"><img src="/img/badges/pocketcasts-medium-dark-listen-white.svg" alt="Pocket Casts" height="44"></a>';
   var ap = e.apple ? '<a class="badge" href="' + e.apple + '" rel="noopener"><img src="' + e.applebadge + '" alt="Apple Podcasts" height="44"></a>' : "";
   apps.insertAdjacentHTML("afterbegin", D.os === "android" ? pc + ap : ap + pc);       // iOS: Apple pierwsza (gdy ma adres), Android: Pocket Casts, reszta jak iOS
