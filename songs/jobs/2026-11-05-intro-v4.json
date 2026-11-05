@@ -1,0 +1,11 @@
+{
+ "note": "Intro v4 (5.11.2026, Dave: „działaj”): własne intro zamiast „Open Your Eyes” (biblioteka audio YouTube; licencja poza YouTube niepewna, a w Apple poświadczono prawa). Rola A: Start i Koniec filmu i podcastu lekcji.",
+ "items": [
+  {
+   "id": "A",
+   "model": "lyria-3.5",
+   "n": 4,
+   "style": "Instrumental only, no vocals, no choir. Bright, friendly opening jingle for a children's Mandarin lesson video and podcast. Pentatonic melody on marimba, glockenspiel and plucked guzheng, warm nylon guitar or ukulele strums, light hand claps and a soft kick. 100 BPM, happy and welcoming, a clear catchy melodic hook in the first 4 seconds, steady energy, ends with a gentle resolved final chord at about 20 seconds. Not too loud, leaves room for a spoken voice. Length: about 25 seconds."
+  }
+ ]
+}
