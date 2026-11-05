@@ -18,11 +18,12 @@
   .pdin[hidden],.pdin [hidden]{display:none !important}
   .pdin button,.pdin a{flex:none;font:800 .95rem var(--ui,inherit);color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;text-decoration:none}
   /* strona książki: YouTube i podcast w nagłówku (decyzja 60) */
-  .bkpods{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .bkpods{display:inline-grid;gap:8px;margin-top:12px}               /* przyciski jeden pod drugim, ta sama szerokość (najszerszy) */
   .bkpod{display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:6px 16px 6px 12px;border-radius:999px;background:#fff;border:2px solid var(--line);color:var(--ink);font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer}
   .bkpod img{width:30px;height:30px;border-radius:8px;margin-left:-6px;display:block}
   .bkpod svg{flex:none}
-  .bkpod img.pi{width:28px;height:28px;border-radius:0;margin-left:-4px}
+  .bkpod img.pi{width:26px;height:26px;border-radius:0;margin:0 1.5px}   /* zajmuje 29 px jak ikona YouTube: ikony i tekst w jednej linii */
+  .bkpod .chev{margin-left:auto}
   .bkpod[aria-expanded="true"] .chev{transform:rotate(180deg)}
   .bkpod:focus-visible{outline:3px solid var(--glow,#F0B22D);outline-offset:3px}
   .bkpodp{background:#fff;color:var(--ink);display:flex}
@@ -50,4 +51,4 @@
   .bkpodp.inl .pc{width:68px;height:68px}
   .bkpodp.inl .bkapps{justify-content:center}
   .bkpodp .pdin{flex:1 1 100%;margin:0}
-  @media (max-width:560px){ .bkpod{flex:1 1 100%;justify-content:center} }
+  @media (max-width:560px){ .bkpods{display:grid} .bkpod{justify-content:center} .bkpod .chev{margin-left:0} }
