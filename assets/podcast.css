@@ -22,7 +22,7 @@
   .bkpod{display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:6px 16px 6px 12px;border-radius:999px;background:#fff;border:2px solid var(--line);color:var(--ink);font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer}
   .bkpod img{width:30px;height:30px;border-radius:8px;margin-left:-6px;display:block}
   .bkpod svg{flex:none}
-  .bkpod img.pi{width:26px;height:26px;border-radius:0;margin:0 1.5px}   /* zajmuje 29 px jak ikona YouTube: ikony i tekst w jednej linii */
+  .bkpod .pi{width:28px;height:28px;margin:0 .5px}                     /* zajmuje 29 px jak ikona YouTube: ikony i tekst w jednej linii */
   .bkpod .chev{margin-left:auto}
   .bkpod[aria-expanded="true"] .chev{transform:rotate(180deg)}
   .bkpod:focus-visible{outline:3px solid var(--glow,#F0B22D);outline-offset:3px}
