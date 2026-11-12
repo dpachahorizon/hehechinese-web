@@ -1,0 +1,73 @@
+/* Lesson header: the lesson's video on YouTube and its podcast episode under ▶ Play (Etap 4, 12 Nov 2026).
+   Spec: HeHeChinese/05-serwis-www/projekt/przyciski-lekcji.md (Projektant), mock-up: makiety/2026-11-12-przyciski-lekcji/wstawka.css.
+   Markup: build-books.py → media_lekcji.py; behaviour: assets/media.js. Loaded only on lessons that have a video or an episode,
+   after /assets/podcast.css (badges .bkapps, the in-app card .pdin). The address carries a hash of this file (?v=…): no manual bump. */
+.hmedia{display:inline-grid;gap:8px;margin-top:10px;max-width:100%}
+.hmb{display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:6px 16px 6px 12px;border-radius:999px;
+  background:#fff;border:2px solid var(--line);color:var(--ink);font-weight:700;font-size:.95rem;line-height:1.15;text-decoration:none;cursor:pointer;white-space:nowrap}
+.hmb:hover{border-color:#9EBBD2}
+.hmb:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.hmb img{flex:none;display:block}
+.hmb .yt{width:29px;height:auto}
+.hmb .pi{width:28px;height:28px;margin:0 .5px}
+.hmb .chev{flex:none;margin-left:auto;transition:transform .15s}
+.hmb[aria-expanded="true"]{border-color:var(--ink)}
+.hmb[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.hms{display:none}
+
+/* computer, one video: one column like the book page — ▶ Play and the two pills share the width of the widest */
+.hacts{display:inline-grid;align-self:flex-start;gap:8px;margin-top:22px;max-width:100%}
+.hacts .hbtns{display:grid;margin-top:0}
+.hacts .hmedia{display:grid;margin-top:0}
+
+/* a lesson in parts (《中文》 1): the part's label over a pair of short pills */
+.hmedia.parts{display:grid;align-self:flex-start;gap:10px;margin-top:12px}
+.hmrow{display:grid;grid-template-columns:auto auto;justify-content:start;gap:5px 8px}
+.hmrow.one{grid-template-columns:auto}
+.hmpart{grid-column:1 / -1;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.hmedia.parts .hml{display:none}
+.hmedia.parts .hms{display:inline}
+.hmedia.parts .hmb .chev{margin-left:2px}
+
+/* the episode panel: the same blocks as the book page panel (.bkpodp, .bkapps in podcast.css) */
+.hmp{background:#fff;color:var(--ink);display:flex}
+.hmp[hidden]{display:none}
+.hmp .pc{width:56px;height:56px;border-radius:6px;flex:none;display:block;box-shadow:0 2px 8px rgba(22,50,79,.16)}
+.hmp .pc:not([src]){display:none}
+.hmp .t{font-weight:700;font-size:1.02rem;line-height:1.3}
+.hmp .t .cjk{font-family:var(--cjk)}
+.hmp .m{font-size:.9rem;line-height:1.4;color:var(--ink-soft)}
+.hmp .info{display:flex;gap:12px;align-items:center}
+.hmp .pdin{flex:1 1 100%;margin:0}
+.hmp.strip{position:relative;z-index:2;align-items:center;flex-wrap:wrap;gap:12px 24px;padding:14px 44px;border-top:1px solid var(--line)}
+.hmp.strip .info{flex:1 1 300px}
+.hmp.inl{flex-direction:column;gap:12px;margin-top:10px;padding:12px;border:2px solid var(--line);border-radius:20px}
+.hmp.inl .bkapps{justify-content:center;gap:6px}
+/* computer: a strip at the bottom of the header; the header grows, the scene ends above the strip (media.js sets --hmh) */
+.ltbox.hero.hm-open{height:auto}
+.ltbox.hero.hm-open .lttxt{height:460px}
+.ltbox.hero.hm-open .chap{bottom:var(--hmh,85px)}
+
+@media (max-width:760px){
+  .hacts{display:block;margin-top:14px}
+  .hacts .hbtns{display:flex}
+  .hmedia,.hacts .hmedia{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}
+  .hmedia .hml{display:none}
+  .hmedia .hms{display:inline}
+  .hmb{justify-content:center;padding:6px 12px}
+  .hmb .chev{margin-left:0}
+  .hmedia.one{grid-template-columns:1fr}
+  .hmedia.one .hml{display:inline}
+  .hmedia.one .hms{display:none}
+  .hmedia.parts{grid-template-columns:1fr}
+  .hmrow,.hmrow.one{grid-template-columns:1fr 1fr}
+  .hmrow.one .hmb{grid-column:1 / -1}
+  .ltbox.hero.hm-open .lttxt{height:auto}
+}
+/* up to ~400 px the two 44 px badges do not fit side by side: one under the other */
+@media (max-width:400px){
+  .hmp.inl .bkapps{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  .hmb .chev{transition:none}
+}
