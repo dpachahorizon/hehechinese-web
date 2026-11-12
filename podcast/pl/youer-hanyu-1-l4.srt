@@ -1,45 +1,45 @@
 1
-00:00:00,800 --> 00:00:05,873
-Lekcja 4: Przepraszam! Dziś poznasz 2 nowe słowa.
+00:00:00,800 --> 00:00:05,993
+Lekcja czwarta: Przepraszam! Dziś poznasz dwa nowe słowa.
 
 2
-00:00:07,623 --> 00:00:10,278
+00:00:07,743 --> 00:00:10,398
 Najpierw dwa słowa z poprzedniej lekcji.
 
 3
-00:00:12,849 --> 00:00:14,801
+00:00:12,969 --> 00:00:14,921
 谢谢 xiè xie — dziękuję
 
 4
-00:00:14,951 --> 00:00:16,619
+00:00:15,071 --> 00:00:16,739
 谢谢 xiè xie
 
 5
-00:00:18,757 --> 00:00:20,754
+00:00:18,877 --> 00:00:20,874
 不客气 bú kè qi — nie ma za co
 
 6
-00:00:21,745 --> 00:00:23,583
+00:00:21,864 --> 00:00:23,702
 不客气 bú kè qi
 
 7
-00:00:24,600 --> 00:00:26,387
-Posłuchaj i popatrz.
+00:00:24,600 --> 00:00:26,267
+Słuchaj i patrz.
 
 8
-00:00:30,956 --> 00:00:32,932
+00:00:30,956 --> 00:00:32,931
 对不起 duì bu qǐ — przepraszam
 
 9
-00:00:33,658 --> 00:00:35,448
+00:00:33,657 --> 00:00:35,447
 对不起 duì bu qǐ
 
 10
-00:00:39,600 --> 00:00:41,740
+00:00:39,599 --> 00:00:41,739
 没关系 méi guān xi — nic nie szkodzi
 
 11
-00:00:42,743 --> 00:00:44,644
+00:00:42,741 --> 00:00:44,642
 没关系 méi guān xi
 
 12
@@ -47,19 +47,19 @@ Posłuchaj i popatrz.
 Twoja kolej! Co to jest?
 
 13
-00:00:49,081 --> 00:00:53,638
+00:00:49,080 --> 00:00:53,636
 Rodzice: zatrzymajcie film, jeśli dziecko potrzebuje więcej czasu.
 
 14
-00:00:59,652 --> 00:01:02,793
+00:00:59,650 --> 00:01:02,791
 没关系 méi guān xi — nic nie szkodzi
 
 15
-00:01:04,396 --> 00:01:08,419
+00:01:04,393 --> 00:01:08,415
 A teraz bez obrazków. Umiesz przeczytać?
 
 16
-00:01:12,796 --> 00:01:15,662
+00:01:12,793 --> 00:01:15,658
 对不起 duì bu qǐ — przepraszam
 
 17
@@ -75,17 +75,29 @@ Powtarzaj ze mną!
 没关系 méi guān xi
 
 20
-00:01:32,600 --> 00:01:35,026
+00:01:32,600 --> 00:01:35,025
 Posłuchaj i pokaż dobry obrazek.
 
 21
-00:01:42,926 --> 00:01:45,427
+00:01:42,925 --> 00:01:45,426
 没关系 méi guān xi
 
 22
-00:01:52,057 --> 00:01:54,447
+00:01:52,056 --> 00:01:54,446
 对不起 duì bu qǐ
 
 23
-00:01:56,000 --> 00:01:59,834
-Więcej lekcji i gier znajdziesz na hehechinese.com.
+00:01:55,600 --> 00:01:57,452
+Teraz posłuchaj rozmowy.
+
+24
+00:01:59,232 --> 00:02:00,722
+对不起。 duì bu qǐ — Przepraszam.
+
+25
+00:02:00,772 --> 00:02:04,950
+没关系。 méi guān xi — Nic nie szkodzi.
+
+26
+00:02:06,000 --> 00:02:13,623
+Na hehechinese.com czeka na ciebie dużo więcej: gry, rozmowy, piosenki, inne książki i czytanki.

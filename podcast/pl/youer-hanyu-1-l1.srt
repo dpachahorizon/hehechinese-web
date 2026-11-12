@@ -1,25 +1,25 @@
 1
-00:00:00,800 --> 00:00:06,146
-Lekcja 1: Rodzina Baobao! Dziś poznasz 2 nowe słowa.
+00:00:00,800 --> 00:00:06,240
+Lekcja pierwsza: Rodzina Baobao! Dziś poznasz dwa nowe słowa.
 
 2
-00:00:09,600 --> 00:00:11,387
-Posłuchaj i popatrz.
+00:00:09,600 --> 00:00:11,267
+Słuchaj i patrz.
 
 3
-00:00:15,592 --> 00:00:17,293
+00:00:15,592 --> 00:00:17,292
 爸爸 bà ba — tata
 
 4
-00:00:17,443 --> 00:00:19,051
+00:00:17,442 --> 00:00:19,050
 爸爸 bà ba
 
 5
-00:00:22,645 --> 00:00:24,379
+00:00:22,644 --> 00:00:24,378
 妈妈 mā ma — mama
 
 6
-00:00:24,529 --> 00:00:26,151
+00:00:24,528 --> 00:00:26,150
 妈妈 mā ma
 
 7
@@ -27,19 +27,19 @@ Posłuchaj i popatrz.
 Twoja kolej! Co to jest?
 
 8
-00:00:31,081 --> 00:00:35,638
+00:00:31,080 --> 00:00:35,636
 Rodzice: zatrzymajcie film, jeśli dziecko potrzebuje więcej czasu.
 
 9
-00:00:41,373 --> 00:00:43,829
+00:00:41,371 --> 00:00:43,827
 妈妈 mā ma — mama
 
 10
-00:00:44,579 --> 00:00:48,602
+00:00:44,577 --> 00:00:48,599
 A teraz bez obrazków. Umiesz przeczytać?
 
 11
-00:00:52,979 --> 00:00:55,388
+00:00:52,977 --> 00:00:55,385
 爸爸 bà ba — tata
 
 12
@@ -55,17 +55,17 @@ Powtarzaj ze mną!
 妈妈 mā ma
 
 15
-00:01:10,600 --> 00:01:13,026
+00:01:10,600 --> 00:01:13,025
 Posłuchaj i pokaż dobry obrazek.
 
 16
-00:01:20,340 --> 00:01:22,548
+00:01:20,339 --> 00:01:22,547
 爸爸 bà ba
 
 17
-00:01:28,842 --> 00:01:31,064
+00:01:28,841 --> 00:01:31,063
 妈妈 mā ma
 
 18
-00:01:33,000 --> 00:01:36,834
-Więcej lekcji i gier znajdziesz na hehechinese.com.
+00:01:33,000 --> 00:01:40,623
+Na hehechinese.com czeka na ciebie dużo więcej: gry, rozmowy, piosenki, inne książki i czytanki.

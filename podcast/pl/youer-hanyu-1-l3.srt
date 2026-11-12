@@ -1,30 +1,30 @@
 1
-00:00:00,800 --> 00:00:05,787
-Lekcja 3: Dziękuję! Dziś poznasz 2 nowe słowa.
+00:00:00,800 --> 00:00:05,892
+Lekcja trzecia: Dziękuję! Dziś poznasz dwa nowe słowa.
 
 2
 00:00:07,711 --> 00:00:10,366
 Najpierw dwa słowa z poprzedniej lekcji.
 
 3
-00:00:12,878 --> 00:00:15,550
+00:00:12,878 --> 00:00:15,549
 你好 nǐ hǎo — cześć, dzień dobry
 
 4
-00:00:15,700 --> 00:00:17,309
+00:00:15,699 --> 00:00:17,308
 你好 nǐ hǎo
 
 5
-00:00:19,304 --> 00:00:22,451
+00:00:19,303 --> 00:00:22,450
 老师 lǎo shī — nauczycielka, nauczyciel
 
 6
-00:00:22,601 --> 00:00:24,296
+00:00:22,600 --> 00:00:24,295
 老师 lǎo shī
 
 7
-00:00:25,600 --> 00:00:27,387
-Posłuchaj i popatrz.
+00:00:25,600 --> 00:00:27,267
+Słuchaj i patrz.
 
 8
 00:00:31,712 --> 00:00:33,664
@@ -39,7 +39,7 @@ Posłuchaj i popatrz.
 不客气 bú kè qi — nie ma za co
 
 11
-00:00:42,496 --> 00:00:44,334
+00:00:42,495 --> 00:00:44,333
 不客气 bú kè qi
 
 12
@@ -47,19 +47,19 @@ Posłuchaj i popatrz.
 Twoja kolej! Co to jest?
 
 13
-00:00:49,081 --> 00:00:53,638
+00:00:49,080 --> 00:00:53,636
 Rodzice: zatrzymajcie film, jeśli dziecko potrzebuje więcej czasu.
 
 14
-00:00:59,589 --> 00:01:02,524
+00:00:59,587 --> 00:01:02,522
 不客气 bú kè qi — nie ma za co
 
 15
-00:01:04,115 --> 00:01:08,138
+00:01:04,112 --> 00:01:08,134
 A teraz bez obrazków. Umiesz przeczytać?
 
 16
-00:01:12,515 --> 00:01:15,235
+00:01:12,512 --> 00:01:15,232
 谢谢 xiè xie — dziękuję
 
 17
@@ -75,17 +75,29 @@ Powtarzaj ze mną!
 不客气 bú kè qi
 
 20
-00:01:30,600 --> 00:01:33,026
+00:01:30,600 --> 00:01:33,025
 Posłuchaj i pokaż dobry obrazek.
 
 21
-00:01:40,800 --> 00:01:43,238
+00:01:40,799 --> 00:01:43,237
 不客气 bú kè qi
 
 22
-00:01:49,624 --> 00:01:51,892
+00:01:49,623 --> 00:01:51,891
 谢谢 xiè xie
 
 23
-00:01:53,000 --> 00:01:56,834
-Więcej lekcji i gier znajdziesz na hehechinese.com.
+00:01:52,600 --> 00:01:54,452
+Teraz posłuchaj rozmowy.
+
+24
+00:01:56,232 --> 00:01:57,600
+谢谢！ xiè xie — Dziękuję!
+
+25
+00:01:57,650 --> 00:02:01,950
+不客气。 bú kè qi — Nie ma za co.
+
+26
+00:02:03,000 --> 00:02:10,623
+Na hehechinese.com czeka na ciebie dużo więcej: gry, rozmowy, piosenki, inne książki i czytanki.

@@ -7,19 +7,19 @@ Les 3: Dank je wel! Vandaag: 2 nieuwe woorden.
 Eerst twee woorden uit de vorige les.
 
 3
-00:00:12,878 --> 00:00:14,538
+00:00:12,878 --> 00:00:14,537
 你好 nǐ hǎo — hallo
 
 4
-00:00:15,700 --> 00:00:17,309
+00:00:15,699 --> 00:00:17,308
 你好 nǐ hǎo
 
 5
-00:00:19,304 --> 00:00:21,891
+00:00:19,303 --> 00:00:21,890
 老师 lǎo shī — juf, meester
 
 6
-00:00:22,601 --> 00:00:24,296
+00:00:22,600 --> 00:00:24,295
 老师 lǎo shī
 
 7
@@ -27,7 +27,7 @@ Eerst twee woorden uit de vorige les.
 Luister en kijk.
 
 8
-00:00:31,712 --> 00:00:33,403
+00:00:31,712 --> 00:00:33,402
 谢谢 xiè xie — dank je
 
 9
@@ -39,7 +39,7 @@ Luister en kijk.
 不客气 bú kè qi — graag gedaan
 
 11
-00:00:42,496 --> 00:00:44,334
+00:00:42,495 --> 00:00:44,333
 不客气 bú kè qi
 
 12
@@ -47,19 +47,19 @@ Luister en kijk.
 Jouw beurt! Wat is het?
 
 13
-00:00:49,081 --> 00:00:53,479
+00:00:49,080 --> 00:00:53,478
 Ouders: zet de video op pauze als je kind meer tijd nodig heeft.
 
 14
-00:00:59,589 --> 00:01:02,664
+00:00:59,587 --> 00:01:02,662
 不客气 bú kè qi — graag gedaan
 
 15
-00:01:04,115 --> 00:01:08,028
+00:01:04,112 --> 00:01:08,025
 Nu zonder plaatjes. Kun je het lezen?
 
 16
-00:01:12,515 --> 00:01:14,974
+00:01:12,512 --> 00:01:14,970
 谢谢 xiè xie — dank je
 
 17
@@ -75,17 +75,29 @@ Zeg het met me mee!
 不客气 bú kè qi
 
 20
-00:01:30,600 --> 00:01:33,350
+00:01:30,600 --> 00:01:33,347
 Luister en wijs het goede plaatje aan.
 
 21
-00:01:40,800 --> 00:01:43,238
+00:01:40,799 --> 00:01:43,237
 不客气 bú kè qi
 
 22
-00:01:49,624 --> 00:01:51,892
+00:01:49,623 --> 00:01:51,891
 谢谢 xiè xie
 
 23
-00:01:53,000 --> 00:01:56,846
-Meer lessen en spelletjes vind je op hehechinese.com.
+00:01:52,600 --> 00:01:54,782
+Luister nu naar het gesprek.
+
+24
+00:01:56,232 --> 00:01:57,600
+谢谢！ xiè xie — Dank je wel!
+
+25
+00:01:57,650 --> 00:02:01,950
+不客气。 bú kè qi — Graag gedaan.
+
+26
+00:02:03,000 --> 00:02:10,124
+Op hehechinese.com wacht nog veel meer op je: spelletjes, gesprekken, liedjes, andere boeken en leesboekjes.
