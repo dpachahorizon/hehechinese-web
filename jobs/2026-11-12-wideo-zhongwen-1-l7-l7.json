@@ -1,0 +1,12 @@
+{
+ "items": [
+  {
+   "id": "kids-l7",
+   "n": 2,
+   "aspect": "4:3",
+   "size": "2K",
+   "prompt": "The attached picture is ONLY a style reference: draw a NEW picture in exactly that flat, friendly children's illustration style (simple rounded shapes, smooth flat colours with a little soft shading, rosy cheeks, clean and clear). Do not copy its children, clouds or layout. Exactly two children, brother and sister, standing side by side, whole bodies visible from the top of the head to the shoes, nothing in front of them, nothing cut off by the edges, with some white space around them. ON THE LEFT: the boy Henryk, 4 years old, small, round face, short messy blond hair, wearing a YELLOW hoodie (#F0B22D) with a blue-and-white cloud on the front, blue jeans, small sneakers. ON THE RIGHT: his sister Helena, 7 years old, a head taller, blonde hair in a little ponytail, small earrings, wearing a PURPLE hoodie (#8B57C6) with a yellow lightning bolt on the front, light grey trousers, sneakers. Both look at the viewer and smile, friendly and happy. what are they doing (在做什么, the hero scene is a child drinking a glass of water and another child talking on a telephone): the boy drinks from a glass of water and the girl holds a toy telephone receiver to her ear and smiles. Plain pure white background, no floor, no scenery, only a very faint soft shadow under the feet. No speech bubbles, no thought bubbles, no icons or symbols above them, no text, no letters, no numbers, no digits, no Chinese characters, no logos, no border, no frame.",
+   "ref": "ref/hero-style.jpg"
+  }
+ ]
+}
