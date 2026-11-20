@@ -4,13 +4,13 @@ Source: hehechinese.com. Simplified characters, pinyin with tone marks; 一 and 
 ## Characters learned in class (学过的字), newest first
 
 ### 21 November 2026
-- 叶 yè — leaf | words: 叶子、树叶、叶片 (yè zi · shù yè · yè piàn) = leaf · tree leaves · leaf, blade | sentence: 这是一片叶子。 (Zhè shì yí piàn yè zi.) = This is a leaf.
-- 爷 yé — grandpa | words: 爷爷、老爷爷 (yé ye · lǎo yé ye) = grandpa · old man (polite) | sentence: 这是我爷爷。 (Zhè shì wǒ yé ye.) = This is my grandpa.
-- 月 yuè — moon, month | words: 月亮、月份、月牙 (yuè liang · yuè fèn · yuè yá) = moon · month · crescent moon | sentence: 天上有月亮。 (Tiān shàng yǒu yuè liang.) = There is a moon in the sky.
+- 叶 yè — leaf | words: 叶子、树叶、叶片 (yè zi · shù yè · yè piàn) = leaf · leaf · leaf | sentence: 这是一片叶子。 (Zhè shì yí piàn yè zi.) = This is a leaf.
+- 爷 yé — grandfather | words: 爷爷、老爷、爷们 (yé ye · lǎo ye · yé men) = grandpa · old man · little man | sentence: 这是我爷爷。 (Zhè shì wǒ yé ye.) = This is my grandfather.
+- 月 yuè — moon | words: 月亮、月份、月牙 (yuè liang · yuè fèn · yuè yá) = moon · month · crescent moon | sentence: 天上有月亮。 (Tiān shàng yǒu yuè liang.) = There is a moon in the sky.
 - 雪 xuě — snow | words: 雪花、下雪、雪人 (xuě huā · xià xuě · xuě rén) = snowflake · to snow · snowman | sentence: 下雪了。 (Xià xuě le.) = It's snowing.
-- 学 xué — to learn, to study | words: 学习、学校、学会 (xué xí · xué xiào · xué huì) = to learn, to study · school · to learn how to, to master | sentence: 我在学习。 (Wǒ zài xué xí.) = I am studying.
-- 耳 ěr — ear | words: 耳朵、耳机 (ěr duo · ěr jī) = ear · headphones | sentence: 我有一双耳朵。 (Wǒ yǒu yì shuāng ěr duo.) = I have two ears.
-- 儿 ér — child, son | words: 儿子、女儿、儿童 (ér zi · nǚ ér · ér tóng) = son · daughter · child, children | sentence: 这是我儿子。 (Zhè shì wǒ ér zi.) = This is my son.
+- 学 xué — to learn | words: 学习、学校、学会 (xué xí · xué xiào · xué huì) = to learn · school · to learn | sentence: 我在学习。 (Wǒ zài xué xí.) = I am studying.
+- 耳 ěr — ear | words: 耳朵、耳机、耳目 (ěr duo · ěr jī · ěr mù) = ear · earphones · ears and eyes | sentence: 我有一双耳朵。 (Wǒ yǒu yì shuāng ěr duo.) = I have two ears.
+- 儿 ér — child | words: 儿子、女儿、儿童 (ér zi · nǚ ér · ér tóng) = son · daughter · children | sentence: 这是我儿子。 (Zhè shì wǒ ér zi.) = This is my son.
 
 ### 31 October 2026 · 在做什么？
 - 做 zuò — to do, to make | words: 做事、做作业、做饭 (zuò shì · zuò zuò yè · zuò fàn) = to do things · to do homework · to cook | sentence: 我在做手工。 (Wǒ zài zuò shǒu gōng.) = I am doing crafts.
