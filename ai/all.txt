@@ -3,6 +3,14 @@ Source: hehechinese.com. Simplified characters, pinyin with tone marks; 一 and 
 
 ## Characters learned in class (学过的字), newest first
 
+### 28 November 2026
+- 个 gè — one | words: 一个、个子、个头 (yí ge · gè zi · gè tóu) = one · height (of a person) · height, size | sentence: 这是一个鸽子。 (Zhè shì yí ge gē zi.) = This is a pigeon.
+- 鸽 gē — pigeon | words: 鸽子、鸽群、鸽舍 (gē zi · gē qún · gē shè) = pigeon · pigeons · pigeon loft | sentence: 我有一只鸽子。 (Wǒ yǒu yì zhī gē zi.) = I have a pigeon.
+- 可 kě — can | words: 可以、可爱、可乐 (kě yǐ · kě ài · kě lè) = can · cute · cola | sentence: 我可以去。 (Wǒ kě yǐ qù.) = I can go.
+- 课 kè — lesson | words: 上课、课程、课本 (shàng kè · kè chéng · kè běn) = lesson · course · book | sentence: 我们上课。 (Wǒ men shàng kè.) = We have a lesson.
+- 渴 kě — thirsty | words: 口渴、渴望、渴水 (kǒu kě · kě wàng · kě shuǐ) = thirsty · to long for · water | sentence: 我很渴。 (Wǒ hěn kě.) = I am thirsty.
+- 喝 hē — to drink | words: 喝水、喝茶、喝牛奶 (hē shuǐ · hē chá · hē niú nǎi) = to drink water · to drink tea · to drink milk | sentence: 我喝水。 (Wǒ hē shuǐ.) = I drink water.
+
 ### 21 November 2026
 - 叶 yè — leaf | words: 叶子、树叶、叶片 (yè zi · shù yè · yè piàn) = leaf · leaf · leaf | sentence: 这是一片叶子。 (Zhè shì yí piàn yè zi.) = This is a leaf.
 - 爷 yé — grandfather | words: 爷爷、老爷、爷们 (yé ye · lǎo ye · yé men) = grandpa · old man · little man | sentence: 这是我爷爷。 (Zhè shì wǒ yé ye.) = This is my grandfather.
