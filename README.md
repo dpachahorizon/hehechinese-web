@@ -76,7 +76,8 @@ every line Chinese → meaning, then the whole conversation once more in Chinese
 up to 3 s after) = Chinese only; another card stops everything at once.
 
 - Setting: 家长 → "On this phone" → **Translation in audio** (on by default), localStorage `hh-audio` = `zn` | `zh`.
-- Never in games, on the /pinyin/ cards and syllables, songs and AI practice (those players never call say.js).
+- Never in games, on the big letter, syllables and tone buttons of /pinyin/, songs and AI practice (those players never call say.js).
+  The word cards on /pinyin/ translate like everywhere else (since 28 Nov 2026; until then a page-wide NO_TR in theme.js switched them off).
   "Read" / "Speak" modes: the translation comes with the tap that reveals the card, as the Chinese does.
 - `assets/say.js` (loaded by lang.js) plays the whole chain on ONE audio element started by the tap (iPhone, WebViews);
   a step that will not play ends the chain = Chinese only. The pages hand it the Chinese clip and the text they SHOW:

@@ -6,7 +6,8 @@
      HH.sayTr({id, lines: [{zh: url, tr: text shown on the page, on: fn(playing)}], whole: bool, onEnd: fn}) → true when it plays,
        false when the setting is off (the page then plays its own Chinese clip as before);
      HH.sayStop() — another sound of the page starts (games, the big letter of a pinyin card …).
-   Where it never plays a translation: games, /pinyin/ cards and syllables, songs, AI practice — those pages simply do not call it.
+   Where it never plays a translation: games, the big letter, syllables and tone buttons of /pinyin/, songs, AI practice — those
+   simply do not call it. The word cards of /pinyin/ do translate since 28 Nov 2026 (assets/theme.js sayT).
    - Setting: localStorage hh-audio = "zn" (Chinese + translation, default) | "zh" (Chinese only). The row lives in the list
      "On this phone" of the home page (assets/app.js): HH.audioOn(), HH.audioSet(on), HH.audioHas(lang).
    - Clips: /native/<lang>/<hash>.m4a, found by the text the page shows in /native/<lang>.json (make-audio-native.py). A text

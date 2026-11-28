@@ -99,12 +99,14 @@
   }
 
   /* A tap on a card or a sentence: Chinese → meaning in the language of the page → Chinese (assets/say.js), when the parent
-     has not turned it off. Games and the /pinyin/ cards (sounds, no meaning to say) keep say() = Chinese only. */
-  var NO_TR = /^\/pinyin\//.test((window.HH && HH.path) || location.pathname);   // HH.path: without the /nl/ prefix
+     has not turned it off. Games keep say() = Chinese only.
+     /pinyin/ (Dave, 28 Nov 2026): the word cards there have a meaning (写 = pisać, 鞋子 = buty), so they translate like on every
+     other page — until then a page-wide NO_TR switched it off for the whole section. The big letter, the syllables and the tone
+     buttons (assets/pinyin.js → HHsay) and the game call say(), never sayT(): pinyin itself is never read out in a translation. */
   function sayT(key, el, tr){
     if(!P.audio) return;
     try {
-      if(!NO_TR && window.HH && HH.sayTr){
+      if(window.HH && HH.sayTr){
         var url = here(P.audioBase || "audio/") + key + ".m4a?v=" + (P.audioV || "1");
         for(var k in clips){ try { clips[k].pause(); } catch(e){} }
         if(HH.sayTr({id: url, lines: [{zh: url, tr: tr, on: el ? function(on){ if(on) el.classList.add("playing"); else el.classList.remove("playing"); } : null}]})) return;
