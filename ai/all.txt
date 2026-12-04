@@ -3,6 +3,22 @@ Source: hehechinese.com. Simplified characters, pinyin with tone marks; 一 and 
 
 ## Characters learned in class (学过的字), newest first
 
+### 5 December 2026
+- 几 jǐ — a few | words: 几个、几天、几本 (jǐ ge · jǐ tiān · jǐ běn) = a few · a few days · a few books | sentence: 这是几个笔？ (Zhè shì jǐ ge bǐ?) = How many pens are these?
+- 鸡 jī — chicken | words: 小鸡、公鸡、母鸡 (xiǎo jī · gōng jī · mǔ jī) = chick · little rooster · hen | sentence: 这是一只鸡。 (Zhè shì yì zhī jī.) = This is a chicken.
+- 七 qī — seven | words: 七个、七天、七只 (qī ge · qī tiān · qī zhī) = seven · seven days · seven (pieces) | sentence: 有七个苹果。 (Yǒu qī ge píng guǒ.) = There are seven apples.
+- 气 qì — air, breath | words: 天气、生气、空气 (tiān qì · shēng qì · kōng qì) = weather · to be angry · air | sentence: 今天天气很好。 (Jīn tiān tiān qì hěn hǎo.) = The weather is very nice today.
+- 汽 qì — car exhaust | words: 汽车、汽水、蒸汽 (qì chē · qì shuǐ · zhēng qì) = car · soda water · steam | sentence: 汽车排出汽。 (Qì chē pái chū qì.) = The car blows out exhaust.
+- 西 xī — west | words: 西边、西瓜、西方 (xī biān · xī guā · xī fāng) = the west · watermelon · the West | sentence: 西边有一棵树。 (Xī biān yǒu yì kē shù.) = There is a tree in the west.
+
+### 5 December 2026
+- 方 fāng — side, direction | words: 方向、方位、方形 (fāng xiàng · fāng wèi · fāng xíng) = direction · place · square | sentence: 这是方向。 (Zhè shì fāng xiàng.) = This is the direction.
+- 向 xiàng — direction, towards | words: 方向、向前、向上 (fāng xiàng · xiàng qián · xiàng shàng) = direction · forward · upward | sentence: 向前走。 (Xiàng qián zǒu.) = Walk forward.
+- 东 dōng — east | words: 东方、东西、东边 (dōng fāng · dōng xī · dōng biān) = the east · east-west · east side | sentence: 东方有太阳。 (Dōng fāng yǒu tài yáng.) = The sun is in the east.
+- 西 xī — west | words: 西方、西瓜、西边 (xī fāng · xī guā · xī biān) = west · watermelon · west side | sentence: 西边有大海。 (Xī biān yǒu dà hǎi.) = The sea is in the west.
+- 南 nán — south | words: 南方、南瓜、南边 (nán fāng · nán guā · nán biān) = the south · pumpkin · south side | sentence: 南方很暖和。 (Nán fāng hěn nuǎn huo.) = The south is warm.
+- 北 běi — north | words: 北方、北极、北边 (běi fāng · běi jí · běi biān) = the north · polar region · north side | sentence: 北方很冷。 (Běi fāng hěn lěng.) = The north is cold.
+
 ### 28 November 2026
 - 个 gè — one | words: 一个、个子、个头 (yí ge · gè zi · gè tóu) = one · height (of a person) · height, size | sentence: 这是一个鸽子。 (Zhè shì yí ge gē zi.) = This is a pigeon.
 - 鸽 gē — pigeon | words: 鸽子、鸽群、鸽舍 (gē zi · gē qún · gē shè) = pigeon · pigeons · pigeon loft | sentence: 我有一只鸽子。 (Wǒ yǒu yì zhī gē zi.) = I have a pigeon.
@@ -69,7 +85,6 @@ Source: hehechinese.com. Simplified characters, pinyin with tone marks; 一 and 
 - 四 sì — four | words: 四个、四只、四天 (sì ge · sì zhī · sì tiān) = four (things) · four (animals) · four days | sentence: 我有四支铅笔。 (Wǒ yǒu sì zhī qiān bǐ.) = I have four pencils.
 - 五 wǔ — five | words: 五个、五只、五天 (wǔ ge · wǔ zhī · wǔ tiān) = five (things) · five (animals) · five days | sentence: 我有五个球。 (Wǒ yǒu wǔ ge qiú.) = I have five balls.
 - 六 liù — six | words: 六个、六只、六天 (liù ge · liù zhī · liù tiān) = six (things) · six (animals) · six days | sentence: 我有六个草莓。 (Wǒ yǒu liù ge cǎo méi.) = I have six strawberries.
-- 七 qī — seven | words: 七个、七只、七天 (qī ge · qī zhī · qī tiān) = seven (things) · seven (animals) · seven days | sentence: 我有七辆小汽车。 (Wǒ yǒu qī liàng xiǎo qì chē.) = I have seven little cars.
 - 八 bā — eight | words: 八个、八只、八天 (bā ge · bā zhī · bā tiān) = eight (things) · eight (animals) · eight days | sentence: 我有八颗星星。 (Wǒ yǒu bā kē xīng xing.) = I have eight stars.
 - 九 jiǔ — nine | words: 九个、九只、九天 (jiǔ ge · jiǔ zhī · jiǔ tiān) = nine (things) · nine (animals) · nine days | sentence: 我有九个积木。 (Wǒ yǒu jiǔ ge jī mù.) = I have nine building blocks.
 - 十 shí — ten | words: 十个、十只、十天 (shí ge · shí zhī · shí tiān) = ten (things) · ten (animals) · ten days | sentence: 我有十个气球。 (Wǒ yǒu shí ge qì qiú.) = I have ten balloons.
@@ -86,10 +101,8 @@ Source: hehechinese.com. Simplified characters, pinyin with tone marks; 一 and 
 - 手 shǒu — hand | words: 手指、手套、手工 (shǒu zhǐ · shǒu tào · shǒu gōng) = finger · gloves · handicraft | sentence: 我有两只手。 (Wǒ yǒu liǎng zhī shǒu.) = I have two hands.
 - 苗 miáo — seedling | words: 禾苗、树苗、幼苗 (hé miáo · shù miáo · yòu miáo) = young crop plant · tree sapling · seedling | sentence: 地里长出小苗。 (Dì li zhǎng chū xiǎo miáo.) = Little seedlings are growing in the ground.
 - 猫 māo — cat | words: 小猫、猫咪、猫粮 (xiǎo māo · māo mī · māo liáng) = kitten · kitty · cat food | sentence: 这是一只小猫。 (Zhè shì yì zhī xiǎo māo.) = This is a kitten.
-- 鸡 jī — chicken | words: 小鸡、公鸡、鸡蛋 (xiǎo jī · gōng jī · jī dàn) = chick · rooster · egg | sentence: 我家有一只小鸡。 (Wǒ jiā yǒu yì zhī xiǎo jī.) = We have a chick at home.
 - 好 hǎo — good | words: 好人、好朋友、好吃 (hǎo rén · hǎo péng you · hǎo chī) = good person · good friend · tasty | sentence: 我有一个好朋友。 (Wǒ yǒu yí ge hǎo péng you.) = I have a good friend.
 - 女 nǚ — woman, girl | words: 女生、女人、女孩 (nǚ shēng · nǚ rén · nǚ hái) = girl (at school) · woman · girl | sentence: 她是一个好女孩。 (Tā shì yí ge hǎo nǚ hái.) = She is a good girl.
-- 几 jǐ — how many? · a few | words: 几种、几本、几岁 (jǐ zhǒng · jǐ běn · jǐ suì) = a few kinds · a few (books) · how old | sentence: 我有几本书。 (Wǒ yǒu jǐ běn shū.) = I have a few books.
 - 子 zǐ — child | words: 儿子、孩子、桌子 (ér zi · hái zi · zhuō zi) = son · child · table | sentence: 这个是我的孩子。 (Zhè ge shì wǒ de hái zi.) = This is my child.
 - 了 le — (done, already) | words: 好了、走了、来了 (hǎo le · zǒu le · lái le) = ready, done · left, gone · has come | sentence: 我做完了作业。 (Wǒ zuò wán le zuò yè.) = I have finished my homework.
 - 母 mǔ — mother | words: 母亲、母爱 (mǔ qīn · mǔ ài) = mother · a mother's love | sentence: 我爱我的妈妈。 (Wǒ ài wǒ de mā ma.) = I love my mum.
