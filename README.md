@@ -1,8 +1,23 @@
-# hehechinese-web
+# héhéChinese
 
-The public website. **Nothing private goes in here** — this folder is pushed to
-GitHub and served to anyone with the link. School PDFs, lesson notes and
-anything about the children live in `../HeHeChinese/` and stay there.
+The website behind [hehechinese.com](https://hehechinese.com): free Mandarin
+practice for children who learn Chinese in weekend schools. It takes the words
+of the lessons the schools teach and adds audio, pictures, games, songs,
+printables and AI practice, in English, Dutch, Polish and Russian.
+
+It started with two children at a Chinese school in the Netherlands. It is
+non-profit: schools and families pay nothing, there are no ads, no accounts and
+no cookies.
+
+Plain HTML, CSS and JavaScript, no framework and no build step on the server.
+The code is MIT-licensed; the content is not. See [LICENSE](LICENSE) and
+[CONTENT-LICENSE.md](CONTENT-LICENSE.md).
+
+Everything below is the working manual of the site.
+
+**Nothing private goes in here.** This repository is public and the folder is
+served to anyone with the link. School PDFs, lesson notes and anything about
+the children live outside it and stay there.
 
 ## Layout
 
